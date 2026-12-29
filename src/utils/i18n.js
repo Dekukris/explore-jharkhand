@@ -3,8 +3,8 @@
 
 export const TRANSLATIONS = {
   en: {
-    'brand.name': 'Explore Jharkhand',
-    'brand.tagline': 'Land of Forests',
+    'brand.name': 'Jharohar',
+    'brand.tagline': 'Explore Jharkhand',
     'nav.home': 'Home',
     'nav.destinations': 'Destinations',
     'nav.districts': 'Districts',
@@ -188,8 +188,8 @@ export const TRANSLATIONS = {
   },
 
   hi: {
-    'brand.name': 'एक्सप्लोर झारखंड',
-    'brand.tagline': 'वनों की भूमि',
+    'brand.name': 'झरोहर',
+    'brand.tagline': 'झारखंड की धरोहर',
     'nav.home': 'होम',
     'nav.destinations': 'स्थल',
     'nav.districts': 'जिले',

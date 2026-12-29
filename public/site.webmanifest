@@ -1,0 +1,17 @@
+{
+  "name": "Jharohar — Explore Jharkhand",
+  "short_name": "Jharohar",
+  "description": "Jharohar (झरोहर): Independent bilingual tourism discovery guide to all 24 districts of Jharkhand — waterfalls, hills, wildlife, food, stays, Census 2011 profiles, and Google Maps routes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFBF8",
+  "theme_color": "#1E3F2E",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

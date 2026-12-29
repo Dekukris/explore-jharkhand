@@ -25,7 +25,7 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://explore-jharkhand.darkred9661.workers.dev');
 const ogImageURL = new URL(ogImage, Astro.site || 'https://explore-jharkhand.darkred9661.workers.dev');
-const siteTitle = title.includes('Explore Jharkhand') ? title : `${title} | Explore Jharkhand`;
+const siteTitle = title.includes('Jharohar') ? title : `${title} | Jharohar — Explore Jharkhand`;
 ---
 
 <!doctype html>
@@ -34,7 +34,14 @@ const siteTitle = title.includes('Explore Jharkhand') ? title : `${title} | Expl
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="en-IN" href={canonicalURL} />
+    <link rel="alternate" hreflang="hi-IN" href={canonicalURL} />
+    <link rel="alternate" hreflang="x-default" href={canonicalURL} />
+
+    <!-- Google Search Console verification (paste token once verified in GSC) -->
+    <!-- <meta name="google-site-verification" content="PASTE_YOUR_GSC_TOKEN_HERE" /> -->
 
     <!-- Prevent language flash on inner pages before first paint -->
     <script is:inline>
@@ -57,12 +64,18 @@ const siteTitle = title.includes('Explore Jharkhand') ? title : `${title} | Expl
 
     <title>{siteTitle}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content="Jharohar, झरोहर, Jharohar Jharkhand, Explore Jharkhand, Jharkhand tourism, Netarhat, Hundru Falls, Dassam Falls, Jonha Falls, Patratu Valley, Betla National Park, Jharkhand 24 districts, Jharkhand food, JTDC stays, Ranchi waterfalls, Jharkhand travel guide" />
+    <meta name="author" content="Jharohar" />
+    <meta name="application-name" content="Jharohar" />
+    <meta name="apple-mobile-web-app-title" content="Jharohar" />
     <meta name="theme-color" content="#1E3F2E" />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Explore Jharkhand" />
+    <meta property="og:site_name" content="Jharohar" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="hi_IN" />
     <meta property="og:title" content={siteTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
@@ -101,7 +114,7 @@ const siteTitle = title.includes('Explore Jharkhand') ? title : `${title} | Expl
           जोहार झारखंड · Johar Jharkhand
         </p>
         <p class="font-display text-2xl font-semibold text-white mt-1">
-          Explore Jharkhand
+          Jharohar <span class="text-base font-normal text-white/75">· झरोहर</span>
         </p>
       </div>
       <div class="w-36 h-1 rounded-full bg-white/15 overflow-hidden">

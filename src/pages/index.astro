@@ -48,16 +48,40 @@ const heroSlides = [
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: 'Explore Jharkhand',
-  url: 'https://explore-jharkhand.darkred9661.workers.dev',
-  description:
-    'Discover Jharkhand’s waterfalls, pine plateaus, wildlife sanctuaries, sacred temples, interactive maps, travel guides, and living tribal heritage.',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: 'https://explore-jharkhand.darkred9661.workers.dev/destinations?q={search_term_string}',
-    'query-input': 'required name=search_term_string',
-  },
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://explore-jharkhand.darkred9661.workers.dev/#website',
+      name: 'Jharohar',
+      alternateName: ['झरोहर', 'Jharohar Jharkhand', 'Explore Jharkhand'],
+      url: 'https://explore-jharkhand.darkred9661.workers.dev/',
+      inLanguage: ['en-IN', 'hi-IN'],
+      description:
+        'Jharohar (झरोहर) — Explore Jharkhand’s waterfalls, pine plateaus, wildlife sanctuaries, all 24 districts, Census 2011 profiles, Google Maps routes, local food, stays, and tribal heritage.',
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: 'https://explore-jharkhand.darkred9661.workers.dev/destinations?q={search_term_string}',
+        'query-input': 'required name=search_term_string',
+      },
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://explore-jharkhand.darkred9661.workers.dev/#organization',
+      name: 'Jharohar',
+      alternateName: 'झरोहर — Explore Jharkhand',
+      url: 'https://explore-jharkhand.darkred9661.workers.dev/',
+      logo: 'https://explore-jharkhand.darkred9661.workers.dev/favicon.svg',
+      sameAs: ['https://github.com/Dekukris/explore-jharkhand'],
+      areaServed: {
+        '@type': 'State',
+        name: 'Jharkhand',
+        containedInPlace: {
+          '@type': 'Country',
+          name: 'India',
+        },
+      },
+    },
+  ],
 };
 
 const searchItems = destinations.map((d) => ({
@@ -76,8 +100,8 @@ const categoryCounts = categories.map((c) => ({
 ---
 
 <BaseLayout
-  title="Explore Jharkhand — Waterfalls, Plateaus, Wildlife & Heritage"
-  description="India's modern state-level tourism discovery guide for Jharkhand. Explore Netarhat, Hundru Falls, Dassam Falls, Jonha Falls, Patratu Valley, Betla National Park, all 24 districts, Google Maps directions, food, stays, and tribal culture."
+  title="Jharohar (झरोहर) — Explore Jharkhand | 24 Districts Travel Guide"
+  description="Jharohar (झरोहर) is Jharkhand's modern bilingual tourism discovery guide. Explore Netarhat, Hundru Falls, Dassam Falls, Jonha Falls, Patratu Valley, Betla National Park, all 24 districts, Google Maps directions, food, stays, and tribal culture."
   ogImage="/images/destinations/hundru-falls.jpg"
   preloadImage="/images/destinations/hundru-falls.jpg"
   heroNav={true}

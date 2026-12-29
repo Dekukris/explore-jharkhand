@@ -1,4 +1,4 @@
-# Explore Jharkhand
+# Jharohar (झरोहर) — Explore Jharkhand
 
 An independent, production-quality state-level tourism discovery website for Jharkhand built with **Astro**, **Tailwind CSS v4**, **vanilla JavaScript**, **Leaflet + OpenStreetMap**, and **static JSON / Markdown content**. Zero paid APIs, zero database subscriptions, and hosted free on **Cloudflare Workers Static Assets**.
 
