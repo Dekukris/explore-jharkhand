@@ -1,0 +1,301 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PhotoCreditBadge from '../../components/PhotoCreditBadge.astro';
+import MiniMap from '../../components/MiniMap.astro';
+import DestinationCard from '../../components/DestinationCard.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import destinations from '../../data/destinations.json';
+import categories from '../../data/categories.json';
+import { getNearbyDestinations, formatCoords } from '../../utils/geo.js';
+
+export function getStaticPaths() {
+  return destinations.map((destination) => ({
+    params: { slug: destination.slug },
+    props: { destination },
+  }));
+}
+
+const { destination } = Astro.props;
+const cat = categories.find((c) => c.slug === destination.category);
+const nearby = getNearbyDestinations(destination, destinations, 3);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: destination.name,
+  description: destination.summary,
+  image: `https://explore-jharkhand.pages.dev${destination.image}`,
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: destination.coordinates.lat,
+    longitude: destination.coordinates.lng,
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: destination.district,
+    addressRegion: 'Jharkhand',
+    addressCountry: 'IN',
+  },
+};
+---
+
+<BaseLayout
+  title={`${destination.name} — Travel Guide`}
+  description={destination.summary}
+  ogImage={destination.image}
+  heroNav={true}
+  includeLeaflet={true}
+  jsonLd={jsonLd}
+>
+  <!-- Full-Width Destination Hero -->
+  <section class="relative h-[66vh] min-h-[460px] max-h-[680px] flex items-end overflow-hidden bg-forest-deep">
+    <img
+      src={destination.image}
+      alt={destination.imageAlt}
+      class="absolute inset-0 w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/92 via-forest-deep/35 to-forest-deep/40" />
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-12 pt-28">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-white/75 mb-4">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <span>/</span>
+        <a href="/destinations" class="hover:text-white transition-colors">Destinations</a>
+        {cat && (
+          <>
+            <span>/</span>
+            <a href={`/categories/${cat.slug}`} class="hover:text-white transition-colors">{cat.shortLabel}</a>
+          </>
+        )}
+        <span>/</span>
+        <span class="text-white font-medium">{destination.name}</span>
+      </nav>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          {cat && (
+            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide bg-white/92 text-forest-deep mb-3">
+              {cat.name} · {destination.district} District
+            </span>
+          )}
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-semibold text-white leading-[1.08]">
+            {destination.name}
+          </h1>
+          <p class="mt-2.5 text-lg sm:text-xl text-ochre font-medium">
+            {destination.tagline}
+          </p>
+        </div>
+
+        <PhotoCreditBadge
+          author={destination.photoCredit.author}
+          license={destination.photoCredit.license}
+          sourceUrl={destination.photoCredit.sourceUrl}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Verified Facts Bar -->
+  <section class="relative z-10 -mt-7 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="neu-surface rounded-2xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-sage-border/80">
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">{destination.quickMetricLabel}</p>
+        <p class="font-display text-lg font-semibold text-forest-deep mt-1">{destination.quickMetricValue}</p>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">Best Season</p>
+        <p class="font-display text-lg font-semibold text-forest-deep mt-1">{destination.bestSeason}</p>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">Ideal Duration</p>
+        <p class="font-display text-lg font-semibold text-forest-deep mt-1">{destination.idealDuration}</p>
+      </div>
+      <div class="p-5">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">Coordinates</p>
+        <p class="font-display text-base font-semibold text-forest-deep mt-1 tabular-nums">
+          {formatCoords(destination.coordinates.lat, destination.coordinates.lng)}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Editorial Content + Map Sidebar -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <!-- Left Editorial Column -->
+      <div class="lg:col-span-7 space-y-10">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-4">
+            Overview
+          </h2>
+          <p class="text-base sm:text-lg text-ink/90 leading-relaxed font-medium mb-4">
+            {destination.summary}
+          </p>
+          {destination.overview.map((para) => (
+            <p class="text-[1rem] text-muted leading-[1.78] mb-4">{para}</p>
+          ))}
+        </div>
+
+        <!-- Highlights -->
+        <div class="rounded-2xl bg-mist border border-sage-border p-6 sm:p-8">
+          <h2 class="font-display text-2xl font-semibold text-forest-deep mb-4">Key Highlights</h2>
+          <ul class="space-y-3">
+            {destination.highlights.map((item) => (
+              <li class="flex items-start gap-3 text-sm sm:text-base text-ink/85">
+                <span class="w-5 h-5 rounded-full bg-forest text-white flex items-center justify-center shrink-0 mt-0.5 text-[11px]">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- How to Reach -->
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-4">
+            How to Reach
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-5 rounded-2xl bg-white border border-sage-border">
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta mb-1.5">By Air</p>
+              <p class="text-sm text-muted leading-relaxed">{destination.howToReach.air}</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-sage-border">
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta mb-1.5">By Rail</p>
+              <p class="text-sm text-muted leading-relaxed">{destination.howToReach.rail}</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white border border-sage-border">
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta mb-1.5">By Road</p>
+              <p class="text-sm text-muted leading-relaxed">{destination.howToReach.road}</p>
+            </div>
+          </div>
+          <p class="text-xs text-muted mt-3">
+            <strong>Distance reference:</strong> {destination.distanceFromRanchiLabel}. <em>Source: {destination.distanceSource}.</em>
+          </p>
+        </div>
+
+        <!-- Optional Secondary Gallery -->
+        {destination.gallery && destination.gallery.length > 0 && (
+          <div>
+            <h2 class="font-display text-2xl font-semibold text-forest-deep mb-4">More Photographs</h2>
+            <div class="grid grid-cols-1 gap-4">
+              {destination.gallery.map((photo) => (
+                <figure class="rounded-2xl overflow-hidden border border-sage-border bg-white">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    class="w-full max-h-[380px] object-cover"
+                  />
+                  <figcaption class="px-4 py-3 text-xs text-muted flex flex-wrap items-center justify-between gap-2">
+                    <span>{photo.caption}</span>
+                    <a
+                      href={photo.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="underline hover:text-forest"
+                    >
+                      Photo: {photo.author} · {photo.license}
+                    </a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <!-- Travel Tips -->
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-4">
+            Practical &amp; Responsible Travel Tips
+          </h2>
+          <ul class="space-y-2.5">
+            {destination.tips.map((tip) => (
+              <li class="flex items-start gap-3 text-sm sm:text-base text-muted leading-relaxed">
+                <span class="w-2 h-2 rounded-full bg-terracotta shrink-0 mt-2.5"></span>
+                <span>{tip}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Sticky Sidebar -->
+      <aside class="lg:col-span-5 space-y-6 lg:sticky lg:top-24 self-start">
+        <MiniMap
+          lat={destination.coordinates.lat}
+          lng={destination.coordinates.lng}
+          name={destination.name}
+          district={destination.district}
+          categoryColor={cat?.color || '#1E3F2E'}
+        />
+
+        <!-- Honest Visitor Info Box -->
+        <div class="neu-surface rounded-2xl p-6 space-y-4">
+          <h3 class="font-display text-xl font-semibold text-forest-deep">Visitor Notes &amp; Estimates</h3>
+
+          <div class="space-y-3 text-sm">
+            <div class="pb-3 border-b border-sage-border/80">
+              <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold">Timings &amp; Access</p>
+              <p class="text-muted mt-1 leading-relaxed">{destination.timingsNote}</p>
+            </div>
+            <div class="pb-3 border-b border-sage-border/80">
+              <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold">Entry / Fee Guidance</p>
+              <p class="text-muted mt-1 leading-relaxed">{destination.entryFeeNote}</p>
+            </div>
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold">Estimated Daily Budget</p>
+              <p class="text-ink font-semibold mt-1">{destination.estimatedDailyBudget}</p>
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="/plan"
+              class="flex-1 text-center px-4 py-2.5 rounded-full bg-forest text-white text-sm font-semibold hover:bg-canopy transition-colors"
+            >
+              Open Budget Tool
+            </a>
+            <a
+              href="/map"
+              class="flex-1 text-center px-4 py-2.5 rounded-full bg-white border border-sage-border text-forest text-sm font-semibold hover:bg-mist transition-colors"
+            >
+              Full Jharkhand Map
+            </a>
+          </div>
+        </div>
+
+        <!-- Attribution Box -->
+        <div class="rounded-2xl bg-mist/70 border border-sage-border p-4 text-xs text-muted leading-relaxed">
+          <strong class="text-ink">Photograph Attribution:</strong> Hero photo by{' '}
+          <a href={destination.photoCredit.sourceUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-forest">
+            {destination.photoCredit.author}
+          </a>{' '}
+          via {destination.photoCredit.sourceName} under{' '}
+          <a href={destination.photoCredit.licenseUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-forest">
+            {destination.photoCredit.license}
+          </a>.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Nearby Destinations (Auto-computed via Haversine) -->
+  <section class="bg-mist border-t border-sage-border py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeader
+        eyebrow="Keep Exploring"
+        title={`Closest landmarks to ${destination.name}`}
+        subtitle="Ranked by straight-line (great-circle) distance calculated from verified coordinates—actual road distance will vary."
+      />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-9">
+        {nearby.map((item) => (
+          <DestinationCard
+            destination={item}
+            extraMeta={`~${item.straightLineKm} km straight-line`}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

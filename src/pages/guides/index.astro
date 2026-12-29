@@ -1,0 +1,101 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Travel Guides & Itineraries"
+  description="Practical itineraries and planning handbooks for Jharkhand—from a 2-day Ranchi waterfalls loop to a 3-day Netarhat, Lodh Falls & Betla expedition."
+>
+  <section class="pt-28 pb-12 bg-mist border-b border-sage-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5">
+        Routes &amp; Handbooks
+      </p>
+      <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep">
+        Travel Guides &amp; Itineraries
+      </h1>
+      <p class="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+        Thoughtfully paced static Markdown itineraries built around real road corridors, honest
+        safety advice, and transparent planning budgets.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {guides.map((guide) => (
+        <a
+          href={`/guides/${guide.id}`}
+          class="editorial-card rounded-3xl overflow-hidden flex flex-col group"
+        >
+          <div class="relative aspect-[16/9] overflow-hidden bg-mist">
+            <img
+              src={guide.data.heroImage}
+              alt={guide.data.heroAlt}
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/65 via-transparent to-transparent" />
+            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/92 text-forest">
+                {guide.data.duration}
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium glass-dark text-white">
+                {guide.data.region}
+              </span>
+            </div>
+          </div>
+
+          <div class="p-6 sm:p-8 flex flex-col flex-1">
+            <h2 class="font-display text-2xl sm:text-[1.7rem] font-semibold text-forest-deep leading-snug group-hover:text-canopy transition-colors">
+              {guide.data.title}
+            </h2>
+            <p class="text-sm sm:text-base text-muted leading-relaxed mt-3 flex-1">
+              {guide.data.summary}
+            </p>
+
+            <div class="mt-5 grid grid-cols-2 gap-3 text-xs bg-mist/70 rounded-xl p-3.5 border border-sage-border/70">
+              <div>
+                <p class="text-muted">Best Season</p>
+                <p class="font-semibold text-ink mt-0.5">{guide.data.bestSeason}</p>
+              </div>
+              <div>
+                <p class="text-muted">Est. Budget</p>
+                <p class="font-semibold text-ink mt-0.5">{guide.data.estimatedBudget.split(' (')[0]}</p>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-sage-border/70 flex items-center justify-between">
+              <div class="flex flex-wrap gap-1.5">
+                {guide.data.tags.slice(0, 3).map((tag) => (
+                  <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-sage/60 text-forest">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <span class="text-sm font-semibold text-forest shrink-0">Read itinerary →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <div class="mt-16 rounded-3xl neu-surface p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <SectionHeader
+        eyebrow="Custom Calculations"
+        title="Want a tailored budget estimate?"
+        subtitle="Use our free interactive estimator to model days, group size, and comfort level across Jharkhand's major circuits."
+      />
+      <a
+        href="/plan"
+        class="px-7 py-3.5 rounded-full bg-forest text-white font-semibold text-sm hover:bg-canopy transition-colors shrink-0"
+      >
+        Open Budget &amp; Distance Tool →
+      </a>
+    </div>
+  </section>
+</BaseLayout>

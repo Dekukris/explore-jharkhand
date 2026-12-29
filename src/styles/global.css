@@ -1,0 +1,334 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #FAFBF8;
+  --color-surface: #FFFFFF;
+  --color-mist: #F1F5EF;
+  --color-sage: #E5ECE2;
+  --color-sage-border: #D6E0D2;
+  --color-forest: #1E3F2E;
+  --color-forest-deep: #132A1E;
+  --color-canopy: #2D5A42;
+  --color-moss: #4E7A5B;
+  --color-lichen: #7BA184;
+  --color-terracotta: #B86A3B;
+  --color-ochre: #D69B5C;
+  --color-ink: #18241D;
+  --color-muted: #4C5D53;
+
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #1E3F2E;
+    color: #FAFBF8;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2D5A42;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle Glassmorphism Surfaces */
+.glass-nav {
+  background: rgba(250, 251, 248, 0.95);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-bottom: 1px solid rgba(214, 224, 210, 0.85);
+  box-shadow: 0 4px 20px -12px rgba(19, 42, 30, 0.14);
+}
+
+.glass-nav-hero {
+  background: rgba(19, 42, 30, 0.28);
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 20px 50px -18px rgba(19, 42, 30, 0.22);
+}
+
+.glass-dark {
+  background: rgba(19, 42, 30, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Subtle Tactile Neumorphism */
+.neu-pill {
+  background: linear-gradient(145deg, #FFFFFF, #EFF4EC);
+  box-shadow:
+    5px 5px 12px rgba(30, 63, 46, 0.08),
+    -4px -4px 10px rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(214, 224, 210, 0.6);
+  transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease, color 220ms ease;
+}
+
+.neu-pill:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    6px 7px 16px rgba(30, 63, 46, 0.12),
+    -4px -4px 10px rgba(255, 255, 255, 0.95);
+}
+
+.neu-pill-active {
+  background: linear-gradient(145deg, #254D38, #1A3627);
+  color: #FAFBF8;
+  box-shadow:
+    inset 1px 1px 2px rgba(255, 255, 255, 0.15),
+    0 8px 18px -6px rgba(19, 42, 30, 0.42);
+  border-color: #1A3627;
+}
+
+.neu-surface {
+  background: linear-gradient(160deg, #FFFFFF 0%, #F4F7F2 100%);
+  box-shadow:
+    12px 12px 28px rgba(30, 63, 46, 0.07),
+    -8px -8px 22px rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(214, 224, 210, 0.72);
+}
+
+.neu-inset {
+  background: #EFF4EC;
+  box-shadow:
+    inset 3px 3px 7px rgba(30, 63, 46, 0.07),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(214, 224, 210, 0.55);
+}
+
+/* Editorial Card Elevation */
+.editorial-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(214, 224, 210, 0.75);
+  box-shadow: 0 10px 30px -18px rgba(19, 42, 30, 0.2);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -20px rgba(19, 42, 30, 0.26);
+  border-color: rgba(78, 122, 91, 0.45);
+}
+
+.editorial-card img {
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-card:hover img {
+  transform: scale(1.045);
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1), transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero subtle ambient motion */
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1.0); }
+  50% { transform: scale(1.055); }
+  100% { transform: scale(1.0); }
+}
+
+.hero-zoom {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-zoom {
+    animation: none;
+  }
+  .editorial-card,
+  .editorial-card img,
+  .neu-pill {
+    transition: none;
+  }
+}
+
+/* Leaflet Custom Theme Polish */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: #E8EFE5 !important;
+  z-index: 1;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 16px !important;
+  padding: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 20px 44px -12px rgba(19, 42, 30, 0.32) !important;
+  border: 1px solid rgba(214, 224, 210, 0.9);
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  width: 260px !important;
+}
+
+.leaflet-popup-tip {
+  background: #FFFFFF !important;
+}
+
+.ej-marker-pin {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  border: 2.5px solid #FFFFFF;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(19, 42, 30, 0.34);
+  transition: transform 180ms ease;
+}
+
+.ej-marker-pin:hover {
+  transform: scale(1.16);
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Markdown Prose Styling for Travel Guides */
+.guide-prose h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  color: #132A1E;
+  margin-top: 2.5rem;
+  margin-bottom: 0.9rem;
+  line-height: 1.25;
+}
+
+.guide-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: #1E3F2E;
+  margin-top: 1.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.guide-prose p {
+  color: #34443B;
+  line-height: 1.78;
+  margin-bottom: 1.15rem;
+  font-size: 1.02rem;
+}
+
+.guide-prose ul, .guide-prose ol {
+  margin: 1rem 0 1.4rem 1.35rem;
+  color: #34443B;
+  line-height: 1.75;
+}
+
+.guide-prose ul {
+  list-style-type: disc;
+}
+
+.guide-prose ol {
+  list-style-type: decimal;
+}
+
+.guide-prose li {
+  margin-bottom: 0.45rem;
+}
+
+.guide-prose strong {
+  color: #18241D;
+  font-weight: 600;
+}
+
+.guide-prose blockquote {
+  border-left: 3px solid #B86A3B;
+  background: #F1F5EF;
+  padding: 1rem 1.35rem;
+  border-radius: 0 14px 14px 0;
+  margin: 1.6rem 0;
+  color: #263B2F;
+  font-style: italic;
+}
+
+.guide-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6rem 0;
+  font-size: 0.94rem;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #D6E0D2;
+}
+
+.guide-prose thead {
+  background: #1E3F2E;
+  color: #FAFBF8;
+}
+
+.guide-prose th, .guide-prose td {
+  padding: 0.8rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #E5ECE2;
+}
+
+.guide-prose tbody tr:nth-child(even) {
+  background: #F6F9F4;
+}
+
+.guide-prose a {
+  color: #1E3F2E;
+  text-decoration: underline;
+  text-decoration-color: rgba(78, 122, 91, 0.5);
+  text-underline-offset: 3px;
+}
+
+.guide-prose a:hover {
+  color: #B86A3B;
+}

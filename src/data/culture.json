@@ -1,0 +1,128 @@
+{
+  "intro": {
+    "stat": "32",
+    "statLabel": "Scheduled Tribes enriching Jharkhand's living heritage",
+    "summary": "Jharkhand literally translates to 'land of forests'—and its cultural calendar follows the flowering of sal trees, the turning of the monsoon, and the warmth of communal harvest kitchens. From UNESCO-listed masked dance to GI-tagged earthen wall murals, every season tells a story."
+  },
+  "festivals": [
+    {
+      "name": "Sarhul",
+      "season": "March – April (Chaitra)",
+      "communities": "Oraon, Munda, Santhal (as Baha), Ho",
+      "description": "Welcoming spring and the flowering of sacred sal trees, Sarhul marks the traditional new year across Jharkhand. Lasting three days, it centres on prayers offered by the village priest (Pahan), rhythmic drum processions, and communal dances beneath the sal grove.",
+      "etiquette": "Sarhul ceremonies inside sacred groves are religious occasions. Observe respectfully from public spaces and ask before photographing participants.",
+      "image": "/images/culture/sarhul-dance.jpg",
+      "imageAlt": "Community members in traditional white and red attire offering Sarhul prayers beneath a sacred tree",
+      "credit": {
+        "author": "Gurpreet Singh Ranchi",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Holy_Prayer.jpg"
+      }
+    },
+    {
+      "name": "Karma (Karam Parab)",
+      "season": "August – September (Bhado)",
+      "communities": "Adivasi & Sadan communities across Jharkhand",
+      "description": "Observed on the eleventh day of the bright half of Bhado, Karma honours the Karam tree, nature's fertility, and sibling bonds with overnight songs, mandars (drums), and circular folk dances.",
+      "etiquette": "Exact lunar dates vary slightly year to year—check the local district calendar before timing your trip."
+    },
+    {
+      "name": "Sohrai & Cattle Harvest",
+      "season": "October – November (post-Diwali)",
+      "communities": "Hazaribagh & Santhal Parganas communities",
+      "description": "Following the autumn harvest, Sohrai honours livestock and the bounty of the fields. Women adorn mud-plastered house walls with natural ochre, charcoal, and kaolin white murals—celebrated worldwide as Sohrai and Khovar art.",
+      "etiquette": "Buy Sohrai artwork directly from local artist cooperatives in Hazaribagh rather than uncredited resellers.",
+      "image": "/images/culture/sohrai-art.jpg",
+      "imageAlt": "Traditional earthen Sohrai wall painting with botanical and animal motifs in Jharkhand",
+      "credit": {
+        "author": "Shreyashprashu",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sohrai_wall_painting_jharkhand_India.jpg"
+      }
+    },
+    {
+      "name": "Tusu Parab & Mage Parab",
+      "season": "Mid-January (Makar Sankranti)",
+      "communities": "Kurmi, Panch Pargana & Ho communities",
+      "description": "A joyous winter harvest celebration filled with women's folk songs and vibrant decorated bamboo-and-paper chaurals carried in procession to local rivers at the close of the month of Poush.",
+      "etiquette": "Observe riverbank immersions from a respectful distance and avoid littering along local streams and village lanes."
+    },
+    {
+      "name": "Shravani Mela & Ranchi Rath Yatra",
+      "season": "June – August",
+      "communities": "Devotees across eastern India",
+      "description": "Deoghar's Baba Baidyanath Dham welcomes millions during the monsoon month of Shravan, while Ranchi's 1691 Jagannath Temple stages one of eastern India's grandest annual chariot festivals.",
+      "etiquette": "Expect very dense pilgrimage crowds; dress modestly, follow official queue advisories, and avoid carrying restricted electronics into temple precincts."
+    }
+  ],
+  "artforms": [
+    {
+      "name": "Seraikella Chhau Dance",
+      "recognition": "UNESCO Intangible Cultural Heritage (2010)",
+      "description": "A semi-classical masked dance blending martial athleticism, epic storytelling, and evocative clay-and-paper masks crafted in Jharkhand's Seraikela region alongside sister styles in Purulia and Mayurbhanj.",
+      "image": "/images/culture/chhau-dance.jpg",
+      "imageAlt": "Masked Chhau dancers performing on stage in vibrant ornate traditional costumes and headdresses",
+      "credit": {
+        "author": "Suyash Dwivedi",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chhau_Nritya_(1).jpg"
+      }
+    },
+    {
+      "name": "Sohrai & Khovar Wall Murals",
+      "recognition": "Geographical Indication (GI) Tag, 2020",
+      "description": "Practised predominantly by women in the Hazaribagh region using natural earth pigments, twigs, and combs: Sohrai marks the harvest season while Khovar graces wedding homes with bold botanical and zoomorphic motifs."
+    },
+    {
+      "name": "Paitkar Scroll Paintings",
+      "recognition": "Traditional folk storytelling art of East Singhbhum",
+      "description": "Narrative scroll paintings associated with Amadubi village, using natural vegetable and mineral hues to depict mythic episodes, village life, and oral ballads."
+    }
+  ],
+  "cuisine": [
+    {
+      "name": "Dhuska",
+      "tag": "Signature Street Classic",
+      "description": "Golden, puffed deep-fried savoury discs made from soaked rice and lentil batter—served piping hot alongside spiced aloo-chana curry and tangy chutney across Ranchi's morning markets.",
+      "image": "/images/culture/dhuska.jpg",
+      "imageAlt": "Plate of golden crispy Dhuska served with potato-chickpea curry, salad, and chutney",
+      "credit": {
+        "author": "Sumitsurai",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dhuska_-_Local_Food_at_Begunkodar.jpg"
+      }
+    },
+    {
+      "name": "Litti Chokha",
+      "tag": "Regional Hearth Favourite",
+      "description": "Slow-roasted whole-wheat dough balls stuffed with spiced roasted gram flour (sattu), finished with ghee and paired with smoky mashed brinjal, tomato, and potato chokha.",
+      "image": "/images/culture/litti-chokha.jpg",
+      "imageAlt": "Roasted Litti served in an earthen bowl alongside smoky vegetable chokha and green chillies",
+      "credit": {
+        "author": "Mukul9621",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Litti_chokha.jpg"
+      }
+    },
+    {
+      "name": "Rugra",
+      "tag": "Monsoon Forest Delicacy",
+      "description": "Prized wild earth mushrooms foraged around sal roots shortly after monsoon showers, cooked slowly with mustard oil, garlic, and earthy whole spices."
+    },
+    {
+      "name": "Chilka Roti",
+      "tag": "Everyday Rice Flatbread",
+      "description": "Delicate, lacy savoury crepes prepared from rice flour and lentils on a flat iron griddle—light, comforting, and traditionally paired with green chutney or vegetable curry."
+    },
+    {
+      "name": "Bamboo Shoot Curry & Leafy Saag",
+      "tag": "Foraged Tribal Kitchen",
+      "description": "Tender seasonal bamboo shoots simmered in sharp mustard or spiced gravies, accompanied by local wild greens prized across rural Jharkhand homes."
+    },
+    {
+      "name": "Thekua, Pittha & Handia",
+      "tag": "Festive Sweets & Heritage Brew",
+      "description": "Crispy jaggery-and-wheat Thekua cookies prepared during Chhath Puja, steamed savoury or sweet rice-flour Pittha, and Handia—a mildly fermented traditional rice beverage carrying deep social significance in local festivities."
+    }
+  ]
+}

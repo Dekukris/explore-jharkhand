@@ -1,0 +1,329 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import hubsData from '../data/hubs.json';
+import destinations from '../data/destinations.json';
+
+const { budgetStyles, circuits, verifiedDistancesFromRanchi, hubs } = hubsData;
+---
+
+<BaseLayout
+  title="Trip Budget & Distance Estimator"
+  description="Plan your Jharkhand travel budget and inspect verified approximate road distances from Ranchi. Free client-side estimator with transparent planning ranges."
+>
+  <section class="pt-28 pb-12 bg-mist border-b border-sage-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5">
+        Practical Planning
+      </p>
+      <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep">
+        Estimated Budgets &amp; Distances
+      </h1>
+      <p class="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+        Model your trip duration, group size, and comfort style in seconds. All rupee figures are
+        transparent <strong>planning estimates</strong>—not fixed tariffs—and road distances cite
+        their public sources.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Budget Estimator -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Controls -->
+      <div class="lg:col-span-7 neu-surface rounded-3xl p-6 sm:p-8 space-y-7">
+        <div>
+          <h2 class="font-display text-2xl font-semibold text-forest-deep">Build Your Estimate</h2>
+          <p class="text-sm text-muted mt-1">Adjust inputs to recalculate instant per-person and total INR ranges.</p>
+        </div>
+
+        <!-- Circuit Selector -->
+        <div>
+          <label for="est-circuit" class="block text-xs font-semibold uppercase tracking-[0.16em] text-terracotta mb-2">
+            Suggested Circuit
+          </label>
+          <select
+            id="est-circuit"
+            class="w-full px-4 py-3 rounded-xl bg-white border border-sage-border text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+          >
+            {circuits.map((c) => (
+              <option value={c.id}>{c.name} (suggested {c.recommendedDays} days)</option>
+            ))}
+          </select>
+          <p id="est-circuit-note" class="text-xs text-muted mt-2 leading-relaxed">
+            {circuits[0].roadNote}
+          </p>
+        </div>
+
+        <!-- Travel Style -->
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta mb-2.5">
+            Travel Style
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Travel style">
+            {Object.entries(budgetStyles).map(([key, style], i) => (
+              <button
+                type="button"
+                class:list={[
+                  'style-btn text-left p-4 rounded-2xl border transition-all cursor-pointer',
+                  i === 1
+                    ? 'bg-forest text-white border-forest shadow-md'
+                    : 'bg-white text-ink border-sage-border hover:border-forest/50',
+                ]}
+                data-style={key}
+              >
+                <div class="font-display text-base font-semibold">{style.label}</div>
+                <div class:list={['text-[11px] mt-1 leading-snug', i === 1 ? 'text-white/80' : 'text-muted']}>
+                  {style.subtitle}
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Sliders -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-mist/70 p-5 border border-sage-border/70">
+            <div class="flex items-center justify-between mb-2">
+              <label for="est-days" class="text-xs font-semibold uppercase tracking-[0.14em] text-forest">
+                Duration
+              </label>
+              <span id="est-days-val" class="font-display text-xl font-semibold text-forest-deep tabular-nums">3 days</span>
+            </div>
+            <input id="est-days" type="range" min="1" max="7" value="3" class="w-full accent-forest cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-muted mt-1">
+              <span>1 day</span>
+              <span>7 days</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-mist/70 p-5 border border-sage-border/70">
+            <div class="flex items-center justify-between mb-2">
+              <label for="est-travelers" class="text-xs font-semibold uppercase tracking-[0.14em] text-forest">
+                Travelers
+              </label>
+              <span id="est-travelers-val" class="font-display text-xl font-semibold text-forest-deep tabular-nums">2 people</span>
+            </div>
+            <input id="est-travelers" type="range" min="1" max="8" value="2" class="w-full accent-forest cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-muted mt-1">
+              <span>Solo</span>
+              <span>Group of 8</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <aside class="lg:col-span-5 rounded-3xl bg-forest-deep text-white p-6 sm:p-8 shadow-2xl space-y-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-ochre font-semibold">
+            Estimated Group Total (Excl. Intercity Flights/Trains)
+          </p>
+          <div id="est-total" class="font-display text-3xl sm:text-4xl font-semibold mt-2 tabular-nums">
+            ₹—
+          </div>
+          <p id="est-per-person" class="text-sm text-white/80 mt-1.5 tabular-nums">
+            Per person: ₹—
+          </p>
+        </div>
+
+        <div class="space-y-3 pt-4 border-t border-white/15 text-sm">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-white/75">Accommodation <span id="est-rooms" class="text-white/55 text-xs"></span></span>
+            <span id="est-stay-val" class="font-semibold tabular-nums">₹—</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-white/75">Local Transport</span>
+            <span id="est-transport-val" class="font-semibold tabular-nums">₹—</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-white/75">Meals &amp; Refreshments</span>
+            <span id="est-food-val" class="font-semibold tabular-nums">₹—</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-white/75">Local Entries / Misc.</span>
+            <span id="est-misc-val" class="font-semibold tabular-nums">₹—</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white/10 p-4 text-xs text-white/80 leading-relaxed border border-white/15">
+          <strong>Honest Planning Note:</strong> Figures represent approximate on-ground ranges for
+          planning only. Actual hotel rates, cab fares, and forest safari fees fluctuate seasonally
+          and by vehicle type. Confirm current rates locally before booking.
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="/guides" class="flex-1 text-center px-5 py-3 rounded-full bg-white text-forest-deep text-sm font-semibold hover:bg-mist transition-colors">
+            View Itineraries
+          </a>
+          <a href="/map" class="flex-1 text-center px-5 py-3 rounded-full glass-dark text-white text-sm font-semibold hover:bg-white/20 transition-colors">
+            Open Map
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Gateway Hubs -->
+  <section class="bg-mist border-y border-sage-border py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <SectionHeader
+        eyebrow="Arrival Points"
+        title="Primary gateways into Jharkhand"
+        subtitle="Pick the rail or air hub closest to your target region to reduce overland travel time."
+      />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-9">
+        {hubs.map((hub) => (
+          <div class="bg-white rounded-2xl border border-sage-border p-6 shadow-sm">
+            <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta">Gateway Hub</p>
+            <h3 class="font-display text-2xl font-semibold text-forest-deep mt-1">{hub.name}</h3>
+            <p class="text-sm text-muted mt-1">{hub.role}</p>
+            <dl class="mt-4 pt-4 border-t border-sage-border/80 space-y-2 text-xs">
+              <div>
+                <dt class="text-muted">Airport</dt>
+                <dd class="font-semibold text-ink">{hub.airport}</dd>
+              </div>
+              <div>
+                <dt class="text-muted">Railway</dt>
+                <dd class="font-semibold text-ink">{hub.railway}</dd>
+              </div>
+            </dl>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Road Distance Table -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <SectionHeader
+      eyebrow="Source-Cited Distances"
+      title="Approximate road distances from Ranchi"
+      subtitle="Only distances published by government tourism portals or established regional references are listed below. For any other pair, measure straight-line distance on our interactive map."
+    />
+
+    <div class="mt-9 overflow-x-auto rounded-2xl border border-sage-border bg-white shadow-sm">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-forest text-white text-xs uppercase tracking-[0.14em]">
+            <th class="px-5 py-4 font-semibold">Destination</th>
+            <th class="px-5 py-4 font-semibold">Distance</th>
+            <th class="px-5 py-4 font-semibold">Type</th>
+            <th class="px-5 py-4 font-semibold">Reference Source</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-sage-border/80">
+          {verifiedDistancesFromRanchi.map((row, idx) => (
+            <tr class={idx % 2 === 1 ? 'bg-mist/45' : 'bg-white'}>
+              <td class="px-5 py-3.5 font-semibold text-forest-deep">{row.destination}</td>
+              <td class="px-5 py-3.5 font-medium text-ink tabular-nums">{row.distanceLabel}</td>
+              <td class="px-5 py-3.5 text-muted">{row.type}</td>
+              <td class="px-5 py-3.5 text-xs text-muted">{row.source}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-xs text-muted mt-4">
+      Need straight-line distance between lesser-linked hubs like Parasnath Hill, Deoghar, and Maluti? Use the{' '}
+      <a href="/map" class="font-semibold text-forest underline underline-offset-2 hover:text-terracotta">
+        Distance Estimator on our Interactive Map
+      </a>.
+    </p>
+  </section>
+
+  <script define:vars={{ budgetStyles, circuits, destinations }}>
+    const circuitSel = document.getElementById('est-circuit');
+    const circuitNote = document.getElementById('est-circuit-note');
+    const daysInput = document.getElementById('est-days');
+    const travelersInput = document.getElementById('est-travelers');
+    const daysVal = document.getElementById('est-days-val');
+    const travelersVal = document.getElementById('est-travelers-val');
+    const styleBtns = Array.from(document.querySelectorAll('.style-btn'));
+
+    const totalEl = document.getElementById('est-total');
+    const ppEl = document.getElementById('est-per-person');
+    const stayEl = document.getElementById('est-stay-val');
+    const roomsEl = document.getElementById('est-rooms');
+    const transportEl = document.getElementById('est-transport-val');
+    const foodEl = document.getElementById('est-food-val');
+    const miscEl = document.getElementById('est-misc-val');
+
+    let selectedStyle = 'mid';
+
+    const fmt = (n) =>
+      new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n);
+
+    function range(min, max) {
+      return `${fmt(min)} – ${fmt(max)}`;
+    }
+
+    function recalc() {
+      const days = Number(daysInput.value);
+      const people = Number(travelersInput.value);
+      const nights = Math.max(0, days - 1);
+      const rooms = nights === 0 ? 0 : Math.ceil(people / 2);
+      const vehicles = selectedStyle === 'budget' ? 1 : Math.ceil(people / (selectedStyle === 'mid' ? 4 : 6));
+      const s = budgetStyles[selectedStyle];
+
+      daysVal.textContent = `${days} ${days === 1 ? 'day' : 'days'}`;
+      travelersVal.textContent = `${people} ${people === 1 ? 'person' : 'people'}`;
+
+      const stayMin = nights * rooms * s.stayPerRoomNight[0];
+      const stayMax = nights * rooms * s.stayPerRoomNight[1];
+      const transMin = days * vehicles * s.localTransportPerDay[0];
+      const transMax = days * vehicles * s.localTransportPerDay[1];
+      const foodMin = days * people * s.foodPerPersonDay[0];
+      const foodMax = days * people * s.foodPerPersonDay[1];
+      const miscMin = days * people * s.miscPerPersonDay[0];
+      const miscMax = days * people * s.miscPerPersonDay[1];
+
+      const totMin = stayMin + transMin + foodMin + miscMin;
+      const totMax = stayMax + transMax + foodMax + miscMax;
+
+      roomsEl.textContent = nights === 0 ? '(day trip)' : `(${nights}N · ${rooms} ${rooms === 1 ? 'room' : 'rooms'})`;
+      stayEl.textContent = nights === 0 ? '₹0' : range(stayMin, stayMax);
+      transportEl.textContent = range(transMin, transMax);
+      foodEl.textContent = range(foodMin, foodMax);
+      miscEl.textContent = range(miscMin, miscMax);
+      totalEl.textContent = range(totMin, totMax);
+      ppEl.textContent = `Per person: ${range(Math.round(totMin / people), Math.round(totMax / people))}`;
+    }
+
+    styleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedStyle = btn.dataset.style;
+        styleBtns.forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('bg-forest', on);
+          b.classList.toggle('text-white', on);
+          b.classList.toggle('border-forest', on);
+          b.classList.toggle('shadow-md', on);
+          b.classList.toggle('bg-white', !on);
+          b.classList.toggle('text-ink', !on);
+          b.classList.toggle('border-sage-border', !on);
+          const sub = b.querySelector('div:last-child');
+          if (sub) {
+            sub.classList.toggle('text-white/80', on);
+            sub.classList.toggle('text-muted', !on);
+          }
+        });
+        recalc();
+      });
+    });
+
+    circuitSel.addEventListener('change', () => {
+      const c = circuits.find((x) => x.id === circuitSel.value);
+      if (c) {
+        circuitNote.textContent = c.roadNote;
+        daysInput.value = String(c.recommendedDays);
+      }
+      recalc();
+    });
+
+    daysInput.addEventListener('input', recalc);
+    travelersInput.addEventListener('input', recalc);
+    recalc();
+  </script>
+</BaseLayout>

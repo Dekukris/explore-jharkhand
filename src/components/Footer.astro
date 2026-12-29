@@ -1,0 +1,85 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-forest-deep text-canvas mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/12">
+      <!-- Brand summary -->
+      <div class="lg:col-span-4 space-y-4">
+        <a href="/" class="inline-flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-white/12 text-white flex items-center justify-center ring-1 ring-white/20">
+            <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" aria-hidden="true">
+              <path d="M5 24L13 11L18.5 19L22.5 12.5L27 24H5Z" fill="#FAFBF8" fill-opacity="0.95" />
+              <path d="M14.5 24C14.5 20.6 15.8 18.8 16.8 17.6C17.8 18.8 19.1 20.6 19.1 24H14.5Z" fill="#D69B5C" />
+              <circle cx="22.5" cy="8.5" r="2.5" fill="#E8C99B" />
+            </svg>
+          </span>
+          <span class="font-display text-xl font-semibold tracking-tight text-white">
+            Explore Jharkhand
+          </span>
+        </a>
+        <p class="text-sm text-white/75 leading-relaxed max-w-sm">
+          An independent, open-data tourism discovery guide celebrating Jharkhand's waterfalls,
+          pine plateaus, sal forests, sacred heritage, and living tribal traditions.
+        </p>
+        <p class="text-xs text-white/55">
+          Built as a zero-cost static platform powered by Astro, Tailwind CSS, OpenStreetMap &amp; Leaflet.
+        </p>
+      </div>
+
+      <!-- Explore -->
+      <div class="lg:col-span-2">
+        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4">Explore</h3>
+        <ul class="space-y-2.5 text-sm text-white/80">
+          <li><a href="/destinations" class="hover:text-white transition-colors">All Destinations</a></li>
+          <li><a href="/categories/waterfalls" class="hover:text-white transition-colors">Waterfalls</a></li>
+          <li><a href="/categories/hills" class="hover:text-white transition-colors">Hills &amp; Valleys</a></li>
+          <li><a href="/categories/wildlife" class="hover:text-white transition-colors">Wildlife &amp; Forests</a></li>
+          <li><a href="/categories/heritage" class="hover:text-white transition-colors">Heritage &amp; Culture</a></li>
+        </ul>
+      </div>
+
+      <!-- Plan -->
+      <div class="lg:col-span-3">
+        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4">Plan Your Trip</h3>
+        <ul class="space-y-2.5 text-sm text-white/80">
+          <li><a href="/map" class="hover:text-white transition-colors">Interactive Tourist Map</a></li>
+          <li><a href="/guides" class="hover:text-white transition-colors">Travel Guides &amp; Itineraries</a></li>
+          <li><a href="/plan" class="hover:text-white transition-colors">Budget &amp; Distance Estimator</a></li>
+          <li><a href="/culture" class="hover:text-white transition-colors">Festivals &amp; Local Food</a></li>
+        </ul>
+      </div>
+
+      <!-- Info & Credits -->
+      <div class="lg:col-span-3">
+        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4">Transparency</h3>
+        <ul class="space-y-2.5 text-sm text-white/80">
+          <li><a href="/about" class="hover:text-white transition-colors">About &amp; Editorial Standards</a></li>
+          <li><a href="/about#photo-credits" class="hover:text-white transition-colors">Photo Credits &amp; Licenses</a></li>
+          <li><a href="/contact" class="hover:text-white transition-colors">Contact &amp; Suggestions</a></li>
+          <li>
+            <a
+              href="https://www.jharkhand.gov.in/home/AboutTourism"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-white transition-colors inline-flex items-center gap-1"
+            >
+              Official Jharkhand Portal
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/60">
+      <p>
+        © {year} Explore Jharkhand. Independent guide—verify official timings, permits, and fees locally before traveling.
+      </p>
+      <p>
+        Maps © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">OpenStreetMap</a> contributors · Photos via Wikimedia Commons CC/PD
+      </p>
+    </div>
+  </div>
+</footer>

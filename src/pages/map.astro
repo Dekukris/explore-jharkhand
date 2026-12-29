@@ -1,0 +1,351 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import destinations from '../data/destinations.json';
+import categories from '../data/categories.json';
+---
+
+<BaseLayout
+  title="Interactive Tourist Map of Jharkhand"
+  description="Explore waterfalls, hills, wildlife sanctuaries, and heritage temples across Jharkhand on an interactive OpenStreetMap powered by Leaflet. Filter by category, switch map layers, and measure distances."
+  includeLeaflet={true}
+>
+  <section class="pt-[72px] flex flex-col lg:flex-row min-h-[calc(100vh-72px)] lg:h-[calc(100vh-0px)] lg:overflow-hidden">
+    <!-- Left Sidebar -->
+    <aside class="w-full lg:w-[400px] xl:w-[420px] shrink-0 bg-canvas border-b lg:border-b-0 lg:border-r border-sage-border flex flex-col lg:h-full">
+      <div class="p-4 sm:p-5 border-b border-sage-border bg-white space-y-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">
+              OpenStreetMap · Leaflet
+            </p>
+            <h1 class="font-display text-2xl font-semibold text-forest-deep leading-tight mt-0.5">
+              Jharkhand Tourist Map
+            </h1>
+          </div>
+          <button
+            id="map-reset-view"
+            type="button"
+            class="neu-pill px-3 py-1.5 rounded-full text-xs font-semibold text-forest shrink-0 cursor-pointer"
+            title="Reset map to show all of Jharkhand"
+          >
+            Reset View
+          </button>
+        </div>
+
+        <!-- Sidebar Search -->
+        <div class="relative">
+          <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="map-search"
+            type="search"
+            placeholder="Search pins by name or district..."
+            class="w-full pl-9 pr-3.5 py-2 rounded-xl bg-mist/70 border border-sage-border text-sm text-ink placeholder:text-muted/75 focus:outline-none focus:ring-2 focus:ring-forest/25"
+          />
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter map pins by category">
+          <button type="button" class="map-cat-pill neu-pill neu-pill-active px-3 py-1 rounded-full text-xs font-semibold cursor-pointer" data-cat="">
+            All
+          </button>
+          {categories.map((cat) => (
+            <button
+              type="button"
+              class="map-cat-pill neu-pill px-3 py-1 rounded-full text-xs font-semibold text-ink/85 cursor-pointer"
+              data-cat={cat.slug}
+            >
+              {cat.shortLabel}
+            </button>
+          ))}
+        </div>
+
+        <!-- Straight-Line Distance Tool -->
+        <div class="rounded-xl bg-mist/90 border border-sage-border p-3 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-[0.14em] text-forest">
+              Distance Estimator (Straight-Line)
+            </span>
+            <button id="clear-line-btn" type="button" class="hidden text-[11px] font-semibold text-terracotta hover:underline cursor-pointer">
+              Clear
+            </button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="dist-from" aria-label="From destination" class="px-2 py-1.5 rounded-lg bg-white border border-sage-border text-xs text-ink">
+              <option value="">From...</option>
+              {destinations.map((d) => (
+                <option value={d.slug}>{d.name}</option>
+              ))}
+            </select>
+            <select id="dist-to" aria-label="To destination" class="px-2 py-1.5 rounded-lg bg-white border border-sage-border text-xs text-ink">
+              <option value="">To...</option>
+              {destinations.map((d) => (
+                <option value={d.slug}>{d.name}</option>
+              ))}
+            </select>
+          </div>
+          <p id="dist-output" class="text-[11px] text-muted leading-snug">
+            Select two places to draw a great-circle line (road distance will be longer).
+          </p>
+        </div>
+      </div>
+
+      <!-- Scrollable Destination List -->
+      <div id="map-list" class="flex-1 overflow-y-auto divide-y divide-sage-border/70 max-h-[340px] lg:max-h-none">
+        {destinations.map((d) => {
+          const cat = categories.find((c) => c.slug === d.category);
+          return (
+            <button
+              type="button"
+              class="map-list-item w-full text-left p-3.5 hover:bg-mist/80 transition-colors flex items-center gap-3 cursor-pointer"
+              data-slug={d.slug}
+              data-cat={d.category}
+              data-name={d.name.toLowerCase()}
+              data-district={d.district.toLowerCase()}
+            >
+              <img src={d.image} alt="" loading="lazy" class="w-16 h-12 rounded-lg object-cover shrink-0 bg-mist" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="w-2 h-2 rounded-full shrink-0"
+                    style={`background:${cat?.color || '#1E3F2E'}`}
+                  ></span>
+                  <span class="font-display text-sm font-semibold text-forest-deep truncate">{d.name}</span>
+                </div>
+                <p class="text-xs text-muted truncate mt-0.5">{d.district} · {d.tagline}</p>
+                <p class="text-[11px] font-medium text-forest/80 mt-0.5 tabular-nums">
+                  {d.distanceFromRanchiKm !== null ? `~${d.distanceFromRanchiKm} km from Ranchi` : d.quickMetricValue}
+                </p>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </aside>
+
+    <!-- Map Canvas -->
+    <div class="relative flex-1 h-[500px] lg:h-full bg-sage">
+      <div id="jharkhand-full-map" class="w-full h-full" role="region" aria-label="Interactive tourist map of Jharkhand"></div>
+
+      <!-- Basemap Switcher -->
+      <div class="absolute top-4 right-4 z-[400] glass-card rounded-full p-1 flex items-center gap-1 text-xs shadow-lg">
+        <button type="button" class="basemap-btn px-3 py-1.5 rounded-full font-semibold bg-forest text-white cursor-pointer" data-layer="osm">
+          Street
+        </button>
+        <button type="button" class="basemap-btn px-3 py-1.5 rounded-full font-semibold text-ink/80 hover:bg-mist cursor-pointer" data-layer="hot">
+          Warm
+        </button>
+        <button type="button" class="basemap-btn px-3 py-1.5 rounded-full font-semibold text-ink/80 hover:bg-mist cursor-pointer" data-layer="topo">
+          Terrain
+        </button>
+      </div>
+
+      <!-- Subtle Legend -->
+      <div class="hidden sm:flex absolute bottom-5 left-4 z-[400] glass-card rounded-full px-4 py-2 items-center gap-4 text-[11px] font-medium text-ink shadow-md">
+        {categories.map((cat) => (
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full" style={`background:${cat.color}`}></span>
+            {cat.shortLabel}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ destinations, categories }}>
+    window.__EJ_MAP_DATA__ = { destinations, categories };
+  </script>
+
+  <script>
+    import 'leaflet/dist/leaflet.css';
+    import L from 'leaflet';
+    import { haversineKm } from '../utils/geo.js';
+
+    const data = (window as any).__EJ_MAP_DATA__;
+    const mapEl = document.getElementById('jharkhand-full-map');
+
+    if (mapEl && data) {
+      const catMap = Object.fromEntries(data.categories.map((c: any) => [c.slug, c]));
+      const destMap = Object.fromEntries(data.destinations.map((d: any) => [d.slug, d]));
+
+      const map = L.map(mapEl, { zoomControl: true }).setView([23.62, 85.45], 7);
+
+      const tileLayers: Record<string, L.TileLayer> = {
+        osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 18,
+          attribution: '&copy; OpenStreetMap contributors',
+        }),
+        hot: L.tileLayer('https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png', {
+          maxZoom: 18,
+          attribution: '&copy; OpenStreetMap contributors, Humanitarian OpenStreetMap Team',
+        }),
+        topo: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+          maxZoom: 17,
+          attribution: 'Map data: &copy; OpenStreetMap, SRTM | Style: &copy; OpenTopoMap',
+        }),
+      };
+
+      let activeLayer = tileLayers.osm.addTo(map);
+
+      document.querySelectorAll<HTMLButtonElement>('.basemap-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.layer || 'osm';
+          if (tileLayers[key]) {
+            map.removeLayer(activeLayer);
+            activeLayer = tileLayers[key].addTo(map);
+          }
+          document.querySelectorAll<HTMLButtonElement>('.basemap-btn').forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle('bg-forest', on);
+            b.classList.toggle('text-white', on);
+            b.classList.toggle('text-ink/80', !on);
+          });
+        });
+      });
+
+      const markers = new Map<string, L.Marker>();
+      const markerGroup = L.featureGroup().addTo(map);
+
+      data.destinations.forEach((d: any) => {
+        const color = catMap[d.category]?.color || '#1E3F2E';
+        const icon = L.divIcon({
+          className: 'custom-ej-pin',
+          html: `<div class="ej-marker-pin" style="background:${color}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+          </div>`,
+          iconSize: [34, 34],
+          iconAnchor: [17, 34],
+          popupAnchor: [0, -30],
+        });
+
+        const distLine =
+          d.distanceFromRanchiKm !== null
+            ? `~${d.distanceFromRanchiKm} km from Ranchi`
+            : `${d.quickMetricValue}`;
+
+        const marker = L.marker([d.coordinates.lat, d.coordinates.lng], { icon }).bindPopup(
+          `<div>
+            <img src="${d.image}" alt="${d.name}" style="width:100%;height:132px;object-fit:cover;display:block;" />
+            <div style="padding:13px 15px;">
+              <div style="font-size:10px;text-transform:uppercase;letter-spacing:0.14em;color:#B86A3B;font-weight:700;">${d.category} · ${d.district}</div>
+              <div style="font-family:Fraunces,Georgia,serif;font-weight:600;color:#132A1E;font-size:17px;margin-top:2px;">${d.name}</div>
+              <p style="font-size:12px;color:#4C5D53;margin:5px 0 10px;line-height:1.45;">${distLine}</p>
+              <a href="/destinations/${d.slug}" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#FFFFFF;background:#1E3F2E;padding:6px 12px;border-radius:999px;text-decoration:none;">Open full guide →</a>
+            </div>
+          </div>`
+        );
+        markers.set(d.slug, marker);
+        marker.addTo(markerGroup);
+      });
+
+      const fitAll = () => {
+        if (markerGroup.getLayers().length > 0) {
+          map.fitBounds(markerGroup.getBounds().pad(0.14));
+        }
+      };
+      fitAll();
+
+      // Filtering
+      let activeCat = '';
+      const searchInput = document.getElementById('map-search') as HTMLInputElement;
+      const listItems = Array.from(document.querySelectorAll<HTMLButtonElement>('.map-list-item'));
+      const catPills = Array.from(document.querySelectorAll<HTMLButtonElement>('.map-cat-pill'));
+
+      function filterMap() {
+        const q = searchInput.value.trim().toLowerCase();
+        catPills.forEach((p) => {
+          const match = (p.dataset.cat || '') === activeCat;
+          p.classList.toggle('neu-pill-active', match);
+          p.classList.toggle('text-ink/85', !match);
+        });
+
+        markerGroup.clearLayers();
+        listItems.forEach((item) => {
+          const matchesCat = !activeCat || item.dataset.cat === activeCat;
+          const matchesQ =
+            !q ||
+            (item.dataset.name || '').includes(q) ||
+            (item.dataset.district || '').includes(q);
+          const show = matchesCat && matchesQ;
+          item.classList.toggle('hidden', !show);
+          const slug = item.dataset.slug || '';
+          const m = markers.get(slug);
+          if (show && m) m.addTo(markerGroup);
+        });
+      }
+
+      catPills.forEach((p) =>
+        p.addEventListener('click', () => {
+          activeCat = p.dataset.cat || '';
+          filterMap();
+          fitAll();
+        })
+      );
+      searchInput.addEventListener('input', filterMap);
+      document.getElementById('map-reset-view')?.addEventListener('click', () => {
+        activeCat = '';
+        searchInput.value = '';
+        filterMap();
+        fitAll();
+      });
+
+      // Sidebar click -> fly to marker & open popup
+      listItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          const slug = item.dataset.slug || '';
+          const d = destMap[slug];
+          const m = markers.get(slug);
+          if (d && m) {
+            map.flyTo([d.coordinates.lat, d.coordinates.lng], 11, { duration: 0.7 });
+            setTimeout(() => m.openPopup(), 450);
+          }
+        });
+      });
+
+      // Straight-line Distance Tool
+      const fromSel = document.getElementById('dist-from') as HTMLSelectElement;
+      const toSel = document.getElementById('dist-to') as HTMLSelectElement;
+      const distOutput = document.getElementById('dist-output')!;
+      const clearBtn = document.getElementById('clear-line-btn')!;
+      let routeLine: L.Polyline | null = null;
+
+      function updateDistance() {
+        const a = destMap[fromSel.value];
+        const b = destMap[toSel.value];
+        if (routeLine) {
+          map.removeLayer(routeLine);
+          routeLine = null;
+        }
+        if (!a || !b || a.slug === b.slug) {
+          distOutput.textContent = 'Select two distinct places to draw a great-circle line (road distance will be longer).';
+          clearBtn.classList.add('hidden');
+          return;
+        }
+        const km = haversineKm(a.coordinates.lat, a.coordinates.lng, b.coordinates.lat, b.coordinates.lng);
+        routeLine = L.polyline(
+          [
+            [a.coordinates.lat, a.coordinates.lng],
+            [b.coordinates.lat, b.coordinates.lng],
+          ],
+          { color: '#B86A3B', weight: 3, dashArray: '8, 8', opacity: 0.9 }
+        ).addTo(map);
+        map.fitBounds(routeLine.getBounds().pad(0.28));
+        distOutput.innerHTML = `<strong class="text-forest-deep">~${km} km straight-line</strong> between ${a.name} &amp; ${b.name}. <em>Actual driving distance is typically longer depending on plateau roads.</em>`;
+        clearBtn.classList.remove('hidden');
+      }
+
+      fromSel.addEventListener('change', updateDistance);
+      toSel.addEventListener('change', updateDistance);
+      clearBtn.addEventListener('click', () => {
+        fromSel.value = '';
+        toSel.value = '';
+        updateDistance();
+        fitAll();
+      });
+
+      // Ensure map resizes properly on layout settle
+      setTimeout(() => map.invalidateSize(), 200);
+    }
+  </script>
+</BaseLayout>

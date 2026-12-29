@@ -1,0 +1,101 @@
+{
+  "hubs": [
+    {
+      "id": "ranchi",
+      "name": "Ranchi",
+      "role": "State Capital, Primary Air & Rail Gateway",
+      "airport": "Birsa Munda Airport (IXR)",
+      "railway": "Ranchi Junction (RNC)",
+      "coordinates": { "lat": 23.3441, "lng": 85.3096 }
+    },
+    {
+      "id": "jamshedpur",
+      "name": "Jamshedpur",
+      "role": "South-East Gateway (Singhbhum & Dalma)",
+      "airport": "Nearest major airport: Ranchi (IXR)",
+      "railway": "Tatanagar Junction (TATA)",
+      "coordinates": { "lat": 22.8046, "lng": 86.2029 }
+    },
+    {
+      "id": "deoghar",
+      "name": "Deoghar",
+      "role": "Santhal Parganas & Pilgrimage Gateway",
+      "airport": "Deoghar Airport (DGH)",
+      "railway": "Jasidih Junction (JSME) / Baidyanath Dham",
+      "coordinates": { "lat": 24.4889, "lng": 86.6991 }
+    }
+  ],
+  "budgetStyles": {
+    "budget": {
+      "label": "Budget",
+      "subtitle": "Public buses / shared autos, simple lodges, local eateries",
+      "stayPerRoomNight": [700, 1400],
+      "foodPerPersonDay": [300, 550],
+      "localTransportPerDay": [450, 900],
+      "miscPerPersonDay": [150, 300]
+    },
+    "mid": {
+      "label": "Mid-Range",
+      "subtitle": "Private hatchback/sedan, clean hotels or JTDC lodges, casual dining",
+      "stayPerRoomNight": [1800, 3500],
+      "foodPerPersonDay": [600, 1100],
+      "localTransportPerDay": [2200, 3400],
+      "miscPerPersonDay": [300, 550]
+    },
+    "comfort": {
+      "label": "Comfort",
+      "subtitle": "SUV with driver, boutique resorts or top heritage stays, curated dining",
+      "stayPerRoomNight": [4200, 7500],
+      "foodPerPersonDay": [1200, 2000],
+      "localTransportPerDay": [3800, 5500],
+      "miscPerPersonDay": [500, 900]
+    }
+  },
+  "circuits": [
+    {
+      "id": "ranchi-waterfalls",
+      "name": "Ranchi Waterfalls & Valley Circuit",
+      "recommendedDays": 2,
+      "hub": "ranchi",
+      "destinations": ["hundru-falls", "jonha-falls", "dassam-falls", "patratu-valley"],
+      "roadNote": "Each waterfall lies roughly 40–45 km from Ranchi; Patratu Valley viewpoint is ~31 km north-west (dam ~39 km)."
+    },
+    {
+      "id": "palamu-highlands",
+      "name": "Netarhat, Lodh Falls & Betla Loop",
+      "recommendedDays": 3,
+      "hub": "ranchi",
+      "destinations": ["netarhat", "lodh-falls", "betla-national-park", "palamu-forts"],
+      "roadNote": "Ranchi → Netarhat (~145–155 km road) → Lodh Falls (~60 km from Netarhat) → Betla & Palamu Forts (~170 km back to Ranchi via Latehar)."
+    },
+    {
+      "id": "santhal-heritage",
+      "name": "Sacred Hills & Terracotta Trail",
+      "recommendedDays": 3,
+      "hub": "deoghar",
+      "destinations": ["baidyanath-temple", "maluti-temples", "parasnath-hill"],
+      "roadNote": "Ideal when arriving via Deoghar/Jasidih or Parasnath Railway Station; Maluti village sits near the Jharkhand–West Bengal border in Dumka district."
+    },
+    {
+      "id": "singhbhum-wild",
+      "name": "Dalma Forest & Southern Hills",
+      "recommendedDays": 2,
+      "hub": "jamshedpur",
+      "destinations": ["dalma-wildlife-sanctuary", "dassam-falls"],
+      "roadNote": "Dalma is ~10 km from Jamshedpur along NH-33 and ~131 km by road from Ranchi airport."
+    }
+  ],
+  "verifiedDistancesFromRanchi": [
+    { "destination": "Jagannath Temple, Ranchi", "distanceLabel": "~10 km", "source": "Wikipedia", "type": "Road (approx.)" },
+    { "destination": "Tagore Hill (Morabadi)", "distanceLabel": "~4 km from Albert Ekka Chowk", "source": "Wikipedia", "type": "Road (approx.)" },
+    { "destination": "Patratu Valley Viewpoint", "distanceLabel": "~31 km (dam ~39–40 km)", "source": "Regional route guides (SH-2)", "type": "Road (approx.)" },
+    { "destination": "Dassam Falls", "distanceLabel": "~40–45 km", "source": "jharkhand.gov.in / tourism portal", "type": "Road (approx.)" },
+    { "destination": "Jonha Falls", "distanceLabel": "~40 km", "source": "jharkhand.gov.in", "type": "Road (approx.)" },
+    { "destination": "Hundru Falls", "distanceLabel": "~45 km", "source": "Regional route guides", "type": "Road (approx.)" },
+    { "destination": "Hazaribagh Wildlife Sanctuary", "distanceLabel": "~89 km (55 mi)", "source": "Wikipedia", "type": "Road (approx.)" },
+    { "destination": "Dalma Wildlife Sanctuary", "distanceLabel": "~131 km from IXR airport", "source": "Jharkhand Biodiversity Board", "type": "Road (approx.)" },
+    { "destination": "Netarhat", "distanceLabel": "~145–155 km", "source": "jharkhand.gov.in / SH-1 guides", "type": "Road (approx.)" },
+    { "destination": "Betla National Park", "distanceLabel": "~170 km", "source": "Regional travel references", "type": "Road (approx.)" },
+    { "destination": "Lodh Falls", "distanceLabel": "~60 km from Netarhat", "source": "jharkhand.gov.in", "type": "Road (approx.)" }
+  ]
+}

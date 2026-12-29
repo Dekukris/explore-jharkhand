@@ -1,0 +1,813 @@
+[
+  {
+    "slug": "netarhat",
+    "name": "Netarhat",
+    "tagline": "Queen of Chotanagpur",
+    "category": "hills",
+    "district": "Latehar",
+    "region": "Palamu Plateau",
+    "featured": true,
+    "coordinates": { "lat": 23.4746, "lng": 84.2678 },
+    "distanceFromRanchiKm": 145,
+    "distanceFromRanchiLabel": "145–155 km by road",
+    "distanceSource": "Government of Jharkhand Tourism (145 km) & SH-1 route guides (~155 km via Lohardaga)",
+    "quickMetricLabel": "Elevation",
+    "quickMetricValue": "~1,128 m (plateau)",
+    "bestSeason": "October to March",
+    "seasonTags": ["winter", "post-monsoon", "summer"],
+    "idealDuration": "1–2 days",
+    "timingsNote": "Open hilltop town; Sunrise Point & Magnolia Sunset Point are best visited around dawn and dusk. Confirm access rules locally.",
+    "entryFeeNote": "No town entry fee. Individual viewpoints or forest zones may collect nominal local parking or conservation charges.",
+    "estimatedDailyBudget": "₹1,800 – ₹4,500 / person (planning estimate, excluding intercity transit)",
+    "summary": "A tranquil high-altitude hill station on the Chotanagpur Plateau famed for pine-lined lanes, cool temperatures, sweeping sunrise and sunset viewpoints, and nearby forest waterfalls.",
+    "overview": [
+      "Perched atop the Palamu plateau in Latehar district, Netarhat has long been known as the Queen of Chotanagpur. Among the highest inhabited points in Jharkhand, its pine and sal woodlands bring crisp mornings even during eastern India's warmer months.",
+      "Travelers gather before dawn near Sunrise Point and spend late afternoons overlooking the forested valley at Magnolia Point. Netarhat also serves as an ideal base for day excursions to Upper Ghaghri, Lower Ghaghri, Koel View Point, Sadni Falls, and Lodh Falls."
+    ],
+    "highlights": [
+      "Sunrise Point overlooking rolling eastern plateau ridges",
+      "Magnolia Sunset Point (10 km from Netarhat, noted by Jharkhand Tourism)",
+      "Upper Ghaghri Falls (4 km) & Lower Ghaghri Falls (10 km from town)",
+      "Koel View Point (3 km from Netarhat) and pine-lined forest roads"
+    ],
+    "howToReach": {
+      "air": "Nearest major airport is Birsa Munda Airport (IXR), Ranchi (~145–155 km by road).",
+      "rail": "Ranchi Junction (RNC) is the most connected rail hub; Latehar station is closer on regional routes.",
+      "road": "Reachable by road from Ranchi via Lohardaga and winding ghat sections; refuel at Lohardaga or Latehar before the final climb."
+    },
+    "tips": [
+      "Pack a light woollen or jacket between October and February—dawn temperatures drop sharply on the open plateau.",
+      "Top up fuel before the ghat ascent, as stations are sparse along the forest stretch.",
+      "Carry reusable water bottles and avoid littering along pine trails and viewpoints."
+    ],
+    "image": "/images/destinations/netarhat-pine.jpg",
+    "imageAlt": "Tall pine trees framing misty blue hills across Netarhat plateau in Jharkhand",
+    "photoCredit": {
+      "author": "Flashthomsom",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pine_trees_of_Netarhat_Hill_station.jpg"
+    },
+    "gallery": [
+      {
+        "src": "/images/destinations/netarhat.jpg",
+        "alt": "Prabhat Niwas guest house amidst wooded hills in Netarhat",
+        "caption": "Prabhat Niwas at Netarhat",
+        "author": "Bhadani",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prabhat_Niwas.JPG"
+      }
+    ],
+    "nearbyTags": ["lodh-falls", "betla-national-park", "palamu-forts"]
+  },
+  {
+    "slug": "hundru-falls",
+    "name": "Hundru Falls",
+    "tagline": "Subarnarekha's Dramatic 98 m Drop",
+    "category": "waterfalls",
+    "district": "Ranchi",
+    "region": "Ranchi Plateau",
+    "featured": true,
+    "coordinates": { "lat": 23.4506, "lng": 85.6661 },
+    "distanceFromRanchiKm": 45,
+    "distanceFromRanchiLabel": "~45 km by road",
+    "distanceSource": "Regional road route references east of Ranchi",
+    "quickMetricLabel": "Waterfall Height",
+    "quickMetricValue": "98 m (322 ft)",
+    "bestSeason": "September to February",
+    "seasonTags": ["post-monsoon", "winter", "monsoon"],
+    "idealDuration": "2–3 hours",
+    "timingsNote": "Daytime visiting only is recommended for safety; confirm current local gate hours on arrival.",
+    "entryFeeNote": "Nominal local parking/entry fees are periodically collected by the site committee; verify locally.",
+    "estimatedDailyBudget": "₹800 – ₹2,000 / person as part of a Ranchi day trip (planning estimate)",
+    "summary": "Carved along the course of the Subarnarekha River, Hundru Falls plunges 98 metres (322 ft) into a rocky amphitheatre, making it one of Jharkhand's highest and most celebrated waterfalls.",
+    "overview": [
+      "Where the Subarnarekha River leaps off the edge of the Ranchi plateau, it drops 98 metres (322 ft) over stepped granite ledges—creating one of India's tallest waterfalls (listed 34th highest nationally on Wikipedia).",
+      "Constant erosion over millennia has sculpted striking rock formations surrounding the plunge pool at the base. Visitors can view the cascade from upper vantage decks or descend a long stone staircase toward the river floor."
+    ],
+    "highlights": [
+      "98 m (322 ft) segmented cascade on the Subarnarekha River",
+      "Sculpted rock formations and boulders around the plunge pool",
+      "Expansive plateau-edge viewpoints surrounded by dry deciduous forest",
+      "Easily paired with Jonha Falls (~24 km away by road) on a day loop"
+    ],
+    "howToReach": {
+      "air": "Birsa Munda Airport (IXR), Ranchi, is roughly 45–50 km away.",
+      "rail": "Ranchi Junction (RNC) is the nearest major railway station (~45 km).",
+      "road": "Accessible via Ranchi–Purulia road turning onto the Hundru approach road; hired cabs and day-tour vehicles are the easiest option."
+    },
+    "tips": [
+      "The descent and climb involve hundreds of steps; wear grippy footwear and pace yourself in midday heat.",
+      "Keep a safe distance from fast currents and slick boulders, especially after heavy rain.",
+      "Start early from Ranchi to combine Hundru and Jonha comfortably before dusk."
+    ],
+    "image": "/images/destinations/hundru-falls.jpg",
+    "imageAlt": "Hundru Falls plunging down sculpted granite cliffs into an emerald pool in Jharkhand",
+    "photoCredit": {
+      "author": "Kingshuk Mondal",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hundru_Falls,_Jharkhand,_India_4.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["jonha-falls", "dassam-falls", "tagore-hill"]
+  },
+  {
+    "slug": "dassam-falls",
+    "name": "Dassam Falls",
+    "tagline": "Ten-Stream Cascade of the Kanchi River",
+    "category": "waterfalls",
+    "district": "Ranchi",
+    "region": "Bundu Subdivision",
+    "featured": true,
+    "coordinates": { "lat": 23.1468, "lng": 85.4671 },
+    "distanceFromRanchiKm": 40,
+    "distanceFromRanchiLabel": "40–45 km by road",
+    "distanceSource": "Government of Jharkhand Tourism (40 km on NH-33; some portals note ~45 km)",
+    "quickMetricLabel": "Waterfall Height",
+    "quickMetricValue": "44 m (144 ft)",
+    "bestSeason": "September to February",
+    "seasonTags": ["post-monsoon", "winter", "monsoon"],
+    "idealDuration": "2–3 hours",
+    "timingsNote": "Best visited during full daylight; observe all local safety notices and barricade restrictions.",
+    "entryFeeNote": "Verify local parking/committee charges at the entrance gate.",
+    "estimatedDailyBudget": "₹800 – ₹1,800 / person as part of a Ranchi day trip (planning estimate)",
+    "summary": "Located near Taimara village along the Ranchi–Jamshedpur highway, Dassam Falls drops 44 metres (144 ft) where the Kanchi River splits into dramatic ribbons across wide rock shelves.",
+    "overview": [
+      "Also called Dassam Ghagh, this natural cascade forms on the Kanchi River, a tributary of the Subarnarekha. From the viewing terraces above the gorge, water tumbles 44 metres (144 ft) over broad gneiss ledges into a churning basin below.",
+      "Its position right off the Ranchi–Jamshedpur corridor makes it one of the most accessible major waterfalls in eastern India, surrounded by quiet wooded slopes of the Bundu subdivision."
+    ],
+    "highlights": [
+      "44 m (144 ft) natural cascade on the Kanchi River",
+      "Convenient access off the Ranchi–Jamshedpur highway (NH-33 / NH-18 corridor)",
+      "Multi-level viewing platforms framing wide rock shelves",
+      "Striking post-monsoon mist and lush greenery"
+    ],
+    "howToReach": {
+      "air": "Birsa Munda Airport (IXR), Ranchi (~40–45 km).",
+      "rail": "Ranchi Junction (RNC) is the primary railhead; Tatanagar Junction (Jamshedpur) serves travelers approaching from the south-east.",
+      "road": "Motorable approach road branches off the Ranchi–Jamshedpur highway near Taimara/Bundu."
+    },
+    "tips": [
+      "Do not enter the water or cross safety ropes—Dassam is known for strong, sudden undercurrents.",
+      "Monsoon swells are dramatic to watch from the upper decks; wear rain gear and sturdy shoes.",
+      "Local tea and snack stalls operate near the parking terrace, though carrying water is wise."
+    ],
+    "image": "/images/destinations/dassam-falls.jpg",
+    "imageAlt": "Wide foaming cascade of Dassam Falls flowing over layered granite rocks in Ranchi district",
+    "photoCredit": {
+      "author": "Kingshuk Mondal",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dassam_Falls,_Jharkhand,_India_03.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["jonha-falls", "hundru-falls", "jagannath-temple"]
+  },
+  {
+    "slug": "jonha-falls",
+    "name": "Jonha Falls",
+    "tagline": "Gautamdhara's Stepped Gorge",
+    "category": "waterfalls",
+    "district": "Ranchi",
+    "region": "Angara Block",
+    "featured": true,
+    "coordinates": { "lat": 23.3420, "lng": 85.6084 },
+    "distanceFromRanchiKm": 40,
+    "distanceFromRanchiLabel": "~40 km by road",
+    "distanceSource": "Government of Jharkhand Tourism (40 km from Ranchi)",
+    "quickMetricLabel": "Approach",
+    "quickMetricValue": "722 stone steps (or road)",
+    "bestSeason": "September to February",
+    "seasonTags": ["post-monsoon", "winter", "monsoon"],
+    "idealDuration": "2–3 hours",
+    "timingsNote": "Daylight visits recommended; confirm local access hours on arrival.",
+    "entryFeeNote": "Nominal local parking/conservation charges may apply; verify locally.",
+    "estimatedDailyBudget": "₹800 – ₹1,800 / person as part of a Ranchi day trip (planning estimate)",
+    "summary": "Also known as Gautamdhara Falls after a nearby shrine associated with Lord Buddha, Jonha Falls sits in a serene forested valley famous for its scenic stone descent.",
+    "overview": [
+      "Tucked inside Angara block roughly 40 km east of Ranchi, Jonha Falls is a classic example of a hanging-valley waterfall where the river drops over dark, fractured cliff faces into a calm emerald pool.",
+      "Wikipedia notes that visitors traditionally descend 722 steps to reach the base of the falls—or use the alternate approach via Jonha Fall Resort Road for easier access."
+    ],
+    "highlights": [
+      "Dramatic multi-stream ribbons against dark Chotanagpur rock faces",
+      "Alternate name Gautamdhara linked to a serene hilltop Buddhist shrine",
+      "722-step scenic stairway or alternate motorable approach road",
+      "Easy pairing with Hundru Falls and Sita Falls in the same circuit"
+    ],
+    "howToReach": {
+      "air": "Birsa Munda Airport (IXR), Ranchi (~40–45 km).",
+      "rail": "Jonha sits along the Ranchi–Muri rail line (Gautamdhara/Jonha railway station is nearby for local passenger trains); Ranchi Junction is the main hub.",
+      "road": "Well-connected from Ranchi via Ranchi–Purulia highway."
+    },
+    "tips": [
+      "The 722 steps are scenic on the way down but strenuous climbing back—carry water and take breaks.",
+      "For older travelers or young children, ask your driver about the Jonha Fall Resort Road approach.",
+      "Visit mid-morning on weekdays for quieter photography along the lower boulders."
+    ],
+    "image": "/images/destinations/jonha-falls.jpg",
+    "imageAlt": "Silky streams of Jonha Falls cascading down dark rock cliffs into a calm pool",
+    "photoCredit": {
+      "author": "Karan Dhawan India",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jonha_falls,_Jharkhand.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["hundru-falls", "dassam-falls", "tagore-hill"]
+  },
+  {
+    "slug": "patratu-valley",
+    "name": "Patratu Valley & Dam",
+    "tagline": "Sweeping Hairpin Bends & Lakeside Calm",
+    "category": "hills",
+    "district": "Ramgarh",
+    "region": "Patratu Plateau",
+    "featured": true,
+    "coordinates": { "lat": 23.5746, "lng": 85.2739 },
+    "distanceFromRanchiKm": 31,
+    "distanceFromRanchiLabel": "~31 km to viewpoint (~39–40 km to dam)",
+    "distanceSource": "Regional SH-2 route distance references from Ranchi Junction",
+    "quickMetricLabel": "Route",
+    "quickMetricValue": "SH-2 Ghat Drive",
+    "bestSeason": "Year-round (best Oct–Feb & Monsoon)",
+    "seasonTags": ["winter", "monsoon", "post-monsoon", "summer"],
+    "idealDuration": "Half day",
+    "timingsNote": "Valley road is open 24 hours; lakeside resort/boating activities follow seasonal operator schedules—verify locally.",
+    "entryFeeNote": "Public viewpoint road is free. Optional boating or resort park entry carries separate local fees.",
+    "estimatedDailyBudget": "₹600 – ₹1,800 / person from Ranchi (planning estimate)",
+    "summary": "Just north-west of Ranchi, Patratu Valley unfurls a ribbon of smooth S-curves plunging from forested ridges down toward the shimmering reservoir of Patratu Dam.",
+    "overview": [
+      "Patratu Valley is one of Jharkhand's most photogenic short drives. Descending the Chotanagpur escarpment along State Highway 2 via Kanke and Pithoria, sweeping hairpin bends open up to wide panoramas of green foothills and the reservoir below.",
+      "Continue another 8–9 km past the cliffside viewpoint to reach Patratu Dam (around 23.6013° N, 85.3113° E), where travelers unwind along the waterfront promenade and lakeside viewpoints."
+    ],
+    "highlights": [
+      "Sweeping S-curve ghat highway ideal for sunrise and golden-hour views",
+      "Cliffside valley viewpoint overlooking forested hills",
+      "Patratu Dam reservoir and waterfront promenade (~8 km further)",
+      "One of the easiest half-day scenic escapes from Ranchi"
+    ],
+    "howToReach": {
+      "air": "Birsa Munda Airport (IXR), Ranchi (~38–46 km depending on final stop at viewpoint or dam).",
+      "rail": "Ranchi Junction (RNC) is ~31 km from the valley viewpoint; Patratu station also serves regional rail lines.",
+      "road": "Direct smooth highway via Kanke and Pithoria along SH-2."
+    },
+    "tips": [
+      "Stop only in designated roadside lay-bys—never park directly on blind hairpin curves.",
+      "Golden hour before sunset illuminates the valley curves and reservoir water cleanly.",
+      "Drive slowly after dark or during heavy monsoon fog when visibility drops on the ghat."
+    ],
+    "image": "/images/destinations/patratu-valley.jpg",
+    "imageAlt": "Winding hairpin road descending through lush green Patratu Valley toward Patratu Dam reservoir",
+    "photoCredit": {
+      "author": "TribhuwanKumar",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Patratu_valley.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["tagore-hill", "hazaribagh-wildlife-sanctuary", "jagannath-temple"]
+  },
+  {
+    "slug": "betla-national-park",
+    "name": "Betla National Park",
+    "tagline": "Jharkhand's Only National Park & Tiger Reserve",
+    "category": "wildlife",
+    "district": "Latehar",
+    "region": "Palamau Tiger Reserve",
+    "featured": true,
+    "coordinates": { "lat": 23.87, "lng": 84.19 },
+    "distanceFromRanchiKm": 170,
+    "distanceFromRanchiLabel": "~170 km by road",
+    "distanceSource": "Regional travel references (approx. 25 km from Medininagar/Daltonganj)",
+    "quickMetricLabel": "Park Area",
+    "quickMetricValue": "226.32 km²",
+    "bestSeason": "November to April",
+    "seasonTags": ["winter", "summer"],
+    "idealDuration": "1–2 days",
+    "timingsNote": "Safaris operate in morning and afternoon slots, with periodic weekly and monsoon closures (typically July–September). Always confirm current permits and gate status with the Forest Department.",
+    "entryFeeNote": "Entry, safari vehicle, guide, and camera fees are charged at the forest gate and revised periodically by the Jharkhand Forest Department.",
+    "estimatedDailyBudget": "₹2,500 – ₹6,000 / person including stay & shared safari (planning estimate)",
+    "summary": "Covering 226.32 km² within the larger 1,129.93 km² Palamau Tiger Reserve, Betla is Jharkhand's sole national park—home to sal and bamboo forests, elephants, gaur, deer, and historic forts.",
+    "overview": [
+      "Declared a Tiger Reserve in 1973–74 and a National Park in 1986, Betla protects a richly wooded slice of the western Chotanagpur Plateau across Latehar and Palamu districts. Dry deciduous sal trees, bamboo thickets, and seasonal streams sustain diverse wildlife.",
+      "Beyond morning and afternoon safaris in search of Indian elephants, gaur, chital, sambar, langurs, and woodland birds, visitors can explore the atmospheric ruined Palamu Forts located just ~3 km from the park entrance."
+    ],
+    "highlights": [
+      "Only national park in Jharkhand, forming the visitor zone of Palamau Tiger Reserve",
+      "Dense sal and bamboo forest trails with elephants, gaur, deer, and rich birdlife",
+      "Historic 16th–17th century Palamu Forts roughly 3 km away",
+      "Easy pairing with Netarhat and Lodh Falls in a 3-day Palamu loop"
+    ],
+    "howToReach": {
+      "air": "Nearest major airport is Birsa Munda Airport (IXR), Ranchi (~170 km).",
+      "rail": "Barwadih Junction (~15 km) and Daltonganj / Medininagar (~25 km) are nearby railheads.",
+      "road": "Well-linked by road from Ranchi via Kuru and Latehar, and from Medininagar (Daltonganj)."
+    },
+    "tips": [
+      "Confirm weekly closing days and monsoon shutdown dates with Palamau Tiger Reserve officials before booking travel.",
+      "Dress in muted earthy tones, keep voices low on safari, and never feed or approach wild animals.",
+      "Carry binoculars and morning layers—winter safaris before sunrise feel chilly inside open vehicles."
+    ],
+    "image": "/images/destinations/betla-national-park.jpg",
+    "imageAlt": "Forest entrance gate of Betla National Park and Palamau Tiger Reserve surrounded by tall trees",
+    "photoCredit": {
+      "author": "Marian kispotta",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrance_of_Betla_national_park.jpg"
+    },
+    "gallery": [
+      {
+        "src": "/images/destinations/betla-forest.jpg",
+        "alt": "Clear forest stream flowing past boulders and wooded hills in Betla National Park",
+        "caption": "Forested stream inside Betla landscape",
+        "author": "Dev0745",
+        "license": "CC BY 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Betla_National_Park_forest_2025.jpg"
+      }
+    ],
+    "nearbyTags": ["palamu-forts", "netarhat", "lodh-falls"]
+  },
+  {
+    "slug": "lodh-falls",
+    "name": "Lodh Falls",
+    "tagline": "Jharkhand's Highest Waterfall (Budha Ghagh)",
+    "category": "waterfalls",
+    "district": "Latehar",
+    "region": "Palamau Tiger Reserve",
+    "featured": false,
+    "coordinates": { "lat": 23.4789, "lng": 84.0186 },
+    "distanceFromRanchiKm": 205,
+    "distanceFromRanchiLabel": "~60 km from Netarhat (approx. 205 km from Ranchi via Netarhat)",
+    "distanceSource": "Government of Jharkhand Tourism (60 km from Netarhat); height verified via Wikipedia",
+    "quickMetricLabel": "Waterfall Height",
+    "quickMetricValue": "143 m (469 ft)",
+    "bestSeason": "September to February",
+    "seasonTags": ["post-monsoon", "winter"],
+    "idealDuration": "Half day (from Netarhat)",
+    "timingsNote": "Remote forest setting—plan to visit between morning and mid-afternoon and return before sunset. Verify current forest access locally.",
+    "entryFeeNote": "Nominal local eco-development / parking charges may apply; verify at the gate.",
+    "estimatedDailyBudget": "₹1,200 – ₹3,000 / person as a day excursion from Netarhat (planning estimate)",
+    "summary": "Thundering 143 metres (469 ft) down forested terraces on the Burha River inside the Palamau Tiger Reserve landscape, Lodh Falls is Jharkhand's tallest waterfall.",
+    "overview": [
+      "Known locally as Budha Ghagh, Lodh Falls ranks as the highest waterfall in Jharkhand and the 21st highest in India according to Wikipedia's national waterfall index.",
+      "Its tiered white curtains plunge across ancient volcanic and metamorphic cliff faces surrounded by dense sal forest near Mahuadanr. Even the forest drive from Netarhat winds through quiet plateau villages and misty ridges."
+    ],
+    "highlights": [
+      "143 m (469 ft) tiered cascade—the tallest in Jharkhand",
+      "Remote, unspoiled setting inside the Palamau Tiger Reserve forest belt",
+      "Multiple stair-linked viewpoints framing the dramatic double drop",
+      "Iconic day excursion paired with Netarhat"
+    ],
+    "howToReach": {
+      "air": "Nearest major airport is Birsa Munda Airport (IXR), Ranchi.",
+      "rail": "Latehar or Daltonganj (Medininagar) are regional rail access points; Ranchi Junction offers widest connectivity.",
+      "road": "Typically visited as a ~60 km road excursion from Netarhat via Mahuadanr."
+    },
+    "tips": [
+      "Start early from Netarhat so you return before dark; mobile signal is weak along forest roads.",
+      "Carry drinking water and packed snacks as facilities near Mahuadanr are modest.",
+      "Avoid wading into the gorge pools during or shortly after monsoon rains."
+    ],
+    "image": "/images/destinations/lodh-falls.jpg",
+    "imageAlt": "Lodh Falls cascading in tiered white streams down lush green cliffs in Latehar",
+    "photoCredit": {
+      "author": "Mukesh6022",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lodh_Fall.png"
+    },
+    "gallery": [],
+    "nearbyTags": ["netarhat", "betla-national-park", "palamu-forts"]
+  },
+  {
+    "slug": "parasnath-hill",
+    "name": "Parasnath Hill (Shikharji)",
+    "tagline": "Jharkhand's Highest Peak & Sacred Jain Pilgrimage",
+    "category": "hills",
+    "district": "Giridih",
+    "region": "Eastern Chotanagpur",
+    "featured": false,
+    "coordinates": { "lat": 23.9634, "lng": 86.129 },
+    "distanceFromRanchiKm": null,
+    "distanceFromRanchiLabel": "Giridih district (road distance varies by route; verify on map)",
+    "distanceSource": "Straight-line distance from Ranchi computed dynamically from Wikipedia coordinates",
+    "quickMetricLabel": "Region",
+    "quickMetricValue": "Highest peak in Jharkhand",
+    "bestSeason": "October to March",
+    "seasonTags": ["winter", "post-monsoon"],
+    "idealDuration": "1–2 days",
+    "timingsNote": "Pilgrims customarily begin ascending before dawn from Madhuban. Respect sanctuary guidelines and verify local trek rules.",
+    "entryFeeNote": "No temple entry fee; optional local porter/doli or transport services are regulated locally.",
+    "estimatedDailyBudget": "₹1,200 – ₹3,000 / person (planning estimate)",
+    "summary": "Rising at the eastern edge of the Chotanagpur Plateau in Giridih district, Parasnath Hill (Sammed Shikharji / Marang Buru) is Jharkhand's highest peak and one of Jainism's holiest pilgrimage sites.",
+    "overview": [
+      "Named after Parshvanatha, the 23rd Jain Tirthankara, Parasnath Hill holds profound spiritual reverence for both Jain pilgrims (as Sammed Shikharji) and Santhal communities (as Marang Buru).",
+      "From the foothill town of Madhuban, a paved mountain trail winds steadily upward past quiet forest slopes to white-washed hilltop shrines (tonks) commanding vast panoramic views across Jharkhand's eastern plains."
+    ],
+    "highlights": [
+      "Highest mountain peak in Jharkhand on the eastern Chotanagpur Plateau",
+      "Sacred shrines (tonks) strung along dramatic stone ridgeways",
+      "Revered simultaneously in Jain tradition (Sammed Shikharji) and Santhal heritage (Marang Buru)",
+      "Panoramic summit horizons best experienced on crisp winter mornings"
+    ],
+    "howToReach": {
+      "air": "Nearest airports include Ranchi (IXR) and Deoghar (DGH); check onward road timing before planning flights.",
+      "rail": "Parasnath Railway Station (PNME) at Isri is well connected on the Grand Chord rail line.",
+      "road": "Madhuban at the base connects by road from Isri/Parasnath station, Giridih, Dhanbad, and Ranchi."
+    },
+    "tips": [
+      "Maintain strict vegetarianism, sobriety, and quiet reverence across Madhuban and the hill trail.",
+      "Begin climbing early (around 3–5 AM for pilgrims) with layered clothing, sturdy walking shoes, and a flashlight.",
+      "Plastic littering is discouraged; carry refillable bottles and modest attire."
+    ],
+    "image": "/images/destinations/parasnath-hill.jpg",
+    "imageAlt": "Ridgeline stone path connecting hilltop white shrines across green Parasnath Hill in Giridih",
+    "photoCredit": {
+      "author": "Nizil Shah",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Views_of_Shikharji_on_way_to_Anantnatha_Tonk_3.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["baidyanath-temple", "hazaribagh-wildlife-sanctuary", "maluti-temples"]
+  },
+  {
+    "slug": "dalma-wildlife-sanctuary",
+    "name": "Dalma Wildlife Sanctuary",
+    "tagline": "Elephant Hills Above Jamshedpur",
+    "category": "wildlife",
+    "district": "East Singhbhum / Saraikela-Kharsawan",
+    "region": "Dalma Hills",
+    "featured": false,
+    "coordinates": { "lat": 22.9119, "lng": 86.1491 },
+    "distanceFromRanchiKm": 131,
+    "distanceFromRanchiLabel": "~131 km from Ranchi airport (~10 km from Jamshedpur)",
+    "distanceSource": "Jharkhand Biodiversity Board (The Magical Dalma PDF)",
+    "quickMetricLabel": "Sanctuary Area",
+    "quickMetricValue": "193.22 km²",
+    "bestSeason": "November to May",
+    "seasonTags": ["winter", "summer"],
+    "idealDuration": "Half day – 1 day",
+    "timingsNote": "Daytime forest gate hours apply; check with the sanctuary check-post at Makulakocha before driving up Dalma Hill.",
+    "entryFeeNote": "Forest entry and vehicle charges are collected at the sanctuary gate; verify current rates locally.",
+    "estimatedDailyBudget": "₹1,000 – ₹2,500 / person from Jamshedpur (planning estimate)",
+    "summary": "Inaugurated in 1975 along the forested Dalma Hills near Jamshedpur, this 193.22 km² sanctuary is a vital habitat for wild Indian elephants, barking deer, sloth bears, and dry peninsular sal forest.",
+    "overview": [
+      "Overlooking the industrial city of Jamshedpur and bordering NH-33, Dalma Wildlife Sanctuary feels worlds away once you climb past Makulakocha into its shaded hills. Perennial forest waterholes help sustain a resident and migratory population of Asian elephants even during drier months.",
+      "Along with elephant and wildlife watching, the hill road offers sweeping overlooks toward Dimna Lake and the Subarnarekha valley, as well as the sacred hilltop shrine visited during annual tribal and local gatherings."
+    ],
+    "highlights": [
+      "193.22 km² protected corridor for Indian elephants, sloth bears, and barking deer",
+      "Easy half-day getaway roughly 10 km from Jamshedpur",
+      "Scenic wooded hilltop vistas and Makulakocha visitor base",
+      "Dry peninsular sal and mixed deciduous forest ecosystem"
+    ],
+    "howToReach": {
+      "air": "Nearest major airport is Birsa Munda Airport (IXR), Ranchi (~131 km by road per Jharkhand Biodiversity Board).",
+      "rail": "Tatanagar Junction (Jamshedpur) is the nearest major railway station.",
+      "road": "Accessible off NH-33 near Jamshedpur; a winding forest road leads up toward Pindrabera and Dalma Top."
+    },
+    "tips": [
+      "Never honk, play loud music, or step out of your vehicle near elephant crossings.",
+      "Drive cautiously on steep single-lane hill sections and aim to descend before dusk.",
+      "Carry drinking water and check weather/visibility notices after heavy monsoon showers."
+    ],
+    "image": "/images/destinations/dalma-sanctuary.jpg",
+    "imageAlt": "Still forest pond reflecting dense green hills inside Dalma Wildlife Sanctuary",
+    "photoCredit": {
+      "author": "Joydeep 87",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wild_Abode.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["dassam-falls", "hundru-falls"]
+  },
+  {
+    "slug": "hazaribagh-wildlife-sanctuary",
+    "name": "Hazaribagh Wildlife Sanctuary",
+    "tagline": "Quiet Sal Woodlands North of Ranchi",
+    "category": "wildlife",
+    "district": "Hazaribagh",
+    "region": "North Chotanagpur",
+    "featured": false,
+    "coordinates": { "lat": 24.1474, "lng": 85.36 },
+    "distanceFromRanchiKm": 89,
+    "distanceFromRanchiLabel": "~89 km north of Ranchi (55 mi)",
+    "distanceSource": "Wikipedia (Hazaribagh Wildlife Sanctuary)",
+    "quickMetricLabel": "Established",
+    "quickMetricValue": "1955 (186.25 km²)",
+    "bestSeason": "October to March",
+    "seasonTags": ["winter", "post-monsoon"],
+    "idealDuration": "Half day",
+    "timingsNote": "Confirm current safari/entry hours and road accessibility at the sanctuary range office in Hazaribagh before traveling.",
+    "entryFeeNote": "Verify current gate fees with the local Forest Department office.",
+    "estimatedDailyBudget": "₹1,000 – ₹2,500 / person from Ranchi or Hazaribagh (planning estimate)",
+    "summary": "Established in 1955 roughly 89 km north of Ranchi, Hazaribagh Wildlife Sanctuary shelters tranquil sal forests, scenic lakes, deer, monkeys, and woodland birdlife.",
+    "overview": [
+      "Spanning 186.25 km² across rolling hilly terrain in North Chotanagpur, Hazaribagh Wildlife Sanctuary was created in 1955 and offers a peaceful, less-crowded forest retreat surrounded by watchtowers and quiet water bodies.",
+      "The wider Hazaribagh district is equally famous for its living Sohrai and Khovar earthen mural traditions—awarded a Geographical Indication (GI) tag in 2020—making a combined nature-and-craft trip especially rewarding."
+    ],
+    "highlights": [
+      "186.25 km² dry deciduous sal sanctuary founded in 1955",
+      "Calm forest lakes, woodland trails, and elevated watchtowers",
+      "Habitat for deer, langurs, monkeys, and diverse forest birds",
+      "Close to Hazaribagh town—home to GI-tagged Sohrai & Khovar wall art traditions"
+    ],
+    "howToReach": {
+      "air": "Nearest major airport is Birsa Munda Airport (IXR), Ranchi (~89–100 km).",
+      "rail": "Hazaribagh Town station connects locally; Koderma Junction lies further north on the main line.",
+      "road": "Direct highway access north from Ranchi via Ramgarh and Hazaribagh."
+    },
+    "tips": [
+      "Check locally with the Forest Department regarding open forest tracks and watchtower access.",
+      "Combine your drive with a stop at Patratu Valley or a respectful community mural visit near Hazaribagh.",
+      "Keep plastic waste out of forest zones and avoid loud noises around watering holes."
+    ],
+    "image": "/images/destinations/hazaribagh-sanctuary.jpg",
+    "imageAlt": "Shaded woodland lake surrounded by dense green foliage inside Hazaribagh Wildlife Sanctuary",
+    "photoCredit": {
+      "author": "Pic Boy 101",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hazaribagh_National_Park_101.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["patratu-valley", "parasnath-hill"]
+  },
+  {
+    "slug": "baidyanath-temple",
+    "name": "Baba Baidyanath Dham",
+    "tagline": "One of India's Twelve Sacred Jyotirlingas",
+    "category": "heritage",
+    "district": "Deoghar",
+    "region": "Santhal Parganas",
+    "featured": false,
+    "coordinates": { "lat": 24.4925, "lng": 86.7 },
+    "distanceFromRanchiKm": null,
+    "distanceFromRanchiLabel": "Deoghar town (Santhal Parganas; verify live highway route)",
+    "distanceSource": "Coordinates from Wikipedia (Baidyanath Temple); straight-line distance computed dynamically",
+    "quickMetricLabel": "Complex",
+    "quickMetricValue": "22 temples (main + 21)",
+    "bestSeason": "October to March (Shravani Mela: Jul–Aug)",
+    "seasonTags": ["winter", "post-monsoon", "monsoon"],
+    "idealDuration": "1 day",
+    "timingsNote": "Temple darshan follows traditional morning and evening ritual schedules and varies during Shravani Mela; confirm current queue timings locally.",
+    "entryFeeNote": "General darshan is free. Special ritual/queue arrangements, if offered by the temple trust, follow official notices.",
+    "estimatedDailyBudget": "₹1,200 – ₹3,500 / person (planning estimate)",
+    "summary": "Located in Deoghar, Baba Baidyanath Temple is one of the twelve revered Jyotirlingas of Shiva, anchored by its iconic pyramidal shikhara and 21 accompanying shrines.",
+    "overview": [
+      "As the spiritual heart of the Santhal Parganas division, Baidyanath Dham draws pilgrims from across India throughout the year—most famously during the annual monsoon Shravani Mela, when millions of devotees walk barefoot carrying holy water from the Ganges.",
+      "The walled courtyard preserves the central shrine of Baba Baidyanath alongside 21 additional temples linked by crimson sacred threads draped between spires—a defining architectural silhouette of eastern Indian devotion."
+    ],
+    "highlights": [
+      "One of the 12 sacred Jyotirlingas of Lord Shiva",
+      "Historic courtyard containing the central shrine plus 21 additional temples",
+      "Iconic lotus-crowned shikhara tied with red ceremonial threads",
+      "Focal point of the renowned annual Shravani Mela pilgrimage"
+    ],
+    "howToReach": {
+      "air": "Deoghar Airport (DGH) offers direct regional flight connectivity close to town.",
+      "rail": "Jasidih Junction (JSME) is the main nearby rail hub on the Howrah–Delhi line; Baidyanath Dham station serves local trains.",
+      "road": "Well-linked by road across Jharkhand, Bihar, and West Bengal."
+    },
+    "tips": [
+      "During Shravani Mela (July–August) and Mahashivratri, expect heavy crowds—plan extra buffer time and book accommodation early.",
+      "Follow temple dress codes, locker rules for electronics, and official trust queue instructions.",
+      "Sample Deoghar's famous local peda sweet from reputable shops near the bazaar."
+    ],
+    "image": "/images/destinations/baidyanath-temple.jpg",
+    "imageAlt": "White pyramidal shikhara of Baba Baidyanath Temple in Deoghar draped with red ceremonial threads",
+    "photoCredit": {
+      "author": "Pinakpani",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baidyanath_temple_and_temple_complex,_Deoghar_01.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["maluti-temples", "parasnath-hill"]
+  },
+  {
+    "slug": "maluti-temples",
+    "name": "Maluti Terracotta Temples",
+    "tagline": "Village of 72 Surviving Terracotta Shrines",
+    "category": "heritage",
+    "district": "Dumka",
+    "region": "Santhal Parganas",
+    "featured": true,
+    "coordinates": { "lat": 24.1590, "lng": 87.6749 },
+    "distanceFromRanchiKm": null,
+    "distanceFromRanchiLabel": "Shikaripara block, Dumka district (eastern Jharkhand border)",
+    "distanceSource": "Coordinates from OpenStreetMap Nominatim; straight-line distance computed dynamically",
+    "quickMetricLabel": "Extant Shrines",
+    "quickMetricValue": "72 terracotta temples",
+    "bestSeason": "October to March",
+    "seasonTags": ["winter", "post-monsoon"],
+    "idealDuration": "2–4 hours",
+    "timingsNote": "Open village heritage cluster; daytime visits offer the best warm light for terracotta relief photography.",
+    "entryFeeNote": "No formal entry fee reported; verify locally at the village site.",
+    "estimatedDailyBudget": "₹1,000 – ₹2,500 / person as part of a Dumka/Deoghar trip (planning estimate)",
+    "summary": "Tucked inside Maluti village in Dumka district, 72 surviving terracotta temples—out of an original 108—preserve intricate carved clay facades in warm laterite light.",
+    "overview": [
+      "Listed as a State Protected Monument of Jharkhand, the Maluti temple cluster sits near Shikaripara at the eastern rim of the Chota Nagpur Plateau. Built across generations, the surviving brick-and-terracotta shrines showcase delicate chala-roofed Bengal architectural forms.",
+      "Compact enough to explore on foot along quiet village lanes, Maluti rewards travelers with intricate mythological relief panels, peaceful courtyards, and remarkably atmospheric late-afternoon light."
+    ],
+    "highlights": [
+      "72 surviving terracotta temples out of an original 108 recorded shrines",
+      "State Protected Monument of Jharkhand in peaceful Shikaripara",
+      "Warm carved clay reliefs depicting epics, deities, and geometric motifs",
+      "Easy pairing with Deoghar or Rampurhat on a Santhal Parganas heritage circuit"
+    ],
+    "howToReach": {
+      "air": "Nearest Jharkhand airport is Deoghar Airport (DGH) across the Santhal Parganas region.",
+      "rail": "Rampurhat Junction (West Bengal border) is a widely used nearby railhead; Dumka station connects within Jharkhand.",
+      "road": "Accessible via Shikaripara road from Dumka or Rampurhat."
+    },
+    "tips": [
+      "Arrive near late afternoon (3–5 PM) when low golden sunlight brings out the terracotta brick carvings.",
+      "Never touch, lean against, or chip fragile historic terracotta panels.",
+      "Carry water and modest footwear; Maluti is a living village rather than a commercialized tourist zone."
+    ],
+    "image": "/images/destinations/maluti-temples.jpg",
+    "imageAlt": "Cluster of warm terracotta brick temples standing beneath clear blue skies in Maluti village, Dumka",
+    "photoCredit": {
+      "author": "AMITABHA GUPTA",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cluster_of_temples_in_the_village_of_Maluti_at_Dumka_district_in_Jharkhand_State.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["baidyanath-temple", "parasnath-hill"]
+  },
+  {
+    "slug": "palamu-forts",
+    "name": "Palamu Forts",
+    "tagline": "Twin Chero Dynasty Ruins in the Forest",
+    "category": "heritage",
+    "district": "Latehar",
+    "region": "Auranga River Valley",
+    "featured": false,
+    "coordinates": { "lat": 23.8948, "lng": 84.2368 },
+    "distanceFromRanchiKm": 173,
+    "distanceFromRanchiLabel": "~3 km from Betla National Park (~170+ km from Ranchi)",
+    "distanceSource": "Wikipedia (3 km from Betla National Park); GPS from Wikimedia photo EXIF metadata",
+    "quickMetricLabel": "Setting",
+    "quickMetricValue": "Old & New Twin Forts",
+    "bestSeason": "November to March",
+    "seasonTags": ["winter", "post-monsoon"],
+    "idealDuration": "1.5–2 hours",
+    "timingsNote": "Unstaffed/semi-ruined forest monument; visit strictly in daylight and verify access locally with Betla forest staff.",
+    "entryFeeNote": "Verify whether a combined Betla zone permit applies at the forest checkpoint.",
+    "estimatedDailyBudget": "Included easily alongside a Betla National Park visit (planning estimate)",
+    "summary": "Standing on the forested bank of the Auranga River just 3 km from Betla National Park, the twin ruined forts of Palamu recall the historic rule of the Chero dynasty.",
+    "overview": [
+      "The Palamu Forts consist of two atmospheric ruins: the original Old Fort (Purana Kila) on the plains and the New Fort (Naya Kila) perched on an adjoining wooded hill, attributed to the kings of the Chero dynasty including Raja Medini Ray.",
+      "Weathered masonry arches, moss-touched bastions, and remnants of tile-work rise quietly amid dense jungle, offering one of Jharkhand's most evocative blends of history and wilderness."
+    ],
+    "highlights": [
+      "Twin ruined hill and plains forts on the Auranga River bank",
+      "Attributed to the historic Chero dynasty (notably Raja Medini Ray)",
+      "Ornamental carved stone gateway and weathered bastion walls",
+      "Located just 3 km from Betla National Park entrance"
+    ],
+    "howToReach": {
+      "air": "Nearest major airport is Birsa Munda Airport (IXR), Ranchi.",
+      "rail": "Barwadih Junction and Medininagar (Daltonganj) serve the Betla–Palamu area.",
+      "road": "Short 3 km forest road excursion from Betla National Park."
+    },
+    "tips": [
+      "Wear closed walking shoes—stone stairs and ruin floors can be uneven and overgrown.",
+      "Do not climb unstable parapet walls; enjoy views from intact lower courtyards.",
+      "Plan your visit in morning or mid-afternoon light, well before sunset."
+    ],
+    "image": "/images/destinations/palamu-fort.jpg",
+    "imageAlt": "Weathered stone arched gateway of the ruined Palamu Fort framed by forest greenery",
+    "photoCredit": {
+      "author": "Paramanu Sarkar",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palamu_Fort,_Palamu,_Jharkhand_01.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["betla-national-park", "netarhat", "lodh-falls"]
+  },
+  {
+    "slug": "jagannath-temple",
+    "name": "Jagannath Temple, Ranchi",
+    "tagline": "Hilltop Kalinga-Style Sanctuary Built in 1691",
+    "category": "heritage",
+    "district": "Ranchi",
+    "region": "Ranchi City",
+    "featured": false,
+    "coordinates": { "lat": 23.3169, "lng": 85.2817 },
+    "distanceFromRanchiKm": 10,
+    "distanceFromRanchiLabel": "~10 km from Ranchi centre",
+    "distanceSource": "Wikipedia (Jagannath Temple, Ranchi)",
+    "quickMetricLabel": "Originally Built",
+    "quickMetricValue": "1691 CE",
+    "bestSeason": "Year-round (Rath Yatra in June–July)",
+    "seasonTags": ["winter", "post-monsoon", "summer", "monsoon"],
+    "idealDuration": "1–1.5 hours",
+    "timingsNote": "Follows daily temple morning/evening opening slots; confirm exact darshan hours locally on arrival.",
+    "entryFeeNote": "Free entry.",
+    "estimatedDailyBudget": "₹200 – ₹600 / person via local auto or cab (planning estimate)",
+    "summary": "Atop a small hillock about 10 km from central Ranchi stands the white-towered Jagannath Temple, originally built in 1691 by Ani Nath Shahdeo and central to the city's annual Rath Yatra.",
+    "overview": [
+      "Inspired by the architectural lineage of Puri's Jagannath temple, Ranchi's hilltop shrine is dedicated to Lord Jagannath, Balabhadra, and Subhadra. Originally constructed in 1691, the temple was faithfully rebuilt after collapsing in the 1990s.",
+      "Accessible by both a stone stairway and a gentle hillside drive, the courtyard offers wide views across southern Ranchi and hosts one of Jharkhand's liveliest annual Rath Yatra chariot processions."
+    ],
+    "highlights": [
+      "1691 historical heritage associated with Thakur Ani Nath Shahdeo",
+      "Hilltop location with sweeping city views accessible via road or steps",
+      "Starting point of Ranchi's annual Rath Yatra festival procession",
+      "Distinctive white Kalinga-inspired curved tower (shikhara)"
+    ],
+    "howToReach": {
+      "air": "Birsa Munda Airport (IXR), Ranchi, is a short city drive away.",
+      "rail": "Ranchi Junction (RNC) and Hatia station connect directly by local transport.",
+      "road": "Easy auto-rickshaw or cab ride from central Ranchi toward Jagannathpur."
+    },
+    "tips": [
+      "Visit early morning or late afternoon for serene light and cooler hilltop breezes.",
+      "Dress modestly and follow footwear removal customs before entering the inner courtyard."
+    ],
+    "image": "/images/destinations/jagannath-temple.jpg",
+    "imageAlt": "White sculpted shikhara of Jagannath Temple rising atop a hillock in Ranchi",
+    "photoCredit": {
+      "author": "Tarun Paul Kachhap",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jagannath_Temple,_Ranchi.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["tagore-hill", "dassam-falls", "patratu-valley"]
+  },
+  {
+    "slug": "tagore-hill",
+    "name": "Tagore Hill (Morabadi)",
+    "tagline": "Sunset Overlook With Literary Heritage",
+    "category": "hills",
+    "district": "Ranchi",
+    "region": "Ranchi City",
+    "featured": false,
+    "coordinates": { "lat": 23.4014, "lng": 85.3380 },
+    "distanceFromRanchiKm": 4,
+    "distanceFromRanchiLabel": "~4 km from Albert Ekka Chowk, Ranchi",
+    "distanceSource": "Wikipedia (Tagore Hill)",
+    "quickMetricLabel": "Elevation",
+    "quickMetricValue": "~300 m hillock",
+    "bestSeason": "Year-round (best Oct–Mar sunsets)",
+    "seasonTags": ["winter", "post-monsoon", "summer"],
+    "idealDuration": "1 hour",
+    "timingsNote": "Public hilltop viewpoint; best visited around sunrise or golden hour before sunset.",
+    "entryFeeNote": "Verify locally at the entrance.",
+    "estimatedDailyBudget": "₹200 – ₹500 / person via local auto/cab (planning estimate)",
+    "summary": "Rising quietly above Morabadi in Ranchi, Tagore Hill carries deep ties to Rabindranath Tagore's elder brother Jyotirindranath Tagore and rewards visitors with wide dusk horizons.",
+    "overview": [
+      "Known locally as Morabadi Hill, this rocky outcrop roughly 4 km from Albert Ekka Chowk offers a quick panoramic escape without leaving the state capital. Historically linked with the Tagore family, the summit pavilions frame distant silhouette peaks across the Ranchi plateau.",
+      "It makes a thoughtful first or final stop on a Ranchi itinerary—especially as golden light settles across the city skyline."
+    ],
+    "highlights": [
+      "Quiet literary heritage tied to Jyotirindranath Tagore",
+      "360-degree sunrise and sunset vantage point above Morabadi",
+      "Quick ~4 km hop from central Ranchi",
+      "Iconic hilltop pavilion silhouette at golden hour"
+    ],
+    "howToReach": {
+      "air": "Birsa Munda Airport (IXR), Ranchi, lies across town via Main Road / Morabadi.",
+      "rail": "Ranchi Junction (RNC) connects easily by auto-rickshaw or app cab.",
+      "road": "Direct city road access to Morabadi foothills, followed by a short stair climb."
+    },
+    "tips": [
+      "Golden hour (4:30–5:45 PM in winter) offers the most dramatic sky tones.",
+      "Wear comfortable shoes for the rock-cut stairs leading up to the summit pavilion."
+    ],
+    "image": "/images/destinations/tagore-hill.jpg",
+    "imageAlt": "Golden sunset glowing behind the hilltop sandstone pavilion at Tagore Hill in Ranchi",
+    "photoCredit": {
+      "author": "Vaibhavraj241",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sourceName": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tagore_hill_Ranchi.jpg"
+    },
+    "gallery": [],
+    "nearbyTags": ["patratu-valley", "jagannath-temple", "hundru-falls"]
+  }
+]

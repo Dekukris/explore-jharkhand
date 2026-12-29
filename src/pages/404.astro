@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found"
+  description="The page you were looking for could not be found on Explore Jharkhand."
+>
+  <section class="pt-36 pb-24 max-w-2xl mx-auto px-4 sm:px-6 text-center">
+    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-terracotta mb-3">
+      404 · Trail Not Found
+    </p>
+    <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep">
+      Looks like this path wandered off the plateau
+    </h1>
+    <p class="text-muted mt-4 leading-relaxed">
+      The page may have moved or doesn't exist. Head back to discover Jharkhand's waterfalls,
+      plateaus, wildlife sanctuaries, and heritage sites.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+      <a
+        href="/"
+        class="px-6 py-3 rounded-full bg-forest text-white text-sm font-semibold hover:bg-canopy transition-colors"
+      >
+        Back to Home
+      </a>
+      <a
+        href="/destinations"
+        class="neu-pill px-6 py-3 rounded-full text-sm font-semibold text-forest"
+      >
+        Explore Destinations
+      </a>
+      <a
+        href="/map"
+        class="neu-pill px-6 py-3 rounded-full text-sm font-semibold text-forest"
+      >
+        Interactive Map
+      </a>
+    </div>
+  </section>
+</BaseLayout>

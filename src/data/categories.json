@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "waterfalls",
+    "name": "Waterfalls",
+    "shortLabel": "Waterfalls",
+    "tagline": "Cascading granite gorges across the Chotanagpur Plateau",
+    "description": "Jharkhand is celebrated across eastern India for its riverine drops carved into ancient metamorphic rock—from the 143-metre tiered plunge of Lodh Falls inside Latehar's forests to the accessible waterfall circuit ringing Ranchi.",
+    "heroImage": "/images/destinations/hundru-falls.jpg",
+    "color": "#1B6B7A",
+    "badgeBg": "#E6F1F3",
+    "badgeText": "#144F5A",
+    "bestTimeNote": "September to February offers strong post-monsoon flow with safer rock footing."
+  },
+  {
+    "slug": "hills",
+    "name": "Hills & Valleys",
+    "shortLabel": "Hills",
+    "tagline": "Pine-crowned plateaus, winding ghats, and sacred peaks",
+    "description": "Rising above the central plains, the Chotanagpur highlands stay noticeably cooler than lowland cities. Watch sunrise over Netarhat, drive the switchbacks of Patratu Valley, or trek Jharkhand's highest peak at Parasnath.",
+    "heroImage": "/images/destinations/patratu-valley.jpg",
+    "color": "#2E6A45",
+    "badgeBg": "#EBF2EC",
+    "badgeText": "#214E32",
+    "bestTimeNote": "October to March brings clear horizons and crisp mornings; monsoon turns every ridge emerald."
+  },
+  {
+    "slug": "wildlife",
+    "name": "Wildlife & Forests",
+    "shortLabel": "Wildlife",
+    "tagline": "Sal-canopied tiger reserves and elephant corridors",
+    "description": "Over a quarter of Jharkhand is forested, anchoring habitats for Asian elephants, gaur, sambar, sloth bears, and rich birdlife inside Betla National Park, Dalma Wildlife Sanctuary, and Hazaribagh's sal woodlands.",
+    "heroImage": "/images/destinations/dalma-sanctuary.jpg",
+    "color": "#7A7A24",
+    "badgeBg": "#F3F3E4",
+    "badgeText": "#555617",
+    "bestTimeNote": "Winter and early spring (November to April) offer the clearest forest visibility; check monsoon closures before visiting."
+  },
+  {
+    "slug": "heritage",
+    "name": "Heritage & Culture",
+    "shortLabel": "Heritage",
+    "tagline": "Jyotirlinga shrines, terracotta clusters, and Chero forts",
+    "description": "Explore centuries of devotion and craftsmanship—from the sacred Baidyanath Jyotirlinga complex in Deoghar and Dumka's 72 surviving terracotta temples in Maluti to forested Chero dynasty forts near Betla.",
+    "heroImage": "/images/destinations/maluti-temples.jpg",
+    "color": "#B85A30",
+    "badgeBg": "#F7ECE6",
+    "badgeText": "#843E1F",
+    "bestTimeNote": "October to March is comfortable for walking temple courtyards and heritage fort ruins."
+  }
+]

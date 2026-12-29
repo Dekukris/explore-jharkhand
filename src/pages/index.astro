@@ -1,0 +1,603 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DestinationCard from '../components/DestinationCard.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import PhotoCreditBadge from '../components/PhotoCreditBadge.astro';
+import destinations from '../data/destinations.json';
+import categories from '../data/categories.json';
+import culture from '../data/culture.json';
+
+const featured = destinations.filter((d) => d.featured).slice(0, 6);
+const guides = (await getCollection('guides'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const heroSlides = [
+  {
+    src: '/images/destinations/hundru-falls.jpg',
+    alt: 'Hundru Falls plunging down granite cliffs in Ranchi district',
+    caption: 'Hundru Falls · 98 m',
+    author: 'Kingshuk Mondal',
+    license: 'CC BY 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hundru_Falls,_Jharkhand,_India_4.jpg',
+  },
+  {
+    src: '/images/destinations/patratu-valley.jpg',
+    alt: 'Winding green highway descending Patratu Valley toward the dam reservoir',
+    caption: 'Patratu Valley · Ramgarh',
+    author: 'TribhuwanKumar',
+    license: 'CC BY-SA 4.0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Patratu_valley.jpg',
+  },
+  {
+    src: '/images/destinations/netarhat-pine.jpg',
+    alt: 'Pine forest overlooking misty blue hills on Netarhat plateau',
+    caption: 'Netarhat · Queen of Chotanagpur',
+    author: 'Flashthomsom',
+    license: 'CC0',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Pine_trees_of_Netarhat_Hill_station.jpg',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Explore Jharkhand',
+  url: 'https://explore-jharkhand.pages.dev',
+  description:
+    'Discover Jharkhand’s waterfalls, pine plateaus, wildlife sanctuaries, sacred temples, interactive maps, travel guides, and living tribal heritage.',
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: 'https://explore-jharkhand.pages.dev/destinations?q={search_term_string}',
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const searchItems = destinations.map((d) => ({
+  slug: d.slug,
+  name: d.name,
+  district: d.district,
+  category: d.category,
+  tagline: d.tagline,
+  image: d.image,
+}));
+
+const categoryCounts = categories.map((c) => ({
+  ...c,
+  count: destinations.filter((d) => d.category === c.slug).length,
+}));
+---
+
+<BaseLayout
+  title="Explore Jharkhand — Waterfalls, Plateaus, Wildlife & Heritage"
+  description="India's modern state-level tourism discovery guide for Jharkhand. Explore Netarhat, Hundru Falls, Dassam Falls, Jonha Falls, Patratu Valley, Betla National Park, interactive maps, travel itineraries, and tribal culture."
+  ogImage="/images/destinations/hundru-falls.jpg"
+  heroNav={true}
+  jsonLd={jsonLd}
+>
+  <!-- Full-Width Hero Section -->
+  <section class="relative min-h-[88vh] max-h-[960px] flex items-center justify-center overflow-hidden bg-forest-deep">
+    <!-- Rotating Background Slides -->
+    <div id="hero-slides" class="absolute inset-0">
+      {heroSlides.map((slide, idx) => (
+        <div
+          class:list={[
+            'hero-slide absolute inset-0 transition-opacity duration-1000',
+            idx === 0 ? 'opacity-100' : 'opacity-0',
+          ]}
+          data-slide={idx}
+        >
+          <img
+            src={slide.src}
+            alt={slide.alt}
+            loading={idx === 0 ? 'eager' : 'lazy'}
+            class="w-full h-full object-cover hero-zoom"
+          />
+        </div>
+      ))}
+      <div class="absolute inset-0 bg-gradient-to-b from-forest-deep/65 via-forest-deep/40 to-forest-deep/80" />
+      <div class="absolute inset-0 bg-gradient-to-r from-forest-deep/50 via-transparent to-forest-deep/35" />
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-32 sm:pb-36 text-center">
+      <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-[#F5D6AA] mb-4 drop-shadow">
+        The Chotanagpur Plateau · Eastern India
+      </p>
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[1.06] tracking-tight drop-shadow-sm max-w-4xl mx-auto">
+        Where sal forests meet thundering waterfalls
+      </h1>
+      <p class="mt-5 text-base sm:text-lg text-white/88 max-w-2xl mx-auto leading-relaxed">
+        Plan authentic journeys across Jharkhand—from Netarhat's pine sunrises and Ranchi's
+        cascade circuits to Betla's wildlife corridors and centuries-old terracotta temples.
+      </p>
+
+      <!-- Floating Glass Search Bar -->
+      <div class="mt-9 max-w-3xl mx-auto relative">
+        <form
+          id="hero-search-form"
+          action="/destinations"
+          method="get"
+          class="glass-card rounded-2xl p-2 sm:p-2.5 flex flex-col sm:flex-row gap-2 items-stretch shadow-2xl"
+          role="search"
+          aria-label="Search Jharkhand destinations"
+        >
+          <div class="relative flex-1 flex items-center">
+            <svg
+              class="w-5 h-5 text-forest/65 ml-3.5 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="hero-search-input"
+              name="q"
+              type="search"
+              autocomplete="off"
+              placeholder="Search Netarhat, Hundru Falls, Betla, Maluti..."
+              class="w-full bg-transparent px-3 py-3 text-ink placeholder:text-muted/80 text-sm sm:text-base focus:outline-none"
+            />
+          </div>
+
+          <select
+            name="category"
+            aria-label="Filter by category"
+            class="bg-white/85 border border-sage-border rounded-xl px-3.5 py-3 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 sm:w-44"
+          >
+            <option value="">All Categories</option>
+            {categories.map((cat) => (
+              <option value={cat.slug}>{cat.shortLabel}</option>
+            ))}
+          </select>
+
+          <button
+            type="submit"
+            class="px-6 py-3 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-canopy transition-colors shadow-sm cursor-pointer shrink-0"
+          >
+            Discover
+          </button>
+        </form>
+
+        <!-- Instant Autocomplete Dropdown -->
+        <div
+          id="hero-search-results"
+          class="hidden absolute left-0 right-0 mt-2 bg-white/98 backdrop-blur-xl rounded-2xl border border-sage-border shadow-2xl overflow-hidden text-left z-30"
+          role="listbox"
+          aria-label="Matching destinations"
+        ></div>
+      </div>
+
+      <!-- Quick Discovery Chips -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs">
+        <span class="text-white/75 mr-1 font-medium">Popular:</span>
+        {['Netarhat', 'Hundru Falls', 'Patratu Valley', 'Betla National Park', 'Maluti'].map((term) => (
+          <a
+            href={`/destinations?q=${encodeURIComponent(term)}`}
+            class="px-3.5 py-1.5 rounded-full glass-dark text-white/90 hover:bg-white hover:text-forest transition-colors font-medium"
+          >
+            {term}
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Bottom Hero Controls + Dynamic Photo Credit (kept above floating stats bar) -->
+    <div class="absolute bottom-14 sm:bottom-16 inset-x-0 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2" aria-label="Hero photograph selector">
+        {heroSlides.map((slide, idx) => (
+          <button
+            type="button"
+            class:list={[
+              'hero-dot h-2 rounded-full transition-all duration-300 cursor-pointer',
+              idx === 0 ? 'w-8 bg-white' : 'w-2 bg-white/45 hover:bg-white/75',
+            ]}
+            data-target={idx}
+            aria-label={`Show ${slide.caption}`}
+          />
+        ))}
+      </div>
+
+      <div id="hero-credit-wrap">
+        <PhotoCreditBadge
+          author={heroSlides[0].author}
+          license={heroSlides[0].license}
+          sourceUrl={heroSlides[0].sourceUrl}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Curated Quick Stats Band -->
+  <section class="relative z-10 -mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="neu-surface rounded-2xl grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-sage-border/80">
+      {[
+        { num: String(destinations.length), label: 'Curated destinations across Jharkhand' },
+        { num: '143 m', label: 'Lodh Falls — Jharkhand’s tallest cascade' },
+        { num: '32', label: 'Scheduled Tribes & rich living heritage' },
+        { num: 'Free', label: 'OpenStreetMap, zero paywalls, verified credits' },
+      ].map((stat) => (
+        <div class="px-5 py-5 sm:py-6 text-center">
+          <div class="font-display text-2xl sm:text-3xl font-semibold text-forest tabular-nums">{stat.num}</div>
+          <p class="text-xs sm:text-[13px] text-muted mt-1 leading-snug">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Category Gateways -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <SectionHeader
+        eyebrow="Browse by Landscape"
+        title="Four sides of Jharkhand"
+        subtitle="Filter effortlessly across thundering plateau waterfalls, cool pine ridges, protected sal forests, and living heritage."
+      />
+      <a
+        href="/destinations"
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-terracotta transition-colors shrink-0"
+      >
+        View all destinations
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+      {categoryCounts.map((cat) => (
+        <a
+          href={`/categories/${cat.slug}`}
+          class="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-md editorial-card border-0"
+        >
+          <img
+            src={cat.heroImage}
+            alt={cat.name}
+            loading="lazy"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/90 via-forest-deep/25 to-transparent" />
+          <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 text-white">
+            <span class="inline-block text-[11px] font-semibold uppercase tracking-[0.16em] text-ochre">
+              {cat.count} {cat.count === 1 ? 'Place' : 'Places'}
+            </span>
+            <h3 class="font-display text-2xl font-semibold mt-1">{cat.name}</h3>
+            <p class="text-xs sm:text-sm text-white/80 mt-1.5 leading-snug line-clamp-2">
+              {cat.tagline}
+            </p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Featured Destinations Grid -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <SectionHeader
+        eyebrow="Signature Journeys"
+        title="Iconic places to start with"
+        subtitle="Every destination card pairs real licensed photography with verified coordinates, honest timing notes, and road-distance references."
+      />
+      <a
+        href="/destinations"
+        class="neu-pill px-5 py-2.5 rounded-full text-sm font-semibold text-forest shrink-0"
+      >
+        Explore all {destinations.length} →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+      {featured.map((dest) => (
+        <DestinationCard destination={dest} />
+      ))}
+    </div>
+  </section>
+
+  <!-- Interactive Map Split Feature -->
+  <section class="bg-mist border-y border-sage-border/80 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-5 reveal">
+          <SectionHeader
+            eyebrow="OpenStreetMap + Leaflet"
+            title="Map every waterfall, hill & sanctuary"
+            subtitle={`Explore all ${destinations.length} curated Jharkhand landmarks on a fast, keyless interactive map. Switch between street, warm humanitarian, and terrain cartography, filter by category, and measure straight-line distances between stops.`}
+          />
+          <ul class="mt-6 space-y-3 text-sm text-ink/85">
+            {[
+              'Verified coordinates sourced from Wikipedia & OpenStreetMap',
+              'Live category filters and searchable destination sidebar',
+              'Instant distance estimator between any two landmarks',
+              '100% free open-source mapping stack—no API keys or tracking',
+            ].map((item) => (
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-forest text-white flex items-center justify-center shrink-0 mt-0.5 text-[11px]">✓</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a
+              href="/map"
+              class="px-6 py-3 rounded-full bg-forest text-white font-semibold text-sm hover:bg-canopy transition-colors shadow-sm"
+            >
+              Launch Interactive Map
+            </a>
+            <a
+              href="/plan"
+              class="neu-pill px-6 py-3 rounded-full text-sm font-semibold text-forest"
+            >
+              Budget &amp; Distance Tool
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal">
+          <div class="relative rounded-3xl overflow-hidden border border-sage-border shadow-xl bg-white">
+            <div
+              id="home-preview-map"
+              class="h-[380px] sm:h-[420px] w-full"
+              role="region"
+              aria-label="Preview map of Jharkhand tourist destinations"
+            ></div>
+            <div class="px-5 py-3.5 bg-white/95 border-t border-sage-border flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+              <span>Showing {destinations.length} verified pins across Jharkhand</span>
+              <a href="/map" class="font-semibold text-forest hover:text-terracotta transition-colors">
+                Open full screen map →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Travel Guides & Itineraries -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <SectionHeader
+        eyebrow="Field-Tested Routes"
+        title="Travel guides & itineraries"
+        subtitle="Practical multi-day loops connecting nearby landmarks—with honest planning ranges, fuel stops, and safety guidance."
+      />
+      <a
+        href="/guides"
+        class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-terracotta transition-colors shrink-0"
+      >
+        All travel guides →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+      {guides.map((guide) => (
+        <a
+          href={`/guides/${guide.id}`}
+          class="editorial-card rounded-2xl overflow-hidden flex flex-col group"
+        >
+          <div class="relative aspect-[16/10] overflow-hidden bg-mist">
+            <img
+              src={guide.data.heroImage}
+              alt={guide.data.heroAlt}
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/92 text-forest backdrop-blur-md">
+              {guide.data.duration}
+            </span>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <p class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">
+              {guide.data.region}
+            </p>
+            <h3 class="font-display text-xl font-semibold text-forest-deep mt-1.5 leading-snug group-hover:text-canopy transition-colors">
+              {guide.data.title}
+            </h3>
+            <p class="text-sm text-muted leading-relaxed mt-2.5 flex-1">
+              {guide.data.summary}
+            </p>
+            <div class="pt-4 mt-4 border-t border-sage-border/80 flex items-center justify-between text-xs text-ink/80">
+              <span class="font-medium truncate">{guide.data.bestSeason}</span>
+              <span class="font-semibold text-forest shrink-0">Read guide →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Living Culture & Local Food Band -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
+    <div class="rounded-3xl bg-forest-deep text-white overflow-hidden shadow-2xl reveal">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-ochre mb-3">
+            Culture, Festivals &amp; Cuisine
+          </p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold leading-[1.14]">
+            A state shaped by forests, murals &amp; harvest songs
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-white/80 leading-relaxed">
+            {culture.intro.summary}
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href="/culture"
+              class="px-6 py-3 rounded-full bg-white text-forest-deep font-semibold text-sm hover:bg-mist transition-colors"
+            >
+              Explore Culture &amp; Food
+            </a>
+            <a
+              href="/plan"
+              class="px-6 py-3 rounded-full glass-dark text-white font-semibold text-sm hover:bg-white/20 transition-colors"
+            >
+              Estimate Trip Budget
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-2 gap-3 p-4 sm:p-6 bg-forest/35">
+          {[
+            { src: '/images/culture/sarhul-dance.jpg', label: 'Sarhul Spring Festival' },
+            { src: '/images/culture/chhau-dance.jpg', label: 'Seraikella Chhau' },
+            { src: '/images/culture/sohrai-art.jpg', label: 'Sohrai Earth Murals' },
+            { src: '/images/culture/dhuska.jpg', label: 'Dhuska & Aloo-Chana' },
+          ].map((tile) => (
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] group">
+              <img
+                src={tile.src}
+                alt={tile.label}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              <span class="absolute bottom-3 left-3.5 text-xs sm:text-sm font-semibold text-white">
+                {tile.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ heroSlides, searchItems, destinations, categories }}>
+    // 1. Hero slide rotation
+    const slides = Array.from(document.querySelectorAll('.hero-slide'));
+    const dots = Array.from(document.querySelectorAll('.hero-dot'));
+    const creditWrap = document.getElementById('hero-credit-wrap');
+    let current = 0;
+
+    function showSlide(idx) {
+      current = idx;
+      slides.forEach((s, i) => {
+        s.classList.toggle('opacity-100', i === idx);
+        s.classList.toggle('opacity-0', i !== idx);
+      });
+      dots.forEach((d, i) => {
+        d.classList.toggle('w-8', i === idx);
+        d.classList.toggle('bg-white', i === idx);
+        d.classList.toggle('w-2', i !== idx);
+        d.classList.toggle('bg-white/45', i !== idx);
+      });
+      const slide = heroSlides[idx];
+      if (creditWrap && slide) {
+        creditWrap.innerHTML = `<a href="${slide.sourceUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium glass-dark text-white/90 hover:text-white transition-colors">
+          <span>Photo: ${slide.author} · ${slide.license}</span>
+        </a>`;
+      }
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => showSlide(Number(dot.dataset.target)));
+    });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && slides.length > 1) {
+      setInterval(() => showSlide((current + 1) % slides.length), 6500);
+    }
+
+    // 2. Hero instant autocomplete search
+    const input = document.getElementById('hero-search-input');
+    const resultsBox = document.getElementById('hero-search-results');
+
+    function renderMatches(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        resultsBox.classList.add('hidden');
+        resultsBox.innerHTML = '';
+        return;
+      }
+      const matches = searchItems
+        .filter(
+          (item) =>
+            item.name.toLowerCase().includes(q) ||
+            item.district.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            item.tagline.toLowerCase().includes(q)
+        )
+        .slice(0, 6);
+
+      if (matches.length === 0) {
+        resultsBox.innerHTML = `<div class="px-5 py-4 text-sm text-muted">No exact match for "${q}". Press Discover to browse all destinations.</div>`;
+      } else {
+        resultsBox.innerHTML = matches
+          .map(
+            (m) => `<a href="/destinations/${m.slug}" class="flex items-center gap-3.5 px-4 py-3 hover:bg-mist transition-colors border-b last:border-b-0 border-sage-border/60" role="option">
+              <img src="${m.image}" alt="" class="w-12 h-9 rounded-lg object-cover shrink-0 bg-mist" />
+              <div class="min-w-0 flex-1">
+                <div class="text-sm font-semibold text-forest-deep truncate">${m.name}</div>
+                <div class="text-xs text-muted truncate">${m.district} · ${m.tagline}</div>
+              </div>
+              <span class="text-xs font-medium text-forest capitalize shrink-0">${m.category}</span>
+            </a>`
+          )
+          .join('');
+      }
+      resultsBox.classList.remove('hidden');
+    }
+
+    if (input && resultsBox) {
+      input.addEventListener('input', (e) => renderMatches(e.target.value));
+      input.addEventListener('focus', (e) => {
+        if (e.target.value.trim()) renderMatches(e.target.value);
+      });
+      document.addEventListener('click', (e) => {
+        if (!resultsBox.contains(e.target) && e.target !== input) {
+          resultsBox.classList.add('hidden');
+        }
+      });
+    }
+
+    // Store destinations for map module below
+    window.__EJ_HOME_DATA__ = { destinations, categories };
+  </script>
+
+  <script>
+    import 'leaflet/dist/leaflet.css';
+    import L from 'leaflet';
+
+    const mapEl = document.getElementById('home-preview-map');
+    const data = (window as any).__EJ_HOME_DATA__;
+    if (mapEl && data) {
+      const catMap = Object.fromEntries(data.categories.map((c: any) => [c.slug, c]));
+      const map = L.map(mapEl, { scrollWheelZoom: false }).setView([23.62, 85.45], 7);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap contributors',
+      }).addTo(map);
+
+      const group = L.featureGroup();
+      data.destinations.forEach((d: any) => {
+        const color = catMap[d.category]?.color || '#1E3F2E';
+        const icon = L.divIcon({
+          className: 'custom-ej-pin',
+          html: `<div class="ej-marker-pin" style="background:${color};width:28px;height:28px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+          </div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 28],
+          popupAnchor: [0, -26],
+        });
+
+        L.marker([d.coordinates.lat, d.coordinates.lng], { icon })
+          .bindPopup(
+            `<div>
+              <img src="${d.image}" alt="${d.name}" style="width:100%;height:125px;object-fit:cover;display:block;" />
+              <div style="padding:12px 14px;">
+                <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:#B86A3B;font-weight:600;">${d.district}</div>
+                <div style="font-family:Fraunces,Georgia,serif;font-weight:600;color:#132A1E;font-size:16px;margin-top:2px;">${d.name}</div>
+                <a href="/destinations/${d.slug}" style="display:inline-block;margin-top:8px;font-size:12px;font-weight:600;color:#1E3F2E;text-decoration:none;">Explore destination →</a>
+              </div>
+            </div>`
+          )
+          .addTo(group);
+      });
+      group.addTo(map);
+      map.fitBounds(group.getBounds().pad(0.14));
+    }
+  </script>
+</BaseLayout>

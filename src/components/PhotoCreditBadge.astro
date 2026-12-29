@@ -1,0 +1,28 @@
+---
+interface Props {
+  author: string;
+  license: string;
+  sourceUrl: string;
+  sourceName?: string;
+  class?: string;
+}
+
+const { author, license, sourceUrl, sourceName = 'Wikimedia Commons', class: extraClass = '' } = Astro.props;
+---
+
+<a
+  href={sourceUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[
+    'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium glass-dark text-white/90 hover:text-white hover:bg-forest-deep/80 transition-colors',
+    extraClass,
+  ]}
+  title={`Photo credit: ${author} (${license}) on ${sourceName}`}
+>
+  <svg class="w-3.5 h-3.5 shrink-0 opacity-85" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8.5A2.5 2.5 0 015.5 6H7l1.5-2h7L17 6h1.5A2.5 2.5 0 0121 8.5v9A2.5 2.5 0 0118.5 20h-13A2.5 2.5 0 013 17.5v-9z" />
+    <circle cx="12" cy="13" r="3.5" />
+  </svg>
+  <span>Photo: {author} · {license}</span>
+</a>

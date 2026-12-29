@@ -1,0 +1,229 @@
+---
+interface Props {
+  heroNav?: boolean;
+  currentPath: string;
+}
+
+const { heroNav = false, currentPath } = Astro.props;
+
+const links = [
+  { href: '/destinations', label: 'Destinations' },
+  { href: '/map', label: 'Map' },
+  { href: '/guides', label: 'Guides' },
+  { href: '/plan', label: 'Plan & Budget' },
+  { href: '/culture', label: 'Culture' },
+  { href: '/about', label: 'About' },
+];
+
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header
+  id="site-header"
+  data-hero-nav={heroNav ? 'true' : 'false'}
+  class:list={[
+    'fixed top-0 inset-x-0 z-50 transition-all duration-300',
+    heroNav ? 'glass-nav-hero text-white' : 'glass-nav text-ink',
+  ]}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[72px]">
+      <!-- Brand -->
+      <a
+        href="/"
+        class="flex items-center gap-2.5 group shrink-0"
+        aria-label="Explore Jharkhand — Home"
+      >
+        <span
+          class="w-9 h-9 rounded-xl bg-forest text-white flex items-center justify-center shadow-sm ring-1 ring-white/20 transition-transform duration-300 group-hover:scale-105"
+        >
+          <svg viewBox="0 0 32 32" class="w-5 h-5" fill="none" aria-hidden="true">
+            <path d="M5 24L13 11L18.5 19L22.5 12.5L27 24H5Z" fill="#FAFBF8" fill-opacity="0.95" />
+            <path d="M14.5 24C14.5 20.6 15.8 18.8 16.8 17.6C17.8 18.8 19.1 20.6 19.1 24H14.5Z" fill="#B86A3B" />
+            <circle cx="22.5" cy="8.5" r="2.5" fill="#E8C99B" />
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-lg font-semibold tracking-tight nav-brand-title">
+            Explore Jharkhand
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.18em] opacity-75 font-medium mt-0.5 nav-brand-sub">
+            Land of Forests
+          </span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
+        {links.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <a
+              href={link.href}
+              data-active={active ? 'true' : 'false'}
+              class:list={[
+                'px-3.5 py-2 rounded-full text-sm font-medium transition-colors duration-200 nav-link',
+                active
+                  ? heroNav
+                    ? 'bg-white/22 text-white'
+                    : 'bg-forest text-white'
+                  : heroNav
+                    ? 'text-white/90 hover:text-white hover:bg-white/15'
+                    : 'text-ink/80 hover:text-forest hover:bg-mist',
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })}
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:flex items-center gap-2.5">
+        <a
+          href="/contact"
+          class:list={[
+            'px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 nav-cta',
+            heroNav
+              ? 'bg-white text-forest hover:bg-mist shadow-sm'
+              : 'bg-forest text-white hover:bg-canopy shadow-sm',
+          ]}
+        >
+          Contact
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class:list={[
+          'lg:hidden p-2 rounded-xl transition-colors nav-mobile-btn',
+          heroNav ? 'text-white hover:bg-white/15' : 'text-ink hover:bg-mist',
+        ]}
+      >
+        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12" />
+        </svg>
+        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden bg-canvas/98 backdrop-blur-xl border-t border-sage-border text-ink shadow-xl"
+  >
+    <nav aria-label="Mobile navigation" class="px-4 py-4 space-y-1 max-w-7xl mx-auto">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'block px-4 py-3 rounded-xl text-base font-medium transition-colors',
+            isActive(link.href)
+              ? 'bg-forest text-white'
+              : 'text-ink hover:bg-mist hover:text-forest',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+      <div class="pt-3 mt-2 border-t border-sage-border flex gap-2">
+        <a
+          href="/contact"
+          class="flex-1 text-center px-4 py-3 rounded-xl bg-forest text-white font-medium text-sm"
+        >
+          Contact & Feedback
+        </a>
+        <a
+          href="/map"
+          class="flex-1 text-center px-4 py-3 rounded-xl bg-mist text-forest font-medium text-sm border border-sage-border"
+        >
+          Open Map
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  if (btn && menu && iconOpen && iconClose) {
+    btn.addEventListener('click', () => {
+      const open = menu.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', String(open));
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    });
+  }
+
+  // Transition transparent glass hero nav into solid light frosted nav on scroll
+  if (header && header.dataset.heroNav === 'true') {
+    const updateNav = () => {
+      const scrolled = window.scrollY > 56;
+      header.classList.toggle('glass-nav-hero', !scrolled);
+      header.classList.toggle('text-white', !scrolled);
+      header.classList.toggle('glass-nav', scrolled);
+      header.classList.toggle('text-ink', scrolled);
+
+      header.querySelectorAll('.nav-link').forEach((el) => {
+        const active = el.getAttribute('data-active') === 'true';
+        if (scrolled) {
+          el.classList.remove('text-white/90', 'hover:text-white', 'hover:bg-white/15', 'bg-white/22');
+          if (active) {
+            el.classList.remove('text-ink/80', 'hover:text-forest', 'hover:bg-mist');
+            el.classList.add('bg-forest', 'text-white');
+          } else {
+            el.classList.remove('bg-forest', 'text-white');
+            el.classList.add('text-ink/80', 'hover:text-forest', 'hover:bg-mist');
+          }
+        } else {
+          el.classList.remove('text-ink/80', 'hover:text-forest', 'hover:bg-mist', 'bg-forest');
+          if (active) {
+            el.classList.remove('text-white/90', 'hover:bg-white/15');
+            el.classList.add('bg-white/22', 'text-white');
+          } else {
+            el.classList.remove('bg-white/22');
+            el.classList.add('text-white/90', 'hover:text-white', 'hover:bg-white/15');
+          }
+        }
+      });
+
+      const cta = header.querySelector('.nav-cta');
+      if (cta) {
+        if (scrolled) {
+          cta.classList.remove('bg-white', 'text-forest', 'hover:bg-mist');
+          cta.classList.add('bg-forest', 'text-white', 'hover:bg-canopy');
+        } else {
+          cta.classList.add('bg-white', 'text-forest', 'hover:bg-mist');
+          cta.classList.remove('bg-forest', 'text-white', 'hover:bg-canopy');
+        }
+      }
+
+      const mobBtn = header.querySelector('.nav-mobile-btn');
+      if (mobBtn) {
+        if (scrolled) {
+          mobBtn.classList.remove('text-white', 'hover:bg-white/15');
+          mobBtn.classList.add('text-ink', 'hover:bg-mist');
+        } else {
+          mobBtn.classList.add('text-white', 'hover:bg-white/15');
+          mobBtn.classList.remove('text-ink', 'hover:bg-mist');
+        }
+      }
+    };
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+  }
+</script>
