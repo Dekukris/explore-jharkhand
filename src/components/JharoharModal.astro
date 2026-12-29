@@ -10,16 +10,18 @@
 
   <!-- Dialog -->
   <div class="relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-canvas border border-sage-border shadow-2xl">
-    <button
-      type="button"
-      id="jm-close"
-      aria-label="Close details"
-      class="sticky top-3 float-right mr-3 mt-3 z-20 w-9 h-9 rounded-full bg-white/95 border border-sage-border text-forest-deep flex items-center justify-center shadow-md hover:bg-mist cursor-pointer transition-colors"
-    >
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
+    <div class="sticky top-0 z-20 h-0 flex justify-end pointer-events-none">
+      <button
+        type="button"
+        id="jm-close"
+        aria-label="Close details"
+        class="pointer-events-auto mr-3.5 mt-3.5 w-9 h-9 rounded-full bg-white/95 border border-sage-border text-forest-deep flex items-center justify-center shadow-md hover:bg-mist cursor-pointer transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
 
     <div id="jm-img-wrap" class="relative aspect-[16/9] bg-mist overflow-hidden hidden">
       <img id="jm-img" src="" alt="" class="w-full h-full object-cover" />
