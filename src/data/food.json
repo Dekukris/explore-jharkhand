@@ -2,51 +2,156 @@
   "dishes": [
     {
       "name": "Dhuska",
+      "nameHi": "धुस्का",
       "tag": "Signature Street Classic",
+      "tagHi": "प्रमुख स्ट्रीट व्यंजन",
       "priceRange": "₹30 – ₹70 / plate (approx.)",
       "bestWhere": "Morning & evening stalls across Upper Bazar, Firayalal/Main Road, and local haats in Ranchi.",
+      "bestWhereHi": "रांची के अपर बाजार, फिरायालाल/मेन रोड और स्थानीय हाट-बाजारों में।",
       "description": "Puffed golden deep-fried discs ground from soaked rice and chana dal batter—crispy outside, soft inside, almost always served hot with spiced aloo-chana curry and tangy chutney.",
+      "descriptionHi": "भिगोए चावल और चना दाल के घोल से बनी सुनहरी फूली हुई पूरी—बाहर से कुरकुरी और अंदर से नरम, गरमागरम आलू-चना घुघनी और चटनी के साथ परोसी जाती है।",
       "image": "/images/culture/dhuska.jpg",
       "imageAlt": "Plate of golden crispy Dhuska served with potato-chickpea curry, salad, and chutney",
-      "credit": { "author": "Sumitsurai", "license": "CC BY-SA 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dhuska_-_Local_Food_at_Begunkodar.jpg" }
+      "credit": {
+        "author": "Sumitsurai",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dhuska_-_Local_Food_at_Begunkodar.jpg"
+      }
     },
     {
       "name": "Litti Chokha",
+      "nameHi": "लिट्टी चोखा",
       "tag": "Regional Hearth Favourite",
+      "tagHi": "पारंपरिक अंगीठी स्वाद",
       "priceRange": "₹40 – ₹100 / plate (approx.)",
       "bestWhere": "Doranda (near High Court), Ranchi Main Road stalls, station chowks, and highway dhabas.",
+      "bestWhereHi": "डोरंडा (हाई कोर्ट के पास), रांची मेन रोड, स्टेशन चौक और हाईवे ढाबों पर।",
       "description": "Slow-roasted whole-wheat dough balls stuffed with spiced roasted gram flour (sattu), finished with ghee and paired with smoky mashed brinjal, tomato, and potato chokha.",
+      "descriptionHi": "मसालेदार सत्तू भरकर धीमी आंच पर सेंकी गई गेहूं की लिट्टी, देसी घी और भुने बैंगन-टमाटर-आलू के स्वादिष्ट चोखे के साथ।",
       "image": "/images/culture/litti-chokha.jpg",
       "imageAlt": "Roasted Litti served in an earthen bowl alongside smoky vegetable chokha",
-      "credit": { "author": "Mukul9621", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Litti_chokha.jpg" }
-    },
-    {
-      "name": "Rugra & Phutkal Saag",
-      "tag": "Seasonal Forest Delicacy",
-      "priceRange": "₹120 – ₹300 (seasonal)",
-      "bestWhere": "Monsoon haat bazaars across Ranchi/Latehar & Adivasi eateries such as Ajam Emba (Pithoria Road).",
-      "description": "Prized wild earth mushrooms (Rugra) foraged beneath sal trees after monsoon rains, alongside tangy seasonal forest greens like Phutkal and Beng saag cooked lightly in mustard oil."
+      "credit": {
+        "author": "Mukul9621",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Litti_chokha.jpg"
+      }
     },
     {
       "name": "Chilka Roti",
+      "nameHi": "चिल्का रोटी",
       "tag": "Everyday Rice Flatbread",
+      "tagHi": "चावल व दाल की पारंपरिक रोटी",
       "priceRange": "₹30 – ₹80 (approx.)",
-      "bestWhere": "Ajam Emba (Ranchi), rural village haats (like Namkum weekly market), and tribal homestays.",
-      "description": "Lacy, thin savoury rice-flour crepes cooked on flat iron griddles—light, comforting, and served with roasted tomato or coriander chutney."
+      "bestWhere": "Ajam Emba (Pithoria Road, Ranchi), rural village haats, and traditional homestays.",
+      "bestWhereHi": "आजम एम्बा (पिठोरिया रोड, रांची), साप्ताहिक ग्रामीण हाट और स्थानीय होमस्टे।",
+      "description": "Lacy, thin savoury rice-flour and chana-dal crepes cooked on flat iron griddles—light, comforting, and served with roasted tomato or coriander chutney.",
+      "descriptionHi": "चावल और चना दाल के पतले घोल से तवे पर बनाई जाने वाली हल्की व स्वादिष्ट रोटी, जिसे भुने टमाटर या धनिया चटनी के साथ खाया जाता है।",
+      "image": "/images/culture/chilka-roti.jpg",
+      "imageAlt": "Traditional homemade Jharkhandi Chilka Roti rice crepe served on a plate",
+      "credit": {
+        "author": "Dev0745",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chilka_roti.jpg"
+      }
+    },
+    {
+      "name": "Rugra & Phutkal Saag",
+      "nameHi": "रुगड़ा और फुटकल साग",
+      "tag": "Seasonal Forest Delicacy",
+      "tagHi": "मानसून का दुर्लभ वन व्यंजन",
+      "priceRange": "₹120 – ₹300 (seasonal)",
+      "bestWhere": "Monsoon haat bazaars across Ranchi/Latehar & Adivasi eateries such as Ajam Emba.",
+      "bestWhereHi": "मानसून के दौरान रांची/लातेहार के हाट बाजारों और आजम एम्बा जैसे आदिवासी रेस्तरां में।",
+      "description": "Prized wild earth mushrooms (Rugra/Puttu) foraged beneath sal trees after monsoon rains, paired with tangy seasonal forest greens like Phutkal and Koinar saag.",
+      "descriptionHi": "मानसून की पहली बारिश के बाद साल के पेड़ों के नीचे मिलने वाला दुर्लभ जंगली मशरूम (रुगड़ा) और खट्टे-स्वादिष्ट फुटकल व कोइनार साग।"
     },
     {
       "name": "Deoghar Peda",
+      "nameHi": "देवघर पेड़ा",
       "tag": "Temple-Town Sweet Icon",
+      "tagHi": "तीर्थ नगरी की प्रसिद्ध मिठाई",
       "priceRange": "₹350 – ₹600 / kg (approx.)",
       "bestWhere": "Tower Chowk and bazaar lanes around Baba Baidyanath Temple, Deoghar.",
-      "description": "Rich, caramelized khoya milk sweet offered as prasad by pilgrims visiting Baba Baidyanath Dham—available in classic dry and soft-malai styles."
+      "bestWhereHi": "टावर चौक और बाबा बैद्यनाथ मंदिर के आसपास की मिठाई की दुकानें, देवघर।",
+      "description": "Rich, caramelized khoya milk sweet offered as prasad by pilgrims visiting Baba Baidyanath Dham—available in classic dry and soft-malai styles.",
+      "descriptionHi": "बाबा बैद्यनाथ धाम के प्रसाद रूप में विश्वप्रसिद्ध भुने हुए खोये का सुगंधित पेड़ा—सूखे और मलाईदार दोनों रूपों में उपलब्ध।"
     },
     {
-      "name": "Bamboo Shoot Curry & Thekua",
-      "tag": "Tribal Kitchen & Festive Sweet",
-      "priceRange": "₹60 – ₹220 (varies by dish)",
-      "bestWhere": "Weekly village haats, Adivasi slow-food kitchens, and festive sweet shops during Chhath Puja.",
-      "description": "Tender fermented or fresh bamboo shoots simmered in mustard-forward gravies; sweet wheat-and-jaggery Thekua cookies are prepared during Chhath and traditional celebrations."
+      "name": "Dal Pitha",
+      "nameHi": "दाल पीठा",
+      "tag": "Steamed Village Comfort",
+      "tagHi": "भाप में पका पारंपरिक व्यंजन",
+      "priceRange": "₹40 – ₹90 (approx.)",
+      "bestWhere": "Winter village haats, Santhal Pargana homes, and tribal slow-food kitchens.",
+      "bestWhereHi": "सर्दियों के ग्रामीण हाट, संताल परगना और आदिवासी रसोई में।",
+      "description": "Soft dumplings shaped from rice-flour dough stuffed with spiced chana dal or urad dal, steamed gently without oil—hearty, light, and deeply comforting in winter.",
+      "descriptionHi": "चावल के आटे में मसालेदार चना या उड़द दाल भरकर भाप में पकाई जाने वाली सेहतमंद और स्वादिष्ट मिठाई/नमकीन डिश।"
+    },
+    {
+      "name": "Arsa Roti",
+      "nameHi": "अरसा रोटी",
+      "tag": "Festive Jaggery Sweet",
+      "tagHi": "त्योहारों की पारंपरिक मिठाई",
+      "priceRange": "₹50 – ₹120 (festive)",
+      "bestWhere": "Chhath, Sarhul, Karma & Sohrai seasons at sweet stalls and rural markets.",
+      "bestWhereHi": "छठ, सरहुल, करमा और सोहराई के समय मिठाई दुकानों व ग्रामीण बाजारों में।",
+      "description": "Crisp yet chewy traditional sweet discs made by kneading rice flour with melted jaggery or sugar and frying golden—a beloved Jharkhandi festive treat.",
+      "descriptionHi": "चावल के आटे और गुड़ या चीनी से बनाकर सुनहरा तला जाने वाला पारंपरिक व्यंजन, जो हर शुभ अवसर और पर्व की शान है।"
+    },
+    {
+      "name": "Bamboo Shoot (Karil) Curry",
+      "nameHi": "बांस करील की सब्जी",
+      "tag": "Tribal Slow-Food Classic",
+      "tagHi": "आदिवासी रसोई की खासियत",
+      "priceRange": "₹80 – ₹220 (seasonal)",
+      "bestWhere": "Ajam Emba (Ranchi) & monsoon village haats across Chotanagpur and Kolhan.",
+      "bestWhereHi": "आजम एम्बा (रांची) और छोटानागपुर व कोल्हान के साप्ताहिक बाजारों में।",
+      "description": "Tender young bamboo shoots (fresh or mildly fermented) simmered with mustard oil, garlic, and earthy spices—a tangy regional delicacy listed by Wikipedia & JTDC.",
+      "descriptionHi": "मुलायम बांस की कोपलों को सरसों तेल और पारंपरिक मसालों में पकाकर बनाई जाने वाली खट्टी-चटपटी जनजातीय सब्जी।"
+    },
+    {
+      "name": "Sattu Paratha & Sharbat",
+      "nameHi": "सत्तू पराठा और शर्बत",
+      "tag": "Student Budget Energy Meal",
+      "tagHi": "छात्रों के लिए किफायती व पौष्टिक",
+      "priceRange": "₹30 – ₹80 (approx.)",
+      "bestWhere": "Morning carts outside Ranchi, Bokaro, Dhanbad & Jamshedpur stations and colleges.",
+      "bestWhereHi": "रांची, बोकारो, धनबाद और जमशेदपुर के स्टेशन व कॉलेज चौकों पर।",
+      "description": "Roasted gram-flour (sattu) stuffed flatbreads or cooling spiced buttermilk-like sattu drinks with lemon, roasted cumin, and mint—ideal summer highway fuel.",
+      "descriptionHi": "भुने चने के सत्तू से बना भरवां पराठा और नींबू-पुदीना वाला ठंडा सत्तू शर्बत—गर्मियों व यात्रा में सबसे पौष्टिक और सस्ता आहार।"
+    },
+    {
+      "name": "Sanai Phool & Koinar Saag",
+      "nameHi": "सनई फूल व कोइनार साग",
+      "tag": "Foraged Plateau Botanicals",
+      "tagHi": "पठारी वनस्पति व्यंजन",
+      "priceRange": "₹60 – ₹180 (seasonal)",
+      "bestWhere": "Weekly village markets across Ranchi, Gumla, Khunti & Lohardaga.",
+      "bestWhereHi": "रांची, गुमला, खूंटी और लोहरदगा के साप्ताहिक ग्रामीण हाटों में।",
+      "description": "Sunhemp blossoms (Sanai phool bharta) and young orchid-tree leaves (Koinar saag) lightly tossed in mustard oil with crushed garlic and red chillies.",
+      "descriptionHi": "सनई के फूलों का भरता और कोइनार की कोमल पत्तियों का साग, सरसों तेल व लहसुन-मिर्च के देसी तड़के के साथ।"
+    },
+    {
+      "name": "Tilkut & Malpua",
+      "nameHi": "तिलकुट और मालपुआ",
+      "tag": "Winter & Holi Classics",
+      "tagHi": "सर्दियों व होली की खास मिठाई",
+      "priceRange": "₹120 – ₹400 (approx.)",
+      "bestWhere": "Winter sweet shops across Ranchi, Hazaribagh, Palamu, and Dhanbad.",
+      "bestWhereHi": "सर्दियों में रांची, हजारीबाग, पलामू और धनबाद की मिठाई दुकानों में।",
+      "description": "Crisp pounded sesame-and-jaggery cookies (Tilkut) prized every winter Makar Sankranti, plus syrup-soaked festive Malpua prepared during Holi.",
+      "descriptionHi": "मकर संक्रांति पर तिल व गुड़ को कूटकर बनाया जाने वाला खस्ता तिलकुट और होली के अवसर पर बनने वाला रसीला मालपुआ।"
+    },
+    {
+      "name": "Thekua & Traditional Handia (Cultural Note)",
+      "nameHi": "ठेकुआ व पारंपरिक हंडिया (सांस्कृतिक परिचय)",
+      "tag": "Festive & Heritage Context",
+      "tagHi": "पर्व व परंपरागत संदर्भ",
+      "priceRange": "₹50 – ₹150 (Thekua)",
+      "bestWhere": "Thekua at festive sweet counters (Chhath); Handia is part of village ritual hospitality.",
+      "bestWhereHi": "ठेकुआ छठ पर्व के दौरान; हंडिया गांवों की सांस्कृतिक/पर्व परंपरा का हिस्सा है।",
+      "description": "Sweet wheat-jaggery Thekua cookies are cherished during Chhath Puja. Handia (fermented rice beverage) holds ritual significance during Sarhul and Sohrai—respect local community customs.",
+      "descriptionHi": "छठ पूजा में गेहूं-गुड़ से बना ठेकुआ सबसे पवित्र प्रसाद है। हंडिया (चावल से बना पारंपरिक पेय) सरहुल व सोहराई की सांस्कृतिक परंपरा का हिस्सा है।"
     }
   ],
   "eateries": [
@@ -58,7 +163,13 @@
       "type": "Tribal Kitchen",
       "priceTier": "₹–₹₹",
       "mustTry": "Seasonal Adivasi thali, Chilka Roti, millet momos, Sanei Phool / wild saag & rice-leaf platters",
-      "note": "Women-run indigenous slow-food restaurant reviving traditional Kudukh/Adivasi cuisine. Important: their official website notes they relocated from old Kanke Rd to Barhu, Nawatoli on Pithoria Road—check directions before heading out."
+      "mustTryHi": "मौसमी आदिवासी थाली, चिल्का रोटी, मिलेट मोमोज़ और जंगली साग",
+      "note": "Women-run indigenous slow-food restaurant reviving Kudukh/Adivasi cuisine. Relocated from old Kanke Rd to Barhu, Nawatoli on Pithoria Road—verify directions before heading out.",
+      "nameHi": "आजम एम्बा",
+      "cityHi": "रांची",
+      "areaHi": "बरहू, नवाटोली, पिठोरिया रोड (भारत पेट्रोलियम पंप के पास)",
+      "typeHi": "आदिवासी रसोई",
+      "noteHi": "महिलाओं द्वारा संचालित पारंपरिक आदिवासी स्लो-फूड रेस्तरां। पुराने कांके रोड से बरहू, नवाटोली (पिठोरिया रोड) शिफ्ट हुआ है — जाने से पहले मैप पर पुष्टि कर लें।"
     },
     {
       "name": "Upper Bazar Street Food Lanes",
@@ -68,7 +179,13 @@
       "type": "Street Stalls",
       "priceTier": "₹",
       "mustTry": "Hot Dhuska with aloo-chana, crisp samosas, jalebi, chana ghugni & evening chaat",
-      "note": "Ranchi's bustling market core for pocket-friendly student snacks and traditional breakfast plates. Best visited on foot between morning and early evening."
+      "mustTryHi": "गरमागरम धुस्का, आलू-चना घुघनी, समोसा, जलेबी और शाम की चाट",
+      "note": "Ranchi's bustling market core for pocket-friendly student snacks and traditional breakfast plates. Best visited on foot between morning and early evening.",
+      "nameHi": "अपर बाजार स्ट्रीट फूड गलियां",
+      "cityHi": "रांची",
+      "areaHi": "अपर बाजार, मध्य रांची",
+      "typeHi": "स्ट्रीट स्टॉल",
+      "noteHi": "छात्रों के बजट में नाश्ते और पारंपरिक स्ट्रीट फूड के लिए रांची का सबसे जीवंत बाजार। सुबह से शाम के बीच पैदल घूमने लायक।"
     },
     {
       "name": "Bhola Litti",
@@ -78,7 +195,13 @@
       "type": "Street Stalls",
       "priceTier": "₹",
       "mustTry": "Fresh charcoal-roasted Litti Chokha with ghee & spicy chutney",
-      "note": "Well-known local stop for classic evening litti chokha. Expect short queues around sunset; verify exact live stall location on maps before visiting."
+      "mustTryHi": "कोयले पर भुनी घी वाली लिट्टी चोखा और तीखी चटनी",
+      "note": "Well-known local stop for classic evening litti chokha. Verify exact live stall location on maps before visiting.",
+      "nameHi": "भोला लिट्टी",
+      "cityHi": "रांची",
+      "areaHi": "डोरंडा (हाई कोर्ट गेट 4 के पास)",
+      "typeHi": "स्ट्रीट स्टॉल",
+      "noteHi": "शाम की ताजी कोयले वाली लिट्टी चोखा के लिए स्थानीय लोगों में लोकप्रिय। जाने से पहले लाइव स्टॉल लोकेशन मैप पर जांचें।"
     },
     {
       "name": "Kaveri Restaurant",
@@ -88,7 +211,13 @@
       "type": "Family Restaurant",
       "priceTier": "₹₹",
       "mustTry": "Pure-vegetarian thali, paneer dishes, South Indian tiffin & kulchas",
-      "note": "One of Ranchi's longest-standing pure vegetarian family restaurants—widely popular for clean sit-down meals after a day out at Hundru or Dassam Falls."
+      "mustTryHi": "शुद्ध शाकाहारी थाली, पनीर व्यंजन, साउथ इंडियन और कुल्चा",
+      "note": "One of Ranchi's longest-standing pure vegetarian family restaurants—widely popular after returning from Hundru or Dassam Falls.",
+      "nameHi": "कावेरी रेस्तरां",
+      "cityHi": "रांची",
+      "areaHi": "जीईएल चर्च कॉम्प्लेक्स (एमजी मार्ग) व सर्कुलर रोड (लालपुर)",
+      "typeHi": "पारिवारिक रेस्तरां",
+      "noteHi": "रांची के सबसे प्रतिष्ठित शुद्ध शाकाहारी पारिवारिक रेस्तरां में से एक — हुंडरू या दशम झरने से लौटकर भोजन के लिए बेहतरीन।"
     },
     {
       "name": "Punjab Sweet House",
@@ -98,7 +227,13 @@
       "type": "Sweet Shops",
       "priceTier": "₹–₹₹",
       "mustTry": "Chhena sweets, jalebi-rabri, samosas & quick vegetarian breakfast",
-      "note": "Historic Ranchi sweet house and vegetarian snack counter conveniently situated close to JTDC Birsa Vihar and Main Road transit."
+      "mustTryHi": "छेना मिठाइयां, जलेबी-रबड़ी, समोसा और शुद्ध शाकाहारी नाश्ता",
+      "note": "Historic Ranchi sweet house conveniently situated close to JTDC Birsa Vihar and Main Road transit.",
+      "nameHi": "पंजाब स्वीट हाउस",
+      "cityHi": "रांची",
+      "areaHi": "महात्मा गांधी मार्ग (मेन रोड, कैपिटल हिल के पास)",
+      "typeHi": "मिठाई दुकान",
+      "noteHi": "जेटीडीसी बिरसा विहार और मेन रोड ट्रांजिट के पास स्थित ऐतिहासिक रांची मिठाई दुकान।"
     },
     {
       "name": "Kathi Kabab",
@@ -108,7 +243,13 @@
       "type": "Street Stalls",
       "priceTier": "₹–₹₹",
       "mustTry": "Kathi kebab rolls, tandoori starters & quick evening bites",
-      "note": "Popular pocket-friendly non-veg roll and grill joint frequented by students and travelers exploring Main Road."
+      "mustTryHi": "काठी कबाब रोल, तंदूरी स्टार्टर और शाम के स्नैक्स",
+      "note": "Popular pocket-friendly non-veg roll and grill joint frequented by students and travelers exploring Main Road.",
+      "nameHi": "काठी कबाब",
+      "cityHi": "रांची",
+      "areaHi": "मेन रोड (जीईएल चर्च / सैनिक बाजार के पास)",
+      "typeHi": "स्ट्रीट स्टॉल",
+      "noteHi": "छात्रों और यात्रियों के बीच किफायती नॉन-वेज रोल व तंदूरी स्नैक्स के लिए लोकप्रिय स्थान।"
     },
     {
       "name": "Chanakya BNR (Samrat / Mehfil)",
@@ -118,17 +259,29 @@
       "type": "Family Restaurant",
       "priceTier": "₹₹₹",
       "mustTry": "North Indian classics, dal makhani & comfortable hotel dining",
-      "note": "Heritage hotel dining close to Ranchi Junction railway station—ideal for families wanting relaxed sit-down comfort."
+      "mustTryHi": "उत्तर भारतीय व्यंजन, दाल मखनी और आरामदायक पारिवारिक डाइनिंग",
+      "note": "Heritage hotel dining close to Ranchi Junction railway station—ideal for relaxed family dinners.",
+      "nameHi": "चाणक्य बीएनआर (सम्राट / महफिल)",
+      "cityHi": "रांची",
+      "areaHi": "स्टेशन रोड, गोसाईंटोला",
+      "typeHi": "पारिवारिक रेस्तरां",
+      "noteHi": "रांची जंक्शन रेलवे स्टेशन के नजदीक हेरिटेज होटल डाइनिंग — परिवार के साथ सुकून भरी शाम के भोजन के लिए आदर्श।"
     },
     {
       "name": "Tower Chowk & Temple Lane Peda Shops",
       "city": "Deoghar",
       "district": "deoghar",
-      "area": "Tower Chowk & Baidyanath Temple Bazaar (incl. Shree Ganesh Misthan Bhandar, est. 1987)",
+      "area": "Tower Chowk & Baidyanath Temple Bazaar sweet counters",
       "type": "Sweet Shops",
       "priceTier": "₹–₹₹",
       "mustTry": "Fresh dry & malai Deoghar peda, kachori & pure-veg thalis",
-      "note": "Always taste a sample piece before buying bulk prasad boxes; stick to busy, freshly turned counters near Tower Chowk."
+      "mustTryHi": "ताज़ा सूखा व मलाई देवघर पेड़ा, कचौड़ी और शुद्ध शाकाहारी थाली",
+      "note": "Always taste a sample piece before buying bulk prasad boxes; stick to busy, freshly turned counters.",
+      "nameHi": "टावर चौक व मंदिर गली पेड़ा दुकानें",
+      "cityHi": "देवघर",
+      "areaHi": "टावर चौक व बैद्यनाथ मंदिर बाजार, देवघर",
+      "typeHi": "मिठाई दुकान",
+      "noteHi": "थोक प्रसाद डिब्बे लेने से पहले ताज़ा नमूना चखकर देखें और भीड़भाड़ वाली ताजी दुकानों को चुनें।"
     },
     {
       "name": "Gangour Sweets & Bistupur Food Street",
@@ -138,7 +291,13 @@
       "type": "Sweet Shops",
       "priceTier": "₹–₹₹",
       "mustTry": "Malai peda, rasmalai, evening chaat & snacks after visiting Dalma Hills",
-      "note": "Bistupur is Jamshedpur's main hub for clean sweet counters, student cafes, and multi-cuisine dinners."
+      "mustTryHi": "मलाई पेड़ा, रसमलाई, शाम की चाट और मिठाइयां",
+      "note": "Bistupur is Jamshedpur's main hub for clean sweet counters, student cafes, and multi-cuisine dinners.",
+      "nameHi": "गंगौर स्वीट्स व बिष्टुपुर फूड स्ट्रीट",
+      "cityHi": "जमशेदपुर",
+      "areaHi": "बिष्टुपुर मेन रोड, जमशेदपुर",
+      "typeHi": "मिठाई दुकान",
+      "noteHi": "साफ-सुथरी मिठाई दुकानों, छात्र कैफे और डाइनिंग के लिए जमशेदपुर का प्रमुख केंद्र।"
     },
     {
       "name": "Sakchi Market & Dhabas",
@@ -147,8 +306,14 @@
       "area": "Sakchi Market, Jamshedpur",
       "type": "Street Stalls",
       "priceTier": "₹",
-      "mustTry": "Bhatia Ji style snacks, rolls, sweets & budget vegetarian thalis",
-      "note": "Lively everyday market offering inexpensive meals for students and solo travelers commuting via Tatanagar Junction."
+      "mustTry": "Morning kachori, rolls, sweets & budget vegetarian thalis",
+      "mustTryHi": "सुबह की कचौड़ी, रोल, मिठाई और बजट शाकाहारी थाली",
+      "note": "Lively everyday market offering inexpensive meals for students commuting via Tatanagar Junction.",
+      "nameHi": "साकची बाजार व ढाबे",
+      "cityHi": "जमशेदपुर",
+      "areaHi": "साकची बाजार, जमशेदपुर",
+      "typeHi": "स्ट्रीट स्टॉल",
+      "noteHi": "टाटानगर जंक्शन से आने-जाने वाले छात्रों व यात्रियों के लिए रोजमर्रा के किफायती भोजन का जीवंत बाजार।"
     },
     {
       "name": "Netarhat & Betla Local Canteens",
@@ -157,8 +322,94 @@
       "area": "Near JTDC Prabhat Vihar (Netarhat) & Betla Park Gate",
       "type": "Family Restaurant",
       "priceTier": "₹–₹₹",
-      "mustTry": "Simple hot rice, dal, seasonal sabzi, omelette-toast & morning ginger chai",
-      "note": "Food choices in highland forest belts are modest and close early after sunset—order dinner ahead at your hotel or JTDC lodge."
+      "mustTry": "Simple hot rice, dal, seasonal sabzi, omelette-toast & ginger chai",
+      "mustTryHi": "गरम दाल-भात, मौसमी सब्जी, ऑमलेट-टोस्ट और अदरक वाली चाय",
+      "note": "Food choices in highland forest belts close early after sunset—order dinner ahead at your lodge.",
+      "nameHi": "नेतरहाट व बेतला स्थानीय कैंटीन",
+      "cityHi": "नेतरहाट / बेतला",
+      "areaHi": "जेटीडीसी प्रभात विहार (नेतरहाट) व बेतला पार्क गेट के पास",
+      "typeHi": "पारिवारिक रेस्तरां",
+      "noteHi": "वन और पठारी क्षेत्रों में सूर्यास्त के बाद दुकानें जल्दी बंद हो जाती हैं — अपने लॉज में रात का खाना पहले ऑर्डर कर दें।"
+    },
+    {
+      "name": "Shahi Darbar & City Centre Sector-4",
+      "city": "Bokaro Steel City",
+      "district": "bokaro",
+      "area": "City Centre, MG Marg, Sector 4, Bokaro",
+      "type": "Family Restaurant",
+      "priceTier": "₹–₹₹",
+      "mustTry": "North Indian curries, aloo chokha, sattu paratha & evening market chaat",
+      "mustTryHi": "उत्तर भारतीय करी, आलू चोखा, सत्तू पराठा और शाम की चाट",
+      "note": "Sector-4 City Centre is Bokaro's central dining hub near parks and transit corridors—verify live timings before visiting.",
+      "nameHi": "शाही दरबार व सिटी सेंटर सेक्टर-4",
+      "cityHi": "बोकारो स्टील सिटी",
+      "areaHi": "सिटी सेंटर, एमजी मार्ग, सेक्टर 4, बोकारो",
+      "typeHi": "पारिवारिक रेस्तरां",
+      "noteHi": "पार्क व ट्रांजिट के पास बोकारो का मुख्य भोजन केंद्र — जाने से पहले समय की पुष्टि कर लें।"
+    },
+    {
+      "name": "Canary Inn & Guru Gobind Singh Rd",
+      "city": "Hazaribagh",
+      "district": "hazaribagh",
+      "area": "Old Ranchi–Patna Road (beside SBI Main Building), Hazaribagh",
+      "type": "Family Restaurant",
+      "priceTier": "₹₹",
+      "mustTry": "North Indian family meals, morning kachori-sabzi & local Dhuska",
+      "mustTryHi": "उत्तर भारतीय पारिवारिक भोजन, कचौड़ी-सब्जी और स्थानीय धुस्का",
+      "note": "Well-established central Hazaribagh dining option conveniently placed for Canary Hill and sanctuary visitors.",
+      "nameHi": "कैनरी इन व गुरु गोबिंद सिंह रोड",
+      "cityHi": "हजारीबाग",
+      "areaHi": "ओल्ड रांची–पटना रोड (एसबीआई मुख्य भवन के बगल में), हजारीबाग",
+      "typeHi": "पारिवारिक रेस्तरां",
+      "noteHi": "कैनरी हिल और अभयारण्य घूमने वालों के लिए हजारीबाग के मध्य में सुविधाजनक भोजन विकल्प।"
+    },
+    {
+      "name": "Kaka Ka Sekuwa & Matwari Cafes",
+      "city": "Hazaribagh",
+      "district": "hazaribagh",
+      "area": "Sadanand Road (opp. Wells Maidan), Suresh Colony, Hazaribagh",
+      "type": "Family Restaurant",
+      "priceTier": "₹₹",
+      "mustTry": "Grilled sekuwa platters, tandoori bites & evening snacks",
+      "mustTryHi": "सेकुआ प्लैटर, तंदूरी और शाम के स्वादिष्ट स्नैक्स",
+      "note": "Popular town spot frequented by students and travelers; confirm live opening hours locally.",
+      "nameHi": "काका का सेकुआ व मटवारी कैफे",
+      "cityHi": "हजारीबाग",
+      "areaHi": "सदानंद रोड (वेल्स मैदान के सामने), सुरेश कॉलोनी, हजारीबाग",
+      "typeHi": "पारिवारिक रेस्तरां",
+      "noteHi": "छात्रों और यात्रियों में लोकप्रिय स्थान — लाइव खुलने का समय स्थानीय रूप से जांचें।"
+    },
+    {
+      "name": "Bank More & Carnival Cafe Corridor",
+      "city": "Dhanbad",
+      "district": "dhanbad",
+      "area": "Bank More / Hirak Road / Memco More, Dhanbad",
+      "type": "Street Stalls",
+      "priceTier": "₹–₹₹",
+      "mustTry": "Budget Litti Chokha, student rolls, South Indian tiffin & cafe bites",
+      "mustTryHi": "किफायती लिट्टी चोखा, रोल, साउथ इंडियन और कैफे व्यंजन",
+      "note": "Dhanbad's busiest food belt serving travelers headed to Maithon Dam, Panchet, or IIT (ISM).",
+      "nameHi": "बैंक मोड़ व कार्निवल कैफे कॉरिडोर",
+      "cityHi": "धनबाद",
+      "areaHi": "बैंक मोड़ / हीरक रोड / मेमको मोड़, धनबाद",
+      "typeHi": "स्ट्रीट स्टॉल",
+      "noteHi": "मैथन डैम, पंचेत या आईआईटी (आईएसएम) जाने वाले यात्रियों के लिए धनबाद का सबसे व्यस्त फूड बेल्ट।"
+    },
+    {
+      "name": "Dumka Town & Basukinath Bhojanalayas",
+      "city": "Dumka",
+      "district": "dumka",
+      "area": "Dumka Main Bazaar & Basukinath Temple Corridor",
+      "type": "Sweet Shops",
+      "priceTier": "₹",
+      "mustTry": "Fresh chhena sweets, Dhuska, pure-veg pilgrim thalis & peda",
+      "mustTryHi": "ताजी छेना मिठाई, धुस्का, शुद्ध शाकाहारी थाली और पेड़ा",
+      "note": "Pocket-friendly traditional meal stops for visitors exploring Maluti temples, Massanjore Dam, and Basukinath.",
+      "nameHi": "दुमका शहर व बासुकीनाथ भोजनालय",
+      "cityHi": "दुमका",
+      "areaHi": "दुमका मेन बाजार व बासुकीनाथ मंदिर कॉरिडोर",
+      "typeHi": "मिठाई दुकान",
+      "noteHi": "मलूटी मंदिर, मसानजोर डैम और बासुकीनाथ घूमने वाले यात्रियों के लिए किफायती पारंपरिक भोजन।"
     }
   ]
 }

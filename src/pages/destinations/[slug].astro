@@ -6,11 +6,12 @@ import DestinationCard from '../../components/DestinationCard.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import VisitTrackerAndComments from '../../components/VisitTrackerAndComments.astro';
 import destinations from '../../data/destinations.json';
+import destinationsHi from '../../data/destinations_hi.json';
 import categories from '../../data/categories.json';
 import districtsData from '../../data/districts.json';
 import foodData from '../../data/food.json';
 import staysData from '../../data/stays.json';
-import { getNearbyDestinations, formatCoords } from '../../utils/geo.js';
+import { getNearbyDestinations, formatCoords, getGoogleMapsDirectionsUrl } from '../../utils/geo.js';
 
 export function getStaticPaths() {
   return destinations.map((destination) => ({
@@ -20,7 +21,14 @@ export function getStaticPaths() {
 }
 
 const { destination } = Astro.props;
+const hi = (destinationsHi as Record<string, any>)[destination.slug] || {};
 const cat = categories.find((c) => c.slug === destination.category);
+const catHiMap: Record<string, string> = {
+  waterfalls: 'जलप्रपात',
+  hills: 'पहाड़ियां व घाटियां',
+  wildlife: 'वन्यजीव व अभयारण्य',
+  heritage: 'विरासत व मंदिर',
+};
 const nearby = getNearbyDestinations(destination, destinations, 3);
 const matchedDistrict = districtsData.districts.find(
   (d) =>
@@ -33,6 +41,7 @@ const districtEateries = matchedDistrict
 const districtStays = matchedDistrict
   ? staysData.jtdcStays.filter((s) => s.district === matchedDistrict.slug).slice(0, 2)
   : [];
+const gmapsDirUrl = getGoogleMapsDirectionsUrl(destination.coordinates.lat, destination.coordinates.lng);
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -58,6 +67,7 @@ const jsonLd = {
   title={`${destination.name} — Travel Guide`}
   description={destination.summary}
   ogImage={destination.image}
+  preloadImage={destination.image}
   heroNav={true}
   includeLeaflet={true}
   jsonLd={jsonLd}
@@ -67,53 +77,69 @@ const jsonLd = {
     <img
       src={destination.image}
       alt={destination.imageAlt}
+      fetchpriority="high"
       class="absolute inset-0 w-full h-full object-cover"
     />
-    <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/92 via-forest-deep/35 to-forest-deep/40" />
+    <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/94 via-forest-deep/38 to-forest-deep/40" />
 
     <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-12 pt-28">
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-white/75 mb-4">
-        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <a href="/" class="hover:text-white transition-colors" data-i18n="nav.home">Home</a>
         <span>/</span>
-        <a href="/destinations" class="hover:text-white transition-colors">Destinations</a>
+        <a href="/destinations" class="hover:text-white transition-colors" data-i18n="nav.destinations">Destinations</a>
         {cat && (
           <>
             <span>/</span>
-            <a href={`/categories/${cat.slug}`} class="hover:text-white transition-colors">{cat.shortLabel}</a>
+            <a href={`/categories/${cat.slug}`} class="hover:text-white transition-colors" data-en={cat.shortLabel} data-hi={catHiMap[cat.slug] || cat.shortLabel}>{cat.shortLabel}</a>
           </>
         )}
         <span>/</span>
-        <span class="text-white font-medium">{destination.name}</span>
+        <span class="text-white font-medium" data-en={destination.name} data-hi={hi.name || destination.name}>{destination.name}</span>
       </nav>
 
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="max-w-3xl">
           {cat && (
             <div class="flex flex-wrap items-center gap-2 mb-3">
-              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide bg-white/92 text-forest-deep">
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide bg-white/92 text-forest-deep" data-en={cat.name} data-hi={catHiMap[cat.slug] || cat.name}>
                 {cat.name}
               </span>
               {matchedDistrict ? (
                 <a
                   href={`/districts/${matchedDistrict.slug}`}
                   class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide glass-dark text-white hover:bg-white hover:text-forest-deep transition-colors"
+                  data-en={`${destination.district} District Guide →`}
+                  data-hi={`${matchedDistrict.nameHi || destination.district} जिला गाइड →`}
                 >
                   {destination.district} District Guide →
                 </a>
               ) : (
-                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide glass-dark text-white/90">
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide glass-dark text-white/90" data-en={`${destination.district} District`} data-hi={`${hi.district || destination.district} जिला`}>
                   {destination.district} District
                 </span>
               )}
             </div>
           )}
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-semibold text-white leading-[1.08]">
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-semibold text-white leading-[1.08]" data-en={destination.name} data-hi={hi.name || destination.name}>
             {destination.name}
           </h1>
-          <p class="mt-2.5 text-lg sm:text-xl text-ochre font-medium">
+          <p class="mt-2.5 text-lg sm:text-xl text-ochre font-medium" data-en={destination.tagline} data-hi={hi.tagline || destination.tagline}>
             {destination.tagline}
           </p>
+          <div class="mt-4">
+            <a
+              href={gmapsDirUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-forest-deep text-xs sm:text-sm font-semibold hover:bg-mist transition-colors shadow-sm"
+            >
+              <svg class="w-4 h-4 text-terracotta" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" />
+              </svg>
+              <span data-i18n="gmaps.routeFromMe">Directions on Google Maps ↗</span>
+            </a>
+          </div>
         </div>
 
         <PhotoCreditBadge
@@ -129,19 +155,27 @@ const jsonLd = {
   <section class="relative z-10 -mt-7 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="neu-surface rounded-2xl grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-sage-border/80">
       <div class="p-5">
-        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">{destination.quickMetricLabel}</p>
-        <p class="font-display text-lg font-semibold text-forest-deep mt-1">{destination.quickMetricValue}</p>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en={destination.quickMetricLabel} data-hi={hi.quickMetricLabel || destination.quickMetricLabel}>
+          {destination.quickMetricLabel}
+        </p>
+        <p class="font-display text-lg font-semibold text-forest-deep mt-1" data-en={destination.quickMetricValue} data-hi={hi.quickMetricValue || destination.quickMetricValue}>
+          {destination.quickMetricValue}
+        </p>
       </div>
       <div class="p-5">
-        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">Best Season</p>
-        <p class="font-display text-lg font-semibold text-forest-deep mt-1">{destination.bestSeason}</p>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-i18n="dest.bestSeason">Best Season</p>
+        <p class="font-display text-lg font-semibold text-forest-deep mt-1" data-en={destination.bestSeason} data-hi={hi.bestSeason || destination.bestSeason}>
+          {destination.bestSeason}
+        </p>
       </div>
       <div class="p-5">
-        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">Ideal Duration</p>
-        <p class="font-display text-lg font-semibold text-forest-deep mt-1">{destination.idealDuration}</p>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-i18n="dest.idealDuration">Ideal Duration</p>
+        <p class="font-display text-lg font-semibold text-forest-deep mt-1" data-en={destination.idealDuration} data-hi={hi.idealDuration || destination.idealDuration}>
+          {destination.idealDuration}
+        </p>
       </div>
       <div class="p-5">
-        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">Coordinates</p>
+        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-i18n="dest.coordinates">Coordinates</p>
         <p class="font-display text-base font-semibold text-forest-deep mt-1 tabular-nums">
           {formatCoords(destination.coordinates.lat, destination.coordinates.lng)}
         </p>
@@ -155,25 +189,27 @@ const jsonLd = {
       <!-- Left Editorial Column -->
       <div class="lg:col-span-7 space-y-10">
         <div>
-          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-4">
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-4" data-i18n="dest.overview">
             Overview
           </h2>
-          <p class="text-base sm:text-lg text-ink/90 leading-relaxed font-medium mb-4">
+          <p class="text-base sm:text-lg text-ink/90 leading-relaxed font-medium mb-4" data-en={destination.summary} data-hi={hi.summary || destination.summary}>
             {destination.summary}
           </p>
-          {destination.overview.map((para) => (
-            <p class="text-[1rem] text-muted leading-[1.78] mb-4">{para}</p>
+          {destination.overview.map((para: string, i: number) => (
+            <p class="text-[1rem] text-muted leading-[1.78] mb-4" data-en={para} data-hi={hi.overview?.[i] || para}>
+              {para}
+            </p>
           ))}
         </div>
 
         <!-- Highlights -->
         <div class="rounded-2xl bg-mist border border-sage-border p-6 sm:p-8">
-          <h2 class="font-display text-2xl font-semibold text-forest-deep mb-4">Key Highlights</h2>
+          <h2 class="font-display text-2xl font-semibold text-forest-deep mb-4" data-i18n="dest.highlights">Key Highlights</h2>
           <ul class="space-y-3">
-            {destination.highlights.map((item) => (
+            {destination.highlights.map((item: string, i: number) => (
               <li class="flex items-start gap-3 text-sm sm:text-base text-ink/85">
                 <span class="w-5 h-5 rounded-full bg-forest text-white flex items-center justify-center shrink-0 mt-0.5 text-[11px]">✓</span>
-                <span>{item}</span>
+                <span data-en={item} data-hi={hi.highlights?.[i] || item}>{item}</span>
               </li>
             ))}
           </ul>
@@ -181,50 +217,42 @@ const jsonLd = {
 
         <!-- How to Reach -->
         <div>
-          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-4">
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-4" data-i18n="dist.howToReach">
             How to Reach
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div class="p-5 rounded-2xl bg-white border border-sage-border">
-              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta mb-1.5">By Air</p>
-              <p class="text-sm text-muted leading-relaxed">{destination.howToReach.air}</p>
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta mb-1.5" data-i18n="dest.byAir">By Air</p>
+              <p class="text-sm text-muted leading-relaxed" data-en={destination.howToReach.air} data-hi={hi.howToReach?.air || destination.howToReach.air}>{destination.howToReach.air}</p>
             </div>
             <div class="p-5 rounded-2xl bg-white border border-sage-border">
-              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta mb-1.5">By Rail</p>
-              <p class="text-sm text-muted leading-relaxed">{destination.howToReach.rail}</p>
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta mb-1.5" data-i18n="dest.byRail">By Rail</p>
+              <p class="text-sm text-muted leading-relaxed" data-en={destination.howToReach.rail} data-hi={hi.howToReach?.rail || destination.howToReach.rail}>{destination.howToReach.rail}</p>
             </div>
             <div class="p-5 rounded-2xl bg-white border border-sage-border">
-              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta mb-1.5">By Road</p>
-              <p class="text-sm text-muted leading-relaxed">{destination.howToReach.road}</p>
+              <p class="text-xs font-semibold uppercase tracking-[0.15em] text-terracotta mb-1.5" data-i18n="dest.byRoad">By Road</p>
+              <p class="text-sm text-muted leading-relaxed" data-en={destination.howToReach.road} data-hi={hi.howToReach?.road || destination.howToReach.road}>{destination.howToReach.road}</p>
             </div>
           </div>
           <p class="text-xs text-muted mt-3">
-            <strong>Distance reference:</strong> {destination.distanceFromRanchiLabel}. <em>Source: {destination.distanceSource}.</em>
+            <strong data-i18n="dest.distanceRef">Distance reference:</strong>{' '}
+            <span data-en={destination.distanceFromRanchiLabel} data-hi={hi.distanceFromRanchiLabel || destination.distanceFromRanchiLabel}>{destination.distanceFromRanchiLabel}</span>.{' '}
+            <em><span data-en="Source: " data-hi="स्रोत: ">Source: </span>{destination.distanceSource}.</em>
           </p>
         </div>
 
         <!-- Optional Secondary Gallery -->
         {destination.gallery && destination.gallery.length > 0 && (
           <div>
-            <h2 class="font-display text-2xl font-semibold text-forest-deep mb-4">More Photographs</h2>
+            <h2 class="font-display text-2xl font-semibold text-forest-deep mb-4" data-i18n="dest.morePhotos">More Photographs</h2>
             <div class="grid grid-cols-1 gap-4">
-              {destination.gallery.map((photo) => (
+              {destination.gallery.map((photo: any) => (
                 <figure class="rounded-2xl overflow-hidden border border-sage-border bg-white">
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    loading="lazy"
-                    class="w-full max-h-[380px] object-cover"
-                  />
+                  <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" class="w-full max-h-[380px] object-cover" />
                   <figcaption class="px-4 py-3 text-xs text-muted flex flex-wrap items-center justify-between gap-2">
                     <span>{photo.caption}</span>
-                    <a
-                      href={photo.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="underline hover:text-forest"
-                    >
-                      Photo: {photo.author} · {photo.license}
+                    <a href={photo.sourceUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-forest">
+                      <span data-en="Photo: " data-hi="फोटो: ">Photo: </span>{photo.author} · {photo.license}
                     </a>
                   </figcaption>
                 </figure>
@@ -235,14 +263,14 @@ const jsonLd = {
 
         <!-- Travel Tips -->
         <div>
-          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-4">
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-4" data-i18n="dest.tips">
             Practical &amp; Responsible Travel Tips
           </h2>
           <ul class="space-y-2.5">
-            {destination.tips.map((tip) => (
+            {destination.tips.map((tip: string, i: number) => (
               <li class="flex items-start gap-3 text-sm sm:text-base text-muted leading-relaxed">
                 <span class="w-2 h-2 rounded-full bg-terracotta shrink-0 mt-2.5"></span>
-                <span>{tip}</span>
+                <span data-en={tip} data-hi={hi.tips?.[i] || tip}>{tip}</span>
               </li>
             ))}
           </ul>
@@ -255,40 +283,36 @@ const jsonLd = {
           lat={destination.coordinates.lat}
           lng={destination.coordinates.lng}
           name={destination.name}
+          nameHi={hi.name || destination.name}
           district={destination.district}
+          districtHi={hi.district || destination.district}
           categoryColor={cat?.color || '#1E3F2E'}
         />
 
         <!-- Honest Visitor Info Box -->
         <div class="neu-surface rounded-2xl p-6 space-y-4">
-          <h3 class="font-display text-xl font-semibold text-forest-deep">Visitor Notes &amp; Estimates</h3>
+          <h3 class="font-display text-xl font-semibold text-forest-deep" data-i18n="dest.visitorNotes">Visitor Notes &amp; Estimates</h3>
 
           <div class="space-y-3 text-sm">
             <div class="pb-3 border-b border-sage-border/80">
-              <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold">Timings &amp; Access</p>
-              <p class="text-muted mt-1 leading-relaxed">{destination.timingsNote}</p>
+              <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold" data-i18n="dest.timings">Timings &amp; Access</p>
+              <p class="text-muted mt-1 leading-relaxed" data-en={destination.timingsNote} data-hi={hi.timingsNote || destination.timingsNote}>{destination.timingsNote}</p>
             </div>
             <div class="pb-3 border-b border-sage-border/80">
-              <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold">Entry / Fee Guidance</p>
-              <p class="text-muted mt-1 leading-relaxed">{destination.entryFeeNote}</p>
+              <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold" data-i18n="dest.entryFee">Entry / Fee Guidance</p>
+              <p class="text-muted mt-1 leading-relaxed" data-en={destination.entryFeeNote} data-hi={hi.entryFeeNote || destination.entryFeeNote}>{destination.entryFeeNote}</p>
             </div>
             <div>
-              <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold">Estimated Daily Budget</p>
-              <p class="text-ink font-semibold mt-1">{destination.estimatedDailyBudget}</p>
+              <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold" data-i18n="dest.budget">Estimated Daily Budget</p>
+              <p class="text-ink font-semibold mt-1" data-en={destination.estimatedDailyBudget} data-hi={hi.estimatedDailyBudget || destination.estimatedDailyBudget}>{destination.estimatedDailyBudget}</p>
             </div>
           </div>
 
           <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
-            <a
-              href="/plan"
-              class="flex-1 text-center px-4 py-2.5 rounded-full bg-forest text-white text-sm font-semibold hover:bg-canopy transition-colors"
-            >
+            <a href="/plan" class="flex-1 text-center px-4 py-2.5 rounded-full bg-forest text-white text-sm font-semibold hover:bg-canopy transition-colors" data-i18n="dest.budgetBtn">
               Open Budget Tool
             </a>
-            <a
-              href="/map"
-              class="flex-1 text-center px-4 py-2.5 rounded-full bg-white border border-sage-border text-forest text-sm font-semibold hover:bg-mist transition-colors"
-            >
+            <a href="/map" class="flex-1 text-center px-4 py-2.5 rounded-full bg-white border border-sage-border text-forest text-sm font-semibold hover:bg-mist transition-colors" data-i18n="dest.mapBtn">
               Full Jharkhand Map
             </a>
           </div>
@@ -297,11 +321,11 @@ const jsonLd = {
         {(districtEateries.length > 0 || districtStays.length > 0) && (
           <div class="neu-surface rounded-2xl p-6 space-y-4">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-display text-lg font-semibold text-forest-deep">
+              <h3 class="font-display text-lg font-semibold text-forest-deep" data-en={`Eat & Stay in ${matchedDistrict?.name || destination.district}`} data-hi={`${matchedDistrict?.nameHi || destination.district} में भोजन व ठहराव`}>
                 Eat &amp; Stay in {matchedDistrict?.name || destination.district}
               </h3>
               {matchedDistrict && (
-                <a href={`/districts/${matchedDistrict.slug}`} class="text-xs font-semibold text-forest hover:text-terracotta transition-colors">
+                <a href={`/districts/${matchedDistrict.slug}`} class="text-xs font-semibold text-forest hover:text-terracotta transition-colors" data-i18n="common.openGuide">
                   Full guide →
                 </a>
               )}
@@ -309,14 +333,17 @@ const jsonLd = {
 
             {districtEateries.length > 0 && (
               <div class="space-y-2">
-                <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold">Popular Food Spots</p>
+                <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold" data-i18n="dest.foodSpots">Popular Food Spots</p>
                 {districtEateries.map((eat) => (
                   <div class="rounded-xl bg-white border border-sage-border p-3 text-xs">
-                    <div class="font-semibold text-forest-deep">{eat.name} <span class="text-muted font-normal">· {eat.priceTier}</span></div>
-                    <div class="text-muted mt-0.5">{eat.area}</div>
+                    <div class="font-semibold text-forest-deep">
+                      <span data-en={eat.name} data-hi={eat.nameHi || eat.name}>{eat.name}</span>{' '}
+                      <span class="text-muted font-normal">· {eat.priceTier}</span>
+                    </div>
+                    <div class="text-muted mt-0.5" data-en={eat.area} data-hi={eat.areaHi || eat.area}>{eat.area}</div>
                   </div>
                 ))}
-                <a href="/food" class="inline-block text-xs font-semibold text-forest hover:text-terracotta transition-colors">
+                <a href="/food" class="inline-block text-xs font-semibold text-forest hover:text-terracotta transition-colors" data-i18n="nav.foodGuide">
                   See all dishes &amp; eateries →
                 </a>
               </div>
@@ -324,14 +351,14 @@ const jsonLd = {
 
             {districtStays.length > 0 && (
               <div class="space-y-2 pt-2 border-t border-sage-border/80">
-                <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold">Govt / Forest Stays</p>
+                <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold" data-i18n="dest.govtStays">Govt / Forest Stays</p>
                 {districtStays.map((stay) => (
                   <div class="rounded-xl bg-white border border-sage-border p-3 text-xs">
                     <div class="font-semibold text-forest-deep">{stay.name}</div>
                     <div class="text-muted mt-0.5">{stay.type} · {stay.phone}</div>
                   </div>
                 ))}
-                <a href="/stays" class="inline-block text-xs font-semibold text-forest hover:text-terracotta transition-colors">
+                <a href="/stays" class="inline-block text-xs font-semibold text-forest hover:text-terracotta transition-colors" data-i18n="nav.staysGuide">
                   Student &amp; JTDC stay guide →
                 </a>
               </div>
@@ -341,11 +368,12 @@ const jsonLd = {
 
         <!-- Attribution Box -->
         <div class="rounded-2xl bg-mist/70 border border-sage-border p-4 text-xs text-muted leading-relaxed">
-          <strong class="text-ink">Photograph Attribution:</strong> Hero photo by{' '}
+          <strong class="text-ink" data-en="Photograph Attribution:" data-hi="फोटोग्राफ श्रेय:">Photograph Attribution:</strong>{' '}
+          <span data-en="Hero photo by " data-hi="मुख्य फोटो: ">Hero photo by </span>
           <a href={destination.photoCredit.sourceUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-forest">
             {destination.photoCredit.author}
           </a>{' '}
-          via {destination.photoCredit.sourceName} under{' '}
+          <span data-en={`via ${destination.photoCredit.sourceName} under `} data-hi={`(${destination.photoCredit.sourceName}) · लाइसेंस: `}>via {destination.photoCredit.sourceName} under </span>
           <a href={destination.photoCredit.licenseUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-forest">
             {destination.photoCredit.license}
           </a>.
@@ -358,22 +386,37 @@ const jsonLd = {
   <VisitTrackerAndComments
     slug={destination.slug}
     name={destination.name}
+    nameHi={hi.name || destination.name}
     district={destination.district}
+    districtHi={hi.district || destination.district}
   />
 
   <!-- Nearby Destinations (Auto-computed via Haversine) -->
   <section class="bg-mist border-t border-sage-border py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionHeader
-        eyebrow="Keep Exploring"
-        title={`Closest landmarks to ${destination.name}`}
-        subtitle="Ranked by straight-line (great-circle) distance calculated from verified coordinates—actual road distance will vary."
-      />
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-i18n="dest.nearbyEyebrow">Keep Exploring</p>
+        <h2
+          class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep tracking-tight"
+          data-en={`Closest landmarks to ${destination.name}`}
+          data-hi={`${hi.name || destination.name} के सबसे नजदीकी स्थल`}
+        >
+          Closest landmarks to {destination.name}
+        </h2>
+        <p
+          class="text-sm sm:text-base text-muted mt-2 max-w-2xl"
+          data-en="Ranked by straight-line (great-circle) distance calculated from verified coordinates—actual road distance will vary."
+          data-hi="सत्यापित निर्देशांकों से सीधी (ग्रेट-सर्कल) दूरी के क्रम में — वास्तविक सड़क दूरी अलग हो सकती है।"
+        >
+          Ranked by straight-line (great-circle) distance calculated from verified coordinates—actual road distance will vary.
+        </p>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-9">
         {nearby.map((item) => (
           <DestinationCard
             destination={item}
             extraMeta={`~${item.straightLineKm} km straight-line`}
+            extraMetaHi={`सीधी दूरी ~${item.straightLineKm} किमी`}
           />
         ))}
       </div>

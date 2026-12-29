@@ -23,7 +23,7 @@ const year = new Date().getFullYear();
           An independent, open-data tourism discovery guide celebrating Jharkhand's 24 districts,
           waterfalls, pine plateaus, sal forests, local cuisine, budget stays, and living traditions.
         </p>
-        <p class="text-xs text-white/55">
+        <p class="text-xs text-white/55" data-en="Zero paid APIs or databases · Hosted free on Cloudflare · Powered by Astro, Tailwind CSS & OpenStreetMap." data-hi="बिना किसी पेड API या डेटाबेस के · Cloudflare पर नि:शुल्क होस्टेड · Astro, Tailwind CSS और OpenStreetMap द्वारा संचालित।">
           Zero paid APIs or databases · Hosted free on Cloudflare · Powered by Astro, Tailwind CSS &amp; OpenStreetMap.
         </p>
       </div>
@@ -78,11 +78,11 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/60">
-      <p>
+      <p data-en={`© ${year} Explore Jharkhand. Independent guide—verify official timings, tariffs, and permits locally before traveling.`} data-hi={`© ${year} एक्सप्लोर झारखंड। स्वतंत्र मार्गदर्शिका — यात्रा से पहले आधिकारिक समय, शुल्क और परमिट की पुष्टि स्थानीय स्तर पर करें।`}>
         © {year} Explore Jharkhand. Independent guide—verify official timings, tariffs, and permits locally before traveling.
       </p>
       <p>
-        Maps © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">OpenStreetMap</a> contributors · Photos via Wikimedia Commons CC/PD
+        <span data-en="Maps © " data-hi="मानचित्र © ">Maps © </span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">OpenStreetMap</a><span data-en=" contributors · Photos via Wikimedia Commons CC/PD" data-hi=" योगदानकर्ता · फोटो Wikimedia Commons CC/PD लाइसेंस के अंतर्गत"> contributors · Photos via Wikimedia Commons CC/PD</span>
       </p>
     </div>
   </div>

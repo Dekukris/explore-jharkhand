@@ -7,14 +7,21 @@
     "district": "Latehar",
     "region": "Palamu Plateau",
     "featured": true,
-    "coordinates": { "lat": 23.4746, "lng": 84.2678 },
+    "coordinates": {
+      "lat": 23.4746,
+      "lng": 84.2678
+    },
     "distanceFromRanchiKm": 145,
     "distanceFromRanchiLabel": "145–155 km by road",
     "distanceSource": "Government of Jharkhand Tourism (145 km) & SH-1 route guides (~155 km via Lohardaga)",
     "quickMetricLabel": "Elevation",
     "quickMetricValue": "~1,128 m (plateau)",
     "bestSeason": "October to March",
-    "seasonTags": ["winter", "post-monsoon", "summer"],
+    "seasonTags": [
+      "winter",
+      "post-monsoon",
+      "summer"
+    ],
     "idealDuration": "1–2 days",
     "timingsNote": "Open hilltop town; Sunrise Point & Magnolia Sunset Point are best visited around dawn and dusk. Confirm access rules locally.",
     "entryFeeNote": "No town entry fee. Individual viewpoints or forest zones may collect nominal local parking or conservation charges.",
@@ -59,7 +66,11 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prabhat_Niwas.JPG"
       }
     ],
-    "nearbyTags": ["lodh-falls", "betla-national-park", "palamu-forts"]
+    "nearbyTags": [
+      "lodh-falls",
+      "betla-national-park",
+      "palamu-forts"
+    ]
   },
   {
     "slug": "hundru-falls",
@@ -69,14 +80,21 @@
     "district": "Ranchi",
     "region": "Ranchi Plateau",
     "featured": true,
-    "coordinates": { "lat": 23.4506, "lng": 85.6661 },
+    "coordinates": {
+      "lat": 23.4506,
+      "lng": 85.6661
+    },
     "distanceFromRanchiKm": 45,
     "distanceFromRanchiLabel": "~45 km by road",
     "distanceSource": "Regional road route references east of Ranchi",
     "quickMetricLabel": "Waterfall Height",
     "quickMetricValue": "98 m (322 ft)",
     "bestSeason": "September to February",
-    "seasonTags": ["post-monsoon", "winter", "monsoon"],
+    "seasonTags": [
+      "post-monsoon",
+      "winter",
+      "monsoon"
+    ],
     "idealDuration": "2–3 hours",
     "timingsNote": "Daytime visiting only is recommended for safety; confirm current local gate hours on arrival.",
     "entryFeeNote": "Nominal local parking/entry fees are periodically collected by the site committee; verify locally.",
@@ -112,7 +130,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hundru_Falls,_Jharkhand,_India_4.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["jonha-falls", "dassam-falls", "tagore-hill"]
+    "nearbyTags": [
+      "jonha-falls",
+      "dassam-falls",
+      "tagore-hill"
+    ]
   },
   {
     "slug": "dassam-falls",
@@ -122,14 +144,21 @@
     "district": "Ranchi",
     "region": "Bundu Subdivision",
     "featured": true,
-    "coordinates": { "lat": 23.1468, "lng": 85.4671 },
+    "coordinates": {
+      "lat": 23.1468,
+      "lng": 85.4671
+    },
     "distanceFromRanchiKm": 40,
     "distanceFromRanchiLabel": "40–45 km by road",
     "distanceSource": "Government of Jharkhand Tourism (40 km on NH-33; some portals note ~45 km)",
     "quickMetricLabel": "Waterfall Height",
     "quickMetricValue": "44 m (144 ft)",
     "bestSeason": "September to February",
-    "seasonTags": ["post-monsoon", "winter", "monsoon"],
+    "seasonTags": [
+      "post-monsoon",
+      "winter",
+      "monsoon"
+    ],
     "idealDuration": "2–3 hours",
     "timingsNote": "Best visited during full daylight; observe all local safety notices and barricade restrictions.",
     "entryFeeNote": "Verify local parking/committee charges at the entrance gate.",
@@ -165,7 +194,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dassam_Falls,_Jharkhand,_India_03.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["jonha-falls", "hundru-falls", "jagannath-temple"]
+    "nearbyTags": [
+      "jonha-falls",
+      "hundru-falls",
+      "jagannath-temple"
+    ]
   },
   {
     "slug": "jonha-falls",
@@ -175,14 +208,21 @@
     "district": "Ranchi",
     "region": "Angara Block",
     "featured": true,
-    "coordinates": { "lat": 23.3420, "lng": 85.6084 },
+    "coordinates": {
+      "lat": 23.342,
+      "lng": 85.6084
+    },
     "distanceFromRanchiKm": 40,
     "distanceFromRanchiLabel": "~40 km by road",
     "distanceSource": "Government of Jharkhand Tourism (40 km from Ranchi)",
     "quickMetricLabel": "Approach",
     "quickMetricValue": "722 stone steps (or road)",
     "bestSeason": "September to February",
-    "seasonTags": ["post-monsoon", "winter", "monsoon"],
+    "seasonTags": [
+      "post-monsoon",
+      "winter",
+      "monsoon"
+    ],
     "idealDuration": "2–3 hours",
     "timingsNote": "Daylight visits recommended; confirm local access hours on arrival.",
     "entryFeeNote": "Nominal local parking/conservation charges may apply; verify locally.",
@@ -218,7 +258,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jonha_falls,_Jharkhand.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["hundru-falls", "dassam-falls", "tagore-hill"]
+    "nearbyTags": [
+      "hundru-falls",
+      "dassam-falls",
+      "tagore-hill"
+    ]
   },
   {
     "slug": "patratu-valley",
@@ -228,14 +272,22 @@
     "district": "Ramgarh",
     "region": "Patratu Plateau",
     "featured": true,
-    "coordinates": { "lat": 23.5746, "lng": 85.2739 },
+    "coordinates": {
+      "lat": 23.5746,
+      "lng": 85.2739
+    },
     "distanceFromRanchiKm": 31,
     "distanceFromRanchiLabel": "~31 km to viewpoint (~39–40 km to dam)",
     "distanceSource": "Regional SH-2 route distance references from Ranchi Junction",
     "quickMetricLabel": "Route",
     "quickMetricValue": "SH-2 Ghat Drive",
     "bestSeason": "Year-round (best Oct–Feb & Monsoon)",
-    "seasonTags": ["winter", "monsoon", "post-monsoon", "summer"],
+    "seasonTags": [
+      "winter",
+      "monsoon",
+      "post-monsoon",
+      "summer"
+    ],
     "idealDuration": "Half day",
     "timingsNote": "Valley road is open 24 hours; lakeside resort/boating activities follow seasonal operator schedules—verify locally.",
     "entryFeeNote": "Public viewpoint road is free. Optional boating or resort park entry carries separate local fees.",
@@ -271,7 +323,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Patratu_valley.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["tagore-hill", "hazaribagh-wildlife-sanctuary", "jagannath-temple"]
+    "nearbyTags": [
+      "tagore-hill",
+      "hazaribagh-wildlife-sanctuary",
+      "jagannath-temple"
+    ]
   },
   {
     "slug": "betla-national-park",
@@ -281,14 +337,20 @@
     "district": "Latehar",
     "region": "Palamau Tiger Reserve",
     "featured": true,
-    "coordinates": { "lat": 23.87, "lng": 84.19 },
+    "coordinates": {
+      "lat": 23.87,
+      "lng": 84.19
+    },
     "distanceFromRanchiKm": 170,
     "distanceFromRanchiLabel": "~170 km by road",
     "distanceSource": "Regional travel references (approx. 25 km from Medininagar/Daltonganj)",
     "quickMetricLabel": "Park Area",
     "quickMetricValue": "226.32 km²",
     "bestSeason": "November to April",
-    "seasonTags": ["winter", "summer"],
+    "seasonTags": [
+      "winter",
+      "summer"
+    ],
     "idealDuration": "1–2 days",
     "timingsNote": "Safaris operate in morning and afternoon slots, with periodic weekly and monsoon closures (typically July–September). Always confirm current permits and gate status with the Forest Department.",
     "entryFeeNote": "Entry, safari vehicle, guide, and camera fees are charged at the forest gate and revised periodically by the Jharkhand Forest Department.",
@@ -333,7 +395,11 @@
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Betla_National_Park_forest_2025.jpg"
       }
     ],
-    "nearbyTags": ["palamu-forts", "netarhat", "lodh-falls"]
+    "nearbyTags": [
+      "palamu-forts",
+      "netarhat",
+      "lodh-falls"
+    ]
   },
   {
     "slug": "lodh-falls",
@@ -343,14 +409,20 @@
     "district": "Latehar",
     "region": "Palamau Tiger Reserve",
     "featured": false,
-    "coordinates": { "lat": 23.4789, "lng": 84.0186 },
+    "coordinates": {
+      "lat": 23.4789,
+      "lng": 84.0186
+    },
     "distanceFromRanchiKm": 205,
     "distanceFromRanchiLabel": "~60 km from Netarhat (approx. 205 km from Ranchi via Netarhat)",
     "distanceSource": "Government of Jharkhand Tourism (60 km from Netarhat); height verified via Wikipedia",
     "quickMetricLabel": "Waterfall Height",
     "quickMetricValue": "143 m (469 ft)",
     "bestSeason": "September to February",
-    "seasonTags": ["post-monsoon", "winter"],
+    "seasonTags": [
+      "post-monsoon",
+      "winter"
+    ],
     "idealDuration": "Half day (from Netarhat)",
     "timingsNote": "Remote forest setting—plan to visit between morning and mid-afternoon and return before sunset. Verify current forest access locally.",
     "entryFeeNote": "Nominal local eco-development / parking charges may apply; verify at the gate.",
@@ -386,7 +458,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lodh_Fall.png"
     },
     "gallery": [],
-    "nearbyTags": ["netarhat", "betla-national-park", "palamu-forts"]
+    "nearbyTags": [
+      "netarhat",
+      "betla-national-park",
+      "palamu-forts"
+    ]
   },
   {
     "slug": "parasnath-hill",
@@ -396,14 +472,20 @@
     "district": "Giridih",
     "region": "Eastern Chotanagpur",
     "featured": false,
-    "coordinates": { "lat": 23.9634, "lng": 86.129 },
+    "coordinates": {
+      "lat": 23.9634,
+      "lng": 86.129
+    },
     "distanceFromRanchiKm": null,
     "distanceFromRanchiLabel": "Giridih district (road distance varies by route; verify on map)",
     "distanceSource": "Straight-line distance from Ranchi computed dynamically from Wikipedia coordinates",
     "quickMetricLabel": "Region",
     "quickMetricValue": "Highest peak in Jharkhand",
     "bestSeason": "October to March",
-    "seasonTags": ["winter", "post-monsoon"],
+    "seasonTags": [
+      "winter",
+      "post-monsoon"
+    ],
     "idealDuration": "1–2 days",
     "timingsNote": "Pilgrims customarily begin ascending before dawn from Madhuban. Respect sanctuary guidelines and verify local trek rules.",
     "entryFeeNote": "No temple entry fee; optional local porter/doli or transport services are regulated locally.",
@@ -439,7 +521,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Views_of_Shikharji_on_way_to_Anantnatha_Tonk_3.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["baidyanath-temple", "hazaribagh-wildlife-sanctuary", "maluti-temples"]
+    "nearbyTags": [
+      "baidyanath-temple",
+      "hazaribagh-wildlife-sanctuary",
+      "maluti-temples"
+    ]
   },
   {
     "slug": "dalma-wildlife-sanctuary",
@@ -449,14 +535,20 @@
     "district": "East Singhbhum / Saraikela-Kharsawan",
     "region": "Dalma Hills",
     "featured": false,
-    "coordinates": { "lat": 22.9119, "lng": 86.1491 },
+    "coordinates": {
+      "lat": 22.9119,
+      "lng": 86.1491
+    },
     "distanceFromRanchiKm": 131,
     "distanceFromRanchiLabel": "~131 km from Ranchi airport (~10 km from Jamshedpur)",
     "distanceSource": "Jharkhand Biodiversity Board (The Magical Dalma PDF)",
     "quickMetricLabel": "Sanctuary Area",
     "quickMetricValue": "193.22 km²",
     "bestSeason": "November to May",
-    "seasonTags": ["winter", "summer"],
+    "seasonTags": [
+      "winter",
+      "summer"
+    ],
     "idealDuration": "Half day – 1 day",
     "timingsNote": "Daytime forest gate hours apply; check with the sanctuary check-post at Makulakocha before driving up Dalma Hill.",
     "entryFeeNote": "Forest entry and vehicle charges are collected at the sanctuary gate; verify current rates locally.",
@@ -492,7 +584,10 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wild_Abode.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["dassam-falls", "hundru-falls"]
+    "nearbyTags": [
+      "dassam-falls",
+      "hundru-falls"
+    ]
   },
   {
     "slug": "hazaribagh-wildlife-sanctuary",
@@ -502,14 +597,20 @@
     "district": "Hazaribagh",
     "region": "North Chotanagpur",
     "featured": false,
-    "coordinates": { "lat": 24.1474, "lng": 85.36 },
+    "coordinates": {
+      "lat": 24.1474,
+      "lng": 85.36
+    },
     "distanceFromRanchiKm": 89,
     "distanceFromRanchiLabel": "~89 km north of Ranchi (55 mi)",
     "distanceSource": "Wikipedia (Hazaribagh Wildlife Sanctuary)",
     "quickMetricLabel": "Established",
     "quickMetricValue": "1955 (186.25 km²)",
     "bestSeason": "October to March",
-    "seasonTags": ["winter", "post-monsoon"],
+    "seasonTags": [
+      "winter",
+      "post-monsoon"
+    ],
     "idealDuration": "Half day",
     "timingsNote": "Confirm current safari/entry hours and road accessibility at the sanctuary range office in Hazaribagh before traveling.",
     "entryFeeNote": "Verify current gate fees with the local Forest Department office.",
@@ -545,7 +646,10 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hazaribagh_National_Park_101.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["patratu-valley", "parasnath-hill"]
+    "nearbyTags": [
+      "patratu-valley",
+      "parasnath-hill"
+    ]
   },
   {
     "slug": "baidyanath-temple",
@@ -555,14 +659,21 @@
     "district": "Deoghar",
     "region": "Santhal Parganas",
     "featured": false,
-    "coordinates": { "lat": 24.4925, "lng": 86.7 },
+    "coordinates": {
+      "lat": 24.4925,
+      "lng": 86.7
+    },
     "distanceFromRanchiKm": null,
     "distanceFromRanchiLabel": "Deoghar town (Santhal Parganas; verify live highway route)",
     "distanceSource": "Coordinates from Wikipedia (Baidyanath Temple); straight-line distance computed dynamically",
     "quickMetricLabel": "Complex",
     "quickMetricValue": "22 temples (main + 21)",
     "bestSeason": "October to March (Shravani Mela: Jul–Aug)",
-    "seasonTags": ["winter", "post-monsoon", "monsoon"],
+    "seasonTags": [
+      "winter",
+      "post-monsoon",
+      "monsoon"
+    ],
     "idealDuration": "1 day",
     "timingsNote": "Temple darshan follows traditional morning and evening ritual schedules and varies during Shravani Mela; confirm current queue timings locally.",
     "entryFeeNote": "General darshan is free. Special ritual/queue arrangements, if offered by the temple trust, follow official notices.",
@@ -598,7 +709,10 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baidyanath_temple_and_temple_complex,_Deoghar_01.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["maluti-temples", "parasnath-hill"]
+    "nearbyTags": [
+      "maluti-temples",
+      "parasnath-hill"
+    ]
   },
   {
     "slug": "maluti-temples",
@@ -608,14 +722,20 @@
     "district": "Dumka",
     "region": "Santhal Parganas",
     "featured": true,
-    "coordinates": { "lat": 24.1590, "lng": 87.6749 },
+    "coordinates": {
+      "lat": 24.159,
+      "lng": 87.6749
+    },
     "distanceFromRanchiKm": null,
     "distanceFromRanchiLabel": "Shikaripara block, Dumka district (eastern Jharkhand border)",
     "distanceSource": "Coordinates from OpenStreetMap Nominatim; straight-line distance computed dynamically",
     "quickMetricLabel": "Extant Shrines",
     "quickMetricValue": "72 terracotta temples",
     "bestSeason": "October to March",
-    "seasonTags": ["winter", "post-monsoon"],
+    "seasonTags": [
+      "winter",
+      "post-monsoon"
+    ],
     "idealDuration": "2–4 hours",
     "timingsNote": "Open village heritage cluster; daytime visits offer the best warm light for terracotta relief photography.",
     "entryFeeNote": "No formal entry fee reported; verify locally at the village site.",
@@ -651,7 +771,10 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cluster_of_temples_in_the_village_of_Maluti_at_Dumka_district_in_Jharkhand_State.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["baidyanath-temple", "parasnath-hill"]
+    "nearbyTags": [
+      "baidyanath-temple",
+      "parasnath-hill"
+    ]
   },
   {
     "slug": "palamu-forts",
@@ -661,14 +784,20 @@
     "district": "Latehar",
     "region": "Auranga River Valley",
     "featured": false,
-    "coordinates": { "lat": 23.8948, "lng": 84.2368 },
+    "coordinates": {
+      "lat": 23.8948,
+      "lng": 84.2368
+    },
     "distanceFromRanchiKm": 173,
     "distanceFromRanchiLabel": "~3 km from Betla National Park (~170+ km from Ranchi)",
     "distanceSource": "Wikipedia (3 km from Betla National Park); GPS from Wikimedia photo EXIF metadata",
     "quickMetricLabel": "Setting",
     "quickMetricValue": "Old & New Twin Forts",
     "bestSeason": "November to March",
-    "seasonTags": ["winter", "post-monsoon"],
+    "seasonTags": [
+      "winter",
+      "post-monsoon"
+    ],
     "idealDuration": "1.5–2 hours",
     "timingsNote": "Unstaffed/semi-ruined forest monument; visit strictly in daylight and verify access locally with Betla forest staff.",
     "entryFeeNote": "Verify whether a combined Betla zone permit applies at the forest checkpoint.",
@@ -704,7 +833,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palamu_Fort,_Palamu,_Jharkhand_01.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["betla-national-park", "netarhat", "lodh-falls"]
+    "nearbyTags": [
+      "betla-national-park",
+      "netarhat",
+      "lodh-falls"
+    ]
   },
   {
     "slug": "jagannath-temple",
@@ -714,14 +847,22 @@
     "district": "Ranchi",
     "region": "Ranchi City",
     "featured": false,
-    "coordinates": { "lat": 23.3169, "lng": 85.2817 },
+    "coordinates": {
+      "lat": 23.3169,
+      "lng": 85.2817
+    },
     "distanceFromRanchiKm": 10,
     "distanceFromRanchiLabel": "~10 km from Ranchi centre",
     "distanceSource": "Wikipedia (Jagannath Temple, Ranchi)",
     "quickMetricLabel": "Originally Built",
     "quickMetricValue": "1691 CE",
     "bestSeason": "Year-round (Rath Yatra in June–July)",
-    "seasonTags": ["winter", "post-monsoon", "summer", "monsoon"],
+    "seasonTags": [
+      "winter",
+      "post-monsoon",
+      "summer",
+      "monsoon"
+    ],
     "idealDuration": "1–1.5 hours",
     "timingsNote": "Follows daily temple morning/evening opening slots; confirm exact darshan hours locally on arrival.",
     "entryFeeNote": "Free entry.",
@@ -756,7 +897,11 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jagannath_Temple,_Ranchi.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["tagore-hill", "dassam-falls", "patratu-valley"]
+    "nearbyTags": [
+      "tagore-hill",
+      "dassam-falls",
+      "patratu-valley"
+    ]
   },
   {
     "slug": "tagore-hill",
@@ -766,14 +911,21 @@
     "district": "Ranchi",
     "region": "Ranchi City",
     "featured": false,
-    "coordinates": { "lat": 23.4014, "lng": 85.3380 },
+    "coordinates": {
+      "lat": 23.4014,
+      "lng": 85.338
+    },
     "distanceFromRanchiKm": 4,
     "distanceFromRanchiLabel": "~4 km from Albert Ekka Chowk, Ranchi",
     "distanceSource": "Wikipedia (Tagore Hill)",
     "quickMetricLabel": "Elevation",
-    "quickMetricValue": "~300 m hillock",
+    "quickMetricValue": "~300 ft (~91 m) hillock",
     "bestSeason": "Year-round (best Oct–Mar sunsets)",
-    "seasonTags": ["winter", "post-monsoon", "summer"],
+    "seasonTags": [
+      "winter",
+      "post-monsoon",
+      "summer"
+    ],
     "idealDuration": "1 hour",
     "timingsNote": "Public hilltop viewpoint; best visited around sunrise or golden hour before sunset.",
     "entryFeeNote": "Verify locally at the entrance.",
@@ -808,6 +960,10 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tagore_hill_Ranchi.jpg"
     },
     "gallery": [],
-    "nearbyTags": ["patratu-valley", "jagannath-temple", "hundru-falls"]
+    "nearbyTags": [
+      "patratu-valley",
+      "jagannath-temple",
+      "hundru-falls"
+    ]
   }
 ]

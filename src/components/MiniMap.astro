@@ -1,15 +1,19 @@
 ---
+import { getGoogleMapsDirectionsUrl } from '../utils/geo.js';
+
 interface Props {
   lat: number;
   lng: number;
   name: string;
+  nameHi?: string;
   district: string;
+  districtHi?: string;
   categoryColor?: string;
 }
 
-const { lat, lng, name, district, categoryColor = '#1E3F2E' } = Astro.props;
+const { lat, lng, name, nameHi, district, districtHi, categoryColor = '#1E3F2E' } = Astro.props;
 const osmLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=12/${lat}/${lng}`;
-const gmapLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+const gmapDirLink = getGoogleMapsDirectionsUrl(lat, lng, 'driving');
 ---
 
 <div class="rounded-2xl overflow-hidden border border-sage-border bg-white shadow-sm">
@@ -19,7 +23,9 @@ const gmapLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
     data-lat={lat}
     data-lng={lng}
     data-name={name}
+    data-name-hi={nameHi || name}
     data-district={district}
+    data-district-hi={districtHi || district}
     data-color={categoryColor}
     role="region"
     aria-label={`Location map of ${name}`}
@@ -28,7 +34,7 @@ const gmapLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
     <span class="font-medium text-muted tabular-nums">
       {lat.toFixed(4)}° N, {lng.toFixed(4)}° E
     </span>
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2.5 flex-wrap">
       <a
         href={osmLink}
         target="_blank"
@@ -38,12 +44,13 @@ const gmapLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
         OpenStreetMap ↗
       </a>
       <a
-        href={gmapLink}
+        href={gmapDirLink}
         target="_blank"
         rel="noopener noreferrer"
-        class="font-semibold text-forest hover:text-terracotta transition-colors"
+        class="px-3 py-1 rounded-full bg-forest text-white font-semibold hover:bg-canopy transition-colors"
+        data-i18n="gmaps.routeFromMe"
       >
-        Directions ↗
+        Directions on Google Maps ↗
       </a>
     </div>
   </div>
@@ -57,9 +64,14 @@ const gmapLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
   if (el) {
     const lat = Number(el.dataset.lat);
     const lng = Number(el.dataset.lng);
-    const name = el.dataset.name || 'Destination';
-    const district = el.dataset.district || 'Jharkhand';
+    const nameEn = el.dataset.name || 'Destination';
+    const nameHi = el.dataset.nameHi || nameEn;
+    const districtEn = el.dataset.district || 'Jharkhand';
+    const districtHi = el.dataset.districtHi || districtEn;
     const color = el.dataset.color || '#1E3F2E';
+
+    const escapeHtml = (s: string) =>
+      s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
 
     const map = L.map(el, { scrollWheelZoom: false }).setView([lat, lng], 10);
 
@@ -78,14 +90,24 @@ const gmapLink = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`
       popupAnchor: [0, -32],
     });
 
-    L.marker([lat, lng], { icon })
-      .addTo(map)
-      .bindPopup(
+    const marker = L.marker([lat, lng], { icon }).addTo(map);
+
+    function syncMiniMapLang() {
+      const isHi = document.documentElement.lang === 'hi';
+      const n = isHi ? nameHi : nameEn;
+      const d = isHi ? districtHi : districtEn;
+      el!.setAttribute('aria-label', isHi ? `${n} का स्थान मानचित्र` : `Location map of ${n}`);
+      marker.bindPopup(
         `<div style="padding:12px 14px;">
-          <div style="font-family:Fraunces,Georgia,serif;font-weight:600;color:#132A1E;font-size:15px;">${name}</div>
-          <div style="color:#4C5D53;font-size:12px;margin-top:2px;">${district} District, Jharkhand</div>
+          <div style="font-family:Fraunces,Georgia,serif;font-weight:600;color:#132A1E;font-size:15px;">${escapeHtml(n)}</div>
+          <div style="color:#4C5D53;font-size:12px;margin-top:2px;">${escapeHtml(d)} ${isHi ? 'जिला, झारखंड' : 'District, Jharkhand'}</div>
         </div>`
-      )
-      .openPopup();
+      );
+      if (marker.isPopupOpen()) marker.openPopup();
+    }
+
+    syncMiniMapLang();
+    marker.openPopup();
+    window.addEventListener('ej-lang-changed', syncMiniMapLang);
   }
 </script>

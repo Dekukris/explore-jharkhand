@@ -45,3 +45,16 @@ export function formatCoords(lat, lng) {
   const lngDir = lng >= 0 ? 'E' : 'W';
   return `${Math.abs(lat).toFixed(4)}° ${latDir}, ${Math.abs(lng).toFixed(4)}° ${lngDir}`;
 }
+
+/**
+ * Keyless official Google Maps turn-by-turn directions link.
+ * Omitting `origin` automatically routes from the traveler's live GPS location.
+ */
+export function getGoogleMapsDirectionsUrl(lat, lng, travelMode = 'driving') {
+  return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=${travelMode}`;
+}
+
+export function getGoogleMapsPlaceUrl(lat, lng) {
+  return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+}
+

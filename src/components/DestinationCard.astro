@@ -1,20 +1,29 @@
 ---
 import categories from '../data/categories.json';
+import destinationsHi from '../data/destinations_hi.json';
 
 interface Props {
   destination: any;
   extraMeta?: string;
+  extraMetaHi?: string;
 }
 
-const { destination, extraMeta } = Astro.props;
+const { destination, extraMeta, extraMetaHi } = Astro.props;
 const cat = categories.find((c) => c.slug === destination.category);
+const hi = (destinationsHi as Record<string, any>)[destination.slug];
+const catHiMap: Record<string, string> = {
+  waterfalls: 'जलप्रपात',
+  hills: 'पहाड़ियां',
+  wildlife: 'वन्यजीव',
+  heritage: 'विरासत',
+};
 ---
 
 <article
   class="editorial-card rounded-2xl overflow-hidden flex flex-col h-full group"
   data-card
-  data-name={destination.name.toLowerCase()}
-  data-district={destination.district.toLowerCase()}
+  data-name={`${destination.name} ${hi?.name || ''}`.toLowerCase()}
+  data-district={`${destination.district} ${hi?.district || ''}`.toLowerCase()}
   data-category={destination.category}
   data-region={destination.region.toLowerCase()}
   data-summary={destination.summary.toLowerCase()}
@@ -36,6 +45,8 @@ const cat = categories.find((c) => c.slug === destination.category);
         <span
           class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide backdrop-blur-md shadow-sm"
           style={`background: rgba(255,255,255,0.92); color: ${cat.badgeText};`}
+          data-en={cat.shortLabel}
+          data-hi={catHiMap[cat.slug] || cat.shortLabel}
         >
           {cat.shortLabel}
         </span>
@@ -46,23 +57,49 @@ const cat = categories.find((c) => c.slug === destination.category);
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-5.6-7-11a7 7 0 1114 0c0 5.4-7 11-7 11z" />
           <circle cx="12" cy="10" r="2.5" />
         </svg>
-        {destination.district}
+        <span data-en={destination.district} data-hi={hi?.district || destination.district}>{destination.district}</span>
       </span>
     </div>
 
     <div class="p-5 sm:p-6 flex flex-col flex-1">
-      <h3 class="font-display text-xl font-semibold text-forest-deep leading-snug group-hover:text-canopy transition-colors">
+      <h3
+        class="font-display text-xl font-semibold text-forest-deep leading-snug group-hover:text-canopy transition-colors"
+        data-en={destination.name}
+        data-hi={hi?.name || destination.name}
+      >
         {destination.name}
       </h3>
-      <p class="text-xs font-medium text-terracotta mt-1">
+      <p
+        class="text-xs font-medium text-terracotta mt-1"
+        data-en={destination.tagline}
+        data-hi={hi?.tagline || destination.tagline}
+      >
         {destination.tagline}
       </p>
-      <p class="text-sm text-muted leading-relaxed mt-3 line-clamp-2 flex-1">
+      <p
+        class="text-sm text-muted leading-relaxed mt-3 line-clamp-2 flex-1"
+        data-en={destination.summary}
+        data-hi={hi?.summary || destination.summary}
+      >
         {destination.summary}
       </p>
 
       <div class="pt-4 mt-4 border-t border-sage-border/80 flex items-center justify-between gap-2 text-xs">
-        <span class="text-ink/80 font-medium tabular-nums truncate">
+        <span
+          class="text-ink/80 font-medium tabular-nums truncate"
+          data-en={extraMeta
+            ? extraMeta
+            : destination.distanceFromRanchiKm !== null
+              ? `~${destination.distanceFromRanchiKm} km from Ranchi`
+              : destination.quickMetricValue}
+          data-hi={extraMetaHi
+            ? extraMetaHi
+            : extraMeta
+              ? extraMeta
+              : destination.distanceFromRanchiKm !== null
+                ? `रांची से ~${destination.distanceFromRanchiKm} किमी`
+                : (hi?.quickMetricValue || destination.quickMetricValue)}
+        >
           {extraMeta
             ? extraMeta
             : destination.distanceFromRanchiKm !== null
@@ -70,7 +107,7 @@ const cat = categories.find((c) => c.slug === destination.category);
               : destination.quickMetricValue}
         </span>
         <span class="inline-flex items-center gap-1 font-semibold text-forest shrink-0 group-hover:translate-x-0.5 transition-transform">
-          Explore
+          <span data-i18n="card.explore">Explore</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
           </svg>

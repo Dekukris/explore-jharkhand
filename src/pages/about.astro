@@ -66,6 +66,16 @@ culture.cuisine.forEach((c) => {
     });
   }
 });
+
+// Additional v4 Wikimedia Commons District & Dish Photos
+allCredits.push(
+  { label: 'Hirni Falls (West Singhbhum)', author: 'Pradip paswan', license: 'CC0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Jharkhand_Hirni_fall.jpg', category: 'District' },
+  { label: 'Maa Chhinnamasta Temple (Rajrappa)', author: 'Kuarun', license: 'CC BY-SA 3.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Maa_Chhinnamasta_Temple.jpg', category: 'District' },
+  { label: 'Massanjore Dam (Dumka)', author: 'Tarunsamanta', license: 'CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Massanjore_Dam_17.jpg', category: 'District' },
+  { label: 'Maithon Dam (Dhanbad)', author: 'TripodStories- AB', license: 'CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Maithon_Dam.jpg', category: 'District' },
+  { label: 'Chandil Dam (Saraikela)', author: 'Rangan Datta Wiki', license: 'CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chandil_Dam_1.jpg', category: 'District' },
+  { label: 'Chilka Roti', author: 'Dev0745', license: 'CC BY-SA 4.0', sourceUrl: 'https://commons.wikimedia.org/wiki/File:Chilka_roti.jpg', category: 'Cuisine' },
+);
 ---
 
 <BaseLayout
@@ -77,7 +87,7 @@ culture.cuisine.forEach((c) => {
       <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5">
         About the Project
       </p>
-      <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep max-w-3xl">
+      <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep max-w-3xl" data-en="Built to put Jharkhand's wild beauty on an open digital map" data-hi="झारखंड के प्राकृतिक सौंदर्य को खुले डिजिटल मानचित्र पर लाने की पहल">
         Built to put Jharkhand's wild beauty on an open digital map
       </h1>
       <p class="mt-4 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
@@ -100,7 +110,7 @@ culture.cuisine.forEach((c) => {
         {
           eyebrow: 'Open Stack',
           title: '100% free & zero lock-in',
-          body: 'Engineered with Astro static generation, Tailwind CSS, vanilla JavaScript, and Leaflet + OpenStreetMap. No paid map keys, no subscription databases—deployable directly on Cloudflare Pages free tier.',
+          body: 'Engineered with Astro static generation, Tailwind CSS, vanilla JavaScript, and Leaflet + OpenStreetMap. No paid map keys, no subscription databases—deployed free on Cloudflare Workers Static Assets.',
         },
         {
           eyebrow: 'Visual Respect',

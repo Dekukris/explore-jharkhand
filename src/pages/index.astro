@@ -77,8 +77,9 @@ const categoryCounts = categories.map((c) => ({
 
 <BaseLayout
   title="Explore Jharkhand — Waterfalls, Plateaus, Wildlife & Heritage"
-  description="India's modern state-level tourism discovery guide for Jharkhand. Explore Netarhat, Hundru Falls, Dassam Falls, Jonha Falls, Patratu Valley, Betla National Park, interactive maps, travel itineraries, and tribal culture."
+  description="India's modern state-level tourism discovery guide for Jharkhand. Explore Netarhat, Hundru Falls, Dassam Falls, Jonha Falls, Patratu Valley, Betla National Park, all 24 districts, Google Maps directions, food, stays, and tribal culture."
   ogImage="/images/destinations/hundru-falls.jpg"
+  preloadImage="/images/destinations/hundru-falls.jpg"
   heroNav={true}
   jsonLd={jsonLd}
 >
@@ -97,7 +98,9 @@ const categoryCounts = categories.map((c) => ({
           <img
             src={slide.src}
             alt={slide.alt}
-            loading={idx === 0 ? 'eager' : 'lazy'}
+            loading="eager"
+            fetchpriority={idx === 0 ? 'high' : 'low'}
+            decoding={idx === 0 ? 'sync' : 'async'}
             class="w-full h-full object-cover hero-zoom"
           />
         </div>
@@ -109,7 +112,7 @@ const categoryCounts = categories.map((c) => ({
     <!-- Hero Content -->
     <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-32 sm:pb-36 text-center">
       <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-[#F5D6AA] mb-4 drop-shadow" data-i18n="hero.eyebrow">
-        The Chotanagpur Plateau · Eastern India
+        Johar Jharkhand! · The Chotanagpur Plateau
       </p>
       <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[1.06] tracking-tight drop-shadow-sm max-w-4xl mx-auto" data-i18n="hero.title">
         Where sal forests meet thundering waterfalls
@@ -856,6 +859,10 @@ const categoryCounts = categories.map((c) => ({
     const input = document.getElementById('hero-search-input');
     const resultsBox = document.getElementById('hero-search-results');
 
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+    }
+
     function renderMatches(query) {
       const q = query.trim().toLowerCase();
       if (!q) {
@@ -874,17 +881,20 @@ const categoryCounts = categories.map((c) => ({
         .slice(0, 6);
 
       if (matches.length === 0) {
-        resultsBox.innerHTML = `<div class="px-5 py-4 text-sm text-muted">No exact match for "${q}". Press Discover to browse all destinations.</div>`;
+        const isHi = document.documentElement.lang === 'hi';
+        resultsBox.innerHTML = isHi
+          ? `<div class="px-5 py-4 text-sm text-muted">"${escapeHtml(query.trim())}" के लिए कोई सटीक परिणाम नहीं मिला। सभी स्थान देखने के लिए खोजें बटन दबाएं।</div>`
+          : `<div class="px-5 py-4 text-sm text-muted">No exact match for "${escapeHtml(query.trim())}". Press Discover to browse all destinations.</div>`;
       } else {
         resultsBox.innerHTML = matches
           .map(
-            (m) => `<a href="/destinations/${m.slug}" class="flex items-center gap-3.5 px-4 py-3 hover:bg-mist transition-colors border-b last:border-b-0 border-sage-border/60" role="option">
-              <img src="${m.image}" alt="" class="w-12 h-9 rounded-lg object-cover shrink-0 bg-mist" />
+            (m) => `<a href="/destinations/${escapeHtml(m.slug)}" class="flex items-center gap-3.5 px-4 py-3 hover:bg-mist transition-colors border-b last:border-b-0 border-sage-border/60" role="option">
+              <img src="${escapeHtml(m.image)}" alt="" class="w-12 h-9 rounded-lg object-cover shrink-0 bg-mist" />
               <div class="min-w-0 flex-1">
-                <div class="text-sm font-semibold text-forest-deep truncate">${m.name}</div>
-                <div class="text-xs text-muted truncate">${m.district} · ${m.tagline}</div>
+                <div class="text-sm font-semibold text-forest-deep truncate">${escapeHtml(m.name)}</div>
+                <div class="text-xs text-muted truncate">${escapeHtml(m.district)} · ${escapeHtml(m.tagline)}</div>
               </div>
-              <span class="text-xs font-medium text-forest capitalize shrink-0">${m.category}</span>
+              <span class="text-xs font-medium text-forest capitalize shrink-0">${escapeHtml(m.category)}</span>
             </a>`
           )
           .join('');
