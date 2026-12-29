@@ -1,3 +1,6 @@
 name = "explore-jharkhand"
-compatibility_date = "2025-12-01"
-pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-28"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
