@@ -1,0 +1,164 @@
+{
+  "dishes": [
+    {
+      "name": "Dhuska",
+      "tag": "Signature Street Classic",
+      "priceRange": "₹30 – ₹70 / plate (approx.)",
+      "bestWhere": "Morning & evening stalls across Upper Bazar, Firayalal/Main Road, and local haats in Ranchi.",
+      "description": "Puffed golden deep-fried discs ground from soaked rice and chana dal batter—crispy outside, soft inside, almost always served hot with spiced aloo-chana curry and tangy chutney.",
+      "image": "/images/culture/dhuska.jpg",
+      "imageAlt": "Plate of golden crispy Dhuska served with potato-chickpea curry, salad, and chutney",
+      "credit": { "author": "Sumitsurai", "license": "CC BY-SA 3.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dhuska_-_Local_Food_at_Begunkodar.jpg" }
+    },
+    {
+      "name": "Litti Chokha",
+      "tag": "Regional Hearth Favourite",
+      "priceRange": "₹40 – ₹100 / plate (approx.)",
+      "bestWhere": "Doranda (near High Court), Ranchi Main Road stalls, station chowks, and highway dhabas.",
+      "description": "Slow-roasted whole-wheat dough balls stuffed with spiced roasted gram flour (sattu), finished with ghee and paired with smoky mashed brinjal, tomato, and potato chokha.",
+      "image": "/images/culture/litti-chokha.jpg",
+      "imageAlt": "Roasted Litti served in an earthen bowl alongside smoky vegetable chokha",
+      "credit": { "author": "Mukul9621", "license": "CC BY-SA 4.0", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Litti_chokha.jpg" }
+    },
+    {
+      "name": "Rugra & Phutkal Saag",
+      "tag": "Seasonal Forest Delicacy",
+      "priceRange": "₹120 – ₹300 (seasonal)",
+      "bestWhere": "Monsoon haat bazaars across Ranchi/Latehar & Adivasi eateries such as Ajam Emba (Pithoria Road).",
+      "description": "Prized wild earth mushrooms (Rugra) foraged beneath sal trees after monsoon rains, alongside tangy seasonal forest greens like Phutkal and Beng saag cooked lightly in mustard oil."
+    },
+    {
+      "name": "Chilka Roti",
+      "tag": "Everyday Rice Flatbread",
+      "priceRange": "₹30 – ₹80 (approx.)",
+      "bestWhere": "Ajam Emba (Ranchi), rural village haats (like Namkum weekly market), and tribal homestays.",
+      "description": "Lacy, thin savoury rice-flour crepes cooked on flat iron griddles—light, comforting, and served with roasted tomato or coriander chutney."
+    },
+    {
+      "name": "Deoghar Peda",
+      "tag": "Temple-Town Sweet Icon",
+      "priceRange": "₹350 – ₹600 / kg (approx.)",
+      "bestWhere": "Tower Chowk and bazaar lanes around Baba Baidyanath Temple, Deoghar.",
+      "description": "Rich, caramelized khoya milk sweet offered as prasad by pilgrims visiting Baba Baidyanath Dham—available in classic dry and soft-malai styles."
+    },
+    {
+      "name": "Bamboo Shoot Curry & Thekua",
+      "tag": "Tribal Kitchen & Festive Sweet",
+      "priceRange": "₹60 – ₹220 (varies by dish)",
+      "bestWhere": "Weekly village haats, Adivasi slow-food kitchens, and festive sweet shops during Chhath Puja.",
+      "description": "Tender fermented or fresh bamboo shoots simmered in mustard-forward gravies; sweet wheat-and-jaggery Thekua cookies are prepared during Chhath and traditional celebrations."
+    }
+  ],
+  "eateries": [
+    {
+      "name": "Ajam Emba",
+      "city": "Ranchi",
+      "district": "ranchi",
+      "area": "Barhu, Nawatoli, Pithoria Road (near Bharat Petroleum Pump)",
+      "type": "Tribal Kitchen",
+      "priceTier": "₹–₹₹",
+      "mustTry": "Seasonal Adivasi thali, Chilka Roti, millet momos, Sanei Phool / wild saag & rice-leaf platters",
+      "note": "Women-run indigenous slow-food restaurant reviving traditional Kudukh/Adivasi cuisine. Important: their official website notes they relocated from old Kanke Rd to Barhu, Nawatoli on Pithoria Road—check directions before heading out."
+    },
+    {
+      "name": "Upper Bazar Street Food Lanes",
+      "city": "Ranchi",
+      "district": "ranchi",
+      "area": "Upper Bazar, Central Ranchi",
+      "type": "Street Stalls",
+      "priceTier": "₹",
+      "mustTry": "Hot Dhuska with aloo-chana, crisp samosas, jalebi, chana ghugni & evening chaat",
+      "note": "Ranchi's bustling market core for pocket-friendly student snacks and traditional breakfast plates. Best visited on foot between morning and early evening."
+    },
+    {
+      "name": "Bhola Litti",
+      "city": "Ranchi",
+      "district": "ranchi",
+      "area": "Doranda (near High Court Gate 4 area)",
+      "type": "Street Stalls",
+      "priceTier": "₹",
+      "mustTry": "Fresh charcoal-roasted Litti Chokha with ghee & spicy chutney",
+      "note": "Well-known local stop for classic evening litti chokha. Expect short queues around sunset; verify exact live stall location on maps before visiting."
+    },
+    {
+      "name": "Kaveri Restaurant",
+      "city": "Ranchi",
+      "district": "ranchi",
+      "area": "G.E.L. Church Complex (MG Marg) & Circular Road (Lalpur)",
+      "type": "Family Restaurant",
+      "priceTier": "₹₹",
+      "mustTry": "Pure-vegetarian thali, paneer dishes, South Indian tiffin & kulchas",
+      "note": "One of Ranchi's longest-standing pure vegetarian family restaurants—widely popular for clean sit-down meals after a day out at Hundru or Dassam Falls."
+    },
+    {
+      "name": "Punjab Sweet House",
+      "city": "Ranchi",
+      "district": "ranchi",
+      "area": "Mahatma Gandhi Marg (Main Road, near Capitol Hill)",
+      "type": "Sweet Shops",
+      "priceTier": "₹–₹₹",
+      "mustTry": "Chhena sweets, jalebi-rabri, samosas & quick vegetarian breakfast",
+      "note": "Historic Ranchi sweet house and vegetarian snack counter conveniently situated close to JTDC Birsa Vihar and Main Road transit."
+    },
+    {
+      "name": "Kathi Kabab",
+      "city": "Ranchi",
+      "district": "ranchi",
+      "area": "Main Road (adjacent to G.E.L. Church / Sainik Bazar area)",
+      "type": "Street Stalls",
+      "priceTier": "₹–₹₹",
+      "mustTry": "Kathi kebab rolls, tandoori starters & quick evening bites",
+      "note": "Popular pocket-friendly non-veg roll and grill joint frequented by students and travelers exploring Main Road."
+    },
+    {
+      "name": "Chanakya BNR (Samrat / Mehfil)",
+      "city": "Ranchi",
+      "district": "ranchi",
+      "area": "Station Road, Gosaintola",
+      "type": "Family Restaurant",
+      "priceTier": "₹₹₹",
+      "mustTry": "North Indian classics, dal makhani & comfortable hotel dining",
+      "note": "Heritage hotel dining close to Ranchi Junction railway station—ideal for families wanting relaxed sit-down comfort."
+    },
+    {
+      "name": "Tower Chowk & Temple Lane Peda Shops",
+      "city": "Deoghar",
+      "district": "deoghar",
+      "area": "Tower Chowk & Baidyanath Temple Bazaar (incl. Shree Ganesh Misthan Bhandar, est. 1987)",
+      "type": "Sweet Shops",
+      "priceTier": "₹–₹₹",
+      "mustTry": "Fresh dry & malai Deoghar peda, kachori & pure-veg thalis",
+      "note": "Always taste a sample piece before buying bulk prasad boxes; stick to busy, freshly turned counters near Tower Chowk."
+    },
+    {
+      "name": "Gangour Sweets & Bistupur Food Street",
+      "city": "Jamshedpur",
+      "district": "east-singhbhum",
+      "area": "Bistupur Main Road, Jamshedpur",
+      "type": "Sweet Shops",
+      "priceTier": "₹–₹₹",
+      "mustTry": "Malai peda, rasmalai, evening chaat & snacks after visiting Dalma Hills",
+      "note": "Bistupur is Jamshedpur's main hub for clean sweet counters, student cafes, and multi-cuisine dinners."
+    },
+    {
+      "name": "Sakchi Market & Dhabas",
+      "city": "Jamshedpur",
+      "district": "east-singhbhum",
+      "area": "Sakchi Market, Jamshedpur",
+      "type": "Street Stalls",
+      "priceTier": "₹",
+      "mustTry": "Bhatia Ji style snacks, rolls, sweets & budget vegetarian thalis",
+      "note": "Lively everyday market offering inexpensive meals for students and solo travelers commuting via Tatanagar Junction."
+    },
+    {
+      "name": "Netarhat & Betla Local Canteens",
+      "city": "Netarhat / Betla",
+      "district": "latehar",
+      "area": "Near JTDC Prabhat Vihar (Netarhat) & Betla Park Gate",
+      "type": "Family Restaurant",
+      "priceTier": "₹–₹₹",
+      "mustTry": "Simple hot rice, dal, seasonal sabzi, omelette-toast & morning ginger chai",
+      "note": "Food choices in highland forest belts are modest and close early after sunset—order dinner ahead at your hotel or JTDC lodge."
+    }
+  ]
+}

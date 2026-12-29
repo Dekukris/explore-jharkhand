@@ -4,8 +4,12 @@ import PhotoCreditBadge from '../../components/PhotoCreditBadge.astro';
 import MiniMap from '../../components/MiniMap.astro';
 import DestinationCard from '../../components/DestinationCard.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
+import VisitTrackerAndComments from '../../components/VisitTrackerAndComments.astro';
 import destinations from '../../data/destinations.json';
 import categories from '../../data/categories.json';
+import districtsData from '../../data/districts.json';
+import foodData from '../../data/food.json';
+import staysData from '../../data/stays.json';
 import { getNearbyDestinations, formatCoords } from '../../utils/geo.js';
 
 export function getStaticPaths() {
@@ -18,6 +22,17 @@ export function getStaticPaths() {
 const { destination } = Astro.props;
 const cat = categories.find((c) => c.slug === destination.category);
 const nearby = getNearbyDestinations(destination, destinations, 3);
+const matchedDistrict = districtsData.districts.find(
+  (d) =>
+    d.destinationSlugs?.includes(destination.slug) ||
+    d.name.toLowerCase() === destination.district.toLowerCase()
+);
+const districtEateries = matchedDistrict
+  ? foodData.eateries.filter((e) => e.district === matchedDistrict.slug).slice(0, 2)
+  : [];
+const districtStays = matchedDistrict
+  ? staysData.jtdcStays.filter((s) => s.district === matchedDistrict.slug).slice(0, 2)
+  : [];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -75,9 +90,23 @@ const jsonLd = {
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="max-w-3xl">
           {cat && (
-            <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide bg-white/92 text-forest-deep mb-3">
-              {cat.name} · {destination.district} District
-            </span>
+            <div class="flex flex-wrap items-center gap-2 mb-3">
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide bg-white/92 text-forest-deep">
+                {cat.name}
+              </span>
+              {matchedDistrict ? (
+                <a
+                  href={`/districts/${matchedDistrict.slug}`}
+                  class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide glass-dark text-white hover:bg-white hover:text-forest-deep transition-colors"
+                >
+                  {destination.district} District Guide →
+                </a>
+              ) : (
+                <span class="inline-block px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide glass-dark text-white/90">
+                  {destination.district} District
+                </span>
+              )}
+            </div>
           )}
           <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-semibold text-white leading-[1.08]">
             {destination.name}
@@ -265,6 +294,51 @@ const jsonLd = {
           </div>
         </div>
 
+        {(districtEateries.length > 0 || districtStays.length > 0) && (
+          <div class="neu-surface rounded-2xl p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-display text-lg font-semibold text-forest-deep">
+                Eat &amp; Stay in {matchedDistrict?.name || destination.district}
+              </h3>
+              {matchedDistrict && (
+                <a href={`/districts/${matchedDistrict.slug}`} class="text-xs font-semibold text-forest hover:text-terracotta transition-colors">
+                  Full guide →
+                </a>
+              )}
+            </div>
+
+            {districtEateries.length > 0 && (
+              <div class="space-y-2">
+                <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold">Popular Food Spots</p>
+                {districtEateries.map((eat) => (
+                  <div class="rounded-xl bg-white border border-sage-border p-3 text-xs">
+                    <div class="font-semibold text-forest-deep">{eat.name} <span class="text-muted font-normal">· {eat.priceTier}</span></div>
+                    <div class="text-muted mt-0.5">{eat.area}</div>
+                  </div>
+                ))}
+                <a href="/food" class="inline-block text-xs font-semibold text-forest hover:text-terracotta transition-colors">
+                  See all dishes &amp; eateries →
+                </a>
+              </div>
+            )}
+
+            {districtStays.length > 0 && (
+              <div class="space-y-2 pt-2 border-t border-sage-border/80">
+                <p class="text-[11px] uppercase tracking-[0.15em] text-terracotta font-semibold">Govt / Forest Stays</p>
+                {districtStays.map((stay) => (
+                  <div class="rounded-xl bg-white border border-sage-border p-3 text-xs">
+                    <div class="font-semibold text-forest-deep">{stay.name}</div>
+                    <div class="text-muted mt-0.5">{stay.type} · {stay.phone}</div>
+                  </div>
+                ))}
+                <a href="/stays" class="inline-block text-xs font-semibold text-forest hover:text-terracotta transition-colors">
+                  Student &amp; JTDC stay guide →
+                </a>
+              </div>
+            )}
+          </div>
+        )}
+
         <!-- Attribution Box -->
         <div class="rounded-2xl bg-mist/70 border border-sage-border p-4 text-xs text-muted leading-relaxed">
           <strong class="text-ink">Photograph Attribution:</strong> Hero photo by{' '}
@@ -279,6 +353,13 @@ const jsonLd = {
       </aside>
     </div>
   </section>
+
+  <!-- Site Visit Tracker & Local Visitor Comments -->
+  <VisitTrackerAndComments
+    slug={destination.slug}
+    name={destination.name}
+    district={destination.district}
+  />
 
   <!-- Nearby Destinations (Auto-computed via Haversine) -->
   <section class="bg-mist border-t border-sage-border py-16">

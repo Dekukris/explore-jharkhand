@@ -20,11 +20,11 @@ const year = new Date().getFullYear();
           </span>
         </a>
         <p class="text-sm text-white/75 leading-relaxed max-w-sm">
-          An independent, open-data tourism discovery guide celebrating Jharkhand's waterfalls,
-          pine plateaus, sal forests, sacred heritage, and living tribal traditions.
+          An independent, open-data tourism discovery guide celebrating Jharkhand's 24 districts,
+          waterfalls, pine plateaus, sal forests, local cuisine, budget stays, and living traditions.
         </p>
         <p class="text-xs text-white/55">
-          Built as a zero-cost static platform powered by Astro, Tailwind CSS, OpenStreetMap &amp; Leaflet.
+          Zero paid APIs or databases · Hosted free on Cloudflare · Powered by Astro, Tailwind CSS &amp; OpenStreetMap.
         </p>
       </div>
 
@@ -33,39 +33,43 @@ const year = new Date().getFullYear();
         <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4">Explore</h3>
         <ul class="space-y-2.5 text-sm text-white/80">
           <li><a href="/destinations" class="hover:text-white transition-colors">All Destinations</a></li>
+          <li><a href="/districts" class="hover:text-white transition-colors">24 Districts</a></li>
           <li><a href="/categories/waterfalls" class="hover:text-white transition-colors">Waterfalls</a></li>
           <li><a href="/categories/hills" class="hover:text-white transition-colors">Hills &amp; Valleys</a></li>
-          <li><a href="/categories/wildlife" class="hover:text-white transition-colors">Wildlife &amp; Forests</a></li>
-          <li><a href="/categories/heritage" class="hover:text-white transition-colors">Heritage &amp; Culture</a></li>
+          <li><a href="/categories/wildlife" class="hover:text-white transition-colors">Wildlife</a></li>
+          <li><a href="/categories/heritage" class="hover:text-white transition-colors">Heritage</a></li>
         </ul>
       </div>
 
-      <!-- Plan -->
+      <!-- Experience & Stays -->
       <div class="lg:col-span-3">
-        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4">Plan Your Trip</h3>
+        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4">Food, Stays &amp; Plan</h3>
         <ul class="space-y-2.5 text-sm text-white/80">
+          <li><a href="/food" class="hover:text-white transition-colors">Food &amp; Where to Eat</a></li>
+          <li><a href="/stays" class="hover:text-white transition-colors">Student &amp; JTDC Govt Stays</a></li>
+          <li><a href="/culture" class="hover:text-white transition-colors">Culture &amp; Festival Calendar</a></li>
           <li><a href="/map" class="hover:text-white transition-colors">Interactive Tourist Map</a></li>
           <li><a href="/guides" class="hover:text-white transition-colors">Travel Guides &amp; Itineraries</a></li>
-          <li><a href="/plan" class="hover:text-white transition-colors">Budget &amp; Distance Estimator</a></li>
-          <li><a href="/culture" class="hover:text-white transition-colors">Festivals &amp; Local Food</a></li>
+          <li><a href="/plan" class="hover:text-white transition-colors">Budget &amp; Distance Tool</a></li>
         </ul>
       </div>
 
-      <!-- Info & Credits -->
+      <!-- Transparency -->
       <div class="lg:col-span-3">
-        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4">Transparency</h3>
+        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4">My Trip &amp; Info</h3>
         <ul class="space-y-2.5 text-sm text-white/80">
+          <li><a href="/my-trips" class="hover:text-white transition-colors">My Site Visits &amp; Notes</a></li>
           <li><a href="/about" class="hover:text-white transition-colors">About &amp; Editorial Standards</a></li>
           <li><a href="/about#photo-credits" class="hover:text-white transition-colors">Photo Credits &amp; Licenses</a></li>
           <li><a href="/contact" class="hover:text-white transition-colors">Contact &amp; Suggestions</a></li>
           <li>
             <a
-              href="https://www.jharkhand.gov.in/home/AboutTourism"
+              href="https://tourism.jharkhand.gov.in/"
               target="_blank"
               rel="noopener noreferrer"
               class="hover:text-white transition-colors inline-flex items-center gap-1"
             >
-              Official Jharkhand Portal
+              Official JTDC Portal
               <span aria-hidden="true">↗</span>
             </a>
           </li>
@@ -75,7 +79,7 @@ const year = new Date().getFullYear();
 
     <div class="pt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/60">
       <p>
-        © {year} Explore Jharkhand. Independent guide—verify official timings, permits, and fees locally before traveling.
+        © {year} Explore Jharkhand. Independent guide—verify official timings, tariffs, and permits locally before traveling.
       </p>
       <p>
         Maps © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">OpenStreetMap</a> contributors · Photos via Wikimedia Commons CC/PD

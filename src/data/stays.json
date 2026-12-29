@@ -1,0 +1,130 @@
+{
+  "jtdcStays": [
+    {
+      "name": "Hotel Birsa Vihar",
+      "location": "Ranchi",
+      "district": "ranchi",
+      "type": "JTDC Govt Hotel",
+      "address": "Tourist Complex, 5 Mahatma Gandhi Marg (Main Road), Ranchi",
+      "phone": "9102403884",
+      "features": "24 double-bed rooms & 3 suites; central location near Main Road and Ranchi Junction (reported by Wikipedia & JTDC).",
+      "verifyNote": "Confirm current tariff & availability directly with JTDC before booking."
+    },
+    {
+      "name": "Hotel Prabhat Vihar",
+      "location": "Netarhat",
+      "district": "latehar",
+      "type": "JTDC Govt Hotel",
+      "address": "Near Sunrise Point / Mahuadanr Road, Netarhat",
+      "phone": "9102403883",
+      "features": "Official Jharkhand Tourism hilltop lodge ideally placed for sunrise views and excursions to Magnolia Point & Lodh Falls.",
+      "verifyNote": "Book early for Oct–Feb weekends; confirm rates via official JTDC contact."
+    },
+    {
+      "name": "Hotel Van Vihar",
+      "location": "Betla",
+      "district": "latehar",
+      "type": "JTDC Govt Hotel",
+      "address": "Near Betla National Park Entrance, Latehar",
+      "phone": "9102403882",
+      "features": "AC and non-AC rooms with attached baths & hot water right near the Palamau Tiger Reserve gate.",
+      "verifyNote": "Verify park monsoon closing dates before reserving."
+    },
+    {
+      "name": "Hotel Sarovar Vihar & Hotel Parayatan Vihar",
+      "location": "Patratu",
+      "district": "ramgarh",
+      "type": "JTDC Govt Resort",
+      "address": "Patratu Lake / Dam Precinct, Ramgarh",
+      "phone": "9102403884",
+      "features": "Scenic lakeside rooms, restaurant, and gathering halls overlooking Patratu reservoir and hills.",
+      "verifyNote": "Contact JTDC online booking desk for live availability."
+    },
+    {
+      "name": "Hotel Natraj Vihar & Hotel Baidyanath Vihar",
+      "location": "Deoghar",
+      "district": "deoghar",
+      "type": "JTDC Govt Hotel",
+      "address": "Shivganga Mohalla / Deoghar Town",
+      "phone": "9102403884",
+      "features": "AC and non-AC rooms near Baba Baidyanath Temple, Shivganga, Naulakha Mandir & Trikut corridor.",
+      "verifyNote": "Heavy demand during Shravani Mela (Jul–Aug); book well in advance."
+    },
+    {
+      "name": "Hotel Ratan Vihar",
+      "location": "Dhanbad",
+      "district": "dhanbad",
+      "type": "JTDC Govt Hotel",
+      "address": "Lodna More / NH-32, Dhanbad",
+      "phone": "9102403878",
+      "features": "AC and non-AC rooms with attached bathrooms for travelers visiting Maithon Dam, Topchanchi & Parasnath corridor.",
+      "verifyNote": "Confirm current booking desk availability directly."
+    },
+    {
+      "name": "Hotel Basuki Vihar & Tourist Complexes",
+      "location": "Basukinath, Tenughat, Itkhori & Trikut",
+      "district": "dumka",
+      "type": "JTDC Tourist Complex",
+      "address": "Regional sites across Dumka, Bokaro, Chatra & Deoghar",
+      "phone": "9102403884",
+      "features": "Government-managed wayside amenities and pilgrim complexes serving secondary heritage & dam routes.",
+      "verifyNote": "Check operating status via JTDC HQ before arrival."
+    },
+    {
+      "name": "Forest Rest Houses — Pindrabera & Makulakocha",
+      "location": "Dalma Wildlife Sanctuary",
+      "district": "east-singhbhum",
+      "type": "Forest Dept Stay",
+      "address": "Dalma Wildlife Sanctuary, near Jamshedpur",
+      "phone": "Confirm via Forest Dept",
+      "features": "Small forest rest houses and bamboo huts verified by the Jharkhand Biodiversity Board inside the elephant sanctuary.",
+      "verifyNote": "Requires advance permission from the local Forest Department range office."
+    }
+  ],
+  "studentBudgetOptions": [
+    {
+      "title": "IRCTC Railway Retiring Rooms & Dormitories",
+      "tag": "Lowest Verified Cost",
+      "summary": "Available at major junctions (like Ranchi Junction, Tatanagar, and Jasidih) strictly for passengers holding a valid confirmed or RAC train ticket. Dormitory beds are typically much cheaper than private hotels.",
+      "tip": "Book online using your PNR via official IRCTC portals before arrival."
+    },
+    {
+      "title": "Dharamshalas & Pilgrim Yatri Niwas",
+      "tag": "Deoghar & Parasnath",
+      "summary": "Around Baba Baidyanath Dham (Deoghar) and Madhuban (Parasnath Hill), charitable trusts and Jain dharamshalas provide clean, low-cost rooms and vegetarian bhojanalayas—ideal for students and pilgrims.",
+      "tip": "Carry government photo ID (Aadhaar/Student ID) and check rules on arrival timing and vegetarian food."
+    },
+    {
+      "title": "Regional Passenger Trains for Falls",
+      "tag": "Save on Cabs",
+      "summary": "Instead of hiring a solo cab, students can take local passenger trains along the Ranchi–Muri line to reach the Jonha (Gautamdhara) side cheaply, or split shared autos toward Jagannath Temple and Tagore Hill.",
+      "tip": "Check live train timings on NTES/official Indian Railways before departing, and keep a daylight return buffer."
+    },
+    {
+      "title": "Share Cabs in Small Groups (3–4 Students)",
+      "tag": "Smart Waterfall Split",
+      "summary": "Because Hundru, Jonha, and Dassam have limited rural bus frequency, splitting a single hatchback day-hire among 3–4 friends often costs less per head than repeated autos—and saves hours.",
+      "tip": "Agree clearly on total route, waiting time, and parking inclusions upfront."
+    },
+    {
+      "title": "Student ID & Local Markets",
+      "tag": "Daily Savings",
+      "summary": "Always carry a valid college/university ID for applicable concessions at museums, botanical/science centres, and railway booking rules. Eat fresh morning Dhuska, sattu litti, and thalis at clean local markets (Upper Bazar, Sakchi, Lalpur) instead of highway tourist traps.",
+      "tip": "Carry a refillable 1–2L steel bottle and power bank—forest stretches have few shops or charging points."
+    }
+  ],
+  "convenienceContacts": [
+    { "label": "National Emergency (Police / Fire / Medical)", "value": "112", "note": "24×7 toll-free across India" },
+    { "label": "Ambulance", "value": "108", "note": "24×7 emergency medical support" },
+    { "label": "Indian Railways Helpline", "value": "139", "note": "Train status, safety & enquiry" },
+    { "label": "JTDC Online Booking & Tourist Info Center", "value": "9102403884", "note": "Mon–Sat, 10:00 AM – 5:00 PM · jtdcltd@gmail.com" },
+    { "label": "Dept. of Tourism, Jharkhand (Ranchi)", "value": "0651-2400982", "note": "dirjharkhandtourism@gmail.com" },
+    { "label": "JTDC Tourist Info Centers (TICs)", "value": "Ranchi Airport · Railway Stn · Deoghar · Parasnath · Dhanbad · Kolkata", "note": "Official state assistance desks" }
+  ],
+  "practicalTips": [
+    { "title": "Cash & UPI Readiness", "body": "UPI works widely across Ranchi, Jamshedpur, and Deoghar, but carry ₹100–₹200 small cash notes for rural waterfall parking, forest gates, and tea stalls." },
+    { "title": "Mobile Network Gaps", "body": "Coverage drops intermittently along Mahuadanr (Lodh Falls), inside Betla core tracks, and on parts of Dalma Hill. Download offline maps before leaving towns." },
+    { "title": "Fuel Stops Before Ghats", "body": "Top up tanks at Lohardaga or Latehar before climbing toward Netarhat—fuel pumps are sparse along the final forested ghat road." },
+    { "title": "Daylight Return Rule", "body": "Remote waterfall roads and sanctuary corridors have minimal street lighting after sunset. Aim to wrap up sightseeing by 4:30–5:00 PM in winter." }
+  ]
+}

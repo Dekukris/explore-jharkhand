@@ -1,0 +1,288 @@
+---
+interface Props {
+  slug: string;
+  name: string;
+  district: string;
+}
+
+const { slug, name, district } = Astro.props;
+---
+
+<section
+  id="visit-and-comments"
+  class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-sage-border"
+  data-slug={slug}
+  data-name={name}
+  data-district={district}
+>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Site Visit Tracker -->
+    <div class="lg:col-span-4 neu-surface rounded-3xl p-6 sm:p-7 space-y-5">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">
+          Personal Travel Log
+        </p>
+        <h2 class="font-display text-2xl font-semibold text-forest-deep mt-1">
+          Track Your Visit
+        </h2>
+        <p class="text-sm text-muted mt-1.5 leading-relaxed">
+          Save <strong>{name}</strong> to your wishlist or mark it visited to track your Jharkhand
+          district progress privately in this browser.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button
+          type="button"
+          id="btn-want-visit"
+          class="neu-pill w-full py-3 px-4 rounded-2xl text-sm font-semibold text-ink/85 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span>Want to Visit</span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-visited"
+          class="neu-pill w-full py-3 px-4 rounded-2xl text-sm font-semibold text-ink/85 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>I Have Visited</span>
+        </button>
+      </div>
+
+      <p id="visit-status-msg" class="text-xs text-muted min-h-[1rem] text-center"></p>
+
+      <div class="pt-3 border-t border-sage-border/80 flex items-center justify-between text-xs">
+        <span class="text-muted">Private browser storage</span>
+        <a href="/my-trips" class="font-semibold text-forest hover:text-terracotta transition-colors">
+          Open My Trips →
+        </a>
+      </div>
+    </div>
+
+    <!-- Traveler Notes & Comments -->
+    <div class="lg:col-span-8 neu-surface rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">
+            Visitor Notes &amp; Tips
+          </p>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1">
+            Comments for {name}
+          </h2>
+        </div>
+        <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-sage/80 text-forest border border-sage-border">
+          Zero-DB Local Mode
+        </span>
+      </div>
+
+      <div class="rounded-2xl bg-mist/90 border border-sage-border px-4 py-3 text-xs text-muted leading-relaxed">
+        <strong class="text-ink">Honest transparency:</strong> Because this site runs free with no paid
+        database, notes you post below are saved <strong>privately in this browser</strong> (`localStorage`).
+        No fake reviews are pre-filled. Site owners can also enable public shared comments anytime for free
+        via <strong>GitHub Discussions (Giscus)</strong> on the connected repo.
+      </div>
+
+      <!-- Comment Form -->
+      <form id="comment-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input
+            id="cm-author"
+            type="text"
+            required
+            maxlength="50"
+            placeholder="Your name *"
+            class="px-4 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+          />
+          <input
+            id="cm-month"
+            type="text"
+            maxlength="30"
+            placeholder="Visited month (e.g. Nov 2026)"
+            class="px-4 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+          />
+          <select
+            id="cm-rating"
+            aria-label="Your rating"
+            class="px-4 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+          >
+            <option value="5">★★★★★ (5/5)</option>
+            <option value="4">★★★★☆ (4/5)</option>
+            <option value="3">★★★☆☆ (3/5)</option>
+            <option value="2">★★☆☆☆ (2/5)</option>
+            <option value="1">★☆☆☆☆ (1/5)</option>
+          </select>
+        </div>
+        <textarea
+          id="cm-text"
+          rows="3"
+          required
+          maxlength="500"
+          placeholder="Share road conditions, best food stall nearby, crowd timing, or tips for future travelers..."
+          class="w-full px-4 py-3 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+        ></textarea>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span id="cm-error" class="text-xs font-semibold text-terracotta hidden"></span>
+          <button
+            type="submit"
+            class="neu-btn-primary px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer ml-auto"
+          >
+            Post Note
+          </button>
+        </div>
+      </form>
+
+      <!-- Rendered Comments -->
+      <div id="comments-list" class="space-y-3 pt-2"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById('visit-and-comments');
+  if (section) {
+    const slug = section.dataset.slug || '';
+    const name = section.dataset.name || '';
+    const district = section.dataset.district || '';
+
+    const VISITS_KEY = 'ej_visits_v1';
+    const COMMENTS_KEY = 'ej_comments_v1';
+
+    const btnWant = document.getElementById('btn-want-visit')!;
+    const btnVisited = document.getElementById('btn-visited')!;
+    const statusMsg = document.getElementById('visit-status-msg')!;
+    const form = document.getElementById('comment-form') as HTMLFormElement;
+    const listEl = document.getElementById('comments-list')!;
+    const errEl = document.getElementById('cm-error')!;
+
+    function getVisits() {
+      try { return JSON.parse(localStorage.getItem(VISITS_KEY) || '{}'); } catch { return {}; }
+    }
+    function setVisits(v: Record<string, any>) {
+      localStorage.setItem(VISITS_KEY, JSON.stringify(v));
+      window.dispatchEvent(new Event('ej-visits-updated'));
+    }
+
+    function renderVisitButtons() {
+      const visits = getVisits();
+      const state = visits[slug]?.status || '';
+      const isWant = state === 'wishlist';
+      const isVis = state === 'visited';
+
+      btnWant.classList.toggle('neu-pill-active', isWant);
+      btnWant.classList.toggle('text-ink/85', !isWant);
+      btnVisited.classList.toggle('neu-pill-active', isVis);
+      btnVisited.classList.toggle('text-ink/85', !isVis);
+
+      statusMsg.textContent = isVis
+        ? `Marked as visited — added to your ${district} log.`
+        : isWant
+          ? 'Saved to your Jharkhand wishlist.'
+          : 'Tap either button to save this stop.';
+    }
+
+    function toggleStatus(target: 'wishlist' | 'visited') {
+      const visits = getVisits();
+      if (visits[slug]?.status === target) {
+        delete visits[slug];
+      } else {
+        visits[slug] = { status: target, name, district, updatedAt: new Date().toISOString() };
+      }
+      setVisits(visits);
+      renderVisitButtons();
+    }
+
+    btnWant.addEventListener('click', () => toggleStatus('wishlist'));
+    btnVisited.addEventListener('click', () => toggleStatus('visited'));
+    renderVisitButtons();
+
+    // Comments
+    function getAllComments() {
+      try { return JSON.parse(localStorage.getItem(COMMENTS_KEY) || '{}'); } catch { return {}; }
+    }
+
+    function escapeHtml(str: string) {
+      return str.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+    }
+
+    function renderComments() {
+      const all = getAllComments();
+      const items: any[] = all[slug] || [];
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="rounded-2xl border border-dashed border-sage-border bg-white/60 p-6 text-center text-sm text-muted">
+          No personal notes saved for <strong>${escapeHtml(name)}</strong> yet. Add your first trip tip or observation above.
+        </div>`;
+        return;
+      }
+      listEl.innerHTML = items
+        .map(
+          (item, i) => `<article class="rounded-2xl bg-white border border-sage-border p-4 sm:p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-forest text-white text-xs font-bold flex items-center justify-center uppercase">
+                  ${escapeHtml((item.author || 'T')[0])}
+                </span>
+                <div>
+                  <div class="text-sm font-semibold text-forest-deep">${escapeHtml(item.author)}</div>
+                  <div class="text-[11px] text-muted">${escapeHtml(item.month || item.dateLabel || 'Saved locally')}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs text-terracotta font-semibold" aria-label="${item.rating} out of 5 stars">${'★'.repeat(item.rating)}${'☆'.repeat(5 - item.rating)}</span>
+                <button type="button" data-del="${i}" class="text-[11px] text-muted hover:text-terracotta cursor-pointer underline underline-offset-2">Remove</button>
+              </div>
+            </div>
+            <p class="text-sm text-ink/85 leading-relaxed mt-3">${escapeHtml(item.text)}</p>
+          </article>`
+        )
+        .join('');
+
+      listEl.querySelectorAll<HTMLButtonElement>('[data-del]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.dataset.del);
+          const all2 = getAllComments();
+          all2[slug] = (all2[slug] || []).filter((_: any, k: number) => k !== idx);
+          localStorage.setItem(COMMENTS_KEY, JSON.stringify(all2));
+          renderComments();
+        });
+      });
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errEl.classList.add('hidden');
+      const author = (document.getElementById('cm-author') as HTMLInputElement).value.trim();
+      const month = (document.getElementById('cm-month') as HTMLInputElement).value.trim();
+      const rating = Number((document.getElementById('cm-rating') as HTMLSelectElement).value || 5);
+      const text = (document.getElementById('cm-text') as HTMLTextAreaElement).value.trim();
+
+      if (!author || !text) {
+        errEl.textContent = 'Please add both your name and a short comment or tip.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const all = getAllComments();
+      all[slug] = [
+        {
+          author,
+          month,
+          rating,
+          text,
+          dateLabel: new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }),
+        },
+        ...(all[slug] || []),
+      ];
+      localStorage.setItem(COMMENTS_KEY, JSON.stringify(all));
+      form.reset();
+      renderComments();
+    });
+
+    renderComments();
+  }
+</script>

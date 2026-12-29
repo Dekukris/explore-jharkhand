@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import districtsData from '../../data/districts.json';
+
+const { divisions, districts } = districtsData;
+const featuredDistricts = districts.filter((d) => d.featured);
+---
+
+<BaseLayout
+  title="Explore Jharkhand by District (All 24 Districts)"
+  description="Browse all 24 districts of Jharkhand across 5 administrative divisions—with full guides for Ranchi, Latehar, Ramgarh, Deoghar, Dumka, Giridih, Hazaribagh, and East Singhbhum."
+>
+  <section class="pt-28 pb-12 bg-mist border-b border-sage-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5">
+        5 Divisions · 24 Districts
+      </p>
+      <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep">
+        Explore by District
+      </h1>
+      <p class="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+        Every district of Jharkhand in one clean directory. Start with our {featuredDistricts.length} deep
+        district guides pairing landmarks, local eateries, and JTDC government stays—or explore all
+        24 districts by division.
+      </p>
+
+      <!-- Filters -->
+      <div class="mt-8 neu-surface rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by division">
+          <button type="button" class="div-pill neu-pill neu-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer" data-div="">
+            All 24 Districts
+          </button>
+          {divisions.map((div) => (
+            <button
+              type="button"
+              class="div-pill neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink/85 cursor-pointer"
+              data-div={div.id}
+            >
+              {div.name}
+            </button>
+          ))}
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input
+              id="dist-search"
+              type="search"
+              placeholder="Search district, headquarters, or attraction..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+            />
+          </div>
+          <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-sage-border text-xs sm:text-sm font-medium text-ink cursor-pointer select-none">
+            <input id="only-guides" type="checkbox" class="accent-forest w-4 h-4" />
+            <span>Full Guides Only ({featuredDistricts.length})</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Full District Guides -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
+    <div class="flex items-center justify-between gap-4 mb-7">
+      <SectionHeader
+        eyebrow="Complete District Hubs"
+        title="Districts with full travel guides"
+        subtitle="Destinations, verified local eateries, JTDC lodges, and best season inside each district."
+      />
+    </div>
+    <p id="dist-count" class="text-sm text-muted mb-6">
+      Showing <strong class="text-ink">{districts.length}</strong> districts
+    </p>
+
+    <div id="districts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      {districts.map((dist) => (
+        <div
+          class="dist-card flex flex-col"
+          data-div={dist.division}
+          data-featured={dist.featured ? 'true' : 'false'}
+          data-hay={`${dist.name} ${dist.hq} ${dist.divisionName} ${dist.tagline} ${(dist.famousFor || []).join(' ')}`.toLowerCase()}
+        >
+          {dist.featured ? (
+            <a href={`/districts/${dist.slug}`} class="editorial-card rounded-2xl overflow-hidden flex flex-col h-full group">
+              <div class="relative aspect-[16/10] bg-mist overflow-hidden">
+                <img src={dist.heroImage} alt={`${dist.name} district`} loading="lazy" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/75 via-transparent to-transparent" />
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/92 text-forest">
+                  Full Guide · {dist.destinationSlugs?.length} {dist.destinationSlugs?.length === 1 ? 'Place' : 'Places'}
+                </span>
+                <span class="absolute bottom-2.5 left-3 text-[11px] font-medium text-white/90">
+                  {dist.divisionName}
+                </span>
+              </div>
+              <div class="p-5 flex flex-col flex-1">
+                <h2 class="font-display text-xl font-semibold text-forest-deep group-hover:text-canopy transition-colors">
+                  {dist.name}
+                </h2>
+                <p class="text-xs font-medium text-terracotta mt-0.5">{dist.tagline}</p>
+                <div class="flex flex-wrap gap-1.5 mt-3 flex-1">
+                  {dist.famousFor?.map((tag) => (
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-mist text-ink/80 border border-sage-border/70 h-fit">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <span class="mt-4 pt-3 border-t border-sage-border/70 text-xs font-semibold text-forest flex items-center justify-between">
+                  <span>HQ: {dist.hq}</span>
+                  <span>Explore →</span>
+                </span>
+              </div>
+            </a>
+          ) : (
+            <div class="neu-card rounded-2xl p-5 flex flex-col h-full">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-terracotta">
+                  {dist.divisionName}
+                </span>
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-sage/70 text-forest font-medium">
+                  Overview
+                </span>
+              </div>
+              <h2 class="font-display text-xl font-semibold text-forest-deep">{dist.name}</h2>
+              <p class="text-xs text-muted mt-1">{dist.tagline}</p>
+              <div class="flex flex-wrap gap-1.5 mt-3 flex-1">
+                {dist.famousFor?.map((tag) => (
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white text-ink/80 border border-sage-border/70 h-fit">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div class="mt-4 pt-3 border-t border-sage-border/70 flex items-center justify-between text-xs text-muted">
+                <span>HQ: {dist.hq}</span>
+                <a href={`/destinations?q=${encodeURIComponent(dist.name)}`} class="font-semibold text-forest hover:text-terracotta">
+                  Search →
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.dist-card'));
+    const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.div-pill'));
+    const search = document.getElementById('dist-search') as HTMLInputElement;
+    const onlyGuides = document.getElementById('only-guides') as HTMLInputElement;
+    const countEl = document.getElementById('dist-count')!;
+    let activeDiv = '';
+
+    function apply() {
+      const q = search.value.trim().toLowerCase();
+      const featOnly = onlyGuides.checked;
+      pills.forEach((p) => {
+        const match = (p.dataset.div || '') === activeDiv;
+        p.classList.toggle('neu-pill-active', match);
+        p.classList.toggle('text-ink/85', !match);
+      });
+      let shown = 0;
+      cards.forEach((c) => {
+        const ok =
+          (!activeDiv || c.dataset.div === activeDiv) &&
+          (!featOnly || c.dataset.featured === 'true') &&
+          (!q || (c.dataset.hay || '').includes(q));
+        c.classList.toggle('hidden', !ok);
+        if (ok) shown++;
+      });
+      countEl.innerHTML = `Showing <strong class="text-ink">${shown}</strong> ${shown === 1 ? 'district' : 'districts'}`;
+    }
+
+    pills.forEach((p) =>
+      p.addEventListener('click', () => {
+        activeDiv = p.dataset.div || '';
+        apply();
+      })
+    );
+    search.addEventListener('input', apply);
+    onlyGuides.addEventListener('change', apply);
+  </script>
+</BaseLayout>

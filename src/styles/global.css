@@ -109,26 +109,69 @@
 }
 
 .neu-surface {
-  background: linear-gradient(160deg, #FFFFFF 0%, #F4F7F2 100%);
+  background: linear-gradient(155deg, #FFFFFF 0%, #F2F6F0 100%);
   box-shadow:
-    12px 12px 28px rgba(30, 63, 46, 0.07),
-    -8px -8px 22px rgba(255, 255, 255, 0.95);
+    10px 10px 26px rgba(30, 63, 46, 0.08),
+    -8px -8px 20px rgba(255, 255, 255, 0.96);
   border: 1px solid rgba(214, 224, 210, 0.72);
+}
+
+.neu-card {
+  background: linear-gradient(155deg, #FFFFFF 0%, #F3F6F1 100%);
+  box-shadow:
+    8px 8px 22px rgba(30, 63, 46, 0.075),
+    -7px -7px 18px rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(214, 224, 210, 0.65);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 260ms ease;
+}
+
+.neu-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    12px 14px 30px rgba(30, 63, 46, 0.11),
+    -8px -8px 22px rgba(255, 255, 255, 0.98);
+  border-color: rgba(78, 122, 91, 0.42);
+}
+
+.neu-card:active {
+  transform: translateY(0px);
+  box-shadow:
+    inset 3px 3px 7px rgba(30, 63, 46, 0.08),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.92);
 }
 
 .neu-inset {
   background: #EFF4EC;
   box-shadow:
-    inset 3px 3px 7px rgba(30, 63, 46, 0.07),
-    inset -3px -3px 7px rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(214, 224, 210, 0.55);
+    inset 3px 3px 7px rgba(30, 63, 46, 0.08),
+    inset -3px -3px 7px rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(214, 224, 210, 0.58);
+}
+
+.neu-btn-primary {
+  background: linear-gradient(145deg, #27513B, #1A3627);
+  color: #FAFBF8;
+  box-shadow:
+    6px 8px 20px -6px rgba(19, 42, 30, 0.42),
+    -2px -2px 8px rgba(255, 255, 255, 0.5);
+  transition: transform 200ms ease, box-shadow 200ms ease, filter 200ms ease;
+}
+
+.neu-btn-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow:
+    8px 11px 24px -6px rgba(19, 42, 30, 0.48),
+    -2px -2px 8px rgba(255, 255, 255, 0.55);
 }
 
 /* Editorial Card Elevation */
 .editorial-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(214, 224, 210, 0.75);
-  box-shadow: 0 10px 30px -18px rgba(19, 42, 30, 0.2);
+  background: linear-gradient(160deg, #FFFFFF 0%, #F8FAF7 100%);
+  border: 1px solid rgba(214, 224, 210, 0.78);
+  box-shadow:
+    8px 10px 26px -14px rgba(19, 42, 30, 0.18),
+    -6px -6px 16px rgba(255, 255, 255, 0.85);
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease;
 }
 

@@ -8,11 +8,18 @@ const { heroNav = false, currentPath } = Astro.props;
 
 const links = [
   { href: '/destinations', label: 'Destinations' },
+  { href: '/districts', label: 'Districts' },
   { href: '/map', label: 'Map' },
-  { href: '/guides', label: 'Guides' },
-  { href: '/plan', label: 'Plan & Budget' },
+  { href: '/food', label: 'Food' },
+  { href: '/stays', label: 'Stays' },
   { href: '/culture', label: 'Culture' },
-  { href: '/about', label: 'About' },
+];
+
+const mobileExtraLinks = [
+  { href: '/plan', label: 'Plan & Budget' },
+  { href: '/guides', label: 'Travel Guides' },
+  { href: '/about', label: 'About & Photo Credits' },
+  { href: '/contact', label: 'Contact & Feedback' },
 ];
 
 const isActive = (href: string) =>
@@ -28,7 +35,7 @@ const isActive = (href: string) =>
   ]}
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-[72px]">
+    <div class="flex items-center justify-between h-[72px] gap-3">
       <!-- Brand -->
       <a
         href="/"
@@ -45,17 +52,17 @@ const isActive = (href: string) =>
           </svg>
         </span>
         <span class="flex flex-col leading-none">
-          <span class="font-display text-lg font-semibold tracking-tight nav-brand-title">
+          <span class="font-display text-[1.08rem] font-semibold tracking-tight whitespace-nowrap">
             Explore Jharkhand
           </span>
-          <span class="text-[10px] uppercase tracking-[0.18em] opacity-75 font-medium mt-0.5 nav-brand-sub">
+          <span class="text-[9.5px] uppercase tracking-[0.18em] opacity-75 font-medium mt-0.5 whitespace-nowrap">
             Land of Forests
           </span>
         </span>
       </a>
 
       <!-- Desktop Nav -->
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1">
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-0.5">
         {links.map((link) => {
           const active = isActive(link.href);
           return (
@@ -63,7 +70,7 @@ const isActive = (href: string) =>
               href={link.href}
               data-active={active ? 'true' : 'false'}
               class:list={[
-                'px-3.5 py-2 rounded-full text-sm font-medium transition-colors duration-200 nav-link',
+                'px-3 py-2 rounded-full text-[13.5px] font-medium transition-colors duration-200 nav-link whitespace-nowrap',
                 active
                   ? heroNav
                     ? 'bg-white/22 text-white'
@@ -79,75 +86,120 @@ const isActive = (href: string) =>
         })}
       </nav>
 
-      <!-- Desktop CTA -->
-      <div class="hidden lg:flex items-center gap-2.5">
+      <!-- Desktop Actions -->
+      <div class="hidden lg:flex items-center gap-2 shrink-0">
         <a
-          href="/contact"
+          href="/my-trips"
+          data-active={isActive('/my-trips') ? 'true' : 'false'}
           class:list={[
-            'px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 nav-cta',
+            'px-3 py-2 rounded-full text-[13px] font-medium transition-colors duration-200 nav-link inline-flex items-center gap-1.5 whitespace-nowrap',
+            isActive('/my-trips')
+              ? heroNav
+                ? 'bg-white/22 text-white'
+                : 'bg-forest text-white'
+              : heroNav
+                ? 'text-white/90 hover:text-white hover:bg-white/15'
+                : 'text-ink/85 hover:text-forest hover:bg-mist',
+          ]}
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span>My Trips</span>
+          <span
+            id="nav-saved-count"
+            class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-terracotta text-white leading-none tabular-nums"
+          >0</span>
+        </a>
+
+        <a
+          href="/plan"
+          class:list={[
+            'px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 nav-cta whitespace-nowrap',
             heroNav
               ? 'bg-white text-forest hover:bg-mist shadow-sm'
               : 'bg-forest text-white hover:bg-canopy shadow-sm',
           ]}
         >
-          Contact
+          Plan Trip
         </a>
       </div>
 
-      <!-- Mobile Menu Button -->
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        aria-label="Open navigation menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        class:list={[
-          'lg:hidden p-2 rounded-xl transition-colors nav-mobile-btn',
-          heroNav ? 'text-white hover:bg-white/15' : 'text-ink hover:bg-mist',
-        ]}
-      >
-        <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12" />
-        </svg>
-        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
+      <!-- Mobile Actions -->
+      <div class="flex lg:hidden items-center gap-1.5">
+        <a
+          href="/my-trips"
+          aria-label="My saved trips"
+          class:list={[
+            'p-2 rounded-xl relative nav-mobile-btn',
+            heroNav ? 'text-white hover:bg-white/15' : 'text-ink hover:bg-mist',
+          ]}
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+          </svg>
+          <span
+            id="nav-saved-count-mobile"
+            class="hidden absolute top-1 right-1 w-4 h-4 rounded-full text-[9px] font-bold bg-terracotta text-white flex items-center justify-center tabular-nums"
+          >0</span>
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class:list={[
+            'p-2 rounded-xl transition-colors nav-mobile-btn',
+            heroNav ? 'text-white hover:bg-white/15' : 'text-ink hover:bg-mist',
+          ]}
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- Mobile Menu Drawer -->
   <div
     id="mobile-menu"
-    class="hidden lg:hidden bg-canvas/98 backdrop-blur-xl border-t border-sage-border text-ink shadow-xl"
+    class="hidden lg:hidden bg-canvas/98 backdrop-blur-xl border-t border-sage-border text-ink shadow-xl max-h-[82vh] overflow-y-auto"
   >
     <nav aria-label="Mobile navigation" class="px-4 py-4 space-y-1 max-w-7xl mx-auto">
-      {links.map((link) => (
-        <a
-          href={link.href}
-          class:list={[
-            'block px-4 py-3 rounded-xl text-base font-medium transition-colors',
-            isActive(link.href)
-              ? 'bg-forest text-white'
-              : 'text-ink hover:bg-mist hover:text-forest',
-          ]}
-        >
-          {link.label}
-        </a>
-      ))}
-      <div class="pt-3 mt-2 border-t border-sage-border flex gap-2">
-        <a
-          href="/contact"
-          class="flex-1 text-center px-4 py-3 rounded-xl bg-forest text-white font-medium text-sm"
-        >
-          Contact & Feedback
-        </a>
-        <a
-          href="/map"
-          class="flex-1 text-center px-4 py-3 rounded-xl bg-mist text-forest font-medium text-sm border border-sage-border"
-        >
-          Open Map
-        </a>
+      <div class="grid grid-cols-2 gap-1.5 pb-3 border-b border-sage-border">
+        {links.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors text-center',
+              isActive(link.href)
+                ? 'bg-forest text-white'
+                : 'bg-mist/80 text-ink hover:bg-sage hover:text-forest',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+      <div class="pt-2 space-y-1">
+        {mobileExtraLinks.map((link) => (
+          <a
+            href={link.href}
+            class:list={[
+              'block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors',
+              isActive(link.href)
+                ? 'bg-forest text-white'
+                : 'text-ink/85 hover:bg-mist hover:text-forest',
+            ]}
+          >
+            {link.label}
+          </a>
+        ))}
       </div>
     </nav>
   </div>
@@ -169,6 +221,27 @@ const isActive = (href: string) =>
     });
   }
 
+  // Update saved visits badge from localStorage across all pages
+  function syncSavedBadge() {
+    try {
+      const visits = JSON.parse(localStorage.getItem('ej_visits_v1') || '{}');
+      const count = Object.keys(visits).length;
+      const dBadge = document.getElementById('nav-saved-count');
+      const mBadge = document.getElementById('nav-saved-count-mobile');
+      if (dBadge) {
+        dBadge.textContent = String(count);
+        dBadge.classList.toggle('hidden', count === 0);
+      }
+      if (mBadge) {
+        mBadge.textContent = String(count);
+        mBadge.classList.toggle('hidden', count === 0);
+      }
+    } catch {}
+  }
+  syncSavedBadge();
+  window.addEventListener('ej-visits-updated', syncSavedBadge);
+  window.addEventListener('storage', syncSavedBadge);
+
   // Transition transparent glass hero nav into solid light frosted nav on scroll
   if (header && header.dataset.heroNav === 'true') {
     const updateNav = () => {
@@ -183,14 +256,14 @@ const isActive = (href: string) =>
         if (scrolled) {
           el.classList.remove('text-white/90', 'hover:text-white', 'hover:bg-white/15', 'bg-white/22');
           if (active) {
-            el.classList.remove('text-ink/80', 'hover:text-forest', 'hover:bg-mist');
+            el.classList.remove('text-ink/80', 'text-ink/85', 'hover:text-forest', 'hover:bg-mist');
             el.classList.add('bg-forest', 'text-white');
           } else {
             el.classList.remove('bg-forest', 'text-white');
             el.classList.add('text-ink/80', 'hover:text-forest', 'hover:bg-mist');
           }
         } else {
-          el.classList.remove('text-ink/80', 'hover:text-forest', 'hover:bg-mist', 'bg-forest');
+          el.classList.remove('text-ink/80', 'text-ink/85', 'hover:text-forest', 'hover:bg-mist', 'bg-forest');
           if (active) {
             el.classList.remove('text-white/90', 'hover:bg-white/15');
             el.classList.add('bg-white/22', 'text-white');
@@ -212,8 +285,7 @@ const isActive = (href: string) =>
         }
       }
 
-      const mobBtn = header.querySelector('.nav-mobile-btn');
-      if (mobBtn) {
+      header.querySelectorAll('.nav-mobile-btn').forEach((mobBtn) => {
         if (scrolled) {
           mobBtn.classList.remove('text-white', 'hover:bg-white/15');
           mobBtn.classList.add('text-ink', 'hover:bg-mist');
@@ -221,7 +293,7 @@ const isActive = (href: string) =>
           mobBtn.classList.add('text-white', 'hover:bg-white/15');
           mobBtn.classList.remove('text-ink', 'hover:bg-mist');
         }
-      }
+      });
     };
     window.addEventListener('scroll', updateNav, { passive: true });
     updateNav();

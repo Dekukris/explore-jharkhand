@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import destinations from '../data/destinations.json';
+---
+
+<BaseLayout
+  title="My Site Visits & Saved Notes"
+  description="Your private browser-saved Jharkhand checklist: track visited destinations, wishlist stops, district progress, and personal travel notes."
+>
+  <section class="pt-28 pb-12 bg-mist border-b border-sage-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5">
+        Personal Travel Log · Local Only
+      </p>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep">
+            My Trips &amp; Site Visits
+          </h1>
+          <p class="mt-3 text-base text-muted max-w-2xl leading-relaxed">
+            Everything here is saved privately in your browser (zero login, zero paid database).
+            Mark places visited or add notes on any destination page to build your Jharkhand journal.
+          </p>
+        </div>
+        <div class="flex gap-2.5">
+          <button
+            id="copy-summary-btn"
+            type="button"
+            class="neu-btn-primary px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
+          >
+            Copy Checklist
+          </button>
+          <button
+            id="clear-all-btn"
+            type="button"
+            class="neu-pill px-4 py-2.5 rounded-full text-xs font-semibold text-terracotta cursor-pointer"
+          >
+            Clear Log
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Summary -->
+      <div class="mt-8 neu-surface rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">Places Visited</p>
+          <p id="stat-visited" class="font-display text-3xl font-semibold text-forest-deep mt-1 tabular-nums">0 / {destinations.length}</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">Want to Visit</p>
+          <p id="stat-wishlist" class="font-display text-3xl font-semibold text-forest-deep mt-1 tabular-nums">0</p>
+        </div>
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">Notes Saved</p>
+          <p id="stat-notes" class="font-display text-3xl font-semibold text-forest-deep mt-1 tabular-nums">0</p>
+        </div>
+        <div class="sm:col-span-3">
+          <div class="h-2.5 rounded-full neu-inset overflow-hidden">
+            <div id="visit-progress-bar" class="h-full bg-forest rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="copy-feedback" class="text-xs text-forest font-semibold mt-2 min-h-[1rem]"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+    <div>
+      <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-5">Saved &amp; Visited Places</h2>
+      <div id="saved-places-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <div>
+      <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-5">Your Comments &amp; Field Notes</h2>
+      <div id="saved-notes-list" class="space-y-4"></div>
+    </div>
+  </section>
+
+  <script define:vars={{ destinations }}>
+    const VISITS_KEY = 'ej_visits_v1';
+    const COMMENTS_KEY = 'ej_comments_v1';
+    const destMap = Object.fromEntries(destinations.map((d) => [d.slug, d]));
+
+    const statVisited = document.getElementById('stat-visited');
+    const statWishlist = document.getElementById('stat-wishlist');
+    const statNotes = document.getElementById('stat-notes');
+    const progressBar = document.getElementById('visit-progress-bar');
+    const placesGrid = document.getElementById('saved-places-grid');
+    const notesList = document.getElementById('saved-notes-list');
+    const copyFeedback = document.getElementById('copy-feedback');
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+    }
+
+    function render() {
+      let visits = {};
+      let comments = {};
+      try { visits = JSON.parse(localStorage.getItem(VISITS_KEY) || '{}'); } catch {}
+      try { comments = JSON.parse(localStorage.getItem(COMMENTS_KEY) || '{}'); } catch {}
+
+      const entries = Object.entries(visits);
+      const visited = entries.filter(([, v]) => v.status === 'visited');
+      const wishlist = entries.filter(([, v]) => v.status === 'wishlist');
+      const allNotes = Object.entries(comments).flatMap(([slug, arr]) =>
+        (arr || []).map((n) => ({ slug, ...n }))
+      );
+
+      statVisited.textContent = `${visited.length} / ${destinations.length}`;
+      statWishlist.textContent = String(wishlist.length);
+      statNotes.textContent = String(allNotes.length);
+      progressBar.style.width = `${Math.round((visited.length / destinations.length) * 100)}%`;
+
+      if (entries.length === 0) {
+        placesGrid.innerHTML = `<div class="md:col-span-2 lg:col-span-3 neu-card rounded-2xl p-8 text-center">
+          <p class="font-display text-xl font-semibold text-forest-deep">Your Jharkhand log is empty</p>
+          <p class="text-sm text-muted mt-2">Open any destination page and tap <strong>Want to Visit</strong> or <strong>I Have Visited</strong> to start tracking.</p>
+          <a href="/destinations" class="inline-block mt-5 px-6 py-2.5 rounded-full bg-forest text-white text-sm font-semibold">Browse Destinations →</a>
+        </div>`;
+      } else {
+        placesGrid.innerHTML = entries
+          .map(([slug, v]) => {
+            const d = destMap[slug];
+            return `<article class="neu-card rounded-2xl overflow-hidden flex flex-col">
+              ${d ? `<img src="${d.image}" alt="${escapeHtml(d.name)}" class="w-full h-36 object-cover" />` : ''}
+              <div class="p-5 flex-1 flex flex-col">
+                <span class="w-fit px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${v.status === 'visited' ? 'bg-forest text-white' : 'bg-sage text-forest'}">
+                  ${v.status === 'visited' ? '✓ Visited' : 'Saved · Wishlist'}
+                </span>
+                <h3 class="font-display text-xl font-semibold text-forest-deep mt-2">${escapeHtml(v.name || slug)}</h3>
+                <p class="text-xs text-muted mt-0.5">${escapeHtml(v.district || '')}</p>
+                <div class="mt-4 pt-3 border-t border-sage-border/75 flex items-center justify-between text-xs">
+                  <a href="/destinations/${slug}" class="font-semibold text-forest hover:text-terracotta">Open guide →</a>
+                  <button type="button" data-rm="${slug}" class="text-muted hover:text-terracotta cursor-pointer underline">Remove</button>
+                </div>
+              </div>
+            </article>`;
+          })
+          .join('');
+
+        placesGrid.querySelectorAll('[data-rm]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const s = b.getAttribute('data-rm');
+            delete visits[s];
+            localStorage.setItem(VISITS_KEY, JSON.stringify(visits));
+            window.dispatchEvent(new Event('ej-visits-updated'));
+            render();
+          });
+        });
+      }
+
+      if (allNotes.length === 0) {
+        notesList.innerHTML = `<div class="rounded-2xl border border-dashed border-sage-border bg-white/70 p-6 text-center text-sm text-muted">
+          You haven't posted any destination notes yet.
+        </div>`;
+      } else {
+        notesList.innerHTML = allNotes
+          .map(
+            (n) => `<article class="neu-card rounded-2xl p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <a href="/destinations/${n.slug}" class="font-display text-lg font-semibold text-forest-deep hover:text-terracotta">
+                  ${escapeHtml(destMap[n.slug]?.name || n.slug)}
+                </a>
+                <span class="text-xs text-terracotta font-semibold">${'★'.repeat(n.rating || 5)}</span>
+              </div>
+              <p class="text-sm text-ink/85 mt-2">${escapeHtml(n.text)}</p>
+              <p class="text-xs text-muted mt-2">— ${escapeHtml(n.author)} ${n.month ? `· ${escapeHtml(n.month)}` : ''}</p>
+            </article>`
+          )
+          .join('');
+      }
+    }
+
+    document.getElementById('copy-summary-btn').addEventListener('click', async () => {
+      let visits = {};
+      try { visits = JSON.parse(localStorage.getItem(VISITS_KEY) || '{}'); } catch {}
+      const lines = ['My Explore Jharkhand Checklist:'];
+      Object.entries(visits).forEach(([, v]) => {
+        lines.push(`${v.status === 'visited' ? '[x]' : '[ ]'} ${v.name} (${v.district})`);
+      });
+      if (lines.length === 1) lines.push('(No places saved yet)');
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        copyFeedback.textContent = 'Checklist copied to clipboard!';
+      } catch {
+        copyFeedback.textContent = 'Copy ready — select items manually if clipboard is blocked.';
+      }
+      setTimeout(() => (copyFeedback.textContent = ''), 3000);
+    });
+
+    document.getElementById('clear-all-btn').addEventListener('click', () => {
+      if (confirm('Clear all locally saved visits and personal notes?')) {
+        localStorage.removeItem(VISITS_KEY);
+        localStorage.removeItem(COMMENTS_KEY);
+        window.dispatchEvent(new Event('ej-visits-updated'));
+        render();
+      }
+    });
+
+    render();
+  </script>
+</BaseLayout>
