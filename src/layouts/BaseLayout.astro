@@ -53,11 +53,11 @@ const siteTitle = title.includes('Explore Jharkhand') ? title : `${title} | Expl
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
 
-    <!-- Google Fonts: Fraunces (Display Serif) & Plus Jakarta Sans (Body/UI) -->
+    <!-- Google Fonts: Fraunces (Display Serif), Plus Jakarta Sans (Body/UI) & Noto Sans Devanagari (Hindi) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -82,6 +82,68 @@ const siteTitle = title.includes('Explore Jharkhand') ? title : `${title} | Expl
     <Footer />
 
     <script>
+      import { TRANSLATIONS } from '../utils/i18n.js';
+
+      // Global EN / HI Language Engine (zero paid APIs, instant static switch)
+      const LANG_KEY = 'ej_lang_v1';
+
+      function getLang(): 'en' | 'hi' {
+        try {
+          return localStorage.getItem(LANG_KEY) === 'hi' ? 'hi' : 'en';
+        } catch {
+          return 'en';
+        }
+      }
+
+      function applyLanguage(lang: 'en' | 'hi') {
+        document.documentElement.lang = lang;
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+        // 1. Dictionary-keyed text elements
+        document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n || '';
+          const val = (dict as Record<string, string>)[key];
+          if (val !== undefined) el.textContent = val;
+        });
+
+        // 2. Dictionary-keyed placeholders
+        document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.dataset.i18nPlaceholder || '';
+          const val = (dict as Record<string, string>)[key];
+          if (val !== undefined) el.placeholder = val;
+        });
+
+        // 3. Inline bilingual data elements (districts, divisions, dynamic copy)
+        document.querySelectorAll<HTMLElement>('[data-en][data-hi]').forEach((el) => {
+          const next = lang === 'hi' ? el.dataset.hi : el.dataset.en;
+          if (next !== undefined) el.textContent = next;
+        });
+
+        // 4. Sync toggle buttons in navbar & mobile menu
+        document.querySelectorAll<HTMLButtonElement>('.lang-toggle-btn').forEach((btn) => {
+          const active = btn.dataset.lang === lang;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.classList.toggle('is-active', active);
+        });
+
+        window.dispatchEvent(new CustomEvent('ej-lang-changed', { detail: { lang } }));
+      }
+
+      (window as any).__ejSetLang = (lang: 'en' | 'hi') => {
+        try { localStorage.setItem(LANG_KEY, lang); } catch {}
+        applyLanguage(lang);
+      };
+
+      document.querySelectorAll<HTMLButtonElement>('.lang-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.lang === 'hi' ? 'hi' : 'en';
+          (window as any).__ejSetLang(target);
+        });
+      });
+
+      // Apply saved language immediately on load
+      applyLanguage(getLang());
+
       // Smooth scroll reveal observer honoring prefers-reduced-motion
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const nodes = document.querySelectorAll('.reveal');

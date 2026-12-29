@@ -3,15 +3,28 @@ interface Props {
   eyebrow: string;
   title: string;
   subtitle?: string;
+  eyebrowKey?: string;
+  titleKey?: string;
+  subtitleKey?: string;
   align?: 'left' | 'center';
   light?: boolean;
 }
 
-const { eyebrow, title, subtitle, align = 'left', light = false } = Astro.props;
+const {
+  eyebrow,
+  title,
+  subtitle,
+  eyebrowKey,
+  titleKey,
+  subtitleKey,
+  align = 'left',
+  light = false,
+} = Astro.props;
 ---
 
 <div class:list={['reveal', align === 'center' ? 'text-center max-w-2xl mx-auto' : 'max-w-2xl']}>
   <p
+    data-i18n={eyebrowKey}
     class:list={[
       'text-xs font-semibold uppercase tracking-[0.2em] mb-2.5',
       light ? 'text-ochre' : 'text-terracotta',
@@ -20,6 +33,7 @@ const { eyebrow, title, subtitle, align = 'left', light = false } = Astro.props;
     {eyebrow}
   </p>
   <h2
+    data-i18n={titleKey}
     class:list={[
       'font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold leading-[1.14]',
       light ? 'text-white' : 'text-forest-deep',
@@ -29,6 +43,7 @@ const { eyebrow, title, subtitle, align = 'left', light = false } = Astro.props;
   </h2>
   {subtitle && (
     <p
+      data-i18n={subtitleKey}
       class:list={[
         'mt-3.5 text-base sm:text-[1.03rem] leading-relaxed',
         light ? 'text-white/80' : 'text-muted',

@@ -7,19 +7,19 @@ interface Props {
 const { heroNav = false, currentPath } = Astro.props;
 
 const links = [
-  { href: '/destinations', label: 'Destinations' },
-  { href: '/districts', label: 'Districts' },
-  { href: '/map', label: 'Map' },
-  { href: '/food', label: 'Food' },
-  { href: '/stays', label: 'Stays' },
-  { href: '/culture', label: 'Culture' },
+  { href: '/destinations', label: 'Destinations', key: 'nav.destinations' },
+  { href: '/districts', label: 'Districts', key: 'nav.districts' },
+  { href: '/map', label: 'Map', key: 'nav.map' },
+  { href: '/food', label: 'Food', key: 'nav.food' },
+  { href: '/stays', label: 'Stays', key: 'nav.stays' },
+  { href: '/culture', label: 'Culture', key: 'nav.culture' },
 ];
 
 const mobileExtraLinks = [
-  { href: '/plan', label: 'Plan & Budget' },
-  { href: '/guides', label: 'Travel Guides' },
-  { href: '/about', label: 'About & Photo Credits' },
-  { href: '/contact', label: 'Contact & Feedback' },
+  { href: '/plan', label: 'Plan & Budget', key: 'nav.planBudget' },
+  { href: '/guides', label: 'Travel Guides', key: 'nav.guides' },
+  { href: '/about', label: 'About & Photo Credits', key: 'nav.about' },
+  { href: '/contact', label: 'Contact & Feedback', key: 'nav.contact' },
 ];
 
 const isActive = (href: string) =>
@@ -35,11 +35,11 @@ const isActive = (href: string) =>
   ]}
 >
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-[72px] gap-3">
+    <div class="flex items-center justify-between h-[72px] gap-2">
       <!-- Brand -->
       <a
         href="/"
-        class="flex items-center gap-2.5 group shrink-0"
+        class="flex items-center gap-2 group shrink-0"
         aria-label="Explore Jharkhand — Home"
       >
         <span
@@ -52,10 +52,10 @@ const isActive = (href: string) =>
           </svg>
         </span>
         <span class="flex flex-col leading-none">
-          <span class="font-display text-[1.08rem] font-semibold tracking-tight whitespace-nowrap">
+          <span class="font-display text-[1.02rem] font-semibold tracking-tight whitespace-nowrap" data-i18n="brand.name">
             Explore Jharkhand
           </span>
-          <span class="text-[9.5px] uppercase tracking-[0.18em] opacity-75 font-medium mt-0.5 whitespace-nowrap">
+          <span class="text-[9px] uppercase tracking-[0.18em] opacity-75 font-medium mt-0.5 whitespace-nowrap" data-i18n="brand.tagline">
             Land of Forests
           </span>
         </span>
@@ -69,8 +69,9 @@ const isActive = (href: string) =>
             <a
               href={link.href}
               data-active={active ? 'true' : 'false'}
+              data-i18n={link.key}
               class:list={[
-                'px-3 py-2 rounded-full text-[13.5px] font-medium transition-colors duration-200 nav-link whitespace-nowrap',
+                'px-2.5 py-2 rounded-full text-[13px] font-medium transition-colors duration-200 nav-link whitespace-nowrap',
                 active
                   ? heroNav
                     ? 'bg-white/22 text-white'
@@ -86,13 +87,42 @@ const isActive = (href: string) =>
         })}
       </nav>
 
-      <!-- Desktop Actions -->
-      <div class="hidden lg:flex items-center gap-2 shrink-0">
+      <!-- Desktop Actions: Language Switcher + My Trips + Plan CTA -->
+      <div class="hidden lg:flex items-center gap-1.5 shrink-0">
+        <!-- Tactile EN | हिंदी Language Switcher -->
+        <div
+          class:list={[
+            'lang-switcher inline-flex items-center rounded-full p-0.5 border text-[11.5px] font-semibold transition-colors',
+            heroNav
+              ? 'bg-white/12 border-white/25 text-white'
+              : 'bg-mist border-sage-border text-ink',
+          ]}
+          role="group"
+          aria-label="Language selector"
+        >
+          <button
+            type="button"
+            data-lang="en"
+            aria-pressed="true"
+            class="lang-toggle-btn is-active px-2.5 py-1 rounded-full cursor-pointer transition-all whitespace-nowrap"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            data-lang="hi"
+            aria-pressed="false"
+            class="lang-toggle-btn px-2.5 py-1 rounded-full cursor-pointer transition-all whitespace-nowrap"
+          >
+            हिंदी
+          </button>
+        </div>
+
         <a
           href="/my-trips"
           data-active={isActive('/my-trips') ? 'true' : 'false'}
           class:list={[
-            'px-3 py-2 rounded-full text-[13px] font-medium transition-colors duration-200 nav-link inline-flex items-center gap-1.5 whitespace-nowrap',
+            'px-2.5 py-2 rounded-full text-[12.5px] font-medium transition-colors duration-200 nav-link inline-flex items-center gap-1 whitespace-nowrap',
             isActive('/my-trips')
               ? heroNav
                 ? 'bg-white/22 text-white'
@@ -105,7 +135,7 @@ const isActive = (href: string) =>
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
           </svg>
-          <span>My Trips</span>
+          <span data-i18n="nav.myTrips">My Trips</span>
           <span
             id="nav-saved-count"
             class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-terracotta text-white leading-none tabular-nums"
@@ -114,8 +144,9 @@ const isActive = (href: string) =>
 
         <a
           href="/plan"
+          data-i18n="nav.planTrip"
           class:list={[
-            'px-4 py-2 rounded-full text-[13px] font-semibold transition-all duration-200 nav-cta whitespace-nowrap',
+            'px-3.5 py-2 rounded-full text-[12.5px] font-semibold transition-all duration-200 nav-cta whitespace-nowrap',
             heroNav
               ? 'bg-white text-forest hover:bg-mist shadow-sm'
               : 'bg-forest text-white hover:bg-canopy shadow-sm',
@@ -125,8 +156,26 @@ const isActive = (href: string) =>
         </a>
       </div>
 
-      <!-- Mobile Actions -->
-      <div class="flex lg:hidden items-center gap-1.5">
+      <!-- Mobile Actions: Compact Language Switch + Saved + Menu -->
+      <div class="flex lg:hidden items-center gap-1">
+        <div
+          class:list={[
+            'lang-switcher inline-flex items-center rounded-full p-0.5 border text-[10.5px] font-semibold',
+            heroNav
+              ? 'bg-white/15 border-white/25 text-white'
+              : 'bg-mist border-sage-border text-ink',
+          ]}
+          role="group"
+          aria-label="Language selector"
+        >
+          <button type="button" data-lang="en" aria-pressed="true" class="lang-toggle-btn is-active px-2 py-1 rounded-full cursor-pointer">
+            EN
+          </button>
+          <button type="button" data-lang="hi" aria-pressed="false" class="lang-toggle-btn px-2 py-1 rounded-full cursor-pointer">
+            हिं
+          </button>
+        </div>
+
         <a
           href="/my-trips"
           aria-label="My saved trips"
@@ -175,6 +224,7 @@ const isActive = (href: string) =>
         {links.map((link) => (
           <a
             href={link.href}
+            data-i18n={link.key}
             class:list={[
               'px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors text-center',
               isActive(link.href)
@@ -190,6 +240,7 @@ const isActive = (href: string) =>
         {mobileExtraLinks.map((link) => (
           <a
             href={link.href}
+            data-i18n={link.key}
             class:list={[
               'block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors',
               isActive(link.href)
@@ -204,6 +255,18 @@ const isActive = (href: string) =>
     </nav>
   </div>
 </header>
+
+<style>
+  .lang-switcher .lang-toggle-btn.is-active {
+    background: #1E3F2E;
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(19, 42, 30, 0.25);
+  }
+  .glass-nav-hero .lang-switcher .lang-toggle-btn.is-active {
+    background: #FFFFFF;
+    color: #132A1E;
+  }
+</style>
 
 <script>
   const header = document.getElementById('site-header');
@@ -221,7 +284,6 @@ const isActive = (href: string) =>
     });
   }
 
-  // Update saved visits badge from localStorage across all pages
   function syncSavedBadge() {
     try {
       const visits = JSON.parse(localStorage.getItem('ej_visits_v1') || '{}');
@@ -242,7 +304,6 @@ const isActive = (href: string) =>
   window.addEventListener('ej-visits-updated', syncSavedBadge);
   window.addEventListener('storage', syncSavedBadge);
 
-  // Transition transparent glass hero nav into solid light frosted nav on scroll
   if (header && header.dataset.heroNav === 'true') {
     const updateNav = () => {
       const scrolled = window.scrollY > 56;
@@ -250,6 +311,16 @@ const isActive = (href: string) =>
       header.classList.toggle('text-white', !scrolled);
       header.classList.toggle('glass-nav', scrolled);
       header.classList.toggle('text-ink', scrolled);
+
+      header.querySelectorAll('.lang-switcher').forEach((sw) => {
+        if (scrolled) {
+          sw.classList.remove('bg-white/12', 'bg-white/15', 'border-white/25', 'text-white');
+          sw.classList.add('bg-mist', 'border-sage-border', 'text-ink');
+        } else {
+          sw.classList.add('bg-white/12', 'border-white/25', 'text-white');
+          sw.classList.remove('bg-mist', 'border-sage-border', 'text-ink');
+        }
+      });
 
       header.querySelectorAll('.nav-link').forEach((el) => {
         const active = el.getAttribute('data-active') === 'true';

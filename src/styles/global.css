@@ -40,6 +40,16 @@
     letter-spacing: -0.02em;
   }
 
+  html[lang="hi"],
+  html[lang="hi"] h1,
+  html[lang="hi"] h2,
+  html[lang="hi"] h3,
+  html[lang="hi"] h4,
+  html[lang="hi"] .font-display {
+    font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
   ::selection {
     background-color: #1E3F2E;
     color: #FAFBF8;

@@ -4,31 +4,36 @@ import SectionHeader from '../../components/SectionHeader.astro';
 import districtsData from '../../data/districts.json';
 
 const { divisions, districts } = districtsData;
-const featuredDistricts = districts.filter((d) => d.featured);
+const featuredCount = districts.filter((d) => d.featured).length;
 ---
 
 <BaseLayout
   title="Explore Jharkhand by District (All 24 Districts)"
-  description="Browse all 24 districts of Jharkhand across 5 administrative divisions—with full guides for Ranchi, Latehar, Ramgarh, Deoghar, Dumka, Giridih, Hazaribagh, and East Singhbhum."
+  description="Complete travel guides for all 24 districts of Jharkhand across 5 administrative divisions—including Ranchi, Lohardaga, Latehar, Ramgarh, Deoghar, Dumka, Giridih, Hazaribagh, Simdega, West Singhbhum, and more."
 >
   <section class="pt-28 pb-12 bg-mist border-b border-sage-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5">
-        5 Divisions · 24 Districts
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5" data-i18n="dist.eyebrow">
+        5 Divisions · All 24 Districts Open
       </p>
-      <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep">
+      <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep" data-i18n="dist.title">
         Explore by District
       </h1>
-      <p class="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
-        Every district of Jharkhand in one clean directory. Start with our {featuredDistricts.length} deep
-        district guides pairing landmarks, local eateries, and JTDC government stays—or explore all
-        24 districts by division.
+      <p class="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed" data-i18n="dist.subtitle">
+        Every single one of Jharkhand’s 24 districts—including Lohardaga, Khunti, Gumla, Simdega,
+        Saranda (West Singhbhum), and Sahibganj—now has its own dedicated travel guide page with
+        verified highlights, rail/road connectivity, and official portal links.
       </p>
 
       <!-- Filters -->
       <div class="mt-8 neu-surface rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by division">
-          <button type="button" class="div-pill neu-pill neu-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer" data-div="">
+          <button
+            type="button"
+            class="div-pill neu-pill neu-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
+            data-div=""
+            data-i18n="dist.all24"
+          >
             All 24 Districts
           </button>
           {divisions.map((div) => (
@@ -36,6 +41,8 @@ const featuredDistricts = districts.filter((d) => d.featured);
               type="button"
               class="div-pill neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink/85 cursor-pointer"
               data-div={div.id}
+              data-en={div.name}
+              data-hi={div.nameHi || div.name}
             >
               {div.name}
             </button>
@@ -50,98 +57,93 @@ const featuredDistricts = districts.filter((d) => d.featured);
             <input
               id="dist-search"
               type="search"
-              placeholder="Search district, headquarters, or attraction..."
+              placeholder="Search Lohardaga, Ranchi, Saranda, Netarhat..."
+              data-i18n-placeholder="dist.searchPlaceholder"
               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
             />
           </div>
           <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-white border border-sage-border text-xs sm:text-sm font-medium text-ink cursor-pointer select-none">
             <input id="only-guides" type="checkbox" class="accent-forest w-4 h-4" />
-            <span>Full Guides Only ({featuredDistricts.length})</span>
+            <span data-en={`Featured Map Hubs (${featuredCount})`} data-hi={`प्रमुख मैप हब (${featuredCount})`}>
+              Featured Map Hubs ({featuredCount})
+            </span>
           </label>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Featured Full District Guides -->
+  <!-- All 24 District Cards (Every single one clickable!) -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
-    <div class="flex items-center justify-between gap-4 mb-7">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <SectionHeader
-        eyebrow="Complete District Hubs"
-        title="Districts with full travel guides"
-        subtitle="Destinations, verified local eateries, JTDC lodges, and best season inside each district."
+        eyebrow="Complete Directory"
+        title="All 24 districts of Jharkhand"
+        subtitle="Tap any district card to open its full guide with verified places, connectivity, food tips, and official district links."
       />
+      <p id="dist-count" class="text-sm text-muted shrink-0">
+        Showing <strong class="text-ink">{districts.length}</strong> districts
+      </p>
     </div>
-    <p id="dist-count" class="text-sm text-muted mb-6">
-      Showing <strong class="text-ink">{districts.length}</strong> districts
-    </p>
 
     <div id="districts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
       {districts.map((dist) => (
-        <div
-          class="dist-card flex flex-col"
+        <a
+          href={`/districts/${dist.slug}`}
+          class="dist-card editorial-card rounded-2xl overflow-hidden flex flex-col h-full group"
           data-div={dist.division}
           data-featured={dist.featured ? 'true' : 'false'}
-          data-hay={`${dist.name} ${dist.hq} ${dist.divisionName} ${dist.tagline} ${(dist.famousFor || []).join(' ')}`.toLowerCase()}
+          data-hay={`${dist.name} ${dist.nameHi || ''} ${dist.hq} ${dist.divisionName} ${dist.tagline} ${(dist.famousFor || []).join(' ')}`.toLowerCase()}
         >
-          {dist.featured ? (
-            <a href={`/districts/${dist.slug}`} class="editorial-card rounded-2xl overflow-hidden flex flex-col h-full group">
-              <div class="relative aspect-[16/10] bg-mist overflow-hidden">
-                <img src={dist.heroImage} alt={`${dist.name} district`} loading="lazy" class="w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/75 via-transparent to-transparent" />
-                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/92 text-forest">
-                  Full Guide · {dist.destinationSlugs?.length} {dist.destinationSlugs?.length === 1 ? 'Place' : 'Places'}
+          <div class="relative aspect-[16/10] bg-mist overflow-hidden">
+            <img src={dist.heroImage} alt={`${dist.name} district`} loading="lazy" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-forest-deep/15 to-transparent" />
+            <span
+              class:list={[
+                'absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-semibold',
+                dist.featured ? 'bg-white/95 text-forest' : 'glass-dark text-white',
+              ]}
+            >
+              {dist.featured
+                ? `Featured Hub · ${dist.destinationSlugs?.length || 0} Pins`
+                : `Full Guide · ${dist.highlights?.length || 0} Spots`}
+            </span>
+            <span
+              class="absolute bottom-2.5 left-3 text-[11px] font-medium text-white/92"
+              data-en={dist.divisionName}
+              data-hi={dist.divisionNameHi || dist.divisionName}
+            >
+              {dist.divisionName}
+            </span>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h2
+              class="font-display text-xl font-semibold text-forest-deep group-hover:text-canopy transition-colors"
+              data-en={dist.name}
+              data-hi={dist.nameHi || dist.name}
+            >
+              {dist.name}
+            </h2>
+            <p
+              class="text-xs font-medium text-terracotta mt-0.5"
+              data-en={dist.tagline}
+              data-hi={dist.taglineHi || dist.tagline}
+            >
+              {dist.tagline}
+            </p>
+            <div class="flex flex-wrap gap-1.5 mt-3 flex-1">
+              {dist.famousFor?.slice(0, 3).map((tag) => (
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-mist text-ink/80 border border-sage-border/70 h-fit">
+                  {tag}
                 </span>
-                <span class="absolute bottom-2.5 left-3 text-[11px] font-medium text-white/90">
-                  {dist.divisionName}
-                </span>
-              </div>
-              <div class="p-5 flex flex-col flex-1">
-                <h2 class="font-display text-xl font-semibold text-forest-deep group-hover:text-canopy transition-colors">
-                  {dist.name}
-                </h2>
-                <p class="text-xs font-medium text-terracotta mt-0.5">{dist.tagline}</p>
-                <div class="flex flex-wrap gap-1.5 mt-3 flex-1">
-                  {dist.famousFor?.map((tag) => (
-                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-mist text-ink/80 border border-sage-border/70 h-fit">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <span class="mt-4 pt-3 border-t border-sage-border/70 text-xs font-semibold text-forest flex items-center justify-between">
-                  <span>HQ: {dist.hq}</span>
-                  <span>Explore →</span>
-                </span>
-              </div>
-            </a>
-          ) : (
-            <div class="neu-card rounded-2xl p-5 flex flex-col h-full">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-[10px] font-semibold uppercase tracking-[0.14em] text-terracotta">
-                  {dist.divisionName}
-                </span>
-                <span class="text-[10px] px-2 py-0.5 rounded-full bg-sage/70 text-forest font-medium">
-                  Overview
-                </span>
-              </div>
-              <h2 class="font-display text-xl font-semibold text-forest-deep">{dist.name}</h2>
-              <p class="text-xs text-muted mt-1">{dist.tagline}</p>
-              <div class="flex flex-wrap gap-1.5 mt-3 flex-1">
-                {dist.famousFor?.map((tag) => (
-                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white text-ink/80 border border-sage-border/70 h-fit">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div class="mt-4 pt-3 border-t border-sage-border/70 flex items-center justify-between text-xs text-muted">
-                <span>HQ: {dist.hq}</span>
-                <a href={`/destinations?q=${encodeURIComponent(dist.name)}`} class="font-semibold text-forest hover:text-terracotta">
-                  Search →
-                </a>
-              </div>
+              ))}
             </div>
-          )}
-        </div>
+            <span class="mt-4 pt-3 border-t border-sage-border/70 text-xs font-semibold text-forest flex items-center justify-between">
+              <span>HQ: {dist.hq}</span>
+              <span data-i18n="common.openGuide">Open Guide →</span>
+            </span>
+          </div>
+        </a>
       ))}
     </div>
   </section>
@@ -157,6 +159,7 @@ const featuredDistricts = districts.filter((d) => d.featured);
     function apply() {
       const q = search.value.trim().toLowerCase();
       const featOnly = onlyGuides.checked;
+      const hi = document.documentElement.lang === 'hi';
       pills.forEach((p) => {
         const match = (p.dataset.div || '') === activeDiv;
         p.classList.toggle('neu-pill-active', match);
@@ -171,8 +174,15 @@ const featuredDistricts = districts.filter((d) => d.featured);
         c.classList.toggle('hidden', !ok);
         if (ok) shown++;
       });
-      countEl.innerHTML = `Showing <strong class="text-ink">${shown}</strong> ${shown === 1 ? 'district' : 'districts'}`;
+      countEl.innerHTML = hi
+        ? `<strong class="text-ink">${shown}</strong> जिले दिख रहे हैं`
+        : `Showing <strong class="text-ink">${shown}</strong> ${shown === 1 ? 'district' : 'districts'}`;
     }
+
+    // Allow deep-linking via ?div= or ?q=
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('div')) activeDiv = params.get('div') || '';
+    if (params.get('q')) search.value = params.get('q') || '';
 
     pills.forEach((p) =>
       p.addEventListener('click', () => {
@@ -182,5 +192,7 @@ const featuredDistricts = districts.filter((d) => d.featured);
     );
     search.addEventListener('input', apply);
     onlyGuides.addEventListener('change', apply);
+    window.addEventListener('ej-lang-changed', apply);
+    apply();
   </script>
 </BaseLayout>

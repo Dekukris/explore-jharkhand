@@ -19,7 +19,7 @@ const year = new Date().getFullYear();
             Explore Jharkhand
           </span>
         </a>
-        <p class="text-sm text-white/75 leading-relaxed max-w-sm">
+        <p class="text-sm text-white/75 leading-relaxed max-w-sm" data-i18n="footer.desc">
           An independent, open-data tourism discovery guide celebrating Jharkhand's 24 districts,
           waterfalls, pine plateaus, sal forests, local cuisine, budget stays, and living traditions.
         </p>
@@ -30,10 +30,10 @@ const year = new Date().getFullYear();
 
       <!-- Explore -->
       <div class="lg:col-span-2">
-        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4">Explore</h3>
+        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4" data-i18n="footer.explore">Explore</h3>
         <ul class="space-y-2.5 text-sm text-white/80">
-          <li><a href="/destinations" class="hover:text-white transition-colors">All Destinations</a></li>
-          <li><a href="/districts" class="hover:text-white transition-colors">24 Districts</a></li>
+          <li><a href="/destinations" class="hover:text-white transition-colors" data-i18n="nav.destinations">All Destinations</a></li>
+          <li><a href="/districts" class="hover:text-white transition-colors" data-i18n="dist.all24">24 Districts</a></li>
           <li><a href="/categories/waterfalls" class="hover:text-white transition-colors">Waterfalls</a></li>
           <li><a href="/categories/hills" class="hover:text-white transition-colors">Hills &amp; Valleys</a></li>
           <li><a href="/categories/wildlife" class="hover:text-white transition-colors">Wildlife</a></li>
@@ -43,25 +43,25 @@ const year = new Date().getFullYear();
 
       <!-- Experience & Stays -->
       <div class="lg:col-span-3">
-        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4">Food, Stays &amp; Plan</h3>
+        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4" data-i18n="footer.foodStays">Food, Stays &amp; Plan</h3>
         <ul class="space-y-2.5 text-sm text-white/80">
-          <li><a href="/food" class="hover:text-white transition-colors">Food &amp; Where to Eat</a></li>
-          <li><a href="/stays" class="hover:text-white transition-colors">Student &amp; JTDC Govt Stays</a></li>
-          <li><a href="/culture" class="hover:text-white transition-colors">Culture &amp; Festival Calendar</a></li>
-          <li><a href="/map" class="hover:text-white transition-colors">Interactive Tourist Map</a></li>
-          <li><a href="/guides" class="hover:text-white transition-colors">Travel Guides &amp; Itineraries</a></li>
-          <li><a href="/plan" class="hover:text-white transition-colors">Budget &amp; Distance Tool</a></li>
+          <li><a href="/food" class="hover:text-white transition-colors" data-i18n="food.title">Food &amp; Where to Eat</a></li>
+          <li><a href="/stays" class="hover:text-white transition-colors" data-i18n="vibe.stays">Student &amp; JTDC Govt Stays</a></li>
+          <li><a href="/culture" class="hover:text-white transition-colors" data-i18n="nav.culture">Culture &amp; Festival Calendar</a></li>
+          <li><a href="/map" class="hover:text-white transition-colors" data-i18n="nav.map">Interactive Tourist Map</a></li>
+          <li><a href="/guides" class="hover:text-white transition-colors" data-i18n="nav.guides">Travel Guides &amp; Itineraries</a></li>
+          <li><a href="/plan" class="hover:text-white transition-colors" data-i18n="nav.planBudget">Budget &amp; Distance Tool</a></li>
         </ul>
       </div>
 
       <!-- Transparency -->
       <div class="lg:col-span-3">
-        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4">My Trip &amp; Info</h3>
+        <h3 class="text-xs uppercase tracking-[0.18em] text-ochre font-semibold mb-4" data-i18n="footer.myTripInfo">My Trip &amp; Info</h3>
         <ul class="space-y-2.5 text-sm text-white/80">
-          <li><a href="/my-trips" class="hover:text-white transition-colors">My Site Visits &amp; Notes</a></li>
-          <li><a href="/about" class="hover:text-white transition-colors">About &amp; Editorial Standards</a></li>
+          <li><a href="/my-trips" class="hover:text-white transition-colors" data-i18n="nav.myTrips">My Site Visits &amp; Notes</a></li>
+          <li><a href="/about" class="hover:text-white transition-colors" data-i18n="nav.about">About &amp; Editorial Standards</a></li>
           <li><a href="/about#photo-credits" class="hover:text-white transition-colors">Photo Credits &amp; Licenses</a></li>
-          <li><a href="/contact" class="hover:text-white transition-colors">Contact &amp; Suggestions</a></li>
+          <li><a href="/contact" class="hover:text-white transition-colors" data-i18n="nav.contact">Contact &amp; Suggestions</a></li>
           <li>
             <a
               href="https://tourism.jharkhand.gov.in/"
@@ -69,7 +69,7 @@ const year = new Date().getFullYear();
               rel="noopener noreferrer"
               class="hover:text-white transition-colors inline-flex items-center gap-1"
             >
-              Official JTDC Portal
+              <span data-i18n="footer.officialPortal">Official JTDC Portal</span>
               <span aria-hidden="true">↗</span>
             </a>
           </li>

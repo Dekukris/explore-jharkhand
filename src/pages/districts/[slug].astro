@@ -8,12 +8,10 @@ import foodData from '../../data/food.json';
 import staysData from '../../data/stays.json';
 
 export function getStaticPaths() {
-  return districtsData.districts
-    .filter((d) => d.featured)
-    .map((district) => ({
-      params: { slug: district.slug },
-      props: { district },
-    }));
+  return districtsData.districts.map((district) => ({
+    params: { slug: district.slug },
+    props: { district },
+  }));
 }
 
 const { district } = Astro.props;
@@ -22,6 +20,9 @@ const places = (district.destinationSlugs || [])
   .filter(Boolean);
 const localFood = foodData.eateries.filter((e) => e.district === district.slug);
 const localStays = staysData.jtdcStays.filter((s) => s.district === district.slug);
+const otherInDivision = districtsData.districts
+  .filter((d) => d.division === district.division && d.slug !== district.slug)
+  .slice(0, 6);
 ---
 
 <BaseLayout
@@ -30,26 +31,48 @@ const localStays = staysData.jtdcStays.filter((s) => s.district === district.slu
   ogImage={district.heroImage}
   heroNav={true}
 >
-  <section class="relative h-[54vh] min-h-[380px] max-h-[560px] flex items-end overflow-hidden bg-forest-deep">
+  <section class="relative h-[56vh] min-h-[400px] max-h-[580px] flex items-end overflow-hidden bg-forest-deep">
     <img src={district.heroImage} alt={`${district.name} landscape`} class="absolute inset-0 w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/92 via-forest-deep/40 to-forest-deep/45" />
+    <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/94 via-forest-deep/48 to-forest-deep/45" />
     <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-12 pt-28">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-white/75 mb-3">
-        <a href="/" class="hover:text-white">Home</a>
+        <a href="/" class="hover:text-white" data-i18n="nav.home">Home</a>
         <span>/</span>
-        <a href="/districts" class="hover:text-white">Districts</a>
+        <a href="/districts" class="hover:text-white" data-i18n="nav.districts">Districts</a>
         <span>/</span>
-        <span class="text-white font-medium">{district.name}</span>
+        <span class="text-white font-medium" data-en={district.name} data-hi={district.nameHi || district.name}>{district.name}</span>
       </nav>
-      <p class="inline-block px-3.5 py-1 rounded-full glass-dark text-xs font-semibold uppercase tracking-[0.18em] text-[#F5D6AA] mb-3">
-        {district.divisionName} Division · HQ: {district.hq}
-      </p>
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <p class="inline-block px-3.5 py-1 rounded-full glass-dark text-xs font-semibold uppercase tracking-[0.18em] text-[#F5D6AA]">
+          <span data-en={district.divisionName} data-hi={district.divisionNameHi || district.divisionName}>{district.divisionName}</span> · HQ: {district.hq}
+        </p>
+        {district.officialPortal && (
+          <a
+            href={district.officialPortal}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block px-3.5 py-1 rounded-full bg-white/90 text-forest-deep text-xs font-semibold hover:bg-white transition-colors"
+            data-i18n="dist.officialPortal"
+          >
+            Official Portal ↗
+          </a>
+        )}
+      </div>
       <h1 class="font-display text-4xl sm:text-5xl font-semibold text-white">
-        {district.name} District
+        <span data-en={`${district.name} District`} data-hi={`${district.nameHi || district.name} जिला`}>{district.name} District</span>
       </h1>
-      <p class="mt-2.5 text-base sm:text-lg text-white/86 max-w-2xl leading-relaxed">
+      <p
+        class="mt-2.5 text-base sm:text-lg text-white/86 max-w-2xl leading-relaxed"
+        data-en={district.overview}
+        data-hi={district.overviewHi || district.overview}
+      >
         {district.overview}
       </p>
+      {district.heroRepresentative && (
+        <p class="mt-3 text-[11px] text-white/65 italic" data-i18n="dist.repPhotoNote">
+          Note: Representative licensed Jharkhand landscape photograph shown while district-specific CC photos are being curated.
+        </p>
+      )}
     </div>
   </section>
 
@@ -57,77 +80,176 @@ const localStays = staysData.jtdcStays.filter((s) => s.district === district.slu
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-7 relative z-10">
     <div class="neu-surface rounded-2xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-sage-border/80">
       <div class="p-5">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta">Best Time to Visit</p>
-        <p class="font-display text-lg font-semibold text-forest-deep mt-1">{district.bestTime}</p>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta" data-i18n="dist.bestTime">Best Time to Visit</p>
+        <p
+          class="font-display text-lg font-semibold text-forest-deep mt-1"
+          data-en={district.bestTime}
+          data-hi={district.bestTimeHi || district.bestTime}
+        >
+          {district.bestTime}
+        </p>
       </div>
       <div class="p-5">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta">Curated Landmarks</p>
-        <p class="font-display text-lg font-semibold text-forest-deep mt-1">{places.length} verified {places.length === 1 ? 'stop' : 'stops'}</p>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta" data-i18n="dist.attractionsCount">Verified Highlights</p>
+        <p class="font-display text-lg font-semibold text-forest-deep mt-1">
+          {Math.max(places.length, district.highlights?.length || 0)}{' '}
+          <span data-i18n="dist.keyPlaces">key places listed</span>
+        </p>
       </div>
       <div class="p-5">
-        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta">Famous For</p>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta" data-i18n="dist.famousFor">Famous For</p>
         <p class="text-sm font-medium text-ink mt-1">{district.famousFor?.join(' · ')}</p>
       </div>
     </div>
   </section>
 
-  <!-- District Destinations -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <SectionHeader eyebrow="Top Places" title={`Must-visit stops in ${district.name}`} />
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-9">
-      {places.map((d) => (
-        <DestinationCard destination={d} />
-      ))}
-    </div>
-  </section>
-
-  <!-- Local Food & JTDC Stays in this district -->
-  {(localFood.length > 0 || localStays.length > 0) && (
-    <section class="bg-mist border-t border-sage-border py-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {localFood.length > 0 && (
-          <div>
-            <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-              <SectionHeader eyebrow="Where to Eat" title={`Popular eateries & stalls in ${district.name}`} />
-              <a href="/food" class="text-sm font-semibold text-forest hover:text-terracotta">Full food guide →</a>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {localFood.map((e) => (
-                <article class="neu-card rounded-2xl p-6">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage text-forest">{e.type}</span>
-                    <span class="text-xs font-semibold text-terracotta">{e.priceTier}</span>
-                  </div>
-                  <h3 class="font-display text-xl font-semibold text-forest-deep mt-2.5">{e.name}</h3>
-                  <p class="text-xs text-muted mt-1">{e.area}</p>
-                  <p class="text-sm text-ink/85 mt-3"><strong>Try:</strong> {e.mustTry}</p>
-                  <p class="text-xs text-muted mt-2 leading-relaxed">{e.note}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {localStays.length > 0 && (
-          <div>
-            <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
-              <SectionHeader eyebrow="Govt & Budget Stays" title={`JTDC & official stays in ${district.name}`} />
-              <a href="/stays" class="text-sm font-semibold text-forest hover:text-terracotta">All student & govt stays →</a>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {localStays.map((s) => (
-                <article class="neu-card rounded-2xl p-6">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-forest text-white">{s.type}</span>
-                  <h3 class="font-display text-xl font-semibold text-forest-deep mt-2.5">{s.name}</h3>
-                  <p class="text-xs text-muted mt-1">{s.address}</p>
-                  <p class="text-sm text-ink/85 mt-3 leading-relaxed">{s.features}</p>
-                  <p class="text-xs text-forest font-semibold mt-3">Contact: {s.phone}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        )}
+  <!-- Curated Destination Cards (if deep destination pages exist) -->
+  {places.length > 0 && (
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-4">
+      <SectionHeader
+        eyebrow="Curated Guides & Map Pins"
+        title={`Featured stops in ${district.name}`}
+        subtitle="Full destination pages with OpenStreetMap pins, photo credits, visit tracker, and visitor notes."
+      />
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-9">
+        {places.map((d) => (
+          <DestinationCard destination={d} />
+        ))}
       </div>
     </section>
   )}
+
+  <!-- Verified District Attractions (All 24 Districts!) -->
+  {district.highlights && district.highlights.length > 0 && (
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <SectionHeader
+        eyebrow="Official District Highlights"
+        title={`Key places to explore in ${district.name}`}
+        subtitle="Compiled from official Jharkhand district portals (*.nic.in), Forest Dept, and Incredible India—confirm local road & entry status before visiting."
+      />
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+        {district.highlights.map((h) => (
+          <article class="neu-card rounded-2xl p-6 flex flex-col">
+            <span class="self-start px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold uppercase tracking-[0.12em] bg-sage text-forest">
+              {h.type}
+            </span>
+            <h3 class="font-display text-xl font-semibold text-forest-deep mt-3">{h.name}</h3>
+            <p class="text-sm text-muted leading-relaxed mt-2 flex-1">{h.note}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- Connectivity & Practical Food/Stay Guidance -->
+  <section class="bg-mist border-t border-sage-border py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="neu-surface rounded-2xl p-6 sm:p-7">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta" data-i18n="dist.howToReach">How to Reach</p>
+          <h2 class="font-display text-2xl font-semibold text-forest-deep mt-1.5" data-i18n="dist.connectivityTitle">
+            Rail, Road &amp; Air Connectivity
+          </h2>
+          <p class="text-sm text-ink/85 leading-relaxed mt-3">
+            {district.howToReach || `Well-connected by Jharkhand state highways and regional rail hubs. Verify live timetables before departure.`}
+          </p>
+          {district.officialPortal && (
+            <a
+              href={district.officialPortal}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 mt-4 text-xs font-semibold text-forest hover:text-terracotta transition-colors"
+            >
+              Visit official {district.name} district website ↗
+            </a>
+          )}
+        </div>
+
+        <div class="neu-surface rounded-2xl p-6 sm:p-7">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta" data-i18n="dist.foodAndStay">Food &amp; Stay Tips</p>
+          <h2 class="font-display text-2xl font-semibold text-forest-deep mt-1.5" data-i18n="dist.localTasteTitle">
+            Local Food &amp; Budget Stays
+          </h2>
+          <p class="text-sm text-ink/85 leading-relaxed mt-3">
+            {district.localFoodNote || `Look for local Dhuska, Litti Chokha, and seasonal haat produce in ${district.hq} bazaar.`}
+          </p>
+          <div class="flex flex-wrap gap-3 mt-5">
+            <a href="/food" class="neu-pill px-4 py-2 rounded-full text-xs font-semibold text-forest" data-i18n="nav.foodGuide">
+              Food Guide →
+            </a>
+            <a href="/stays" class="neu-pill px-4 py-2 rounded-full text-xs font-semibold text-forest" data-i18n="nav.staysGuide">
+              JTDC &amp; Student Stays →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {localFood.length > 0 && (
+        <div>
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+            <SectionHeader eyebrow="Where to Eat" title={`Popular eateries & stalls in ${district.name}`} />
+            <a href="/food" class="text-sm font-semibold text-forest hover:text-terracotta">Full food guide →</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {localFood.map((e) => (
+              <article class="neu-card rounded-2xl p-6">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sage text-forest">{e.type}</span>
+                  <span class="text-xs font-semibold text-terracotta">{e.priceTier}</span>
+                </div>
+                <h3 class="font-display text-xl font-semibold text-forest-deep mt-2.5">{e.name}</h3>
+                <p class="text-xs text-muted mt-1">{e.area}</p>
+                <p class="text-sm text-ink/85 mt-3"><strong>Try:</strong> {e.mustTry}</p>
+                <p class="text-xs text-muted mt-2 leading-relaxed">{e.note}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {localStays.length > 0 && (
+        <div>
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+            <SectionHeader eyebrow="Govt & Budget Stays" title={`JTDC & official stays in ${district.name}`} />
+            <a href="/stays" class="text-sm font-semibold text-forest hover:text-terracotta">All student & govt stays →</a>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {localStays.map((s) => (
+              <article class="neu-card rounded-2xl p-6">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-forest text-white">{s.type}</span>
+                <h3 class="font-display text-xl font-semibold text-forest-deep mt-2.5">{s.name}</h3>
+                <p class="text-xs text-muted mt-1">{s.address}</p>
+                <p class="text-sm text-ink/85 mt-3 leading-relaxed">{s.features}</p>
+                <p class="text-xs text-forest font-semibold mt-3">Contact: {s.phone}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Explore neighboring districts in same division -->
+      {otherInDivision.length > 0 && (
+        <div class="pt-4 border-t border-sage-border">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta mb-4">
+            More in <span data-en={district.divisionName} data-hi={district.divisionNameHi || district.divisionName}>{district.divisionName}</span> Division
+          </p>
+          <div class="flex flex-wrap gap-2.5">
+            {otherInDivision.map((od) => (
+              <a
+                href={`/districts/${od.slug}`}
+                class="neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-forest-deep"
+                data-en={`${od.name} →`}
+                data-hi={`${od.nameHi || od.name} →`}
+              >
+                {od.name} →
+              </a>
+            ))}
+            <a href="/districts" class="px-4 py-2 rounded-full bg-forest text-white text-xs sm:text-sm font-semibold hover:bg-canopy transition-colors" data-i18n="dist.all24">
+              All 24 Districts
+            </a>
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
 </BaseLayout>
