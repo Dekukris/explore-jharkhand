@@ -2,16 +2,16 @@
 
 > Jharohar is an independent, free, bilingual (English & Devanagari Hindi) state-level tourism discovery guide covering all 24 districts of Jharkhand, India.
 
-- Canonical URL: https://explore-jharkhand.darkred9661.workers.dev/
+- Canonical URL: https://jharohar.darkred9661.workers.dev/
 - Alternate Names: झरोहर, Jharohar Jharkhand, Explore Jharkhand
 - GitHub Repository: https://github.com/Dekukris/explore-jharkhand
-- Sitemap: https://explore-jharkhand.darkred9661.workers.dev/sitemap-index.xml
+- Sitemap: https://jharohar.darkred9661.workers.dev/sitemap-index.xml
 
 ## Key Sections
-- [15 Curated Destinations](https://explore-jharkhand.darkred9661.workers.dev/destinations/): Netarhat, Hundru Falls, Dassam Falls, Jonha Falls, Patratu Valley, Betla National Park, Lodh Falls, Parasnath Hill, Dalma Wildlife Sanctuary, Hazaribagh Wildlife Sanctuary, Baba Baidyanath Dham, Maluti Terracotta Temples, Palamu Forts, Jagannath Temple (Ranchi), and Tagore Hill.
-- [All 24 District Guides](https://explore-jharkhand.darkred9661.workers.dev/districts/): Census of India 2011 demographics (population, area, density, ST% share, top tribes), district history, culture & languages, official portals, and Google Maps directions.
-- [Interactive Map](https://explore-jharkhand.darkred9661.workers.dev/map/): Free OpenStreetMap + Leaflet explorer with live GPS distance calculation, 24 district HQ pins, and Google Maps turn-by-turn routes.
-- [Food & Where to Eat](https://explore-jharkhand.darkred9661.workers.dev/food/): 12 authentic Jharkhandi dishes and 16 verified eateries across 8 districts.
-- [Student & JTDC Govt Stays](https://explore-jharkhand.darkred9661.workers.dev/stays/): Official JTDC hotels, Forest Rest Houses, IRCTC dorms, and dharamshalas.
-- [Culture & 12-Month Festival Calendar](https://explore-jharkhand.darkred9661.workers.dev/culture/): Sarhul, Karma, Sohrai, Tusu Parab, Shravani Mela, Chhau dance, and Sohrai-Khovar art.
-- [About & Photo Credits](https://explore-jharkhand.darkred9661.workers.dev/about/): Fact-verification policy and 28 Wikimedia Commons CC/CC0/PD image attributions.
+- [15 Curated Destinations](https://jharohar.darkred9661.workers.dev/destinations/): Netarhat, Hundru Falls, Dassam Falls, Jonha Falls, Patratu Valley, Betla National Park, Lodh Falls, Parasnath Hill, Dalma Wildlife Sanctuary, Hazaribagh Wildlife Sanctuary, Baba Baidyanath Dham, Maluti Terracotta Temples, Palamu Forts, Jagannath Temple (Ranchi), and Tagore Hill.
+- [All 24 District Guides](https://jharohar.darkred9661.workers.dev/districts/): Census of India 2011 demographics (population, area, density, ST% share, top tribes), district history, culture & languages, official portals, and Google Maps directions.
+- [Interactive Map](https://jharohar.darkred9661.workers.dev/map/): Free OpenStreetMap + Leaflet explorer with live GPS distance calculation, 24 district HQ pins, and Google Maps turn-by-turn routes.
+- [Food & Where to Eat](https://jharohar.darkred9661.workers.dev/food/): 12 authentic Jharkhandi dishes and 16 verified eateries across 8 districts.
+- [Student & JTDC Govt Stays](https://jharohar.darkred9661.workers.dev/stays/): Official JTDC hotels, Forest Rest Houses, IRCTC dorms, and dharamshalas.
+- [Culture & 12-Month Festival Calendar](https://jharohar.darkred9661.workers.dev/culture/): Sarhul, Karma, Sohrai, Tusu Parab, Shravani Mela, Chhau dance, and Sohrai-Khovar art.
+- [About & Photo Credits](https://jharohar.darkred9661.workers.dev/about/): Fact-verification policy and 28 Wikimedia Commons CC/CC0/PD image attributions.
