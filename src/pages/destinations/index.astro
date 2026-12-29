@@ -20,7 +20,7 @@ const seasonOptions = [
   <!-- Compact Editorial Page Hero -->
   <section class="pt-28 pb-12 bg-mist border-b border-sage-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5" data-en="Curated Directory" data-hi="चयनित पर्यटन सूची">
         Curated Directory
       </p>
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -28,7 +28,7 @@ const seasonOptions = [
           <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep leading-tight" data-en="Explore Destinations" data-hi="प्रमुख पर्यटन स्थल">
             Explore Destinations
           </h1>
-          <p class="text-muted mt-3 max-w-2xl text-base leading-relaxed">
+          <p class="text-muted mt-3 max-w-2xl text-base leading-relaxed" data-en={`Search and filter ${destinations.length} verified landmarks across Jharkhand—with real licensed photography, honest distance notes, and OpenStreetMap coordinates.`} data-hi={`झारखंड के ${destinations.length} सत्यापित पर्यटन स्थलों को खोजें — असली फोटो, सटीक दूरी, Google Maps रूट और अनूठे तथ्यों के साथ।`}>
             Search and filter {destinations.length} verified landmarks across Jharkhand—with real licensed
             photography, honest distance notes, and OpenStreetMap coordinates.
           </p>
@@ -40,7 +40,7 @@ const seasonOptions = [
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
           </svg>
-          View on Map
+          <span data-en="View on Map" data-hi="मानचित्र पर देखें">View on Map</span>
         </a>
       </div>
 
@@ -52,18 +52,26 @@ const seasonOptions = [
             type="button"
             class="cat-pill neu-pill neu-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
             data-cat=""
+            data-en={`All (${destinations.length})`}
+            data-hi={`सभी (${destinations.length})`}
           >
             All ({destinations.length})
           </button>
-          {categories.map((cat) => (
-            <button
-              type="button"
-              class="cat-pill neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink/85 cursor-pointer"
-              data-cat={cat.slug}
-            >
-              {cat.shortLabel} ({destinations.filter((d) => d.category === cat.slug).length})
-            </button>
-          ))}
+          {categories.map((cat) => {
+            const catHiMap: Record<string, string> = { waterfalls: 'जलप्रपात', hills: 'पहाड़ियां', wildlife: 'वन्यजीव', heritage: 'विरासत' };
+            const n = destinations.filter((d) => d.category === cat.slug).length;
+            return (
+              <button
+                type="button"
+                class="cat-pill neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink/85 cursor-pointer"
+                data-cat={cat.slug}
+                data-en={`${cat.shortLabel} (${n})`}
+                data-hi={`${catHiMap[cat.slug] || cat.shortLabel} (${n})`}
+              >
+                {cat.shortLabel} ({n})
+              </button>
+            );
+          })}
         </div>
 
         <!-- Search + Secondary Filters -->
@@ -76,6 +84,7 @@ const seasonOptions = [
               id="filter-search"
               type="search"
               placeholder="Search name, district, river or landmark..."
+              data-i18n-placeholder="hero.searchPh"
               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink placeholder:text-muted/75 focus:outline-none focus:ring-2 focus:ring-forest/25"
             />
           </div>
@@ -86,7 +95,7 @@ const seasonOptions = [
               aria-label="Filter by district"
               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
             >
-              <option value="">All Districts</option>
+              <option value="" data-en="All Districts" data-hi="सभी जिले">All Districts</option>
               {districts.map((dist) => (
                 <option value={dist.toLowerCase()}>{dist}</option>
               ))}
@@ -99,7 +108,7 @@ const seasonOptions = [
               aria-label="Filter by season"
               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
             >
-              <option value="">Any Season</option>
+              <option value="" data-en="Any Season" data-hi="कोई भी मौसम">Any Season</option>
               {seasonOptions.map((opt) => (
                 <option value={opt.value}>{opt.label}</option>
               ))}
@@ -112,9 +121,9 @@ const seasonOptions = [
               aria-label="Sort destinations"
               class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
             >
-              <option value="featured">Sort: Featured</option>
-              <option value="distance">Nearest to Ranchi</option>
-              <option value="name">Name (A–Z)</option>
+              <option value="featured" data-en="Sort: Featured" data-hi="क्रम: प्रमुख">Sort: Featured</option>
+              <option value="distance" data-en="Nearest to Ranchi" data-hi="रांची के सबसे नजदीक">Nearest to Ranchi</option>
+              <option value="name" data-en="Name (A–Z)" data-hi="नाम (A–Z)">Name (A–Z)</option>
             </select>
           </div>
         </div>

@@ -1,6 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#1E3F2E"/>
-  <path d="M12 46L26 24L35 37L43 26L52 46H12Z" fill="#FAFBF8" fill-opacity="0.92"/>
-  <path d="M29 46C29 40 31.5 36.5 33.5 34.5C35.5 36.5 38 40 38 46H29Z" fill="#B86A3B"/>
-  <circle cx="44" cy="19" r="4.5" fill="#E8C99B"/>
+  <defs>
+    <linearGradient id="jhBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27553E" />
+      <stop offset="100%" stop-color="#11271C" />
+    </linearGradient>
+    <linearGradient id="jhGold" x1="18" y1="12" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6D8AB" />
+      <stop offset="60%" stop-color="#DC9B5A" />
+      <stop offset="100%" stop-color="#B96A3A" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded forest medallion -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#jhBg)" stroke="#E6C596" stroke-opacity="0.45" stroke-width="1.5" />
+  <!-- Subtle Sohrai geometric arch frame -->
+  <path d="M12 46V31C12 19.95 20.95 11 32 11C43.05 11 52 19.95 52 31V46" stroke="#F5D6AA" stroke-opacity="0.32" stroke-width="1.5" stroke-linecap="round" />
+  <!-- Rising plateau sun -->
+  <circle cx="43.5" cy="21.5" r="4.8" fill="#F5D6AA" />
+  <!-- Stylized Chotanagpur hills silhouette -->
+  <path d="M12 44.5L23.5 29L30 37.5L36.5 27.5L52 44.5" fill="#FAFBF8" fill-opacity="0.16" />
+  <path d="M12 44.5L23.5 29L30 37.5L36.5 27.5L52 44.5" stroke="#FAFBF8" stroke-opacity="0.72" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+  <!-- Signature flowing calligraphic 'J' (river & waterfall arc) -->
+  <path d="M26 19.5H40.5M34.2 19.5V39.2C34.2 46.2 29.3 50.8 22.8 50.8C18.8 50.8 15.8 48.6 14.8 45.6" stroke="url(#jhGold)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- Sohrai diamond accent dot -->
+  <path d="M32 7.5L34.1 9.6L32 11.7L29.9 9.6L32 7.5Z" fill="#E6C596" />
 </svg>

@@ -60,48 +60,99 @@ const typeHi: Record<string, string> = {
       <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl" data-en="Approximate street/local pricing shown strictly for planning—confirm live rates on the spot." data-hi="योजना बनाने हेतु अनुमानित स्थानीय कीमतें दी गई हैं — ताजा दर मौके पर जांचें।">Approximate street/local pricing shown strictly for planning—confirm live rates on the spot.</p>
     </div>
 
-    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-      {foodData.dishes.filter((d) => d.image).map((dish) => (
-        <article class="editorial-card rounded-2xl overflow-hidden flex flex-col">
-          <div class="relative aspect-[16/10] bg-mist overflow-hidden">
-            <img src={dish.image} alt={dish.imageAlt} loading="lazy" decoding="async" class="w-full h-full object-cover" />
-            {dish.credit && (
-              <a href={dish.credit.sourceUrl} target="_blank" rel="noopener noreferrer" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] glass-dark text-white/90">
-                {dish.credit.author} · {dish.credit.license}
-              </a>
-            )}
-          </div>
-          <div class="p-6 flex flex-col flex-1">
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {foodData.dishes.filter((d) => d.image).map((dish) => {
+        const payload = JSON.stringify({
+          tag: dish.tag,
+          tagHi: dish.tagHi || dish.tag,
+          title: dish.name,
+          titleHi: dish.nameHi || dish.name,
+          meta: dish.priceRange,
+          metaHi: dish.priceRange,
+          desc: dish.description,
+          descHi: dish.descriptionHi || dish.description,
+          facts: dish.facts || [],
+          factsHi: dish.factsHi || [],
+          where: dish.bestWhere,
+          whereHi: dish.bestWhereHi || dish.bestWhere,
+          tip: `Estimated price: ${dish.priceRange}. Confirm live rate locally.`,
+          tipHi: `अनुमानित कीमत: ${dish.priceRange} — ताजा दर मौके पर जांचें।`,
+          image: dish.image,
+          creditText: dish.credit ? `Photo: ${dish.credit.author} · ${dish.credit.license}` : '',
+          creditUrl: dish.credit?.sourceUrl || '',
+          mapUrl: `https://www.google.com/search?q=${encodeURIComponent(dish.name + ' Jharkhand where to eat')}`,
+        });
+        return (
+          <article
+            class="editorial-card jh-interactive-tile rounded-2xl overflow-hidden flex flex-col text-left"
+            role="button"
+            tabindex="0"
+            data-jh-detail={payload}
+          >
+            <div class="relative aspect-[16/10] bg-mist overflow-hidden">
+              <img src={dish.image} alt={dish.imageAlt} loading="lazy" decoding="async" class="w-full h-full object-cover" />
+              {dish.credit && (
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-full text-[10px] glass-dark text-white/90">
+                  {dish.credit.author} · {dish.credit.license}
+                </span>
+              )}
+            </div>
+            <div class="p-6 flex flex-col flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-terracotta" data-en={dish.tag} data-hi={dish.tagHi || dish.tag}>{dish.tag}</span>
+                <span class="text-xs font-semibold text-forest">{dish.priceRange}</span>
+              </div>
+              <h2 class="font-display text-2xl font-semibold text-forest-deep mt-1.5" data-en={dish.name} data-hi={dish.nameHi || dish.name}>{dish.name}</h2>
+              <p class="text-sm text-muted leading-relaxed mt-2.5 flex-1 line-clamp-3" data-en={dish.description} data-hi={dish.descriptionHi || dish.description}>{dish.description}</p>
+              <div class="mt-4 pt-3.5 border-t border-sage-border/80 flex items-center justify-between gap-2 text-xs">
+                <span class="text-ink/75 truncate" data-en={dish.bestWhere} data-hi={dish.bestWhereHi || dish.bestWhere}>{dish.bestWhere}</span>
+                <span class="font-semibold text-forest shrink-0" data-en="Facts & Story →" data-hi="रोचक तथ्य →">Facts &amp; Story →</span>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {foodData.dishes.filter((d) => !d.image).map((dish) => {
+        const payload = JSON.stringify({
+          tag: dish.tag,
+          tagHi: dish.tagHi || dish.tag,
+          title: dish.name,
+          titleHi: dish.nameHi || dish.name,
+          meta: dish.priceRange,
+          metaHi: dish.priceRange,
+          desc: dish.description,
+          descHi: dish.descriptionHi || dish.description,
+          facts: dish.facts || [],
+          factsHi: dish.factsHi || [],
+          where: dish.bestWhere,
+          whereHi: dish.bestWhereHi || dish.bestWhere,
+          tip: `Estimated price: ${dish.priceRange}. Seasonal forest produce.`,
+          tipHi: `अनुमानित कीमत: ${dish.priceRange} — मौसमी व्यंजन।`,
+          mapUrl: `https://www.google.com/search?q=${encodeURIComponent(dish.name + ' Jharkhand')}`,
+        });
+        return (
+          <article
+            class="neu-card jh-interactive-tile rounded-2xl p-5 flex flex-col"
+            role="button"
+            tabindex="0"
+            data-jh-detail={payload}
+          >
             <div class="flex items-center justify-between gap-2">
               <span class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-terracotta" data-en={dish.tag} data-hi={dish.tagHi || dish.tag}>{dish.tag}</span>
               <span class="text-xs font-semibold text-forest">{dish.priceRange}</span>
             </div>
-            <h2 class="font-display text-2xl font-semibold text-forest-deep mt-1.5" data-en={dish.name} data-hi={dish.nameHi || dish.name}>{dish.name}</h2>
+            <h3 class="font-display text-xl font-semibold text-forest-deep mt-1.5" data-en={dish.name} data-hi={dish.nameHi || dish.name}>{dish.name}</h3>
             <p class="text-sm text-muted leading-relaxed mt-2.5 flex-1" data-en={dish.description} data-hi={dish.descriptionHi || dish.description}>{dish.description}</p>
-            <p class="mt-4 pt-3.5 border-t border-sage-border/80 text-xs text-ink/85">
-              <strong class="text-forest" data-i18n="food.whereToFind">Where to find it:</strong>{' '}
-              <span data-en={dish.bestWhere} data-hi={dish.bestWhereHi || dish.bestWhere}>{dish.bestWhere}</span>
-            </p>
-          </div>
-        </article>
-      ))}
-    </div>
-
-    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {foodData.dishes.filter((d) => !d.image).map((dish) => (
-        <article class="neu-card rounded-2xl p-5 flex flex-col">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-terracotta" data-en={dish.tag} data-hi={dish.tagHi || dish.tag}>{dish.tag}</span>
-            <span class="text-xs font-semibold text-forest">{dish.priceRange}</span>
-          </div>
-          <h3 class="font-display text-xl font-semibold text-forest-deep mt-1.5" data-en={dish.name} data-hi={dish.nameHi || dish.name}>{dish.name}</h3>
-          <p class="text-sm text-muted leading-relaxed mt-2.5 flex-1" data-en={dish.description} data-hi={dish.descriptionHi || dish.description}>{dish.description}</p>
-          <p class="mt-4 pt-3 border-t border-sage-border/70 text-xs text-ink/85">
-            <strong class="text-forest" data-i18n="food.whereShort">Where:</strong>{' '}
-            <span data-en={dish.bestWhere} data-hi={dish.bestWhereHi || dish.bestWhere}>{dish.bestWhere}</span>
-          </p>
-        </article>
-      ))}
+            <div class="mt-4 pt-3 border-t border-sage-border/70 flex items-center justify-between gap-2 text-xs">
+              <span class="text-ink/75 truncate" data-en={dish.bestWhere} data-hi={dish.bestWhereHi || dish.bestWhere}>{dish.bestWhere}</span>
+              <span class="font-semibold text-forest shrink-0" data-en="Facts →" data-hi="तथ्य →">Facts →</span>
+            </div>
+          </article>
+        );
+      })}
     </div>
   </section>
 

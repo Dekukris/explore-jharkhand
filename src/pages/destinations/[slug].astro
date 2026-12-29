@@ -5,6 +5,7 @@ import MiniMap from '../../components/MiniMap.astro';
 import DestinationCard from '../../components/DestinationCard.astro';
 import SectionHeader from '../../components/SectionHeader.astro';
 import VisitTrackerAndComments from '../../components/VisitTrackerAndComments.astro';
+import BookingHub from '../../components/BookingHub.astro';
 import destinations from '../../data/destinations.json';
 import destinationsHi from '../../data/destinations_hi.json';
 import categories from '../../data/categories.json';
@@ -188,6 +189,21 @@ const jsonLd = {
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
       <!-- Left Editorial Column -->
       <div class="lg:col-span-7 space-y-10">
+        {destination.uniqueFact && (
+          <div class="rounded-3xl bg-gradient-to-br from-forest-deep to-canopy text-white p-6 sm:p-7 shadow-lg relative overflow-hidden">
+            <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-ochre/20 blur-xl pointer-events-none"></div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F5D6AA] flex items-center gap-1.5" data-en="✦ What Makes It Unique" data-hi="✦ इसकी अनूठी पहचान">
+              ✦ What Makes It Unique
+            </p>
+            <p
+              class="text-base sm:text-lg font-medium leading-relaxed mt-2.5 text-white/95"
+              data-en={destination.uniqueFact}
+              data-hi={hi.uniqueFact || destination.uniqueFact}
+            >
+              {destination.uniqueFact}
+            </p>
+          </div>
+        )}
         <div>
           <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-4" data-i18n="dest.overview">
             Overview
@@ -390,6 +406,9 @@ const jsonLd = {
     district={destination.district}
     districtHi={hi.district || destination.district}
   />
+
+  <!-- Smart Booking Hub for this Destination -->
+  <BookingHub placeQuery={`${destination.name} Jharkhand`} compact={true} />
 
   <!-- Nearby Destinations (Auto-computed via Haversine) -->
   <section class="bg-mist border-t border-sage-border py-16">

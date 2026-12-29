@@ -217,32 +217,41 @@ const gmapsUrl = district.hqCoords
         </article>
       </div>
 
-      <!-- Optional Secondary Feature Photo -->
-      {district.heroGallery && district.heroGallery.length > 0 && (
-        <figure class="rounded-3xl overflow-hidden border border-sage-border shadow-md bg-white">
-          <img
-            src={district.heroGallery[0]}
-            alt={district.slug === 'ramgarh'
-              ? 'Maa Chhinnamasta Temple at Rajrappa in Ramgarh district'
-              : district.slug === 'dumka'
-                ? 'Massanjore Dam reservoir and lakeside jetty in Dumka district'
-                : `Scenic landmark in ${district.name}`}
-            loading="lazy"
-            class="w-full max-h-[420px] object-cover"
-          />
-          <figcaption class="px-5 py-2.5 text-[11px] text-muted flex flex-wrap items-center justify-between gap-2 bg-mist/60 border-t border-sage-border/70">
-            <span
-              data-en={district.slug === 'ramgarh' ? 'Maa Chhinnamasta Temple, Rajrappa' : district.slug === 'dumka' ? 'Massanjore Dam Reservoir' : district.name}
-              data-hi={district.slug === 'ramgarh' ? 'मां छिन्नमस्तिका मंदिर, रजरप्पा' : district.slug === 'dumka' ? 'मसानजोर डैम जलाशय' : (district.nameHi || district.name)}
-            >
-              {district.slug === 'ramgarh' ? 'Maa Chhinnamasta Temple, Rajrappa' : district.slug === 'dumka' ? 'Massanjore Dam Reservoir' : district.name}
-            </span>
-            <a href="/about#photo-credits" class="underline hover:text-forest" data-en="Wikimedia Commons · Photo Credits ↗" data-hi="Wikimedia Commons · फोटो क्रेडिट ↗">
-              Wikimedia Commons · Photo Credits ↗
-            </a>
-          </figcaption>
-        </figure>
-      )}
+      <!-- Optional Secondary Feature Photos -->
+      {district.heroGallery && district.heroGallery.length > 0 && (() => {
+        const capMap: Record<string, { en: string; hi: string }> = {
+          '/images/destinations/rajrappa-temple.jpg': { en: 'Maa Chhinnamasta Temple, Rajrappa', hi: 'मां छिन्नमस्तिका मंदिर, रजरप्पा' },
+          '/images/destinations/massanjore-dam.jpg': { en: 'Massanjore Dam Reservoir', hi: 'मसानजोर डैम जलाशय' },
+          '/images/destinations/usri-falls.jpg': { en: 'Usri Falls, Giridih', hi: 'उसरी जलप्रपात, गिरिडीह' },
+          '/images/destinations/trikut-hill.jpg': { en: 'Trikut Hill, Deoghar', hi: 'त्रिकूट पर्वत, देवघर' },
+          '/images/destinations/dimna-lake.jpg': { en: 'Dimna Lake, Jamshedpur', hi: 'डिमना झील, जमशेदपुर' },
+          '/images/destinations/surya-mandir.jpg': { en: 'Surya Mandir (Sun Temple), Bundu', hi: 'सूर्य मंदिर, बुंडू (रांची)' },
+          '/images/destinations/sita-falls.jpg': { en: 'Sita Falls, Ranchi', hi: 'सीता जलप्रपात, रांची' },
+        };
+        return (
+          <div class:list={['grid gap-5', district.heroGallery.length > 1 ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1']}>
+            {district.heroGallery.map((imgSrc: string) => {
+              const cap = capMap[imgSrc] || { en: district.name, hi: district.nameHi || district.name };
+              return (
+                <figure class="rounded-3xl overflow-hidden border border-sage-border shadow-md bg-white">
+                  <img
+                    src={imgSrc}
+                    alt={cap.en}
+                    loading="lazy"
+                    class="w-full h-[280px] sm:h-[360px] object-cover"
+                  />
+                  <figcaption class="px-5 py-2.5 text-[11px] text-muted flex flex-wrap items-center justify-between gap-2 bg-mist/60 border-t border-sage-border/70">
+                    <span data-en={cap.en} data-hi={cap.hi}>{cap.en}</span>
+                    <a href="/about#photo-credits" class="underline hover:text-forest" data-en="Wikimedia Commons · Photo Credits ↗" data-hi="Wikimedia Commons · फोटो क्रेडिट ↗">
+                      Wikimedia Commons · Photo Credits ↗
+                    </a>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        );
+      })()}
     </section>
   )}
 

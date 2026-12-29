@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeader from '../components/SectionHeader.astro';
+import BookingHub from '../components/BookingHub.astro';
 import staysData from '../data/stays.json';
 ---
 
@@ -10,26 +10,29 @@ import staysData from '../data/stays.json';
 >
   <section class="pt-28 pb-12 bg-mist border-b border-sage-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5" data-en="Budget, Student & Official Options" data-hi="बजट, छात्र एवं आधिकारिक विकल्प">
         Budget, Student &amp; Official Options
       </p>
       <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep max-w-3xl" data-en="Govt Stays, Student Budget & Tourist Convenience" data-hi="सरकारी आवास, छात्र बजट और यात्री सुविधाएं">
         Govt Stays, Student Budget &amp; Tourist Convenience
       </h1>
-      <p class="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+      <p class="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed" data-en="Verified Jharkhand Tourism (JTDC) properties, Forest Department rest houses, ultra-low-cost student stays, railway dormitories, and official helplines." data-hi="सत्यापित झारखंड पर्यटन (JTDC) होटल, वन विश्राम गृह, छात्रों के लिए सस्ते ठहराव, रेलवे डॉर्मिटरी और आधिकारिक हेल्पलाइन एक ही जगह पर।">
         Verified Jharkhand Tourism (JTDC) properties, Forest Department rest houses, ultra-low-cost
         student stays, and official helplines in one clean reference guide.
       </p>
     </div>
   </section>
 
+  <!-- Direct Booking Launchpad (IRCTC Dormitory, JTDC, Google Hotels, MMT, Goibibo, OYO) -->
+  <BookingHub compact={true} />
+
   <!-- Official JTDC & Forest Dept Stays -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <SectionHeader
-      eyebrow="Government-Managed Properties"
-      title="JTDC Hotels & Forest Rest Houses"
-      subtitle="Compiled from the official Jharkhand Tourism contact directory (tourism.jharkhand.gov.in), Jharkhand Biodiversity Board, and Wikipedia. Always confirm current tariffs and availability directly."
-    />
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Government-Managed Properties" data-hi="सरकारी प्रबंधन वाले आवास">Government-Managed Properties</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep tracking-tight" data-en="JTDC Hotels & Forest Rest Houses" data-hi="JTDC होटल और वन विश्राम गृह">JTDC Hotels &amp; Forest Rest Houses</h2>
+      <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl" data-en="Compiled from the official Jharkhand Tourism directory (tourism.jharkhand.gov.in), Jharkhand Biodiversity Board, and Wikipedia. Always confirm current tariffs directly." data-hi="आधिकारिक झारखंड पर्यटन निर्देशिका (tourism.jharkhand.gov.in), जैव विविधता बोर्ड व विकिपीडिया से संकलित — किराए व उपलब्धता की पुष्टि सीधे करें।">Compiled from the official Jharkhand Tourism contact directory (tourism.jharkhand.gov.in), Jharkhand Biodiversity Board, and Wikipedia. Always confirm current tariffs and availability directly.</p>
+    </div>
 
     <div class="mt-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {staysData.jtdcStays.map((stay) => (
@@ -44,7 +47,7 @@ import staysData from '../data/stays.json';
           <p class="text-xs text-muted mt-1">{stay.address}</p>
           <p class="text-sm text-ink/85 leading-relaxed mt-3 flex-1">{stay.features}</p>
           <div class="mt-4 pt-3.5 border-t border-sage-border/80 space-y-1 text-xs">
-            <p class="font-semibold text-forest tabular-nums">Official desk: {stay.phone}</p>
+            <p class="font-semibold text-forest tabular-nums"><span data-en="Official desk: " data-hi="आधिकारिक संपर्क: ">Official desk: </span>{stay.phone}</p>
             <p class="text-muted">{stay.verifyNote}</p>
           </div>
         </article>
@@ -55,11 +58,11 @@ import staysData from '../data/stays.json';
   <!-- Student & Backpacker Budget Playbook -->
   <section class="bg-mist border-y border-sage-border py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <SectionHeader
-        eyebrow="Travel Smart on Less"
-        title="Cheaper options for students & solo travelers"
-        subtitle="Practical, safe ways to explore Jharkhand on a student budget without compromising comfort."
-      />
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Travel Smart on Less" data-hi="कम खर्च में स्मार्ट यात्रा">Travel Smart on Less</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep tracking-tight" data-en="Cheaper options for students & solo travelers" data-hi="छात्रों और सोलो यात्रियों के लिए किफायती विकल्प">Cheaper options for students &amp; solo travelers</h2>
+        <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl" data-en="Practical, safe ways to explore Jharkhand on a student budget without compromising comfort." data-hi="आराम व सुरक्षा से समझौता किए बिना छात्र बजट में झारखंड घूमने के व्यावहारिक तरीके।">Practical, safe ways to explore Jharkhand on a student budget without compromising comfort.</p>
+      </div>
       <div class="mt-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {staysData.studentBudgetOptions.map((opt) => (
           <article class="bg-white rounded-2xl border border-sage-border p-6 shadow-sm flex flex-col">
@@ -69,7 +72,7 @@ import staysData from '../data/stays.json';
             <h3 class="font-display text-xl font-semibold text-forest-deep mt-1.5">{opt.title}</h3>
             <p class="text-sm text-muted leading-relaxed mt-2.5 flex-1">{opt.summary}</p>
             <p class="mt-4 pt-3 border-t border-sage-border/75 text-xs text-forest font-medium">
-              Tip: {opt.tip}
+              <span data-en="Tip: " data-hi="सुझाव: ">Tip: </span>{opt.tip}
             </p>
           </article>
         ))}
@@ -81,16 +84,16 @@ import staysData from '../data/stays.json';
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <div class="lg:col-span-7">
-        <SectionHeader
-          eyebrow="Safety & Support"
-          title="Verified helplines & Tourist Info Centers"
-        />
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Safety & Support" data-hi="सुरक्षा एवं सहायता">Safety &amp; Support</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep tracking-tight" data-en="Verified helplines & Tourist Info Centers" data-hi="सत्यापित हेल्पलाइन और पर्यटन सूचना केंद्र">Verified helplines &amp; Tourist Info Centers</h2>
+        </div>
         <div class="mt-7 overflow-hidden rounded-2xl border border-sage-border bg-white shadow-sm">
           <table class="w-full text-left border-collapse text-sm">
             <thead>
               <tr class="bg-forest text-white text-xs uppercase tracking-[0.14em]">
-                <th class="px-5 py-3.5 font-semibold">Service</th>
-                <th class="px-5 py-3.5 font-semibold">Number / Location</th>
+                <th class="px-5 py-3.5 font-semibold" data-en="Service" data-hi="सेवा">Service</th>
+                <th class="px-5 py-3.5 font-semibold" data-en="Number / Location" data-hi="नंबर / स्थान">Number / Location</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-sage-border/80">
@@ -109,7 +112,7 @@ import staysData from '../data/stays.json';
       </div>
 
       <aside class="lg:col-span-5 neu-surface rounded-3xl p-6 sm:p-8 space-y-5">
-        <h3 class="font-display text-2xl font-semibold text-forest-deep">On-the-Road Essentials</h3>
+        <h3 class="font-display text-2xl font-semibold text-forest-deep" data-en="On-the-Road Essentials" data-hi="यात्रा के जरूरी सुझाव">On-the-Road Essentials</h3>
         <div class="space-y-4">
           {staysData.practicalTips.map((tip) => (
             <div class="pb-4 border-b last:border-b-0 last:pb-0 border-sage-border/80">

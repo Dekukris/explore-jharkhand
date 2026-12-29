@@ -70,7 +70,8 @@
       "lodh-falls",
       "betla-national-park",
       "palamu-forts"
-    ]
+    ],
+    "uniqueFact": "One of the rare Indian hill stations where both Sunrise Point and Magnolia Sunset Point sit across the same serene pine plateau."
   },
   {
     "slug": "hundru-falls",
@@ -134,7 +135,8 @@
       "jonha-falls",
       "dassam-falls",
       "tagore-hill"
-    ]
+    ],
+    "uniqueFact": "Its 98 m plunge over ancient Chotanagpur granite creates natural plunge pools fed by the Subarnarekha — literally meaning “Streak of Gold.”"
   },
   {
     "slug": "dassam-falls",
@@ -198,7 +200,8 @@
       "jonha-falls",
       "hundru-falls",
       "jagannath-temple"
-    ]
+    ],
+    "uniqueFact": "Named from the Mundari word “Da: Song” meaning “pouring water,” where the Kanchi River splits into ten dramatic cascades."
   },
   {
     "slug": "jonha-falls",
@@ -262,7 +265,8 @@
       "hundru-falls",
       "dassam-falls",
       "tagore-hill"
-    ]
+    ],
+    "uniqueFact": "A textbook geological hanging-valley waterfall locally known as Gautamdhara, tied to the legend of Gautama Buddha and reachable cheaply by passenger train."
   },
   {
     "slug": "patratu-valley",
@@ -327,7 +331,8 @@
       "tagore-hill",
       "hazaribagh-wildlife-sanctuary",
       "jagannath-temple"
-    ]
+    ],
+    "uniqueFact": "Famous for sweeping S-curve hairpin ghat roads carved down the plateau rim leading directly to the expansive blue Patratu reservoir."
   },
   {
     "slug": "betla-national-park",
@@ -399,7 +404,8 @@
       "palamu-forts",
       "netarhat",
       "lodh-falls"
-    ]
+    ],
+    "uniqueFact": "One of the earliest forests included under India’s Project Tiger in 1973–74, uniquely blending open-jeep wildlife safaris with twin 17th-century Chero forts."
   },
   {
     "slug": "lodh-falls",
@@ -462,7 +468,8 @@
       "netarhat",
       "betla-national-park",
       "palamu-forts"
-    ]
+    ],
+    "uniqueFact": "At 143 m (469 ft), Lodh (Budha Ghagh) is Jharkhand’s highest waterfall — its roar carries for kilometers through dense sal forest."
   },
   {
     "slug": "parasnath-hill",
@@ -525,7 +532,8 @@
       "baidyanath-temple",
       "hazaribagh-wildlife-sanctuary",
       "maluti-temples"
-    ]
+    ],
+    "uniqueFact": "Jharkhand’s highest peak (1,365 m) holds rare dual reverence: Sammed Shikharji for 20 Jain Tirthankaras and sacred Marang Buru for Santhal communities."
   },
   {
     "slug": "dalma-wildlife-sanctuary",
@@ -587,7 +595,8 @@
     "nearbyTags": [
       "dassam-falls",
       "hundru-falls"
-    ]
+    ],
+    "uniqueFact": "Forms a crucial eastern Indian Asian elephant corridor perched immediately above steel-city Jamshedpur, with sweeping views of Dimna Lake."
   },
   {
     "slug": "hazaribagh-wildlife-sanctuary",
@@ -649,7 +658,8 @@
     "nearbyTags": [
       "patratu-valley",
       "parasnath-hill"
-    ]
+    ],
+    "uniqueFact": "Surrounded by Hazaribagh villages famous for GI-tagged Sohrai & Khovar earthen mural art painted by women artisans using natural mud pigments."
   },
   {
     "slug": "baidyanath-temple",
@@ -712,7 +722,8 @@
     "nearbyTags": [
       "maluti-temples",
       "parasnath-hill"
-    ]
+    ],
+    "uniqueFact": "Rarely holds both statuses simultaneously: one of the 12 sacred Jyotirlingas and one of the revered Shakti Peeths within a 22-temple courtyard."
   },
   {
     "slug": "maluti-temples",
@@ -774,7 +785,8 @@
     "nearbyTags": [
       "baidyanath-temple",
       "parasnath-hill"
-    ]
+    ],
+    "uniqueFact": "Once boasted 108 terracotta shrines in a single village; 72 still survive today, making it one of India’s densest terracotta heritage clusters."
   },
   {
     "slug": "palamu-forts",
@@ -837,7 +849,8 @@
       "betla-national-park",
       "netarhat",
       "lodh-falls"
-    ]
+    ],
+    "uniqueFact": "Hidden inside Betla’s sal jungle, its ornate Nagpuri Gate and banyan-wrapped stone ramparts recall Raja Medini Rai and the Chero dynasty."
   },
   {
     "slug": "jagannath-temple",
@@ -901,7 +914,8 @@
       "tagore-hill",
       "dassam-falls",
       "patratu-valley"
-    ]
+    ],
+    "uniqueFact": "Built in 1691 CE by Nagvanshi King Thakur Ani Nath Shahdeo in classic Puri Kalinga style atop a hillock overlooking Ranchi."
   },
   {
     "slug": "tagore-hill",
@@ -964,6 +978,7 @@
       "patratu-valley",
       "jagannath-temple",
       "hundru-falls"
-    ]
+    ],
+    "uniqueFact": "Named after Rabindranath Tagore’s elder brother Jyotirindranath Tagore, who lived, painted, and wrote atop this serene Morabadi outcrop."
   }
 ]

@@ -2,15 +2,30 @@
   "intro": {
     "stat": "32",
     "statLabel": "Scheduled Tribes enriching Jharkhand's living heritage",
-    "summary": "Jharkhand literally translates to 'land of forests'—and its cultural calendar follows the flowering of sal trees, the turning of the monsoon, and the warmth of communal harvest kitchens. From UNESCO-listed masked dance to GI-tagged earthen wall murals, every season tells a story."
+    "statLabelHi": "अनुसूचित जनजातियां जो झारखंड की जीवित विरासत को समृद्ध बनाती हैं",
+    "summary": "Jharkhand literally translates to 'land of forests'—and its cultural calendar follows the flowering of sal trees, the turning of the monsoon, and the warmth of communal harvest kitchens. From UNESCO-listed masked dance to GI-tagged earthen wall murals, every season tells a story.",
+    "summaryHi": "झारखंड का अर्थ ही 'वनों की भूमि' है — और इसका सांस्कृतिक कैलेंडर साल वृक्षों के खिलने, मानसून के लौटने और सामूहिक फसल उत्सवों के साथ चलता है। यूनेस्को सूचीबद्ध छऊ नृत्य से लेकर GI-टैग सोहराई-खोवर भित्ति कला तक, हर ऋतु एक कहानी कहती है।"
   },
   "festivals": [
     {
       "name": "Sarhul",
+      "nameHi": "सरहुल",
       "season": "March – April (Chaitra)",
+      "seasonHi": "मार्च – अप्रैल (चैत्र)",
       "communities": "Oraon, Munda, Santhal (as Baha), Ho",
+      "communitiesHi": "उरांव, मुंडा, संताल (बाहा रूप में), हो",
       "description": "Welcoming spring and the flowering of sacred sal trees, Sarhul marks the traditional new year across Jharkhand. Lasting three days, it centres on prayers offered by the village priest (Pahan), rhythmic drum processions, and communal dances beneath the sal grove.",
+      "descriptionHi": "वसंत और पवित्र साल वृक्षों के फूलने का स्वागत करते हुए सरहुल झारखंड का पारंपरिक नववर्ष है। तीन दिवसीय इस पर्व में पाहन (ग्राम पुजारी) की पूजा, मांदर की थाप और सरना स्थल पर सामूहिक नृत्य होता है।",
       "etiquette": "Sarhul ceremonies inside sacred groves are religious occasions. Observe respectfully from public spaces and ask before photographing participants.",
+      "etiquetteHi": "सरना स्थल की पूजा अत्यंत पवित्र होती है। सार्वजनिक स्थान से सम्मानपूर्वक देखें और फोटो लेने से पहले अनुमति लें।",
+      "facts": [
+        "Sal blossoms (Sarai Phool) are revered as a symbol of renewal and fertility between Earth and Sky.",
+        "Water levels in earthen ritual pots kept overnight are traditionally read by Pahans to forecast the monsoon."
+      ],
+      "factsHi": [
+        "साल के फूल (सरई फूल) को धरती व आकाश के नवजीवन और समृद्धि का प्रतीक माना जाता है।",
+        "पूजा के दौरान मिट्टी के घड़ों में रखे पानी के स्तर से पारंपरिक रूप से मानसून का अनुमान लगाया जाता है।"
+      ],
       "image": "/images/culture/sarhul-dance.jpg",
       "imageAlt": "Community members in traditional white and red attire offering Sarhul prayers beneath a sacred tree",
       "credit": {
@@ -21,17 +36,50 @@
     },
     {
       "name": "Karma (Karam Parab)",
+      "nameHi": "करमा (करम परब)",
       "season": "August – September (Bhado)",
+      "seasonHi": "अगस्त – सितंबर (भादो)",
       "communities": "Adivasi & Sadan communities across Jharkhand",
+      "communitiesHi": "झारखंड के समस्त आदिवासी व सदान समुदाय",
       "description": "Observed on the eleventh day of the bright half of Bhado, Karma honours the Karam tree, nature's fertility, and sibling bonds with overnight songs, mandars (drums), and circular folk dances.",
-      "etiquette": "Exact lunar dates vary slightly year to year—check the local district calendar before timing your trip."
+      "descriptionHi": "भादो शुक्ल एकादशी को मनाया जाने वाला करमा पर्व करम वृक्ष, प्रकृति की उर्वरता और भाई-बहन के अटूट प्रेम का उत्सव है, जिसमें पूरी रात मांदर की ताल पर सामूहिक गीत व नृत्य होता है।",
+      "etiquette": "Exact lunar dates vary slightly year to year—check the local district calendar before timing your trip.",
+      "etiquetteHi": "तिथि हर वर्ष पंचांग के अनुसार थोड़ा बदलती है — यात्रा से पहले स्थानीय कैलेंडर जांच लें।",
+      "facts": [
+        "Sisters plant a ceremonial Jawa basket of sprouted grains seven days earlier to pray for family prosperity.",
+        "The Karam branch is respectfully brought into the village akhra (courtyard) only after ritual blessings."
+      ],
+      "factsHi": [
+        "पर्व से सात दिन पहले बहनें अंकुरित अनाज की 'जावा' टोकरी सजाती हैं और परिवार की खुशहाली की कामना करती हैं।",
+        "करम की डाल को पवित्र मंत्रों व गीतों के साथ गांव के अखरा (आंगन) में स्थापित किया जाता है।"
+      ],
+      "image": "/images/destinations/hirni-falls.jpg",
+      "imageAlt": "Lush post-monsoon forested hills and waterfall in Jharkhand symbolizing the Bhado Karma season",
+      "credit": {
+        "author": "Pradip paswan",
+        "license": "CC0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jharkhand_Hirni_fall.jpg"
+      }
     },
     {
       "name": "Sohrai & Cattle Harvest",
+      "nameHi": "सोहराई एवं फसल उत्सव",
       "season": "October – November (post-Diwali)",
+      "seasonHi": "अक्टूबर – नवंबर (दीपावली पश्चात)",
       "communities": "Hazaribagh & Santhal Parganas communities",
+      "communitiesHi": "हजारीबाग व संताल परगना के समुदाय",
       "description": "Following the autumn harvest, Sohrai honours livestock and the bounty of the fields. Women adorn mud-plastered house walls with natural ochre, charcoal, and kaolin white murals—celebrated worldwide as Sohrai and Khovar art.",
+      "descriptionHi": "धान की फसल कटने के बाद सोहराई पशुधन और धरती की समृद्धि को समर्पित है। इस दौरान महिलाएं मिट्टी के घरों को गेरू, चारकोल और सफेद मिट्टी के प्राकृतिक रंगों से सुंदर चित्रों में सजाती हैं।",
       "etiquette": "Buy Sohrai artwork directly from local artist cooperatives in Hazaribagh rather than uncredited resellers.",
+      "etiquetteHi": "सोहराई कलाकृतियां सीधे हजारीबाग के स्थानीय कलाकार समूहों व सहकारी संस्थाओं से खरीदें।",
+      "facts": [
+        "Sohrai-Khovar painting received India's prestigious Geographical Indication (GI) tag in 2020.",
+        "Every pigment is earth-born: red ochre (geru), black manganese/charcoal, yellow earth, and white kaolin."
+      ],
+      "factsHi": [
+        "सोहराई–खोवर भित्ति कला को वर्ष 2020 में भारत सरकार का प्रतिष्ठित GI टैग प्राप्त हुआ।",
+        "सभी रंग पूरी तरह प्राकृतिक होते हैं: गेरू (लाल मिट्टी), चारकोल/मैंगनीज (काला), पीली मिट्टी और सफेद काओलिन।"
+      ],
       "image": "/images/culture/sohrai-art.jpg",
       "imageAlt": "Traditional earthen Sohrai wall painting with botanical and animal motifs in Jharkhand",
       "credit": {
@@ -42,24 +90,75 @@
     },
     {
       "name": "Tusu Parab & Mage Parab",
+      "nameHi": "टुसू परब एवं मागे परब",
       "season": "Mid-January (Makar Sankranti)",
+      "seasonHi": "मध्य जनवरी (मकर संक्रांति)",
       "communities": "Kurmi, Panch Pargana & Ho communities",
+      "communitiesHi": "कुड़मी, पंचपरगना व हो समुदाय",
       "description": "A joyous winter harvest celebration filled with women's folk songs and vibrant decorated bamboo-and-paper chaurals carried in procession to local rivers at the close of the month of Poush.",
-      "etiquette": "Observe riverbank immersions from a respectful distance and avoid littering along local streams and village lanes."
+      "descriptionHi": "पौष मास की समाप्ति व मकर संक्रांति पर मनाया जाने वाला यह रंगीन उत्सव महिलाओं के लोकगीतों और बांस-कागज से बने सजे 'चौड़ल' जुलूसों के लिए प्रसिद्ध है।",
+      "etiquette": "Observe riverbank immersions from a respectful distance and avoid littering along local streams and village lanes.",
+      "etiquetteHi": "नदी तट पर सम्मानपूर्वक दूरी से उत्सव देखें और जल स्रोतों को स्वच्छ रखें।",
+      "facts": [
+        "Tusu fair gatherings in Bundu, Tamar, and Jamshedpur celebrate colorful hand-crafted bamboo temple replicas (chaurals).",
+        "Mage Parab among the Ho community in Kolhan is one of Jharkhand’s grandest winter thanksgiving dances."
+      ],
+      "factsHi": [
+        "बुंडू, तमाड़ और जमशेदपुर के टुसू मेलों में बांस व रंगीन कागज के विशाल चौड़ल मुख्य आकर्षण होते हैं।",
+        "कोल्हान के हो समुदाय का मागे परब झारखंड के सबसे भव्य शीतकालीन नृत्य उत्सवों में एक है।"
+      ],
+      "image": "/images/destinations/chandil-dam.jpg",
+      "imageAlt": "Scenic Chandil Dam waters near Panch Pargana and Saraikela where Tusu winter fairs gather",
+      "credit": {
+        "author": "Rangan Datta Wiki",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chandil_Dam_1.jpg"
+      }
     },
     {
       "name": "Shravani Mela & Ranchi Rath Yatra",
+      "nameHi": "श्रावणी मेला एवं रांची रथ यात्रा",
       "season": "June – August",
+      "seasonHi": "जून – अगस्त",
       "communities": "Devotees across eastern India",
+      "communitiesHi": "पूर्वी भारत सहित देशभर के श्रद्धालु",
       "description": "Deoghar's Baba Baidyanath Dham welcomes millions during the monsoon month of Shravan, while Ranchi's 1691 Jagannath Temple stages one of eastern India's grandest annual chariot festivals.",
-      "etiquette": "Expect very dense pilgrimage crowds; dress modestly, follow official queue advisories, and avoid carrying restricted electronics into temple precincts."
+      "descriptionHi": "सावन मास में देवघर स्थित बाबा बैद्यनाथ धाम में लाखों कांवरिये जल अर्पित करने पहुंचते हैं, वहीं रांची का 1691 ईस्वी का जगन्नाथ मंदिर भव्य वार्षिक रथ यात्रा का आयोजन करता है।",
+      "etiquette": "Expect very dense pilgrimage crowds; dress modestly, follow official queue advisories, and avoid carrying restricted electronics into temple precincts.",
+      "etiquetteHi": "तीर्थयात्रा के दौरान भारी भीड़ होती है; सादगीपूर्ण वस्त्र पहनें और मंदिर परिसर के नियमों का पालन करें।",
+      "facts": [
+        "Kanwariyas carry holy Ganga water roughly 105 km on foot from Sultanganj (Bihar) to Deoghar during Shravan.",
+        "Ranchi's Jagannath Rath Yatra dates back over 330 years to Nagvanshi King Thakur Ani Nath Shahdeo (1691)."
+      ],
+      "factsHi": [
+        "श्रावण में कांवरिये सुल्तानगंज (बिहार) से लगभग 105 किमी पैदल चलकर देवघर में जल चढ़ाते हैं।",
+        "रांची की रथ यात्रा 330 से अधिक वर्षों से 1691 ईस्वी से निरंतर आयोजित होती आ रही है।"
+      ],
+      "image": "/images/destinations/baidyanath-temple.jpg",
+      "imageAlt": "Sacred temple spires of Baba Baidyanath Dham in Deoghar during pilgrimage season",
+      "credit": {
+        "author": "Wikimedia contributor",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baba_Baidyanath_Dham.jpg"
+      }
     }
   ],
   "artforms": [
     {
       "name": "Seraikella Chhau Dance",
+      "nameHi": "सरायकेला छऊ नृत्य",
       "recognition": "UNESCO Intangible Cultural Heritage (2010)",
+      "recognitionHi": "यूनेस्को अमूर्त सांस्कृतिक विरासत (2010)",
       "description": "A semi-classical masked dance blending martial athleticism, epic storytelling, and evocative clay-and-paper masks crafted in Jharkhand's Seraikela region alongside sister styles in Purulia and Mayurbhanj.",
+      "descriptionHi": "मार्शल कला की ऊर्जा, पौराणिक कथाओं और मिट्टी-कागज के भावपूर्ण मुखौटों से सजा सरायकेला छऊ झारखंड की विश्वप्रसिद्ध नृत्य विरासत है।",
+      "facts": [
+        "Unlike other Chhau forms, Seraikella dancers convey pure emotion through subtle head tilts and expressive clay masks.",
+        "Springtime Chaitra Parva festivals in Seraikela showcase open-air night performances under starlight."
+      ],
+      "factsHi": [
+        "सरायकेला छऊ में कलाकार मुखौटे पहनकर भी सिर की बारीक मुद्राओं व शारीरिक लय से गहरे भाव व्यक्त करते हैं।",
+        "हर वर्ष चैत्र पर्व के दौरान सरायकेला में रातभर पारंपरिक छऊ प्रदर्शन आयोजित होते हैं।"
+      ],
       "image": "/images/culture/chhau-dance.jpg",
       "imageAlt": "Masked Chhau dancers performing on stage in vibrant ornate traditional costumes and headdresses",
       "credit": {
@@ -70,13 +169,74 @@
     },
     {
       "name": "Sohrai & Khovar Wall Murals",
+      "nameHi": "सोहराई एवं खोवर भित्ति चित्रकला",
       "recognition": "Geographical Indication (GI) Tag, 2020",
-      "description": "Practised predominantly by women in the Hazaribagh region using natural earth pigments, twigs, and combs: Sohrai marks the harvest season while Khovar graces wedding homes with bold botanical and zoomorphic motifs."
+      "recognitionHi": "भौगोलिक संकेतक (GI) टैग, 2020",
+      "description": "Practised predominantly by women in the Hazaribagh region using natural earth pigments, twigs, and combs: Sohrai marks the harvest season while Khovar graces wedding homes with bold botanical and zoomorphic motifs.",
+      "descriptionHi": "हजारीबाग क्षेत्र में मुख्यतः महिलाओं द्वारा प्राकृतिक मिट्टी रंगों, लकड़ी की टहनियों व कंघियों से बनाई जाने वाली भित्ति कला: सोहराई फसल उत्सव पर और खोवर विवाह घरों की शोभा बढ़ाता है।",
+      "facts": [
+        "Khovar means 'cave-room' — black earth is coated with wet white kaolin and scratched with broken combs to reveal bold patterns.",
+        "Awarded GI registration in May 2020 celebrating Hazaribagh’s indigenous women artisans."
+      ],
+      "factsHi": [
+        "'खोवर' का अर्थ 'गुफा कमरा' होता है — काली मिट्टी पर सफेद लेप चढ़ाकर कंघी से उकेरकर सुंदर आकृतियां बनती हैं।",
+        "मई 2020 में हजारीबाग की इस अद्वितीय कला को GI टैग प्रदान किया गया।"
+      ],
+      "image": "/images/culture/sohrai-art.jpg",
+      "imageAlt": "Traditional earthen Sohrai wall painting with botanical and animal motifs",
+      "credit": {
+        "author": "Shreyashprashu",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sohrai_wall_painting_jharkhand_India.jpg"
+      }
+    },
+    {
+      "name": "Dokra (Dhokra) Brass Craft",
+      "nameHi": "डोकरा (ढोकरा) पीतल शिल्प",
+      "recognition": "4,000-year-old lost-wax metal casting tradition",
+      "recognitionHi": "4,000 वर्ष पुरानी लॉस्ट-वैक्स ढलाई परंपरा",
+      "description": "Practiced by Malhar and artisan communities across Jharkhand (Khunti, Hazaribagh, Dumka & East Singhbhum), Dokra uses beeswax threads, clay molds, and molten brass to create one-of-a-kind tribal figurines.",
+      "descriptionHi": "झारखंड के खूंटी, हजारीबाग, दुमका और पूर्वी सिंहभूम में मल्हार कारीगरों द्वारा अपनाई जाने वाली इस प्राचीन तकनीक में मोम और मिट्टी के सांचे से अनूठी पीतल की मूर्तियां ढाली जाती हैं।",
+      "facts": [
+        "Every single piece is truly unique—because the clay mold must be broken open to reveal the finished brass figurine.",
+        "Photo note: Illustrative traditional Indian Dokra brass deer figurines (same lost-wax tradition practiced across Jharkhand)."
+      ],
+      "factsHi": [
+        "हर डोकरा मूर्ति पूरी तरह अनोखी होती है क्योंकि ढलाई के बाद मिट्टी के सांचे को तोड़ना पड़ता है।",
+        "फोटो नोट: यह पारंपरिक भारतीय डोकरा पीतल शिल्प का उदाहरण चित्र है (झारखंड के मल्हार कारीगर यही विधि अपनाते हैं)।"
+      ],
+      "image": "/images/culture/dokra-art.jpg",
+      "imageAlt": "Hand-cast golden Dokra brass deer figurines (illustrative traditional East/Central Indian craft)",
+      "credit": {
+        "file": "/images/culture/dokra-art.jpg",
+        "author": "Sumita Roy Dutta",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dokra_from_tribes_of_Bastar_DSCN1172_03.jpg",
+        "title": "File:Dokra from tribes of Bastar DSCN1172 03.jpg"
+      }
     },
     {
       "name": "Paitkar Scroll Paintings",
-      "recognition": "Traditional folk storytelling art of East Singhbhum",
-      "description": "Narrative scroll paintings associated with Amadubi village, using natural vegetable and mineral hues to depict mythic episodes, village life, and oral ballads."
+      "nameHi": "पैतकर स्क्रॉल चित्रकला",
+      "recognition": "Traditional storytelling art of East Singhbhum",
+      "recognitionHi": "पूर्वी सिंहभूम की पारंपरिक लोककथा चित्रकला",
+      "description": "Narrative scroll paintings associated with Amadubi village, using natural vegetable and mineral hues to depict mythic episodes, village life, and oral ballads.",
+      "descriptionHi": "पूर्वी सिंहभूम के अमाडुबी गांव से जुड़ी पैतकर कला में प्राकृतिक वनस्पति व खनिज रंगों से कागज/कपड़े पर पौराणिक कथाएं और ग्राम जीवन चित्रित किया जाता है।",
+      "facts": [
+        "Amadubi village near Dhalbhumgarh/Ghatshila is celebrated as Jharkhand's 'Village of Painters.'",
+        "Artists traditionally unroll scrolls while singing the story aloud in community gatherings."
+      ],
+      "factsHi": [
+        "घाटशिला/धालभूमगढ़ के पास अमाडुबी गांव को झारखंड के 'चित्रकारों का गांव' कहा जाता है।",
+        "कलाकार पारंपरिक रूप से स्क्रॉल खोलते हुए कथा का गायन भी करते हैं।"
+      ],
+      "image": "/images/destinations/maluti-temples.jpg",
+      "imageAlt": "Ancient narrative terracotta temple reliefs in Jharkhand representing the state's storytelling heritage",
+      "credit": {
+        "author": "Wikimedia contributor",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maluti_Temples.jpg"
+      }
     }
   ],
   "cuisine": [
@@ -105,24 +265,58 @@
       }
     },
     {
-      "name": "Rugra",
-      "tag": "Monsoon Forest Delicacy",
-      "description": "Prized wild earth mushrooms foraged around sal roots shortly after monsoon showers, cooked slowly with mustard oil, garlic, and earthy whole spices."
-    },
-    {
       "name": "Chilka Roti",
       "tag": "Everyday Rice Flatbread",
-      "description": "Delicate, lacy savoury crepes prepared from rice flour and lentils on a flat iron griddle—light, comforting, and traditionally paired with green chutney or vegetable curry."
+      "description": "Delicate, lacy savoury crepes prepared from rice flour and lentils on a flat iron griddle—light, comforting, and traditionally paired with green chutney or vegetable curry.",
+      "image": "/images/culture/chilka-roti.jpg",
+      "imageAlt": "Homemade Jharkhandi Chilka Roti rice crepe on a plate",
+      "credit": {
+        "author": "Dev0745",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chilka_roti.jpg"
+      }
     },
     {
-      "name": "Bamboo Shoot Curry & Leafy Saag",
-      "tag": "Foraged Tribal Kitchen",
-      "description": "Tender seasonal bamboo shoots simmered in sharp mustard or spiced gravies, accompanied by local wild greens prized across rural Jharkhand homes."
+      "name": "Deoghar Peda",
+      "tag": "Temple-Town Sweet Icon",
+      "description": "Rich caramelized khoya milk sweet offered as prasad at Baba Baidyanath Dham in Deoghar.",
+      "image": "/images/culture/deoghar-peda.jpg",
+      "imageAlt": "Golden peda milk sweets on a plate",
+      "credit": {
+        "file": "/images/culture/deoghar-peda.jpg",
+        "author": "Prashant Sahu",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_Sweet_Dessert_Peda_in_a_white_bone_china_plate.jpg",
+        "title": "File:Indian Sweet Dessert Peda in a white bone china plate.jpg"
+      }
     },
     {
-      "name": "Thekua, Pittha & Handia",
+      "name": "Tilkut & Malpua",
+      "tag": "Winter & Holi Classics",
+      "description": "Crisp pounded sesame-and-jaggery cookies (Tilkut) prized every winter Makar Sankranti & Tusu Parab.",
+      "image": "/images/culture/tilkut.jpg",
+      "imageAlt": "Crisp sesame and jaggery Tilkut sweets",
+      "credit": {
+        "file": "/images/culture/tilkut.jpg",
+        "author": "Jagisnowjughead",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tilkut_~_Sweet_savoury_made_from_jaggery_paste_and_sesame_seeds.jpg",
+        "title": "File:Tilkut ~ Sweet savoury made from jaggery paste and sesame seeds.jpg"
+      }
+    },
+    {
+      "name": "Thekua & Traditional Handia",
       "tag": "Festive Sweets & Heritage Brew",
-      "description": "Crispy jaggery-and-wheat Thekua cookies prepared during Chhath Puja, steamed savoury or sweet rice-flour Pittha, and Handia—a mildly fermented traditional rice beverage carrying deep social significance in local festivities."
+      "description": "Crispy jaggery-and-wheat Thekua cookies prepared during Chhath Puja, plus Handia—a traditional rice beverage with deep ritual significance.",
+      "image": "/images/culture/thekua.jpg",
+      "imageAlt": "Hand-pressed Thekua cookies with wooden molds",
+      "credit": {
+        "file": "/images/culture/thekua.jpg",
+        "author": "Magadhkingdom",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thekuaa.jpg",
+        "title": "File:Thekuaa.jpg"
+      }
     }
   ]
 }

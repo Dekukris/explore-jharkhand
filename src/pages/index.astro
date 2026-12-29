@@ -4,6 +4,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import DestinationCard from '../components/DestinationCard.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import PhotoCreditBadge from '../components/PhotoCreditBadge.astro';
+import SeasonCalendar from '../components/SeasonCalendar.astro';
+import BookingHub from '../components/BookingHub.astro';
 import destinations from '../data/destinations.json';
 import categories from '../data/categories.json';
 import culture from '../data/culture.json';
@@ -718,18 +720,86 @@ const categoryCounts = categories.map((c) => ({
     </div>
   </section>
 
-  <!-- Living Culture & Local Food Band -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
+  <!-- Taste of Jharkhand: Visual Food Showcase (Equal Balance with Spots!) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Flavours of the Plateau · Tap any dish" data-hi="पठार का स्वाद · किसी भी व्यंजन पर टैप करें">
+          Flavours of the Plateau · Tap any dish
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep tracking-tight" data-en="Iconic dishes, sweets & tribal kitchens" data-hi="प्रसिद्ध व्यंजन, मिठाइयां और आदिवासी रसोई">
+          Iconic dishes, sweets &amp; tribal kitchens
+        </h2>
+        <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl" data-en="Tap any dish for origin facts, seasonal tips, and where to eat across 8 districts." data-hi="रोचक तथ्यों, मौसम और खाने की लोकप्रिय जगहों के लिए किसी भी व्यंजन पर टैप करें।">
+          Tap any dish for origin facts, seasonal tips, and where to eat across 8 districts.
+        </p>
+      </div>
+      <a href="/food" class="neu-btn-primary px-5 py-2.5 rounded-full text-sm font-semibold shrink-0 self-start sm:self-auto" data-en="All 12 Dishes & 16 Spots →" data-hi="सभी 12 व्यंजन व 16 स्टॉल →">
+        All 12 Dishes &amp; 16 Spots →
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 reveal">
+      {foodData.dishes.filter((d) => d.image).slice(0, 6).map((dish) => {
+        const payload = JSON.stringify({
+          tag: dish.tag,
+          tagHi: dish.tagHi || dish.tag,
+          title: dish.name,
+          titleHi: dish.nameHi || dish.name,
+          meta: dish.priceRange,
+          metaHi: dish.priceRange,
+          desc: dish.description,
+          descHi: dish.descriptionHi || dish.description,
+          facts: dish.facts || [],
+          factsHi: dish.factsHi || [],
+          where: dish.bestWhere,
+          whereHi: dish.bestWhereHi || dish.bestWhere,
+          tip: `Estimated local price: ${dish.priceRange}`,
+          tipHi: `अनुमानित स्थानीय कीमत: ${dish.priceRange}`,
+          image: dish.image,
+          creditText: dish.credit ? `Photo: ${dish.credit.author} · ${dish.credit.license}` : '',
+          creditUrl: dish.credit?.sourceUrl || '',
+          href: '/food',
+          cta: 'See Where to Eat →',
+          ctaHi: 'कहां खाएं देखें →',
+        });
+        return (
+          <article
+            class="editorial-card jh-interactive-tile rounded-2xl overflow-hidden flex flex-col"
+            role="button"
+            tabindex="0"
+            data-jh-detail={payload}
+          >
+            <div class="relative aspect-[16/10] bg-mist overflow-hidden">
+              <img src={dish.image} alt={dish.imageAlt} loading="lazy" class="w-full h-full object-cover" />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/92 text-forest shadow-sm backdrop-blur">
+                {dish.priceRange.split('(')[0].trim()}
+              </span>
+            </div>
+            <div class="p-4 sm:p-5 flex flex-col flex-1">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.14em] text-terracotta truncate" data-en={dish.tag} data-hi={dish.tagHi || dish.tag}>{dish.tag}</p>
+              <h3 class="font-display text-lg sm:text-xl font-semibold text-forest-deep mt-1" data-en={dish.name} data-hi={dish.nameHi || dish.name}>{dish.name}</h3>
+              <p class="text-xs text-muted mt-1.5 line-clamp-2 flex-1" data-en={dish.description} data-hi={dish.descriptionHi || dish.description}>{dish.description}</p>
+              <span class="mt-3 text-[11px] font-semibold text-forest" data-en="Tap for facts →" data-hi="तथ्य देखें →">Tap for facts →</span>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Living Culture, Festivals & Arts Band (Clickable Tiles incl. Dokra!) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14">
     <div class="rounded-3xl bg-forest-deep text-white overflow-hidden shadow-2xl reveal">
       <div class="grid grid-cols-1 lg:grid-cols-12">
         <div class="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-center">
           <p class="text-xs font-semibold uppercase tracking-[0.22em] text-ochre mb-3" data-i18n="cultureBand.eyebrow">
-            Culture, Festivals &amp; Cuisine
+            Culture, Festivals &amp; Crafts
           </p>
           <h2 class="font-display text-3xl sm:text-4xl font-semibold leading-[1.14]" data-i18n="cultureBand.title">
             A state shaped by forests, murals &amp; harvest songs
           </h2>
-          <p class="mt-4 text-sm sm:text-base text-white/80 leading-relaxed">
+          <p class="mt-4 text-sm sm:text-base text-white/80 leading-relaxed" data-en={culture.intro.summary} data-hi={culture.intro.summaryHi}>
             {culture.intro.summary}
           </p>
           <div class="mt-7 flex flex-wrap gap-3">
@@ -752,28 +822,77 @@ const categoryCounts = categories.map((c) => ({
 
         <div class="lg:col-span-7 grid grid-cols-2 gap-3 p-4 sm:p-6 bg-forest/35">
           {[
-            { src: '/images/culture/sarhul-dance.jpg', label: 'Sarhul Spring Festival' },
-            { src: '/images/culture/chhau-dance.jpg', label: 'Seraikella Chhau' },
-            { src: '/images/culture/sohrai-art.jpg', label: 'Sohrai Earth Murals' },
-            { src: '/images/culture/dhuska.jpg', label: 'Dhuska & Aloo-Chana' },
-          ].map((tile) => (
-            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] group">
-              <img
-                src={tile.src}
-                alt={tile.label}
-                loading="lazy"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-              <span class="absolute bottom-3 left-3.5 text-xs sm:text-sm font-semibold text-white">
-                {tile.label}
-              </span>
-            </div>
-          ))}
+            { src: '/images/culture/sarhul-dance.jpg', en: 'Sarhul Spring Festival', hi: 'सरहुल महापर्व', ref: culture.festivals[0] },
+            { src: '/images/culture/chhau-dance.jpg', en: 'Seraikella Chhau', hi: 'सरायकेला छऊ', ref: culture.artforms[0] },
+            { src: '/images/culture/sohrai-art.jpg', en: 'Sohrai Earth Murals', hi: 'सोहराई भित्ति कला', ref: culture.artforms[1] },
+            { src: '/images/culture/dokra-art.jpg', en: 'Dokra Brass Craft', hi: 'डोकरा पीतल शिल्प', ref: culture.artforms[2] },
+          ].map((tile) => {
+            const r: any = tile.ref;
+            const payload = JSON.stringify({
+              tag: r.recognition || r.season,
+              tagHi: r.recognitionHi || r.seasonHi || r.recognition || r.season,
+              title: r.name,
+              titleHi: r.nameHi || r.name,
+              meta: 'Living Heritage of Jharkhand',
+              metaHi: 'झारखंड की जीवित विरासत',
+              desc: r.description,
+              descHi: r.descriptionHi || r.description,
+              facts: r.facts || [],
+              factsHi: r.factsHi || [],
+              image: tile.src,
+              creditText: r.credit ? `Photo: ${r.credit.author} · ${r.credit.license}` : '',
+              creditUrl: r.credit?.sourceUrl || '',
+              href: '/culture',
+              cta: 'Explore Culture & Calendar →',
+              ctaHi: 'संस्कृति व कैलेंडर देखें →',
+            });
+            return (
+              <button
+                type="button"
+                data-jh-detail={payload}
+                class="relative rounded-2xl overflow-hidden aspect-[4/3] group text-left cursor-pointer jh-interactive-tile"
+              >
+                <img
+                  src={tile.src}
+                  alt={tile.en}
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/78 via-black/10 to-transparent" />
+                <span class="absolute bottom-3 left-3.5 right-3.5 flex items-end justify-between gap-1 text-white">
+                  <span class="text-xs sm:text-sm font-semibold leading-snug" data-en={tile.en} data-hi={tile.hi}>
+                    {tile.en}
+                  </span>
+                  <span class="text-xs opacity-80 group-hover:translate-x-0.5 transition-transform">↗</span>
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Unique Interactive 12-Month Festival & Season Calendar on Homepage -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Unique Annual Guide · Festivals & Weather" data-hi="वार्षिक कैलेंडर · त्योहार और मौसम">
+          Unique Annual Guide · Festivals &amp; Weather
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep tracking-tight" data-en="When to visit Jharkhand — month by month" data-hi="झारखंड घूमने का सही समय — हर महीने का हाल">
+          When to visit Jharkhand — month by month
+        </h2>
+      </div>
+      <a href="/culture#season-calendar" class="text-sm font-semibold text-forest hover:text-terracotta transition-colors shrink-0" data-en="Full culture page →" data-hi="पूरी संस्कृति गाइड →">
+        Full culture page →
+      </a>
+    </div>
+    <SeasonCalendar idPrefix="home-cal" compact={true} />
+  </section>
+
+  <!-- Creative Smart Booking Launchpad (IRCTC Dormitory, JTDC, Google Hotels, MMT, Goibibo, OYO) -->
+  <BookingHub />
 
   <script define:vars={{ heroSlides, searchItems, destinations, categories, allDistricts }}>
     // 0. Instant Discovery Bar (District / Food / Travel Style tabs + live 24-district preview)

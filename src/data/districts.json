@@ -103,7 +103,11 @@
       "history": "Named after an old Oraon village called Archi (meaning bamboo grove), Ranchi served as the summer capital of undivided Bihar during British rule and became the capital of Jharkhand on 15 November 2000—coinciding with Birsa Munda's birth anniversary.",
       "historyHi": "उरांव गांव 'अर्ची' (बांस का जंगल) से नामित रांची ब्रिटिश काल में अविभाजित बिहार की ग्रीष्मकालीन राजधानी थी और 15 नवंबर 2000 (बिरसा मुंडा जयंती) को झारखंड की राजधानी बनी।",
       "culture": "Languages: Hindi, Nagpuri (Sadri), Kurukh, Mundari, Urdu, Bengali. Celebrated for grand Sarhul spring processions, Karma, Jagannath Rath Yatra, and vibrant tribal–urban fusion.",
-      "cultureHi": "भाषाएं: हिंदी, नागपुरी (सादरी), कुड़ुख, मुंडारी, उर्दू, बांग्ला। भव्य सरहुल शोभायात्रा, करमा और जगन्नाथ रथ यात्रा यहां के प्रमुख पर्व हैं।"
+      "cultureHi": "भाषाएं: हिंदी, नागपुरी (सादरी), कुड़ुख, मुंडारी, उर्दू, बांग्ला। भव्य सरहुल शोभायात्रा, करमा और जगन्नाथ रथ यात्रा यहां के प्रमुख पर्व हैं।",
+      "heroGallery": [
+        "/images/destinations/surya-mandir.jpg",
+        "/images/destinations/sita-falls.jpg"
+      ]
     },
     {
       "slug": "latehar",
@@ -316,7 +320,10 @@
       "history": "Literally meaning 'Abode of the Gods' (Dev-ghar), this ancient pilgrimage town anchors Baba Baidyanath Dham—one of the 12 Jyotirlingas. Mentioned in medieval accounts and visited by millions of saffron-clad Kanwariyas each monsoon from Sultanganj.",
       "historyHi": "'देवों का घर' अर्थ वाला देवघर 12 ज्योतिर्लिंगों में से एक बाबा बैद्यनाथ धाम का प्राचीन तीर्थ है, जहां सावन में करोड़ों कांवरिये सुल्तानगंज से जल लाकर अर्पित करते हैं।",
       "culture": "Languages: Hindi, Khortha, Angika, Bengali, Santali. Globally known for Shravani Mela, traditional folk bhajans, and generations-old khoya peda craft.",
-      "cultureHi": "भाषाएं: हिंदी, खोरठा, अंगिका, बांग्ला, संताली। श्रावणी मेला, भजन परंपरा और विश्व-प्रसिद्ध खोया पेड़ा शिल्प का केंद्र।"
+      "cultureHi": "भाषाएं: हिंदी, खोरठा, अंगिका, बांग्ला, संताली। श्रावणी मेला, भजन परंपरा और विश्व-प्रसिद्ध खोया पेड़ा शिल्प का केंद्र।",
+      "heroGallery": [
+        "/images/destinations/trikut-hill.jpg"
+      ]
     },
     {
       "slug": "dumka",
@@ -452,7 +459,10 @@
       "history": "Formed in 1972 from Hazaribagh, Giridih ('Land of Hills') is home to Parasnath Hill (1,365 m), revered as Sammed Shikharji—where 20 of the 24 Jain Tirthankaras attained salvation—and as Marang Buru by Santhals.",
       "historyHi": "1972 में हजारीबाग से बना गिरिडीह ('पहाड़ियों की भूमि') 1,365 मीटर ऊंचे पारसनाथ पर्वत (सम्मेद शिखरजी / मारंग बुरु) का घर है, जहां 20 जैन तीर्थंकरों को निर्वाण प्राप्त हुआ।",
       "culture": "Languages: Khortha, Hindi, Santali, Urdu, Bengali. Unique dual spiritual tradition uniting Jain non-violence pilgrimage and Santhal nature worship.",
-      "cultureHi": "भाषाएं: खोरठा, हिंदी, संताली, उर्दू, बांग्ला। जैन अहिंसा तीर्थ और संताल प्रकृति पूजा (मारंग बुरु) की अनूठी साझा विरासत।"
+      "cultureHi": "भाषाएं: खोरठा, हिंदी, संताली, उर्दू, बांग्ला। जैन अहिंसा तीर्थ और संताल प्रकृति पूजा (मारंग बुरु) की अनूठी साझा विरासत।",
+      "heroGallery": [
+        "/images/destinations/usri-falls.jpg"
+      ]
     },
     {
       "slug": "hazaribagh",
@@ -585,7 +595,10 @@
       "history": "Anchored by Jamshedpur—India's first planned industrial steel city founded in 1907 by Jamsetji Tata beside the Subarnarekha and Kharkai rivers—East Singhbhum uniquely blends modern civic parks with ancient Ho/Santal forest hills.",
       "historyHi": "1907 में जमशेदजी टाटा द्वारा स्थापित भारत के पहले नियोजित औद्योगिक शहर जमशेदपुर (टाटानगर) के आसपास बसा पूर्वी सिंहभूम आधुनिक विकास और प्राचीन जंगल संस्कृति का सुंदर मेल है।",
       "culture": "Languages: Hindi, Bengali, Odia, Santali, Ho, Mundari. Cosmopolitan festival spirit alongside Dalma's living tribal heritage and Amadubi's Paitkar scroll painting.",
-      "cultureHi": "भाषाएं: हिंदी, बांग्ला, ओड़िया, संताली, हो, मुंडारी। बहुसांस्कृतिक शहरी जीवन के साथ आमाडुबी की पैंतकर स्क्रॉल पेंटिंग और दलमा परंपरा।"
+      "cultureHi": "भाषाएं: हिंदी, बांग्ला, ओड़िया, संताली, हो, मुंडारी। बहुसांस्कृतिक शहरी जीवन के साथ आमाडुबी की पैंतकर स्क्रॉल पेंटिंग और दलमा परंपरा।",
+      "heroGallery": [
+        "/images/destinations/dimna-lake.jpg"
+      ]
     },
     {
       "slug": "lohardaga",
@@ -661,7 +674,8 @@
       "history": "Jharkhand's least-populated district (461,790 in Census 2011) is steeped in history—mentioned as 'Kismate Lohardaga' in Abul Fazl's Ain-i-Akbari and famed as the 'City of Bauxite' for its rich plateau ore deposits. It became a separate district in 1983 (carved from Ranchi).",
       "historyHi": "जनसंख्या की दृष्टि से झारखंड का सबसे छोटा जिला (2011 में 4,61,790) लोहरदगा अबुल फ़ज़ल की 'आइन-ए-अकबरी' में 'किस्मते लोहरदगा' के रूप में दर्ज है। बॉक्साइट भंडार के कारण इसे 'बॉक्साइट नगरी' भी कहते हैं; 1983 में यह रांची से अलग जिला बना।",
       "culture": "Languages: Kurukh (Oraon), Nagpuri (Sadri), Hindi, Mundari. Majority tribal district (56.89% ST) celebrating vibrant Sarhul, Karma, Sohrai, and historic temple fairs at Khakparta.",
-      "cultureHi": "भाषाएं: कुड़ुख (उरांव), नागपुरी (सादरी), हिंदी, मुंडारी। 56.89% जनजातीय आबादी वाला यह जिला सरहुल, करमा, सोहराई और खखपारता मेले के लिए जाना जाता है।"
+      "cultureHi": "भाषाएं: कुड़ुख (उरांव), नागपुरी (सादरी), हिंदी, मुंडारी। 56.89% जनजातीय आबादी वाला यह जिला सरहुल, करमा, सोहराई और खखपारता मेले के लिए जाना जाता है।",
+      "heroGallery": []
     },
     {
       "slug": "khunti",
@@ -672,7 +686,7 @@
       "divisionName": "South Chotanagpur",
       "divisionNameHi": "दक्षिण छोटानागपुर",
       "featured": false,
-      "heroImage": "/images/destinations/dassam-falls.jpg",
+      "heroImage": "/images/destinations/panchghagh-falls.jpg",
       "heroRepresentative": true,
       "tagline": "Birsa Munda Heartland & Panchghagh Falls",
       "taglineHi": "बिरसा मुंडा की धरती और पंचघाघ जलप्रपात",

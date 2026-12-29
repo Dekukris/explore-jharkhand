@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeader from '../components/SectionHeader.astro';
+import BookingHub from '../components/BookingHub.astro';
 import hubsData from '../data/hubs.json';
 import destinations from '../data/destinations.json';
 
@@ -13,13 +14,13 @@ const { budgetStyles, circuits, verifiedDistancesFromRanchi, hubs } = hubsData;
 >
   <section class="pt-28 pb-12 bg-mist border-b border-sage-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5">
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5" data-en="Practical Planning" data-hi="व्यावहारिक यात्रा योजना">
         Practical Planning
       </p>
       <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep" data-en="Estimated Budgets & Distances" data-hi="अनुमानित बजट और दूरियां">
         Estimated Budgets &amp; Distances
       </h1>
-      <p class="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+      <p class="mt-3 text-base sm:text-lg text-muted max-w-2xl leading-relaxed" data-en="Model your trip duration, group size, and comfort style in seconds. All rupee figures are transparent planning estimates—not fixed tariffs—and road distances cite public sources." data-hi="अपनी यात्रा के दिन, यात्रियों की संख्या और बजट श्रेणी चुनें। सभी आंकड़े केवल योजना बनाने हेतु अनुमानित हैं।">
         Model your trip duration, group size, and comfort style in seconds. All rupee figures are
         transparent <strong>planning estimates</strong>—not fixed tariffs—and road distances cite
         their public sources.
@@ -27,19 +28,22 @@ const { budgetStyles, circuits, verifiedDistancesFromRanchi, hubs } = hubsData;
     </div>
   </section>
 
+  <!-- Direct Booking Launchpad -->
+  <BookingHub compact={true} />
+
   <!-- Interactive Budget Estimator -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <!-- Controls -->
       <div class="lg:col-span-7 neu-surface rounded-3xl p-6 sm:p-8 space-y-7">
         <div>
-          <h2 class="font-display text-2xl font-semibold text-forest-deep">Build Your Estimate</h2>
-          <p class="text-sm text-muted mt-1">Adjust inputs to recalculate instant per-person and total INR ranges.</p>
+          <h2 class="font-display text-2xl font-semibold text-forest-deep" data-en="Build Your Estimate" data-hi="अपना बजट अनुमान बनाएं">Build Your Estimate</h2>
+          <p class="text-sm text-muted mt-1" data-en="Adjust inputs to recalculate instant per-person and total INR ranges." data-hi="प्रति व्यक्ति व कुल अनुमानित खर्च देखने के लिए विकल्प बदलें।">Adjust inputs to recalculate instant per-person and total INR ranges.</p>
         </div>
 
         <!-- Circuit Selector -->
         <div>
-          <label for="est-circuit" class="block text-xs font-semibold uppercase tracking-[0.16em] text-terracotta mb-2">
+          <label for="est-circuit" class="block text-xs font-semibold uppercase tracking-[0.16em] text-terracotta mb-2" data-en="Suggested Circuit" data-hi="सुझाया गया रूट (सर्किट)">
             Suggested Circuit
           </label>
           <select
@@ -57,7 +61,7 @@ const { budgetStyles, circuits, verifiedDistancesFromRanchi, hubs } = hubsData;
 
         <!-- Travel Style -->
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta mb-2.5">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-terracotta mb-2.5" data-en="Travel Style" data-hi="यात्रा श्रेणी">
             Travel Style
           </p>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Travel style">

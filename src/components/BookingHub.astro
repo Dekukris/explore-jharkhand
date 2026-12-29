@@ -1,0 +1,169 @@
+---
+interface Props {
+  placeQuery?: string;
+  compact?: boolean;
+}
+
+const { placeQuery = 'Jharkhand', compact = false } = Astro.props;
+const enc = encodeURIComponent(placeQuery);
+
+const bookingPartners = [
+  {
+    name: 'IRCTC Dormitory',
+    nameHi: 'IRCTC डॉर्मिटरी',
+    sub: 'Govt Retiring Rooms',
+    subHi: 'सरकारी रिटायरिंग रूम',
+    href: 'https://www.rr.irctc.co.in/',
+    bg: '#1B3F8B',
+    fg: '#FFFFFF',
+    mark: 'IR',
+    tag: 'Railways',
+    tagHi: 'रेलवे',
+  },
+  {
+    name: 'JTDC Official',
+    nameHi: 'JTDC आधिकारिक',
+    sub: 'Jharkhand Govt Stays',
+    subHi: 'सरकारी होटल व टूर',
+    href: 'https://tourism.jharkhand.gov.in/',
+    bg: '#1E3F2E',
+    fg: '#F5D6AA',
+    mark: 'JH',
+    tag: 'Official',
+    tagHi: 'सरकारी',
+  },
+  {
+    name: 'Google Hotels',
+    nameHi: 'Google होटल्स',
+    sub: `Compare ${placeQuery}`,
+    subHi: `${placeQuery} तुलना करें`,
+    href: `https://www.google.com/travel/search?q=hotels+in+${enc}`,
+    bg: '#FFFFFF',
+    fg: '#1F2937',
+    border: '#D7E0D4',
+    mark: 'G',
+    accentDot: '#4285F4',
+    tag: 'Compare',
+    tagHi: 'तुलना',
+  },
+  {
+    name: 'MakeMyTrip',
+    nameHi: 'MakeMyTrip',
+    sub: 'Hotels & Packages',
+    subHi: 'होटल व पैकेज',
+    href: `https://www.makemytrip.com/hotels/`,
+    bg: '#D92228',
+    fg: '#FFFFFF',
+    mark: 'mmt',
+    tag: 'Booking',
+    tagHi: 'बुकिंग',
+  },
+  {
+    name: 'Goibibo',
+    nameHi: 'Goibibo',
+    sub: 'Budget Hotels & Bus',
+    subHi: 'बजट होटल व बस',
+    href: 'https://www.goibibo.com/hotels/',
+    bg: '#2276E3',
+    fg: '#FFFFFF',
+    mark: 'go',
+    tag: 'Booking',
+    tagHi: 'बुकिंग',
+  },
+  {
+    name: 'OYO Rooms',
+    nameHi: 'OYO रूम्स',
+    sub: 'Student & City Stays',
+    subHi: 'छात्र व बजट रूम',
+    href: 'https://www.oyorooms.com/',
+    bg: '#EE2E24',
+    fg: '#FFFFFF',
+    mark: 'OYO',
+    tag: 'Budget',
+    tagHi: 'बजट',
+  },
+  {
+    name: 'IRCTC Rail',
+    nameHi: 'IRCTC ट्रेन',
+    sub: 'Official Train Tickets',
+    subHi: 'आधिकारिक ट्रेन टिकट',
+    href: 'https://www.irctc.co.in/nget/train-search',
+    bg: '#2C5AA0',
+    fg: '#FFFFFF',
+    mark: '🚆',
+    tag: 'Transit',
+    tagHi: 'यात्रा',
+  },
+  {
+    name: 'Booking.com',
+    nameHi: 'Booking.com',
+    sub: 'Verified Reviews',
+    subHi: 'होटल विकल्प',
+    href: `https://www.booking.com/searchresults.html?ss=${enc}`,
+    bg: '#003580',
+    fg: '#FFFFFF',
+    mark: 'B.',
+    tag: 'Hotels',
+    tagHi: 'होटल',
+  },
+];
+---
+
+<section class:list={[compact ? 'py-8' : 'py-16', 'bg-mist/85 border-y border-sage-border']}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-terracotta" data-en="Smart Travel Launchpad · Direct Official Links" data-hi="स्मार्ट ट्रैवल लॉन्चपैड · सीधे आधिकारिक लिंक">
+          Smart Travel Launchpad · Direct Official Links
+        </p>
+        <h2
+          class:list={[compact ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl', 'font-display font-semibold text-forest-deep tracking-tight mt-1.5']}
+          data-en={placeQuery === 'Jharkhand' ? 'Book stays, trains & dormitories effortlessly' : `Plan & book stays for ${placeQuery}`}
+          data-hi={placeQuery === 'Jharkhand' ? 'होटल, ट्रेन व सरकारी डॉर्मिटरी एक जगह से खोलें' : `${placeQuery} के लिए ठहराव व ट्रेन बुकिंग`}
+        >
+          {placeQuery === 'Jharkhand' ? 'Book stays, trains & dormitories effortlessly' : `Plan & book stays for ${placeQuery}`}
+        </h2>
+      </div>
+      <p
+        class="text-xs text-muted max-w-sm leading-relaxed"
+        data-en="Zero commission or affiliate tracking. Every badge opens the official portal or live Google comparison directly."
+        data-hi="बिना किसी कमीशन या ट्रैकिंग के। हर बटन सीधे आधिकारिक वेबसाइट या Google तुलना खोलता है।"
+      >
+        Zero commission or affiliate tracking. Every badge opens the official portal or live Google comparison directly.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-4">
+      {bookingPartners.map((p) => (
+        <a
+          href={p.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="neu-card rounded-2xl p-4 flex items-center gap-3.5 group hover:-translate-y-0.5 transition-all"
+        >
+          <span
+            class="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center font-bold text-xs tracking-tight shadow-sm relative"
+            style={`background:${p.bg}; color:${p.fg};${p.border ? ` border:1px solid ${p.border};` : ''}`}
+            aria-hidden="true"
+          >
+            {p.accentDot && (
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style={`background:${p.accentDot}`}></span>
+            )}
+            <span class={p.mark.length > 2 ? 'text-[10.5px] font-extrabold' : 'text-sm font-extrabold'}>{p.mark}</span>
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="flex items-center justify-between gap-1">
+              <span class="text-sm font-semibold text-forest-deep truncate group-hover:text-canopy transition-colors" data-en={p.name} data-hi={p.nameHi}>
+                {p.name}
+              </span>
+              <span class="text-xs text-terracotta shrink-0 opacity-70 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">↗</span>
+            </span>
+            <span class="block text-[11px] text-muted truncate mt-0.5" data-en={p.sub} data-hi={p.subHi}>
+              {p.sub}
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

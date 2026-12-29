@@ -16,7 +16,15 @@
         "author": "Sumitsurai",
         "license": "CC BY-SA 3.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dhuska_-_Local_Food_at_Begunkodar.jpg"
-      }
+      },
+      "facts": [
+        "Fermenting rice and chana dal naturally gives Dhuska its airy pocketed crust without baking soda.",
+        "Locally called Jharkhand’s weekend comfort breakfast, it pairs almost universally with spicy kala-chana aloo ghugni."
+      ],
+      "factsHi": [
+        "चावल और चना दाल को प्राकृतिक रूप से भिगोकर पीसने से बिना सोडा डाले धुस्का अंदर से जालीदार व बाहर से कुरकुरा बनता है।",
+        "यह झारखंड का सबसे लोकप्रिय नाश्ता है जिसे काले चने व आलू की मसालेदार घुघनी के साथ परोसा जाता है।"
+      ]
     },
     {
       "name": "Litti Chokha",
@@ -34,7 +42,15 @@
         "author": "Mukul9621",
         "license": "CC BY-SA 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Litti_chokha.jpg"
-      }
+      },
+      "facts": [
+        "Historically valued by travelers because roasted sattu inside wheat balls stays fresh for long journeys without refrigeration.",
+        "Traditional cow-dung-cake or charcoal embers impart the unmistakable smoky aroma to brinjal and tomato chokha."
+      ],
+      "factsHi": [
+        "सत्तू भरी भुनी लिट्टी लंबे सफर के लिए जानी जाती है क्योंकि यह बिना फ्रिज के भी जल्दी खराब नहीं होती।",
+        "कोयले या उपलों की धीमी आंच इसे वह खास धुआंधार स्वाद देती है जो इसे हर ढाबे की पहचान बनाता है।"
+      ]
     },
     {
       "name": "Chilka Roti",
@@ -52,7 +68,15 @@
         "author": "Dev0745",
         "license": "CC BY-SA 4.0",
         "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chilka_roti.jpg"
-      }
+      },
+      "facts": [
+        "Naturally gluten-free when prepared with soaked rice and chana dal—a staple across tribal & rural Chotanagpur kitchens.",
+        "Cooked on a flat iron tawa with minimal oil, making it lighter than deep-fried Dhuska."
+      ],
+      "factsHi": [
+        "भीगे चावल व चना दाल से बनने के कारण यह प्राकृतिक रूप से हल्की व सेहतमंद पारंपरिक रोटी है।",
+        "लोहे के तवे पर बहुत कम तेल में सेंकी जाने से इसे रोज के भोजन में पसंद किया जाता है।"
+      ]
     },
     {
       "name": "Rugra & Phutkal Saag",
@@ -63,7 +87,15 @@
       "bestWhere": "Monsoon haat bazaars across Ranchi/Latehar & Adivasi eateries such as Ajam Emba.",
       "bestWhereHi": "मानसून के दौरान रांची/लातेहार के हाट बाजारों और आजम एम्बा जैसे आदिवासी रेस्तरां में।",
       "description": "Prized wild earth mushrooms (Rugra/Puttu) foraged beneath sal trees after monsoon rains, paired with tangy seasonal forest greens like Phutkal and Koinar saag.",
-      "descriptionHi": "मानसून की पहली बारिश के बाद साल के पेड़ों के नीचे मिलने वाला दुर्लभ जंगली मशरूम (रुगड़ा) और खट्टे-स्वादिष्ट फुटकल व कोइनार साग।"
+      "descriptionHi": "मानसून की पहली बारिश के बाद साल के पेड़ों के नीचे मिलने वाला दुर्लभ जंगली मशरूम (रुगड़ा) और खट्टे-स्वादिष्ट फुटकल व कोइनार साग।",
+      "facts": [
+        "Rugra (also called Puttu) cannot be reliably farmed commercially—it grows wild beneath sal forests after early monsoon lightning & rain.",
+        "Phutkal saag has a refreshing natural tang rich in seasonal forest greens and is often sun-dried to use in winter."
+      ],
+      "factsHi": [
+        "रुगड़ा (पुट्टू) आमतौर पर खेती से नहीं उगाया जाता—यह पहली मानसूनी बारिश के बाद साल वनों की मिट्टी में प्राकृतिक रूप से मिलता है।",
+        "फुटकल साग अपने हल्के खट्टे स्वाद के लिए प्रसिद्ध है और इसे सुखाकर सर्दियों के लिए भी सहेजा जाता है।"
+      ]
     },
     {
       "name": "Deoghar Peda",
@@ -74,7 +106,22 @@
       "bestWhere": "Tower Chowk and bazaar lanes around Baba Baidyanath Temple, Deoghar.",
       "bestWhereHi": "टावर चौक और बाबा बैद्यनाथ मंदिर के आसपास की मिठाई की दुकानें, देवघर।",
       "description": "Rich, caramelized khoya milk sweet offered as prasad by pilgrims visiting Baba Baidyanath Dham—available in classic dry and soft-malai styles.",
-      "descriptionHi": "बाबा बैद्यनाथ धाम के प्रसाद रूप में विश्वप्रसिद्ध भुने हुए खोये का सुगंधित पेड़ा—सूखे और मलाईदार दोनों रूपों में उपलब्ध।"
+      "descriptionHi": "बाबा बैद्यनाथ धाम के प्रसाद रूप में विश्वप्रसिद्ध भुने हुए खोये का सुगंधित पेड़ा—सूखे और मलाईदार दोनों रूपों में उपलब्ध।",
+      "image": "/images/culture/deoghar-peda.jpg",
+      "imageAlt": "Golden saffron-toned peda milk sweets on a plate (illustrative photo of Indian peda)",
+      "credit": {
+        "author": "Prashant Sahu",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_Sweet_Dessert_Peda_in_a_white_bone_china_plate.jpg"
+      },
+      "facts": [
+        "Millions of pilgrims carry Deoghar peda home from Baba Baidyanath Dham during the annual Shravani Mela.",
+        "Slow-reduction of milk into khoya creates both classic dry-brown peda and softer malai styles."
+      ],
+      "factsHi": [
+        "श्रावणी मेले में बाबा बैद्यनाथ धाम आने वाले लाखों श्रद्धालु प्रसाद स्वरूप देवघर पेड़ा साथ ले जाते हैं।",
+        "दूध को धीमी आंच पर गाढ़ा कर खोये से बनाया जाने वाला यह पेड़ा सूखे और मलाईदार दोनों रूपों में मिलता है।"
+      ]
     },
     {
       "name": "Dal Pitha",
@@ -85,7 +132,22 @@
       "bestWhere": "Winter village haats, Santhal Pargana homes, and tribal slow-food kitchens.",
       "bestWhereHi": "सर्दियों के ग्रामीण हाट, संताल परगना और आदिवासी रसोई में।",
       "description": "Soft dumplings shaped from rice-flour dough stuffed with spiced chana dal or urad dal, steamed gently without oil—hearty, light, and deeply comforting in winter.",
-      "descriptionHi": "चावल के आटे में मसालेदार चना या उड़द दाल भरकर भाप में पकाई जाने वाली सेहतमंद और स्वादिष्ट मिठाई/नमकीन डिश।"
+      "descriptionHi": "चावल के आटे में मसालेदार चना या उड़द दाल भरकर भाप में पकाई जाने वाली सेहतमंद और स्वादिष्ट मिठाई/नमकीन डिश।",
+      "image": "/images/culture/dal-pitha.jpg",
+      "imageAlt": "Steamed rice-flour pitha dumpling (illustrative East Indian steamed pitha)",
+      "credit": {
+        "author": "Marajozkee",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bhapa_pitha.jpg"
+      },
+      "facts": [
+        "Prepared by steaming rather than frying—an oil-free heritage comfort food cherished during harvest winters.",
+        "Sweet variations are filled with jaggery and sesame, while savoury Jharkhandi styles use spiced chana or urad dal."
+      ],
+      "factsHi": [
+        "तलने के बजाय भाप में पकाए जाने के कारण दाल पीठा बेहद हल्का और सर्दियों का पौष्टिक भोजन है।",
+        "झारखंड में इसका नमकीन रूप चना/उड़द दाल भरकर बनाया जाता है और मीठा रूप गुड़-तिल के साथ।"
+      ]
     },
     {
       "name": "Arsa Roti",
@@ -96,7 +158,22 @@
       "bestWhere": "Chhath, Sarhul, Karma & Sohrai seasons at sweet stalls and rural markets.",
       "bestWhereHi": "छठ, सरहुल, करमा और सोहराई के समय मिठाई दुकानों व ग्रामीण बाजारों में।",
       "description": "Crisp yet chewy traditional sweet discs made by kneading rice flour with melted jaggery or sugar and frying golden—a beloved Jharkhandi festive treat.",
-      "descriptionHi": "चावल के आटे और गुड़ या चीनी से बनाकर सुनहरा तला जाने वाला पारंपरिक व्यंजन, जो हर शुभ अवसर और पर्व की शान है।"
+      "descriptionHi": "चावल के आटे और गुड़ या चीनी से बनाकर सुनहरा तला जाने वाला पारंपरिक व्यंजन, जो हर शुभ अवसर और पर्व की शान है।",
+      "image": "/images/culture/arsa-roti.jpg",
+      "imageAlt": "Golden sesame-topped traditional Arsa/Anarsa sweet discs on a plate",
+      "credit": {
+        "author": "Raj.Ranveer",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anarasa.jpg"
+      },
+      "facts": [
+        "Known across Jharkhand, Bihar & Odisha as Arsa/Anarsa—its aroma of warm jaggery and rice marks Sarhul, Karma & Chhath.",
+        "The dough is traditionally rested overnight so the soaked rice flour binds naturally with melted jaggery."
+      ],
+      "factsHi": [
+        "सरहुल, करमा और छठ जैसे त्योहारों पर गुड़ और चावल की खुशबू वाला अरसा हर घर की पहचान बनता है।",
+        "पारंपरिक विधि में चावल के आटे और गुड़ को रातभर रखकर फिर सुनहरा तला जाता है।"
+      ]
     },
     {
       "name": "Bamboo Shoot (Karil) Curry",
@@ -107,7 +184,15 @@
       "bestWhere": "Ajam Emba (Ranchi) & monsoon village haats across Chotanagpur and Kolhan.",
       "bestWhereHi": "आजम एम्बा (रांची) और छोटानागपुर व कोल्हान के साप्ताहिक बाजारों में।",
       "description": "Tender young bamboo shoots (fresh or mildly fermented) simmered with mustard oil, garlic, and earthy spices—a tangy regional delicacy listed by Wikipedia & JTDC.",
-      "descriptionHi": "मुलायम बांस की कोपलों को सरसों तेल और पारंपरिक मसालों में पकाकर बनाई जाने वाली खट्टी-चटपटी जनजातीय सब्जी।"
+      "descriptionHi": "मुलायम बांस की कोपलों को सरसों तेल और पारंपरिक मसालों में पकाकर बनाई जाने वाली खट्टी-चटपटी जनजातीय सब्जी।",
+      "facts": [
+        "Young tender bamboo shoots (karil) are harvested briefly in monsoon and carefully blanched before cooking.",
+        "Sometimes naturally fermented/dried into pickles so plateau households enjoy its tangy crunch year-round."
+      ],
+      "factsHi": [
+        "मुलायम बांस की कोपलों (करील) को मानसून में चुनकर उबालने के बाद पारंपरिक मसालों में पकाया जाता है।",
+        "इसे सुखाकर या अचार के रूप में पूरे साल सुरक्षित रखकर खाया जाता है।"
+      ]
     },
     {
       "name": "Sattu Paratha & Sharbat",
@@ -118,7 +203,22 @@
       "bestWhere": "Morning carts outside Ranchi, Bokaro, Dhanbad & Jamshedpur stations and colleges.",
       "bestWhereHi": "रांची, बोकारो, धनबाद और जमशेदपुर के स्टेशन व कॉलेज चौकों पर।",
       "description": "Roasted gram-flour (sattu) stuffed flatbreads or cooling spiced buttermilk-like sattu drinks with lemon, roasted cumin, and mint—ideal summer highway fuel.",
-      "descriptionHi": "भुने चने के सत्तू से बना भरवां पराठा और नींबू-पुदीना वाला ठंडा सत्तू शर्बत—गर्मियों व यात्रा में सबसे पौष्टिक और सस्ता आहार।"
+      "descriptionHi": "भुने चने के सत्तू से बना भरवां पराठा और नींबू-पुदीना वाला ठंडा सत्तू शर्बत—गर्मियों व यात्रा में सबसे पौष्टिक और सस्ता आहार।",
+      "image": "/images/culture/sattu-paratha.jpg",
+      "imageAlt": "Golden roasted whole-wheat Sattu Paratha flatbreads served on a plate",
+      "credit": {
+        "author": "Neha Sonal",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sattu_Ke_Parathe.JPG"
+      },
+      "facts": [
+        "Sattu is roasted Bengal gram flour—widely regarded as eastern India’s natural, high-protein travel fuel in summer heat.",
+        "A glass of spiced sattu sharbat at a station cart typically costs less than packaged soda and keeps travelers hydrated."
+      ],
+      "factsHi": [
+        "भुने चने से बना सत्तू गर्मियों में पूर्वी भारत का सबसे किफायती और प्रोटीन से भरपूर प्राकृतिक एनर्जी ड्रिंक है।",
+        "रांची, धनबाद और बोकारो के स्टेशन चौकों पर सुबह का सबसे लोकप्रिय छात्र नाश्ता माना जाता है।"
+      ]
     },
     {
       "name": "Sanai Phool & Koinar Saag",
@@ -129,7 +229,15 @@
       "bestWhere": "Weekly village markets across Ranchi, Gumla, Khunti & Lohardaga.",
       "bestWhereHi": "रांची, गुमला, खूंटी और लोहरदगा के साप्ताहिक ग्रामीण हाटों में।",
       "description": "Sunhemp blossoms (Sanai phool bharta) and young orchid-tree leaves (Koinar saag) lightly tossed in mustard oil with crushed garlic and red chillies.",
-      "descriptionHi": "सनई के फूलों का भरता और कोइनार की कोमल पत्तियों का साग, सरसों तेल व लहसुन-मिर्च के देसी तड़के के साथ।"
+      "descriptionHi": "सनई के फूलों का भरता और कोइनार की कोमल पत्तियों का साग, सरसों तेल व लहसुन-मिर्च के देसी तड़के के साथ।",
+      "facts": [
+        "Sanai (sunhemp) yellow blossoms are lightly sauteed with garlic and mustard oil—a dish rarely found in big-city restaurants.",
+        "Koinar (Bauhinia/orchid-tree) leaves showcase Jharkhand’s deep seasonal foraging knowledge documented by local communities."
+      ],
+      "factsHi": [
+        "सनई के पीले फूलों का भरता बड़े शहरों के रेस्तरां में बहुत कम मिलता है—यह शुद्ध ग्रामीण हाट व्यंजन है।",
+        "कोइनार साग झारखंड के जनजातीय समुदायों के मौसमी वन-भोजन ज्ञान का सुंदर उदाहरण है।"
+      ]
     },
     {
       "name": "Tilkut & Malpua",
@@ -140,7 +248,22 @@
       "bestWhere": "Winter sweet shops across Ranchi, Hazaribagh, Palamu, and Dhanbad.",
       "bestWhereHi": "सर्दियों में रांची, हजारीबाग, पलामू और धनबाद की मिठाई दुकानों में।",
       "description": "Crisp pounded sesame-and-jaggery cookies (Tilkut) prized every winter Makar Sankranti, plus syrup-soaked festive Malpua prepared during Holi.",
-      "descriptionHi": "मकर संक्रांति पर तिल व गुड़ को कूटकर बनाया जाने वाला खस्ता तिलकुट और होली के अवसर पर बनने वाला रसीला मालपुआ।"
+      "descriptionHi": "मकर संक्रांति पर तिल व गुड़ को कूटकर बनाया जाने वाला खस्ता तिलकुट और होली के अवसर पर बनने वाला रसीला मालपुआ।",
+      "image": "/images/culture/tilkut.jpg",
+      "imageAlt": "Crisp traditional sesame and jaggery Tilkut sweets packed in a tray",
+      "credit": {
+        "author": "Jagisnowjughead",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tilkut_~_Sweet_savoury_made_from_jaggery_paste_and_sesame_seeds.jpg"
+      },
+      "facts": [
+        "Pounding toasted sesame (til) and jaggery by hand gives authentic winter Tilkut its delicate, flaky snap.",
+        "Warming sesame makes Tilkut a beloved Makar Sankranti & Tusu Parab sweet across Jharkhand."
+      ],
+      "factsHi": [
+        "भुने तिल और गुड़ को पारंपरिक रूप से कूटकर बनाने से तिलकुट में खास खस्ता स्वाद आता है।",
+        "मकर संक्रांति और टुसू परब की सर्दियों में यह झारखंड के हर बाजार में मिलता है।"
+      ]
     },
     {
       "name": "Thekua & Traditional Handia (Cultural Note)",
@@ -151,7 +274,22 @@
       "bestWhere": "Thekua at festive sweet counters (Chhath); Handia is part of village ritual hospitality.",
       "bestWhereHi": "ठेकुआ छठ पर्व के दौरान; हंडिया गांवों की सांस्कृतिक/पर्व परंपरा का हिस्सा है।",
       "description": "Sweet wheat-jaggery Thekua cookies are cherished during Chhath Puja. Handia (fermented rice beverage) holds ritual significance during Sarhul and Sohrai—respect local community customs.",
-      "descriptionHi": "छठ पूजा में गेहूं-गुड़ से बना ठेकुआ सबसे पवित्र प्रसाद है। हंडिया (चावल से बना पारंपरिक पेय) सरहुल व सोहराई की सांस्कृतिक परंपरा का हिस्सा है।"
+      "descriptionHi": "छठ पूजा में गेहूं-गुड़ से बना ठेकुआ सबसे पवित्र प्रसाद है। हंडिया (चावल से बना पारंपरिक पेय) सरहुल व सोहराई की सांस्कृतिक परंपरा का हिस्सा है।",
+      "image": "/images/culture/thekua.jpg",
+      "imageAlt": "Golden hand-pressed Thekua cookies with traditional carved wooden molds in a basket",
+      "credit": {
+        "author": "Magadhkingdom",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thekuaa.jpg"
+      },
+      "facts": [
+        "Thekua is pressed onto hand-carved wooden molds (sancha) bearing lotus, leaf, or geometric Chhath motifs before frying.",
+        "Handia (traditional fermented rice beverage) is offered respectfully during Sarhul & Sohrai rituals—observe local etiquette when invited."
+      ],
+      "factsHi": [
+        "ठेकुआ को छठ पूजा से पहले लकड़ी के नक्काशीदार सांचे से पत्तियों और कमल के आकार में ढाला जाता है।",
+        "हंडिया सरहुल व सोहराई जैसे पर्वों की पारंपरिक सांस्कृतिक भेंट है—गांव की परंपरा का सम्मान करें।"
+      ]
     }
   ],
   "eateries": [

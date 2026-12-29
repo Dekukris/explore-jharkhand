@@ -1,0 +1,53 @@
+---
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  tone?: 'auto' | 'light';
+  showTagline?: boolean;
+}
+
+const { size = 'sm', tone = 'auto', showTagline = true } = Astro.props;
+const boxClass = size === 'lg' ? 'w-16 h-16' : size === 'md' ? 'w-11 h-11' : 'w-9 h-9';
+const wordClass = size === 'lg' ? 'text-4xl' : size === 'md' ? 'text-2xl' : 'text-[1.42rem]';
+---
+
+<span class="inline-flex items-center gap-2.5 group shrink-0">
+  <span class:list={[boxClass, 'relative inline-flex items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105 shadow-sm']}>
+    <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id={`jhBg-${size}`} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#27553E" />
+          <stop offset="100%" stop-color="#11271C" />
+        </linearGradient>
+        <linearGradient id={`jhGold-${size}`} x1="18" y1="12" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#F6D8AB" />
+          <stop offset="60%" stop-color="#DC9B5A" />
+          <stop offset="100%" stop-color="#B96A3A" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="60" height="60" rx="16" fill={`url(#jhBg-${size})`} stroke="#E6C596" stroke-opacity="0.52" stroke-width="1.5" />
+      <path d="M12 46V31C12 19.95 20.95 11 32 11C43.05 11 52 19.95 52 31V46" stroke="#F5D6AA" stroke-opacity="0.34" stroke-width="1.5" stroke-linecap="round" />
+      <circle cx="43.5" cy="21.5" r="4.8" fill="#F5D6AA" />
+      <path d="M12 44.5L23.5 29L30 37.5L36.5 27.5L52 44.5" fill="#FAFBF8" fill-opacity="0.16" />
+      <path d="M12 44.5L23.5 29L30 37.5L36.5 27.5L52 44.5" stroke="#FAFBF8" stroke-opacity="0.78" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M26 19.5H40.5M34.2 19.5V39.2C34.2 46.2 29.3 50.8 22.8 50.8C18.8 50.8 15.8 48.6 14.8 45.6" stroke={`url(#jhGold-${size})`} stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M32 7.5L34.1 9.6L32 11.7L29.9 9.6L32 7.5Z" fill="#E6C596" />
+    </svg>
+  </span>
+  <span class="flex flex-col leading-none">
+    <span class:list={[wordClass, 'jharohar-wordmark tracking-tight whitespace-nowrap leading-[0.92]', tone === 'light' ? 'text-white' : '']}>
+      <span class="lang-en-only"><span class="j-swash">J</span>harohar</span>
+      <span class="lang-hi-only font-display font-semibold text-[0.9em]">झरोहर</span>
+    </span>
+    {showTagline && (
+      <span
+        class:list={[
+          'text-[8.5px] uppercase tracking-[0.21em] font-semibold mt-1 whitespace-nowrap',
+          tone === 'light' ? 'text-[#F5D6AA]' : 'opacity-75',
+        ]}
+        data-i18n="brand.tagline"
+      >
+        Explore Jharkhand
+      </span>
+    )}
+  </span>
+</span>

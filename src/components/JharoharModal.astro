@@ -1,0 +1,191 @@
+<div
+  id="jharohar-modal"
+  class="fixed inset-0 z-[120] hidden items-center justify-center p-4 sm:p-6"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="jm-title"
+>
+  <!-- Backdrop -->
+  <div id="jm-backdrop" class="absolute inset-0 bg-forest-deep/65 backdrop-blur-sm transition-opacity"></div>
+
+  <!-- Dialog -->
+  <div class="relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl bg-canvas border border-sage-border shadow-2xl">
+    <button
+      type="button"
+      id="jm-close"
+      aria-label="Close details"
+      class="sticky top-3 float-right mr-3 mt-3 z-20 w-9 h-9 rounded-full bg-white/95 border border-sage-border text-forest-deep flex items-center justify-center shadow-md hover:bg-mist cursor-pointer transition-colors"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <div id="jm-img-wrap" class="relative aspect-[16/9] bg-mist overflow-hidden hidden">
+      <img id="jm-img" src="" alt="" class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none"></div>
+      <a
+        id="jm-credit"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden absolute bottom-3 left-4 px-3 py-1 rounded-full glass-dark text-[10.5px] text-white/95 hover:bg-black/60 transition-colors"
+      ></a>
+    </div>
+
+    <div class="p-6 sm:p-8 space-y-5">
+      <div>
+        <span id="jm-badge" class="inline-block px-3 py-1 rounded-full text-[11px] font-semibold uppercase tracking-[0.14em] bg-sage text-forest"></span>
+        <h3 id="jm-title" class="font-display text-3xl font-semibold text-forest-deep mt-2.5 leading-tight"></h3>
+        <p id="jm-meta" class="text-xs font-semibold text-terracotta mt-1.5"></p>
+      </div>
+
+      <p id="jm-desc" class="text-sm sm:text-base text-ink/85 leading-relaxed"></p>
+
+      <div id="jm-facts-wrap" class="rounded-2xl bg-mist/90 border border-sage-border p-4 sm:p-5 space-y-2.5 hidden">
+        <p id="jm-facts-label" class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta"></p>
+        <ul id="jm-facts" class="space-y-2 text-sm text-ink/85"></ul>
+      </div>
+
+      <div id="jm-extra-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs hidden">
+        <div class="rounded-2xl bg-white border border-sage-border p-4">
+          <p id="jm-where-label" class="uppercase tracking-[0.14em] text-terracotta font-semibold text-[10.5px]"></p>
+          <p id="jm-where" class="text-ink/85 mt-1.5 leading-relaxed"></p>
+        </div>
+        <div class="rounded-2xl bg-white border border-sage-border p-4">
+          <p id="jm-tip-label" class="uppercase tracking-[0.14em] text-terracotta font-semibold text-[10.5px]"></p>
+          <p id="jm-tip" class="text-ink/85 mt-1.5 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div id="jm-actions" class="pt-2 flex flex-wrap gap-2.5"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const modal = document.getElementById('jharohar-modal');
+  if (modal) {
+    const backdrop = document.getElementById('jm-backdrop')!;
+    const closeBtn = document.getElementById('jm-close')!;
+    const imgWrap = document.getElementById('jm-img-wrap')!;
+    const imgEl = document.getElementById('jm-img') as HTMLImageElement;
+    const creditEl = document.getElementById('jm-credit') as HTMLAnchorElement;
+    const badgeEl = document.getElementById('jm-badge')!;
+    const titleEl = document.getElementById('jm-title')!;
+    const metaEl = document.getElementById('jm-meta')!;
+    const descEl = document.getElementById('jm-desc')!;
+    const factsWrap = document.getElementById('jm-facts-wrap')!;
+    const factsLabel = document.getElementById('jm-facts-label')!;
+    const factsEl = document.getElementById('jm-facts')!;
+    const extraWrap = document.getElementById('jm-extra-wrap')!;
+    const whereLabel = document.getElementById('jm-where-label')!;
+    const whereEl = document.getElementById('jm-where')!;
+    const tipLabel = document.getElementById('jm-tip-label')!;
+    const tipEl = document.getElementById('jm-tip')!;
+    const actionsEl = document.getElementById('jm-actions')!;
+
+    let lastData: any = null;
+
+    function closeModal() {
+      modal!.classList.add('hidden');
+      modal!.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function render(data: any) {
+      lastData = data;
+      const hi = document.documentElement.lang === 'hi';
+
+      if (data.image) {
+        imgEl.src = data.image;
+        imgEl.alt = (hi ? data.titleHi : data.title) || '';
+        imgWrap.classList.remove('hidden');
+        if (data.creditText && data.creditUrl) {
+          creditEl.textContent = data.creditText;
+          creditEl.href = data.creditUrl;
+          creditEl.classList.remove('hidden');
+        } else {
+          creditEl.classList.add('hidden');
+        }
+      } else {
+        imgWrap.classList.add('hidden');
+      }
+
+      badgeEl.textContent = (hi ? data.tagHi : data.tag) || data.tag || '';
+      titleEl.textContent = (hi ? data.titleHi : data.title) || data.title || '';
+      metaEl.textContent = (hi ? data.metaHi : data.meta) || data.meta || '';
+      descEl.textContent = (hi ? data.descHi : data.desc) || data.desc || '';
+
+      const facts = (hi && data.factsHi?.length ? data.factsHi : data.facts) || [];
+      if (facts.length > 0) {
+        factsLabel.textContent = hi ? 'क्या आप जानते हैं? · रोचक तथ्य' : 'Did You Know? · Interesting Facts';
+        factsEl.innerHTML = '';
+        facts.forEach((f: string) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2.5';
+          const dot = document.createElement('span');
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-terracotta shrink-0 mt-2';
+          const span = document.createElement('span');
+          span.textContent = f;
+          li.append(dot, span);
+          factsEl.appendChild(li);
+        });
+        factsWrap.classList.remove('hidden');
+      } else {
+        factsWrap.classList.add('hidden');
+      }
+
+      const whereText = (hi ? data.whereHi : data.where) || data.where || '';
+      const tipText = (hi ? data.tipHi : data.tip) || data.tip || '';
+      if (whereText || tipText) {
+        whereLabel.textContent = hi ? 'कहां मिलेगा / स्थान' : 'Where to Find / Season';
+        whereEl.textContent = whereText || (hi ? 'स्थानीय बाजार व हाट' : 'Local markets & haats');
+        tipLabel.textContent = hi ? 'यात्रा सुझाव / अनुमानित कीमत' : 'Tips / Approximate Range';
+        tipEl.textContent = tipText || (hi ? 'मौके पर सत्यापित करें' : 'Confirm live locally');
+        extraWrap.classList.remove('hidden');
+      } else {
+        extraWrap.classList.add('hidden');
+      }
+
+      actionsEl.innerHTML = '';
+      if (data.href) {
+        const a = document.createElement('a');
+        a.href = data.href;
+        a.className = 'neu-btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5';
+        a.textContent = (hi ? data.ctaHi : data.cta) || (hi ? 'विस्तार से देखें →' : 'Explore Guide →');
+        actionsEl.appendChild(a);
+      }
+      if (data.mapUrl) {
+        const m = document.createElement('a');
+        m.href = data.mapUrl;
+        m.target = '_blank';
+        m.rel = 'noopener noreferrer';
+        m.className = 'neu-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-forest inline-flex items-center gap-1.5';
+        m.textContent = hi ? 'Google पर खोजें ↗' : 'Search on Google ↗';
+        actionsEl.appendChild(m);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const trigger = (e.target as HTMLElement)?.closest('[data-jh-detail]') as HTMLElement | null;
+      if (!trigger) return;
+      try {
+        const data = JSON.parse(trigger.dataset.jhDetail || '{}');
+        render(data);
+        modal!.classList.remove('hidden');
+        modal!.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      } catch {}
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal!.classList.contains('hidden')) closeModal();
+    });
+    window.addEventListener('ej-lang-changed', () => {
+      if (lastData && !modal!.classList.contains('hidden')) render(lastData);
+    });
+  }
+</script>
