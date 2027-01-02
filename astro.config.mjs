@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://jharohar.darkred9661.workers.dev',
+  site: 'https://jharohar.pages.dev',
   output: 'static',
   integrations: [sitemap()],
   vite: {

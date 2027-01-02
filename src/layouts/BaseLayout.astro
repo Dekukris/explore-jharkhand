@@ -24,8 +24,8 @@ const {
   jsonLd,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://jharohar.darkred9661.workers.dev');
-const ogImageURL = new URL(ogImage, Astro.site || 'https://jharohar.darkred9661.workers.dev');
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://jharohar.pages.dev');
+const ogImageURL = new URL(ogImage, Astro.site || 'https://jharohar.pages.dev');
 const siteTitle = title.includes('Jharohar') ? title : `${title} | Jharohar — Explore Jharkhand`;
 ---
 

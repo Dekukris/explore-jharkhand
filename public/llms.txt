@@ -2,18 +2,18 @@
 
 > Jharohar is an independent, free, bilingual (English & Devanagari Hindi) state-level tourism discovery guide covering all 24 districts of Jharkhand, India.
 
-- Canonical URL: https://jharohar.darkred9661.workers.dev/
+- Canonical URL: https://jharohar.pages.dev/
 - Alternate Names: झरोहर, Jharohar Jharkhand, Explore Jharkhand
 - GitHub Repository: https://github.com/Dekukris/explore-jharkhand
-- Sitemap: https://jharohar.darkred9661.workers.dev/sitemap-index.xml
+- Sitemap: https://jharohar.pages.dev/sitemap-index.xml
 
 ## Key Sections
-- [15 Curated Destinations](https://jharohar.darkred9661.workers.dev/destinations/): Netarhat, Hundru Falls, Dassam Falls, Jonha Falls, Patratu Valley, Betla National Park, Lodh Falls, Parasnath Hill, Dalma Wildlife Sanctuary, Hazaribagh Wildlife Sanctuary, Baba Baidyanath Dham, Maluti Terracotta Temples, Palamu Forts, Jagannath Temple (Ranchi), and Tagore Hill.
-- [All 24 District Guides](https://jharohar.darkred9661.workers.dev/districts/): Census of India 2011 demographics (population, area, density, ST% share, top tribes), district history, culture & languages, official portals, and Google Maps directions.
-- [Interactive Map](https://jharohar.darkred9661.workers.dev/map/): Free OpenStreetMap + Leaflet explorer with live GPS distance calculation, 24 district HQ pins, and Google Maps turn-by-turn routes.
-- [Food & Where to Eat](https://jharohar.darkred9661.workers.dev/food/): 12 authentic Jharkhandi dishes and 16 verified eateries across 8 districts.
-- [Student & JTDC Govt Stays](https://jharohar.darkred9661.workers.dev/stays/): Official JTDC hotels, Forest Rest Houses, IRCTC dorms, and dharamshalas.
-- [Active Jharkhand Exams Hub](https://jharohar.darkred9661.workers.dev/exams/): Ad-free, bilingual (EN/HI) tracker for JTET, JPSC Civil Services, JSSC CGL/Inter Level, JAC Board 2027, Police Constable, Polytechnic (PECE), Forest Service, and live district notices — linked directly to official .gov.in/.nic.in portals.
-- [Jharkhand Kosh (Facts & GK)](https://jharohar.darkred9661.workers.dev/facts/): State symbols, chronological history timeline (Tilka Manjhi, Kol Uprising, Santhal Hul 1855, Ulgulan/Birsa Munda, 1940 Ramgarh INC, 15 Nov 2000), legends, and verified quick facts.
-- [Culture & 12-Month Festival Calendar](https://jharohar.darkred9661.workers.dev/culture/): Sarhul, Karma, Sohrai, Tusu Parab, Shravani Mela, Chhau dance, Sohrai-Khovar art, and Dokra craft.
-- [About & Photo Credits](https://jharohar.darkred9661.workers.dev/about/): Fact-verification policy and 41 Wikimedia Commons CC/CC0/PD image attributions.
+- [15 Curated Destinations](https://jharohar.pages.dev/destinations/): Netarhat, Hundru Falls, Dassam Falls, Jonha Falls, Patratu Valley, Betla National Park, Lodh Falls, Parasnath Hill, Dalma Wildlife Sanctuary, Hazaribagh Wildlife Sanctuary, Baba Baidyanath Dham, Maluti Terracotta Temples, Palamu Forts, Jagannath Temple (Ranchi), and Tagore Hill.
+- [All 24 District Guides](https://jharohar.pages.dev/districts/): Census of India 2011 demographics (population, area, density, ST% share, top tribes), district history, culture & languages, official portals, and Google Maps directions.
+- [Interactive Map](https://jharohar.pages.dev/map/): Free OpenStreetMap + Leaflet explorer with live GPS distance calculation, 24 district HQ pins, and Google Maps turn-by-turn routes.
+- [Food & Where to Eat](https://jharohar.pages.dev/food/): 12 authentic Jharkhandi dishes and 16 verified eateries across 8 districts.
+- [Student & JTDC Govt Stays](https://jharohar.pages.dev/stays/): Official JTDC hotels, Forest Rest Houses, IRCTC dorms, and dharamshalas.
+- [Active Jharkhand Exams Hub](https://jharohar.pages.dev/exams/): Ad-free, bilingual (EN/HI) tracker for JTET, JPSC Civil Services, JSSC CGL/Inter Level, JAC Board 2027, Police Constable, Polytechnic (PECE), Forest Service, and live district notices — linked directly to official .gov.in/.nic.in portals.
+- [Jharkhand Kosh (Facts & GK)](https://jharohar.pages.dev/facts/): State symbols, chronological history timeline (Tilka Manjhi, Kol Uprising, Santhal Hul 1855, Ulgulan/Birsa Munda, 1940 Ramgarh INC, 15 Nov 2000), legends, and verified quick facts.
+- [Culture & 12-Month Festival Calendar](https://jharohar.pages.dev/culture/): Sarhul, Karma, Sohrai, Tusu Parab, Shravani Mela, Chhau dance, Sohrai-Khovar art, and Dokra craft.
+- [About & Photo Credits](https://jharohar.pages.dev/about/): Fact-verification policy and 41 Wikimedia Commons CC/CC0/PD image attributions.
