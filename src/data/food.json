@@ -24,7 +24,10 @@
       "factsHi": [
         "चावल और चना दाल को प्राकृतिक रूप से भिगोकर पीसने से बिना सोडा डाले धुस्का अंदर से जालीदार व बाहर से कुरकुरा बनता है।",
         "यह झारखंड का सबसे लोकप्रिय नाश्ता है जिसे काले चने व आलू की मसालेदार घुघनी के साथ परोसा जाता है।"
-      ]
+      ],
+      "dietary": "veg",
+      "seasonTag": "year-round",
+      "matchDistrict": "ranchi"
     },
     {
       "name": "Litti Chokha",
@@ -50,7 +53,10 @@
       "factsHi": [
         "सत्तू भरी भुनी लिट्टी लंबे सफर के लिए जानी जाती है क्योंकि यह बिना फ्रिज के भी जल्दी खराब नहीं होती।",
         "कोयले या उपलों की धीमी आंच इसे वह खास धुआंधार स्वाद देती है जो इसे हर ढाबे की पहचान बनाता है।"
-      ]
+      ],
+      "dietary": "veg",
+      "seasonTag": "year-round",
+      "matchDistrict": "ranchi"
     },
     {
       "name": "Chilka Roti",
@@ -76,7 +82,10 @@
       "factsHi": [
         "भीगे चावल व चना दाल से बनने के कारण यह प्राकृतिक रूप से हल्की व सेहतमंद पारंपरिक रोटी है।",
         "लोहे के तवे पर बहुत कम तेल में सेंकी जाने से इसे रोज के भोजन में पसंद किया जाता है।"
-      ]
+      ],
+      "dietary": "veg",
+      "seasonTag": "year-round",
+      "matchDistrict": "ranchi"
     },
     {
       "name": "Rugra & Phutkal Saag",
@@ -95,7 +104,10 @@
       "factsHi": [
         "रुगड़ा (पुट्टू) आमतौर पर खेती से नहीं उगाया जाता—यह पहली मानसूनी बारिश के बाद साल वनों की मिट्टी में प्राकृतिक रूप से मिलता है।",
         "फुटकल साग अपने हल्के खट्टे स्वाद के लिए प्रसिद्ध है और इसे सुखाकर सर्दियों के लिए भी सहेजा जाता है।"
-      ]
+      ],
+      "dietary": "veg",
+      "seasonTag": "monsoon",
+      "matchDistrict": "ranchi"
     },
     {
       "name": "Deoghar Peda",
@@ -121,7 +133,10 @@
       "factsHi": [
         "श्रावणी मेले में बाबा बैद्यनाथ धाम आने वाले लाखों श्रद्धालु प्रसाद स्वरूप देवघर पेड़ा साथ ले जाते हैं।",
         "दूध को धीमी आंच पर गाढ़ा कर खोये से बनाया जाने वाला यह पेड़ा सूखे और मलाईदार दोनों रूपों में मिलता है।"
-      ]
+      ],
+      "dietary": "sweet",
+      "seasonTag": "year-round",
+      "matchDistrict": "deoghar"
     },
     {
       "name": "Dal Pitha",
@@ -147,7 +162,10 @@
       "factsHi": [
         "तलने के बजाय भाप में पकाए जाने के कारण दाल पीठा बेहद हल्का और सर्दियों का पौष्टिक भोजन है।",
         "झारखंड में इसका नमकीन रूप चना/उड़द दाल भरकर बनाया जाता है और मीठा रूप गुड़-तिल के साथ।"
-      ]
+      ],
+      "dietary": "veg",
+      "seasonTag": "winter",
+      "matchDistrict": "dumka"
     },
     {
       "name": "Arsa Roti",
@@ -173,7 +191,10 @@
       "factsHi": [
         "सरहुल, करमा और छठ जैसे त्योहारों पर गुड़ और चावल की खुशबू वाला अरसा हर घर की पहचान बनता है।",
         "पारंपरिक विधि में चावल के आटे और गुड़ को रातभर रखकर फिर सुनहरा तला जाता है।"
-      ]
+      ],
+      "dietary": "sweet",
+      "seasonTag": "festive",
+      "matchDistrict": "ranchi"
     },
     {
       "name": "Bamboo Shoot (Karil) Curry",
@@ -192,7 +213,10 @@
       "factsHi": [
         "मुलायम बांस की कोपलों (करील) को मानसून में चुनकर उबालने के बाद पारंपरिक मसालों में पकाया जाता है।",
         "इसे सुखाकर या अचार के रूप में पूरे साल सुरक्षित रखकर खाया जाता है।"
-      ]
+      ],
+      "dietary": "veg",
+      "seasonTag": "monsoon",
+      "matchDistrict": "ranchi"
     },
     {
       "name": "Sattu Paratha & Sharbat",
@@ -218,7 +242,10 @@
       "factsHi": [
         "भुने चने से बना सत्तू गर्मियों में पूर्वी भारत का सबसे किफायती और प्रोटीन से भरपूर प्राकृतिक एनर्जी ड्रिंक है।",
         "रांची, धनबाद और बोकारो के स्टेशन चौकों पर सुबह का सबसे लोकप्रिय छात्र नाश्ता माना जाता है।"
-      ]
+      ],
+      "dietary": "veg",
+      "seasonTag": "year-round",
+      "matchDistrict": "ranchi"
     },
     {
       "name": "Sanai Phool & Koinar Saag",
@@ -237,7 +264,10 @@
       "factsHi": [
         "सनई के पीले फूलों का भरता बड़े शहरों के रेस्तरां में बहुत कम मिलता है—यह शुद्ध ग्रामीण हाट व्यंजन है।",
         "कोइनार साग झारखंड के जनजातीय समुदायों के मौसमी वन-भोजन ज्ञान का सुंदर उदाहरण है।"
-      ]
+      ],
+      "dietary": "veg",
+      "seasonTag": "monsoon",
+      "matchDistrict": "ranchi"
     },
     {
       "name": "Tilkut & Malpua",
@@ -263,7 +293,10 @@
       "factsHi": [
         "भुने तिल और गुड़ को पारंपरिक रूप से कूटकर बनाने से तिलकुट में खास खस्ता स्वाद आता है।",
         "मकर संक्रांति और टुसू परब की सर्दियों में यह झारखंड के हर बाजार में मिलता है।"
-      ]
+      ],
+      "dietary": "sweet",
+      "seasonTag": "winter",
+      "matchDistrict": "hazaribagh"
     },
     {
       "name": "Thekua & Traditional Handia (Cultural Note)",
@@ -289,7 +322,9 @@
       "factsHi": [
         "ठेकुआ को छठ पूजा से पहले लकड़ी के नक्काशीदार सांचे से पत्तियों और कमल के आकार में ढाला जाता है।",
         "हंडिया सरहुल व सोहराई जैसे पर्वों की पारंपरिक सांस्कृतिक भेंट है—गांव की परंपरा का सम्मान करें।"
-      ]
+      ],
+      "dietary": "sweet",
+      "seasonTag": "festive"
     }
   ],
   "eateries": [
@@ -307,7 +342,14 @@
       "cityHi": "रांची",
       "areaHi": "बरहू, नवाटोली, पिठोरिया रोड (भारत पेट्रोलियम पंप के पास)",
       "typeHi": "आदिवासी रसोई",
-      "noteHi": "महिलाओं द्वारा संचालित पारंपरिक आदिवासी स्लो-फूड रेस्तरां। पुराने कांके रोड से बरहू, नवाटोली (पिठोरिया रोड) शिफ्ट हुआ है — जाने से पहले मैप पर पुष्टि कर लें।"
+      "noteHi": "महिलाओं द्वारा संचालित पारंपरिक आदिवासी स्लो-फूड रेस्तरां। पुराने कांके रोड से बरहू, नवाटोली (पिठोरिया रोड) शिफ्ट हुआ है — जाने से पहले मैप पर पुष्टि कर लें।",
+      "dietary": "mixed",
+      "seasonTag": "monsoon",
+      "seasonTags": [
+        "year-round",
+        "monsoon"
+      ],
+      "mapsQuery": "Ajam Emba, Barhu, Nawatoli, Pithoria Road (near Bharat Petroleum Pump), Ranchi, Jharkhand"
     },
     {
       "name": "Upper Bazar Street Food Lanes",
@@ -323,7 +365,13 @@
       "cityHi": "रांची",
       "areaHi": "अपर बाजार, मध्य रांची",
       "typeHi": "स्ट्रीट स्टॉल",
-      "noteHi": "छात्रों के बजट में नाश्ते और पारंपरिक स्ट्रीट फूड के लिए रांची का सबसे जीवंत बाजार। सुबह से शाम के बीच पैदल घूमने लायक।"
+      "noteHi": "छात्रों के बजट में नाश्ते और पारंपरिक स्ट्रीट फूड के लिए रांची का सबसे जीवंत बाजार। सुबह से शाम के बीच पैदल घूमने लायक।",
+      "dietary": "veg",
+      "seasonTag": "year-round",
+      "seasonTags": [
+        "year-round"
+      ],
+      "mapsQuery": "Upper Bazar Street Food Lanes, Upper Bazar, Central Ranchi, Ranchi, Jharkhand"
     },
     {
       "name": "Bhola Litti",
@@ -339,7 +387,14 @@
       "cityHi": "रांची",
       "areaHi": "डोरंडा (हाई कोर्ट गेट 4 के पास)",
       "typeHi": "स्ट्रीट स्टॉल",
-      "noteHi": "शाम की ताजी कोयले वाली लिट्टी चोखा के लिए स्थानीय लोगों में लोकप्रिय। जाने से पहले लाइव स्टॉल लोकेशन मैप पर जांचें।"
+      "noteHi": "शाम की ताजी कोयले वाली लिट्टी चोखा के लिए स्थानीय लोगों में लोकप्रिय। जाने से पहले लाइव स्टॉल लोकेशन मैप पर जांचें।",
+      "dietary": "veg",
+      "seasonTag": "winter",
+      "seasonTags": [
+        "year-round",
+        "winter"
+      ],
+      "mapsQuery": "Bhola Litti, Doranda (near High Court Gate 4 area), Ranchi, Jharkhand"
     },
     {
       "name": "Kaveri Restaurant",
@@ -355,7 +410,13 @@
       "cityHi": "रांची",
       "areaHi": "जीईएल चर्च कॉम्प्लेक्स (एमजी मार्ग) व सर्कुलर रोड (लालपुर)",
       "typeHi": "पारिवारिक रेस्तरां",
-      "noteHi": "रांची के सबसे प्रतिष्ठित शुद्ध शाकाहारी पारिवारिक रेस्तरां में से एक — हुंडरू या दशम झरने से लौटकर भोजन के लिए बेहतरीन।"
+      "noteHi": "रांची के सबसे प्रतिष्ठित शुद्ध शाकाहारी पारिवारिक रेस्तरां में से एक — हुंडरू या दशम झरने से लौटकर भोजन के लिए बेहतरीन।",
+      "dietary": "veg",
+      "seasonTag": "year-round",
+      "seasonTags": [
+        "year-round"
+      ],
+      "mapsQuery": "Kaveri Restaurant, G.E.L. Church Complex (MG Marg) & Circular Road (Lalpur), Ranchi, Jharkhand"
     },
     {
       "name": "Punjab Sweet House",
@@ -371,7 +432,14 @@
       "cityHi": "रांची",
       "areaHi": "महात्मा गांधी मार्ग (मेन रोड, कैपिटल हिल के पास)",
       "typeHi": "मिठाई दुकान",
-      "noteHi": "जेटीडीसी बिरसा विहार और मेन रोड ट्रांजिट के पास स्थित ऐतिहासिक रांची मिठाई दुकान।"
+      "noteHi": "जेटीडीसी बिरसा विहार और मेन रोड ट्रांजिट के पास स्थित ऐतिहासिक रांची मिठाई दुकान।",
+      "dietary": "sweet",
+      "seasonTag": "winter",
+      "seasonTags": [
+        "year-round",
+        "winter"
+      ],
+      "mapsQuery": "Punjab Sweet House, Mahatma Gandhi Marg (Main Road, near Capitol Hill), Ranchi, Jharkhand"
     },
     {
       "name": "Kathi Kabab",
@@ -387,7 +455,13 @@
       "cityHi": "रांची",
       "areaHi": "मेन रोड (जीईएल चर्च / सैनिक बाजार के पास)",
       "typeHi": "स्ट्रीट स्टॉल",
-      "noteHi": "छात्रों और यात्रियों के बीच किफायती नॉन-वेज रोल व तंदूरी स्नैक्स के लिए लोकप्रिय स्थान।"
+      "noteHi": "छात्रों और यात्रियों के बीच किफायती नॉन-वेज रोल व तंदूरी स्नैक्स के लिए लोकप्रिय स्थान।",
+      "dietary": "mixed",
+      "seasonTag": "year-round",
+      "seasonTags": [
+        "year-round"
+      ],
+      "mapsQuery": "Kathi Kabab, Main Road (adjacent to G.E.L. Church / Sainik Bazar area), Ranchi, Jharkhand"
     },
     {
       "name": "Chanakya BNR (Samrat / Mehfil)",
@@ -403,7 +477,13 @@
       "cityHi": "रांची",
       "areaHi": "स्टेशन रोड, गोसाईंटोला",
       "typeHi": "पारिवारिक रेस्तरां",
-      "noteHi": "रांची जंक्शन रेलवे स्टेशन के नजदीक हेरिटेज होटल डाइनिंग — परिवार के साथ सुकून भरी शाम के भोजन के लिए आदर्श।"
+      "noteHi": "रांची जंक्शन रेलवे स्टेशन के नजदीक हेरिटेज होटल डाइनिंग — परिवार के साथ सुकून भरी शाम के भोजन के लिए आदर्श।",
+      "dietary": "mixed",
+      "seasonTag": "year-round",
+      "seasonTags": [
+        "year-round"
+      ],
+      "mapsQuery": "Chanakya BNR (Samrat / Mehfil), Station Road, Gosaintola, Ranchi, Jharkhand"
     },
     {
       "name": "Tower Chowk & Temple Lane Peda Shops",
@@ -419,7 +499,14 @@
       "cityHi": "देवघर",
       "areaHi": "टावर चौक व बैद्यनाथ मंदिर बाजार, देवघर",
       "typeHi": "मिठाई दुकान",
-      "noteHi": "थोक प्रसाद डिब्बे लेने से पहले ताज़ा नमूना चखकर देखें और भीड़भाड़ वाली ताजी दुकानों को चुनें।"
+      "noteHi": "थोक प्रसाद डिब्बे लेने से पहले ताज़ा नमूना चखकर देखें और भीड़भाड़ वाली ताजी दुकानों को चुनें।",
+      "dietary": "sweet",
+      "seasonTag": "monsoon",
+      "seasonTags": [
+        "year-round",
+        "monsoon"
+      ],
+      "mapsQuery": "Tower Chowk & Temple Lane Peda Shops, Tower Chowk & Baidyanath Temple Bazaar sweet counters, Deoghar, Jharkhand"
     },
     {
       "name": "Gangour Sweets & Bistupur Food Street",
@@ -435,7 +522,13 @@
       "cityHi": "जमशेदपुर",
       "areaHi": "बिष्टुपुर मेन रोड, जमशेदपुर",
       "typeHi": "मिठाई दुकान",
-      "noteHi": "साफ-सुथरी मिठाई दुकानों, छात्र कैफे और डाइनिंग के लिए जमशेदपुर का प्रमुख केंद्र।"
+      "noteHi": "साफ-सुथरी मिठाई दुकानों, छात्र कैफे और डाइनिंग के लिए जमशेदपुर का प्रमुख केंद्र।",
+      "dietary": "sweet",
+      "seasonTag": "year-round",
+      "seasonTags": [
+        "year-round"
+      ],
+      "mapsQuery": "Gangour Sweets & Bistupur Food Street, Bistupur Main Road, Jamshedpur, Jamshedpur, Jharkhand"
     },
     {
       "name": "Sakchi Market & Dhabas",
@@ -451,7 +544,13 @@
       "cityHi": "जमशेदपुर",
       "areaHi": "साकची बाजार, जमशेदपुर",
       "typeHi": "स्ट्रीट स्टॉल",
-      "noteHi": "टाटानगर जंक्शन से आने-जाने वाले छात्रों व यात्रियों के लिए रोजमर्रा के किफायती भोजन का जीवंत बाजार।"
+      "noteHi": "टाटानगर जंक्शन से आने-जाने वाले छात्रों व यात्रियों के लिए रोजमर्रा के किफायती भोजन का जीवंत बाजार।",
+      "dietary": "mixed",
+      "seasonTag": "year-round",
+      "seasonTags": [
+        "year-round"
+      ],
+      "mapsQuery": "Sakchi Market & Dhabas, Sakchi Market, Jamshedpur, Jamshedpur, Jharkhand"
     },
     {
       "name": "Netarhat & Betla Local Canteens",
@@ -467,7 +566,14 @@
       "cityHi": "नेतरहाट / बेतला",
       "areaHi": "जेटीडीसी प्रभात विहार (नेतरहाट) व बेतला पार्क गेट के पास",
       "typeHi": "पारिवारिक रेस्तरां",
-      "noteHi": "वन और पठारी क्षेत्रों में सूर्यास्त के बाद दुकानें जल्दी बंद हो जाती हैं — अपने लॉज में रात का खाना पहले ऑर्डर कर दें।"
+      "noteHi": "वन और पठारी क्षेत्रों में सूर्यास्त के बाद दुकानें जल्दी बंद हो जाती हैं — अपने लॉज में रात का खाना पहले ऑर्डर कर दें।",
+      "dietary": "mixed",
+      "seasonTag": "winter",
+      "seasonTags": [
+        "year-round",
+        "winter"
+      ],
+      "mapsQuery": "Netarhat & Betla Local Canteens, Near JTDC Prabhat Vihar (Netarhat) & Betla Park Gate, Netarhat / Betla, Jharkhand"
     },
     {
       "name": "Shahi Darbar & City Centre Sector-4",
@@ -483,7 +589,13 @@
       "cityHi": "बोकारो स्टील सिटी",
       "areaHi": "सिटी सेंटर, एमजी मार्ग, सेक्टर 4, बोकारो",
       "typeHi": "पारिवारिक रेस्तरां",
-      "noteHi": "पार्क व ट्रांजिट के पास बोकारो का मुख्य भोजन केंद्र — जाने से पहले समय की पुष्टि कर लें।"
+      "noteHi": "पार्क व ट्रांजिट के पास बोकारो का मुख्य भोजन केंद्र — जाने से पहले समय की पुष्टि कर लें।",
+      "dietary": "mixed",
+      "seasonTag": "year-round",
+      "seasonTags": [
+        "year-round"
+      ],
+      "mapsQuery": "Shahi Darbar & City Centre Sector-4, City Centre, MG Marg, Sector 4, Bokaro, Bokaro Steel City, Jharkhand"
     },
     {
       "name": "Canary Inn & Guru Gobind Singh Rd",
@@ -499,7 +611,13 @@
       "cityHi": "हजारीबाग",
       "areaHi": "ओल्ड रांची–पटना रोड (एसबीआई मुख्य भवन के बगल में), हजारीबाग",
       "typeHi": "पारिवारिक रेस्तरां",
-      "noteHi": "कैनरी हिल और अभयारण्य घूमने वालों के लिए हजारीबाग के मध्य में सुविधाजनक भोजन विकल्प।"
+      "noteHi": "कैनरी हिल और अभयारण्य घूमने वालों के लिए हजारीबाग के मध्य में सुविधाजनक भोजन विकल्प।",
+      "dietary": "verify",
+      "seasonTag": "year-round",
+      "seasonTags": [
+        "year-round"
+      ],
+      "mapsQuery": "Canary Inn & Guru Gobind Singh Rd, Old Ranchi–Patna Road (beside SBI Main Building), Hazaribagh, Hazaribagh, Jharkhand"
     },
     {
       "name": "Kaka Ka Sekuwa & Matwari Cafes",
@@ -515,7 +633,13 @@
       "cityHi": "हजारीबाग",
       "areaHi": "सदानंद रोड (वेल्स मैदान के सामने), सुरेश कॉलोनी, हजारीबाग",
       "typeHi": "पारिवारिक रेस्तरां",
-      "noteHi": "छात्रों और यात्रियों में लोकप्रिय स्थान — लाइव खुलने का समय स्थानीय रूप से जांचें।"
+      "noteHi": "छात्रों और यात्रियों में लोकप्रिय स्थान — लाइव खुलने का समय स्थानीय रूप से जांचें।",
+      "dietary": "mixed",
+      "seasonTag": "year-round",
+      "seasonTags": [
+        "year-round"
+      ],
+      "mapsQuery": "Kaka Ka Sekuwa & Matwari Cafes, Sadanand Road (opp. Wells Maidan), Suresh Colony, Hazaribagh, Hazaribagh, Jharkhand"
     },
     {
       "name": "Bank More & Carnival Cafe Corridor",
@@ -531,7 +655,13 @@
       "cityHi": "धनबाद",
       "areaHi": "बैंक मोड़ / हीरक रोड / मेमको मोड़, धनबाद",
       "typeHi": "स्ट्रीट स्टॉल",
-      "noteHi": "मैथन डैम, पंचेत या आईआईटी (आईएसएम) जाने वाले यात्रियों के लिए धनबाद का सबसे व्यस्त फूड बेल्ट।"
+      "noteHi": "मैथन डैम, पंचेत या आईआईटी (आईएसएम) जाने वाले यात्रियों के लिए धनबाद का सबसे व्यस्त फूड बेल्ट।",
+      "dietary": "mixed",
+      "seasonTag": "year-round",
+      "seasonTags": [
+        "year-round"
+      ],
+      "mapsQuery": "Bank More & Carnival Cafe Corridor, Bank More / Hirak Road / Memco More, Dhanbad, Dhanbad, Jharkhand"
     },
     {
       "name": "Dumka Town & Basukinath Bhojanalayas",
@@ -547,7 +677,14 @@
       "cityHi": "दुमका",
       "areaHi": "दुमका मेन बाजार व बासुकीनाथ मंदिर कॉरिडोर",
       "typeHi": "मिठाई दुकान",
-      "noteHi": "मलूटी मंदिर, मसानजोर डैम और बासुकीनाथ घूमने वाले यात्रियों के लिए किफायती पारंपरिक भोजन।"
+      "noteHi": "मलूटी मंदिर, मसानजोर डैम और बासुकीनाथ घूमने वाले यात्रियों के लिए किफायती पारंपरिक भोजन।",
+      "dietary": "sweet",
+      "seasonTag": "winter",
+      "seasonTags": [
+        "year-round",
+        "winter"
+      ],
+      "mapsQuery": "Dumka Town & Basukinath Bhojanalayas, Dumka Main Bazaar & Basukinath Temple Corridor, Dumka, Jharkhand"
     }
   ]
 }

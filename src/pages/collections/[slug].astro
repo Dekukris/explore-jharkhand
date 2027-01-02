@@ -53,6 +53,29 @@ const jsonLd = {
       <p class="mt-4 text-base sm:text-lg text-white/88 leading-relaxed max-w-3xl" data-en={col.intro} data-hi={col.introHi}>
         {col.intro}
       </p>
+      <div class="mt-6 flex flex-wrap gap-2.5 no-print">
+        <button
+          type="button"
+          id="col-print-btn"
+          class="px-4 py-2 rounded-full bg-white text-forest-deep text-xs sm:text-sm font-bold hover:bg-mist transition-colors cursor-pointer inline-flex items-center gap-1.5"
+        >
+          <span aria-hidden="true">🖨</span>
+          <span data-en="Print / Save PDF" data-hi="प्रिंट / PDF सेव">Print / Save PDF</span>
+        </button>
+        <a
+          id="col-wa-share"
+          href={`https://wa.me/?text=${encodeURIComponent(`${col.title} — Jharohar\nhttps://jharohar.pages.dev/collections/${col.slug}/`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-title-en={col.title}
+          data-title-hi={col.titleHi}
+          data-slug={col.slug}
+          class="px-4 py-2 rounded-full bg-[#25D366] text-[#06381C] text-xs sm:text-sm font-bold hover:bg-[#3CE07A] transition-colors inline-flex items-center gap-1.5"
+        >
+          <span aria-hidden="true">💬</span>
+          <span data-en="Share via WhatsApp" data-hi="WhatsApp पर शेयर करें">Share via WhatsApp</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -140,7 +163,7 @@ const jsonLd = {
     </div>
 
     <!-- Interconnected Related Guides -->
-    <div class="rounded-3xl bg-forest-deep text-white p-6 sm:p-8">
+    <div class="rounded-3xl bg-forest-deep text-white p-6 sm:p-8 no-print">
       <p class="text-[11px] uppercase tracking-[0.2em] text-[#F5D6AA] font-semibold" data-en="Connected On Jharohar" data-hi="झरोहर पर आगे जुड़े गाइड">
         Connected On Jharohar
       </p>
@@ -161,5 +184,63 @@ const jsonLd = {
     </div>
   </section>
 
-  <BookingHub />
+  <div class="no-print">
+    <BookingHub />
+  </div>
+
+  <style>
+    @media print {
+      :global(header),
+      :global(footer),
+      :global(#ej-preloader),
+      :global(#ej-progress-bar),
+      .no-print {
+        display: none !important;
+      }
+      :global(body) {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      section:first-of-type {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.25rem !important;
+        background: #fff !important;
+        color: #111 !important;
+        border-bottom: 2px solid #1E3F2E !important;
+      }
+      section:first-of-type img,
+      section:first-of-type > div.absolute {
+        display: none !important;
+      }
+      section:first-of-type h1,
+      section:first-of-type p,
+      section:first-of-type span,
+      section:first-of-type a {
+        color: #111 !important;
+        background: transparent !important;
+      }
+      :global(.neu-surface),
+      :global(.neu-card) {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script>
+    document.getElementById('col-print-btn')?.addEventListener('click', () => window.print());
+    const waLink = document.getElementById('col-wa-share') as HTMLAnchorElement | null;
+    function syncWa() {
+      if (!waLink) return;
+      const hi = document.documentElement.lang === 'hi';
+      const title = hi ? waLink.dataset.titleHi : waLink.dataset.titleEn;
+      const slug = waLink.dataset.slug || '';
+      const url = `https://jharohar.pages.dev/collections/${slug}/`;
+      const msg = hi ? `${title} — झरोहर (Jharohar)\n${url}` : `${title} — Jharohar\n${url}`;
+      waLink.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+    window.addEventListener('ej-lang-changed', syncWa);
+    syncWa();
+  </script>
 </BaseLayout>

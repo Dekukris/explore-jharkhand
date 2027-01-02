@@ -1,0 +1,418 @@
+---
+import examsData from '../data/exams.json';
+
+const targetSlugs = [
+  {
+    slug: 'jpsc-civil-services',
+    minAge: 21,
+    maxAge: { ur: 35, bc: 37, female: 38, scst: 40 },
+    reqEdu: 'graduate',
+    eduNote: "Bachelor's degree in any discipline",
+    eduNoteHi: 'किसी भी विषय में स्नातक डिग्री',
+    ageRuleNote: 'Indicative Jharkhand state rule: 21–35 yrs (UR), +2 BC, +3 Female, +5 SC/ST',
+    ageRuleNoteHi: 'सांकेतिक राज्य नियम: 21–35 वर्ष (UR), +2 BC, +3 महिला, +5 SC/ST',
+  },
+  {
+    slug: 'jssc-cgl-technical',
+    minAge: 21,
+    maxAge: { ur: 35, bc: 37, female: 38, scst: 40 },
+    reqEdu: 'graduate',
+    eduNote: 'Technical / specialised Bachelor’s degree (or any Graduate for General CGL)',
+    eduNoteHi: 'तकनीकी स्नातक डिग्री (सामान्य CGL हेतु कोई भी स्नातक)',
+    ageRuleNote: 'Indicative JSSC graduate rule: 21–35 yrs (UR), +2 BC, +3 Female, +5 SC/ST',
+    ageRuleNoteHi: 'सांकेतिक JSSC स्नातक नियम: 21–35 वर्ष (UR), +2 BC, +3 महिला, +5 SC/ST',
+  },
+  {
+    slug: 'jssc-inter-level',
+    minAge: 18,
+    maxAge: { ur: 35, bc: 37, female: 38, scst: 40 },
+    reqEdu: '12th',
+    eduNote: '10+2 (Intermediate) pass; typing/steno for select posts',
+    eduNoteHi: '12वीं (इंटर) उत्तीर्ण; कुछ पदों हेतु टाइपिंग आवश्यक',
+    ageRuleNote: 'Indicative JSSC inter-level rule: 18–35 yrs (UR), +2 BC, +3 Female, +5 SC/ST',
+    ageRuleNoteHi: 'सांकेतिक JSSC इंटर नियम: 18–35 वर्ष (UR), +2 BC, +3 महिला, +5 SC/ST',
+  },
+  {
+    slug: 'jharkhand-police-constable',
+    minAge: 18,
+    maxAge: { ur: 25, bc: 27, female: 28, scst: 30 },
+    reqEdu: '10th',
+    eduNote: 'Class 10th (Matric) pass + physical standards (PET/PST)',
+    eduNoteHi: '10वीं (मैट्रिक) उत्तीर्ण + शारीरिक मानक (PET/PST)',
+    ageRuleNote: 'Indicative constable rule: 18–25 yrs (UR), +2 BC, +3 Female, +5 SC/ST',
+    ageRuleNoteHi: 'सांकेतिक सिपाही नियम: 18–25 वर्ष (UR), +2 BC, +3 महिला, +5 SC/ST',
+  },
+  {
+    slug: 'jtet',
+    minAge: 18,
+    maxAge: null,
+    reqEdu: 'teaching',
+    eduNote: 'Paper 1: Inter + D.El.Ed · Paper 2: Graduate + B.Ed / D.El.Ed',
+    eduNoteHi: 'पेपर 1: इंटर + D.El.Ed · पेपर 2: स्नातक + B.Ed / D.El.Ed',
+    ageRuleNote: 'Indicative: No general upper age cap cited; verify Advt. 24/2026 PDF',
+    ageRuleNoteHi: 'सांकेतिक: सामान्यतः ऊपरी आयु सीमा नहीं; विज्ञापन 24/2026 जांचें',
+  },
+  {
+    slug: 'jceceb-polytechnic-2027',
+    minAge: 10,
+    maxAge: null,
+    reqEdu: '10th',
+    eduNote: 'Class 10th pass/appearing (min. 35% aggregate; Mining Engg typically 17+ min)',
+    eduNoteHi: '10वीं उत्तीर्ण/अध्ययनरत (न्यूनतम 35%; माइनिंग हेतु सामान्यतः 17+ वर्ष)',
+    ageRuleNote: 'Indicative: No general age limit except specific branches (e.g., Mining 17+)',
+    ageRuleNoteHi: 'सांकेतिक: सामान्यतः कोई आयु सीमा नहीं (कुछ शाखाओं हेतु न्यूनतम 17 वर्ष)',
+  },
+  {
+    slug: 'jpsc-forest-service',
+    minAge: 21,
+    maxAge: { ur: 35, bc: 37, female: 38, scst: 40 },
+    reqEdu: 'graduate',
+    eduNote: 'Science, Agriculture, Forestry, Engineering, or eligible degree',
+    eduNoteHi: 'विज्ञान, कृषि, वानिकी, इंजीनियरिंग या मान्य स्नातक डिग्री',
+    ageRuleNote: 'Indicative JPSC FRO/ACF rule: 21–35 yrs (UR), +2 BC, +3 Female, +5 SC/ST',
+    ageRuleNoteHi: 'सांकेतिक JPSC वन सेवा नियम: 21–35 वर्ष (UR), +2 BC, +3 महिला, +5 SC/ST',
+  },
+];
+
+const calcExams = targetSlugs
+  .map((rule) => {
+    const found = examsData.exams.find((e) => e.slug === rule.slug);
+    if (!found) return null;
+    return {
+      slug: found.slug,
+      shortName: found.shortName,
+      name: found.name,
+      nameHi: found.nameHi,
+      board: found.board,
+      boardHi: found.boardHi,
+      officialUrl: (found as any).advtRef?.url || found.officialUrl,
+      officialLabel: (found as any).advtRef?.label || found.officialLabel,
+      officialLabelHi: (found as any).advtRef?.labelHi || 'आधिकारिक पोर्टल',
+      ...rule,
+    };
+  })
+  .filter(Boolean);
+---
+
+<section id="eligibility-calc" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 scroll-mt-20">
+  <div class="neu-surface rounded-3xl p-6 sm:p-8 space-y-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div>
+        <p
+          class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-1.5"
+          data-en="Zero-API Local Tool · Instant Check"
+          data-hi="बिना API · तुरंत पात्रता जांच"
+        >
+          Zero-API Local Tool · Instant Check
+        </p>
+        <h2
+          class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep"
+          data-en="Check Age & Education Eligibility"
+          data-hi="आयु एवं शैक्षणिक पात्रता जांचें"
+        >
+          Check Age &amp; Education Eligibility
+        </h2>
+        <p
+          class="text-sm text-muted mt-1.5 max-w-2xl leading-relaxed"
+          data-en="Calculated 100% inside your browser (nothing uploaded). Compare your exact age and education against general Jharkhand exam reference thresholds."
+          data-hi="100% आपके ब्राउज़र में गणना (कोई डेटा अपलोड नहीं)। अपनी सटीक आयु व योग्यता की तुलना झारखंड परीक्षाओं के सामान्य मानकों से करें।"
+        >
+          Calculated 100% inside your browser (nothing uploaded). Compare your exact age and education against general Jharkhand exam reference thresholds.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-[#FEF3C7] border border-[#FCD34D] px-4 py-2.5 text-xs font-semibold text-[#92400E] max-w-md leading-snug">
+        <span
+          data-en="⚠️ Indicative guide — always confirm exact cut-off date & relaxation in the signed official PDF."
+          data-hi="⚠️ सांकेतिक मार्गदर्शिका — सटीक कट-ऑफ तिथि और छूट की पुष्टि हमेशा हस्ताक्षरित आधिकारिक PDF में करें।"
+        >
+          ⚠️ Indicative guide — always confirm exact cut-off date &amp; relaxation in the signed official PDF.
+        </span>
+      </div>
+    </div>
+
+    <!-- Form Inputs -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+      <label class="block space-y-1.5">
+        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-forest" data-en="Date of Birth" data-hi="जन्म तिथि (DOB)">Date of Birth</span>
+        <input
+          id="ec-dob"
+          type="date"
+          value="2000-01-15"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+        />
+      </label>
+
+      <label class="block space-y-1.5">
+        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-forest" data-en="Category" data-hi="वर्ग (Category)">Category</span>
+        <select
+          id="ec-cat"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+        >
+          <option value="ur" data-en="UR / EWS" data-hi="UR / EWS (सामान्य)">UR / EWS</option>
+          <option value="bc" data-en="EBC-I / BC-II" data-hi="EBC-I / BC-II">EBC-I / BC-II</option>
+          <option value="female" data-en="Female (UR / BC)" data-hi="महिला (UR / BC)">Female (UR / BC)</option>
+          <option value="scst" data-en="SC / ST" data-hi="SC / ST">SC / ST</option>
+        </select>
+      </label>
+
+      <label class="block space-y-1.5">
+        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-forest" data-en="Highest Education" data-hi="उच्चतम शिक्षा">Highest Education</span>
+        <select
+          id="ec-edu"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+        >
+          <option value="10th" data-en="10th Pass (Matric)" data-hi="10वीं पास (मैट्रिक)">10th Pass (Matric)</option>
+          <option value="12th" data-en="12th Pass (Inter)" data-hi="12वीं पास (इंटर)">12th Pass (Inter)</option>
+          <option value="graduate" selected data-en="Graduate (Bachelor's)" data-hi="स्नातक (Graduation)">Graduate (Bachelor's)</option>
+          <option value="teaching" data-en="Teaching / D.El.Ed / B.Ed" data-hi="शिक्षण / D.El.Ed / B.Ed">Teaching / D.El.Ed / B.Ed</option>
+        </select>
+      </label>
+
+      <label class="block space-y-1.5">
+        <span class="text-xs font-semibold uppercase tracking-[0.14em] text-forest" data-en="Reference Cut-off Date" data-hi="संदर्भ कट-ऑफ तिथि">Reference Cut-off Date</span>
+        <input
+          id="ec-cutoff"
+          type="date"
+          value="2026-08-01"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+        />
+      </label>
+    </div>
+
+    <!-- Exact Age Readout -->
+    <div class="rounded-2xl bg-forest-deep text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#F5D6AA] font-semibold" data-en="Exact Age On Reference Date" data-hi="संदर्भ तिथि पर सटीक आयु">
+          Exact Age On Reference Date
+        </p>
+        <p id="ec-age-display" class="font-display text-2xl sm:text-3xl font-semibold mt-0.5 tabular-nums">—</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 text-xs font-semibold">
+        <span id="ec-eligible-count" class="px-3.5 py-1.5 rounded-full bg-[#DCFCE7] text-[#166534]">0 Likely Eligible</span>
+        <span id="ec-check-count" class="px-3.5 py-1.5 rounded-full bg-[#FEF3C7] text-[#92400E]">0 Check Relaxation / Edu</span>
+      </div>
+    </div>
+
+    <!-- Results Grid -->
+    <div id="ec-error" class="hidden rounded-2xl bg-[#FEE2E2] border border-[#FCA5A5] text-[#991B1B] px-4 py-3 text-sm font-medium"></div>
+
+    <div id="ec-results" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="space-y-3">
+        <h3 class="font-display text-xl font-semibold text-[#166534] flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E]"></span>
+          <span data-en="Likely Eligible (Indicative)" data-hi="संभावित रूप से पात्र (सांकेतिक)">Likely Eligible (Indicative)</span>
+        </h3>
+        <div id="ec-eligible-list" class="space-y-3"></div>
+      </div>
+
+      <div class="space-y-3">
+        <h3 class="font-display text-xl font-semibold text-[#92400E] flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#F59E0B]"></span>
+          <span data-en="Check Relaxation / Education" data-hi="आयु छूट / शैक्षणिक योग्यता जांचें">Check Relaxation / Education</span>
+        </h3>
+        <div id="ec-check-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ calcExams }}>
+  const dobEl = document.getElementById('ec-dob');
+  const catEl = document.getElementById('ec-cat');
+  const eduEl = document.getElementById('ec-edu');
+  const cutoffEl = document.getElementById('ec-cutoff');
+  const ageDisplay = document.getElementById('ec-age-display');
+  const eligCountEl = document.getElementById('ec-eligible-count');
+  const checkCountEl = document.getElementById('ec-check-count');
+  const eligList = document.getElementById('ec-eligible-list');
+  const checkList = document.getElementById('ec-check-list');
+  const errEl = document.getElementById('ec-error');
+  const resultsEl = document.getElementById('ec-results');
+
+  const eduRank = { '10th': 1, '12th': 2, graduate: 3, teaching: 3 };
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+  }
+
+  function parseIsoDate(str) {
+    if (!str) return null;
+    const parts = str.split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return null;
+    return { y: parts[0], m: parts[1], d: parts[2] };
+  }
+
+  function calcExactAge(dob, ref) {
+    let years = ref.y - dob.y;
+    let months = ref.m - dob.m;
+    let days = ref.d - dob.d;
+    if (days < 0) {
+      months -= 1;
+      const prevMonthDays = new Date(Date.UTC(ref.y, ref.m - 1, 0)).getUTCDate();
+      days += prevMonthDays;
+    }
+    if (months < 0) {
+      years -= 1;
+      months += 12;
+    }
+    return { years, months, days };
+  }
+
+  function renderCard(ex, isEligible, reasons, hi) {
+    const badgeClass = isEligible
+      ? 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]'
+      : 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]';
+    const title = hi ? ex.nameHi : ex.shortName;
+    const board = hi ? ex.boardHi : ex.board;
+    const eduNote = hi ? ex.eduNoteHi : ex.eduNote;
+    const ageNote = hi ? ex.ageRuleNoteHi : ex.ageRuleNote;
+    const guideLbl = hi ? 'पूरी गाइड →' : 'Full Guide →';
+    const pdfLbl = hi ? 'आधिकारिक PDF / पोर्टल ↗' : 'Official PDF / Portal ↗';
+
+    return `<article class="rounded-2xl bg-white border ${isEligible ? 'border-[#86EFAC]' : 'border-sage-border'} p-4 flex flex-col gap-2.5 shadow-xs">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-terracotta font-semibold">${escapeHtml(board)}</p>
+          <a href="/exams/${encodeURIComponent(ex.slug)}" class="font-display text-lg font-semibold text-forest-deep hover:text-canopy leading-snug">
+            ${escapeHtml(title)}
+          </a>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-bold border ${badgeClass} shrink-0">
+          ${isEligible ? (hi ? 'पात्र (सांकेतिक)' : 'Likely Eligible') : (hi ? 'जांच आवश्यक' : 'Check Rule')}
+        </span>
+      </div>
+      <div class="space-y-1 text-xs text-muted leading-relaxed">
+        <p><strong class="text-ink/85">${hi ? 'शिक्षा:' : 'Edu:'}</strong> ${escapeHtml(eduNote)}</p>
+        <p><strong class="text-ink/85">${hi ? 'आयु संदर्भ:' : 'Age ref:'}</strong> ${escapeHtml(ageNote)}</p>
+      </div>
+      ${reasons.length > 0 ? `<div class="rounded-xl ${isEligible ? 'bg-[#F0FDF4] text-[#166534]' : 'bg-[#FFFBEB] text-[#92400E]'} px-3 py-2 text-[11.5px] font-medium">${reasons.map(escapeHtml).join(' · ')}</div>` : ''}
+      <div class="pt-2 border-t border-sage-border/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <a href="/exams/${encodeURIComponent(ex.slug)}" class="font-bold text-forest hover:text-terracotta">${guideLbl}</a>
+        <a href="${escapeHtml(ex.officialUrl)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-muted hover:text-forest underline underline-offset-2">${pdfLbl}</a>
+      </div>
+    </article>`;
+  }
+
+  function update() {
+    const hi = document.documentElement.lang === 'hi';
+    const dob = parseIsoDate(dobEl?.value);
+    const ref = parseIsoDate(cutoffEl?.value);
+    const cat = catEl?.value || 'ur';
+    const edu = eduEl?.value || 'graduate';
+
+    // Sync select option labels to active language
+    [catEl, eduEl].forEach((sel) => {
+      if (!sel) return;
+      Array.from(sel.options).forEach((opt) => {
+        const txt = hi ? opt.dataset.hi : opt.dataset.en;
+        if (txt) opt.textContent = txt;
+      });
+    });
+
+    if (!dob || !ref) {
+      if (errEl) {
+        errEl.textContent = hi ? 'कृपया वैध जन्म तिथि और कट-ऑफ तिथि चुनें।' : 'Please choose both a valid Date of Birth and Reference Cut-off Date.';
+        errEl.classList.remove('hidden');
+      }
+      resultsEl?.classList.add('hidden');
+      if (ageDisplay) ageDisplay.textContent = '—';
+      return;
+    }
+
+    const dobUtc = Date.UTC(dob.y, dob.m - 1, dob.d);
+    const refUtc = Date.UTC(ref.y, ref.m - 1, ref.d);
+    if (dobUtc > refUtc) {
+      if (errEl) {
+        errEl.textContent = hi ? 'जन्म तिथि संदर्भ कट-ऑफ तिथि से पहले होनी चाहिए।' : 'Date of Birth must be earlier than the Reference Cut-off Date.';
+        errEl.classList.remove('hidden');
+      }
+      resultsEl?.classList.add('hidden');
+      if (ageDisplay) ageDisplay.textContent = '—';
+      return;
+    }
+
+    errEl?.classList.add('hidden');
+    resultsEl?.classList.remove('hidden');
+
+    const age = calcExactAge(dob, ref);
+    if (ageDisplay) {
+      ageDisplay.textContent = hi
+        ? `${age.years} वर्ष, ${age.months} माह, ${age.days} दिन`
+        : `${age.years} yrs, ${age.months} mos, ${age.days} days`;
+    }
+
+    const eligibleCards = [];
+    const checkCards = [];
+
+    calcExams.forEach((ex) => {
+      const reasons = [];
+      let ageOk = true;
+      let eduOk = true;
+
+      if (age.years < ex.minAge) {
+        ageOk = false;
+        reasons.push(hi ? `न्यूनतम आयु ~${ex.minAge} वर्ष आवश्यक` : `Below indicative min age (~${ex.minAge} yrs)`);
+      }
+      if (ex.maxAge && ex.maxAge[cat] != null) {
+        const cap = ex.maxAge[cat];
+        if (age.years > cap || (age.years === cap && (age.months > 0 || age.days > 0))) {
+          ageOk = false;
+          reasons.push(hi ? `ऊपरी सीमा ~${cap} वर्ष से अधिक — अतिरिक्त छूट PDF में जांचें` : `Above indicative ~${cap} yrs cap — verify relaxation in PDF`);
+        }
+      }
+
+      if (ex.reqEdu === 'teaching') {
+        if (edu !== 'teaching') {
+          eduOk = false;
+          reasons.push(hi ? 'D.El.Ed / B.Ed योग्यता आवश्यक' : 'Requires D.El.Ed / B.Ed qualification');
+        }
+      } else {
+        if (edu === 'teaching' && ex.reqEdu === 'graduate') {
+          eduOk = false;
+          reasons.push(hi ? 'स्नातक डिग्री आवश्यक (यदि B.Ed हैं तो पात्र हो सकते हैं)' : "Requires Bachelor's degree (verify if Graduate + B.Ed)");
+        } else if ((eduRank[edu] || 0) < (eduRank[ex.reqEdu] || 0)) {
+          eduOk = false;
+          reasons.push(hi ? `उच्चतर शिक्षा (${ex.reqEdu}) आवश्यक` : `Requires ${ex.reqEdu} qualification`);
+        }
+      }
+
+      if (ageOk && eduOk) {
+        const okNote = ex.maxAge
+          ? (hi ? `उम्र सीमा ~${ex.minAge}–${ex.maxAge[cat]} वर्ष के भीतर` : `Within indicative ~${ex.minAge}–${ex.maxAge[cat]} yrs range`)
+          : (hi ? 'कोई सामान्य ऊपरी आयु सीमा नहीं — PDF में पुष्टि करें' : 'No general upper cap — confirm branch/paper rules in PDF');
+        eligibleCards.push(renderCard(ex, true, [okNote], hi));
+      } else {
+        checkCards.push(renderCard(ex, false, reasons, hi));
+      }
+    });
+
+    if (eligCountEl) {
+      eligCountEl.textContent = hi
+        ? `${eligibleCards.length} संभावित पात्र`
+        : `${eligibleCards.length} Likely Eligible`;
+    }
+    if (checkCountEl) {
+      checkCountEl.textContent = hi
+        ? `${checkCards.length} जांच आवश्यक`
+        : `${checkCards.length} Check Relaxation / Edu`;
+    }
+
+    if (eligList) {
+      eligList.innerHTML = eligibleCards.length
+        ? eligibleCards.join('')
+        : `<div class="rounded-2xl border border-dashed border-sage-border bg-white/70 p-5 text-xs text-muted">${hi ? 'इस संयोजन में कोई परीक्षा सीधे पात्र नहीं दिखी — दाईं ओर छूट व योग्यता नियम देखें।' : 'No exam matched strictly with these inputs — check relaxation & education cards.'}</div>`;
+    }
+    if (checkList) {
+      checkList.innerHTML = checkCards.length
+        ? checkCards.join('')
+        : `<div class="rounded-2xl border border-dashed border-[#86EFAC] bg-[#F0FDF4] p-5 text-xs text-[#166534]">${hi ? 'शानदार! सभी 7 प्रमुख परीक्षाएं आपकी आयु व शिक्षा सीमा के भीतर दिख रही हैं।' : 'All 7 tracked exams look within indicative thresholds for your selection!'}</div>`;
+    }
+  }
+
+  [dobEl, catEl, eduEl, cutoffEl].forEach((el) => {
+    el?.addEventListener('change', update);
+    el?.addEventListener('input', update);
+  });
+  window.addEventListener('ej-lang-changed', update);
+  update();
+</script>

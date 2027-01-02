@@ -4,8 +4,18 @@ import SectionHeader from '../components/SectionHeader.astro';
 import BookingHub from '../components/BookingHub.astro';
 import hubsData from '../data/hubs.json';
 import destinations from '../data/destinations.json';
+import destinationsHi from '../data/destinations_hi.json';
 
 const { budgetStyles, circuits, verifiedDistancesFromRanchi, hubs } = hubsData;
+const routeStopsData = destinations.map((d) => ({
+  slug: d.slug,
+  name: d.name,
+  nameHi: (destinationsHi as Record<string, any>)[d.slug]?.name || d.name,
+  district: d.district,
+  districtHi: (destinationsHi as Record<string, any>)[d.slug]?.district || d.district,
+  lat: d.coordinates.lat,
+  lng: d.coordinates.lng,
+}));
 ---
 
 <BaseLayout
@@ -165,6 +175,91 @@ const { budgetStyles, circuits, verifiedDistancesFromRanchi, hubs } = hubsData;
           </a>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <!-- CMP-07: Multi-Stop Custom Route Builder -->
+  <section id="route-builder" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 scroll-mt-20">
+    <div class="neu-surface rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-1.5 no-print" data-en="Zero-API Route Planner · 2 to 6 Stops" data-hi="निःशुल्क रूट प्लानर · 2 से 6 पड़ाव">
+            Zero-API Route Planner · 2 to 6 Stops
+          </p>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep" data-en="Build a Custom Multi-Stop Route" data-hi="अपना मल्टी-स्टॉप यात्रा रूट बनाएं">
+            Build a Custom Multi-Stop Route
+          </h2>
+          <p class="text-sm text-muted mt-1.5 max-w-2xl leading-relaxed" data-en="Pick 2 to 6 Jharkhand destinations, reorder them with ↑ / ↓, view leg-by-leg straight-line distances, and open ONE keyless Google Maps multi-stop route." data-hi="2 से 6 झारखंड स्थल चुनें, ↑ / ↓ से क्रम बदलें, सीधी दूरी के चरण देखें और एक क्लिक में पूरा Google Maps रूट खोलें।">
+            Pick 2 to 6 Jharkhand destinations, reorder them with ↑ / ↓, view leg-by-leg straight-line distances, and open ONE keyless Google Maps multi-stop route.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print">
+          <span id="rb-count-badge" class="px-3.5 py-1.5 rounded-full bg-sage text-forest text-xs font-bold tabular-nums">3 / 6 stops</span>
+          <button type="button" id="rb-clear-btn" class="neu-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-terracotta cursor-pointer" data-en="Clear" data-hi="साफ करें">Clear</button>
+        </div>
+      </div>
+
+      <!-- Tactile Toggle Chips -->
+      <div class="space-y-2 no-print">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-forest" data-en="Tap destinations to add / remove (max 6)" data-hi="जोड़ने / हटाने हेतु स्थल चुनें (अधिकतम 6)">
+          Tap destinations to add / remove (max 6)
+        </p>
+        <div id="rb-chips" class="flex flex-wrap gap-2"></div>
+        <p id="rb-limit-msg" class="text-xs font-semibold text-terracotta min-h-[1rem]"></p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Ordered Stop List & Legs -->
+        <div class="lg:col-span-7 space-y-3" id="rb-stops-list"></div>
+
+        <!-- Totals & Actions -->
+        <aside class="lg:col-span-5 rounded-3xl bg-forest-deep text-white p-6 space-y-4">
+          <div>
+            <p class="text-[10.5px] uppercase tracking-[0.18em] text-[#F5D6AA] font-semibold" data-en="Total Straight-Line Estimate" data-hi="कुल सीधी दूरी अनुमान (straight-line est.)">
+              Total Straight-Line Estimate
+            </p>
+            <p id="rb-total-straight" class="font-display text-3xl sm:text-4xl font-semibold mt-1 tabular-nums">— km</p>
+            <p id="rb-total-road" class="text-xs text-white/80 mt-1.5 leading-relaxed"></p>
+          </div>
+          <div class="rounded-2xl bg-white/10 border border-white/15 p-3.5 text-xs text-white/85 leading-relaxed" data-en="Honest Note: Haversine values measure straight-line air distance. Plateau ghat roads typically run ~1.3× longer — always check live driving time in Google Maps." data-hi="स्पष्ट नोट: यहाँ दिखाई गई दूरी सीधी हवाई दूरी (straight-line est.) है। पठारी सड़कों पर वास्तविक दूरी लगभग ~1.3× अधिक होती है — अंतिम समय Google Maps पर जांचें।">
+            Honest Note: Haversine values measure straight-line air distance. Plateau ghat roads typically run ~1.3× longer — always check live driving time in Google Maps.
+          </div>
+          <div class="space-y-2.5 no-print">
+            <a
+              id="rb-gmaps-link"
+              href="https://www.google.com/maps/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full text-center block px-5 py-3 rounded-full bg-[#D69B5C] text-forest-deep text-sm font-bold hover:bg-[#e2aa6e] transition-colors"
+              data-en="Open Multi-Stop Google Maps ↗"
+              data-hi="Google Maps मल्टी-स्टॉप रूट खोलें ↗"
+            >
+              Open Multi-Stop Google Maps ↗
+            </a>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                id="rb-copy-btn"
+                class="px-4 py-2.5 rounded-full bg-white text-forest-deep text-xs font-bold hover:bg-mist transition-colors cursor-pointer"
+                data-en="Copy Route Summary"
+                data-hi="रूट सारांश कॉपी करें"
+              >
+                Copy Route Summary
+              </button>
+              <button
+                type="button"
+                id="rb-print-btn"
+                class="px-4 py-2.5 rounded-full glass-dark text-white text-xs font-semibold hover:bg-white/20 transition-colors cursor-pointer"
+                data-en="Print Route"
+                data-hi="रूट प्रिंट करें"
+              >
+                Print Route
+              </button>
+            </div>
+            <p id="rb-copy-feedback" class="text-xs text-[#BBF7D0] font-semibold min-h-[1rem] text-center"></p>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -345,5 +440,230 @@ const { budgetStyles, circuits, verifiedDistancesFromRanchi, hubs } = hubsData;
     daysInput.addEventListener('input', recalc);
     travelersInput.addEventListener('input', recalc);
     recalc();
+  </script>
+
+  <style>
+    @media print {
+      :global(header),
+      :global(footer),
+      :global(#ej-preloader),
+      :global(#ej-progress-bar),
+      .no-print {
+        display: none !important;
+      }
+      :global(body) {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      :global(.neu-surface),
+      :global(.neu-card) {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script define:vars={{ routeStopsData }}>
+    function rbHaversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+    function rbEsc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+    }
+
+    const stopMap = Object.fromEntries(routeStopsData.map((d) => [d.slug, d]));
+    const chipsWrap = document.getElementById('rb-chips');
+    const stopsList = document.getElementById('rb-stops-list');
+    const badgeEl = document.getElementById('rb-count-badge');
+    const limitMsg = document.getElementById('rb-limit-msg');
+    const totalStraightEl = document.getElementById('rb-total-straight');
+    const totalRoadEl = document.getElementById('rb-total-road');
+    const gmapsLink = document.getElementById('rb-gmaps-link');
+    const copyBtn = document.getElementById('rb-copy-btn');
+    const copyFb = document.getElementById('rb-copy-feedback');
+
+    let selected = ['hundru-falls', 'jonha-falls', 'dassam-falls'].filter((s) => !!stopMap[s]);
+    if (selected.length < 2) selected = routeStopsData.slice(0, 3).map((d) => d.slug);
+
+    function buildMapsUrl(items) {
+      if (items.length < 2) return 'https://www.google.com/maps/';
+      const origin = `${items[0].lat},${items[0].lng}`;
+      const dest = `${items[items.length - 1].lat},${items[items.length - 1].lng}`;
+      const middle = items.slice(1, -1).map((p) => `${p.lat},${p.lng}`);
+      let url = `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}&travelmode=driving`;
+      if (middle.length > 0) url += `&waypoints=${encodeURIComponent(middle.join('|'))}`;
+      return url;
+    }
+
+    function renderRoute() {
+      const hi = document.documentElement.lang === 'hi';
+      if (badgeEl) badgeEl.textContent = hi ? `${selected.length} / 6 पड़ाव` : `${selected.length} / 6 stops`;
+
+      if (chipsWrap) {
+        chipsWrap.innerHTML = routeStopsData
+          .map((d) => {
+            const on = selected.includes(d.slug);
+            const label = hi ? d.nameHi : d.name;
+            return `<button type="button" data-rb-slug="${rbEsc(d.slug)}" class="neu-pill px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-all ${on ? 'neu-pill-active' : 'text-ink/85 hover:text-forest'}">
+              ${on ? '✓ ' : '+ '}${rbEsc(label)}
+            </button>`;
+          })
+          .join('');
+        chipsWrap.querySelectorAll('button[data-rb-slug]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const slug = btn.getAttribute('data-rb-slug');
+            if (!slug) return;
+            const idx = selected.indexOf(slug);
+            if (idx >= 0) {
+              selected.splice(idx, 1);
+              if (limitMsg) limitMsg.textContent = '';
+            } else if (selected.length >= 6) {
+              if (limitMsg) {
+                limitMsg.textContent = hi ? 'अधिकतम 6 स्थल चुन सकते हैं — नया जोड़ने के लिए पहले एक हटाएं।' : 'Maximum 6 stops reached — remove one before adding another.';
+              }
+              return;
+            } else {
+              selected.push(slug);
+              if (limitMsg) limitMsg.textContent = '';
+            }
+            renderRoute();
+          });
+        });
+      }
+
+      const items = selected.map((s) => stopMap[s]).filter(Boolean);
+      let totalKm = 0;
+
+      if (stopsList) {
+        if (items.length === 0) {
+          stopsList.innerHTML = `<div class="rounded-2xl border border-dashed border-sage-border bg-white/70 p-6 text-center text-sm text-muted">${hi ? 'रूट बनाने के लिए कम से कम 2 स्थल चुनें।' : 'Select at least 2 destinations above to build your route.'}</div>`;
+        } else {
+          stopsList.innerHTML = items
+            .map((d, i) => {
+              const name = hi ? d.nameHi : d.name;
+              const dist = hi ? d.districtHi : d.district;
+              let legHtml = '';
+              if (i < items.length - 1) {
+                const km = rbHaversineKm(d.lat, d.lng, items[i + 1].lat, items[i + 1].lng);
+                totalKm += km;
+                legHtml = `<div class="flex items-center gap-2 pl-6 py-1 text-xs font-semibold text-terracotta">
+                  <span>↓</span>
+                  <span>${hi ? `अगले पड़ाव तक ~${km} किमी (सीधी दूरी अनुमान)` : `~${km} km straight-line est. to next stop`}</span>
+                </div>`;
+              }
+              return `<div>
+                <div class="rounded-2xl bg-white border border-sage-border p-3.5 sm:p-4 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-7 h-7 rounded-full bg-forest-deep text-[#F5D6AA] text-xs font-bold flex items-center justify-center shrink-0">${i + 1}</span>
+                    <div class="min-w-0">
+                      <a href="/destinations/${encodeURIComponent(d.slug)}" class="font-display text-base sm:text-lg font-semibold text-forest-deep hover:text-terracotta truncate block">${rbEsc(name)}</a>
+                      <p class="text-[11px] text-muted">${rbEsc(dist)}</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0 no-print">
+                    <button type="button" data-rb-up="${i}" ${i === 0 ? 'disabled' : ''} aria-label="Move up" class="w-7 h-7 rounded-full border border-sage-border text-xs font-bold ${i === 0 ? 'opacity-30 cursor-not-allowed' : 'hover:bg-sage cursor-pointer'}">↑</button>
+                    <button type="button" data-rb-dn="${i}" ${i === items.length - 1 ? 'disabled' : ''} aria-label="Move down" class="w-7 h-7 rounded-full border border-sage-border text-xs font-bold ${i === items.length - 1 ? 'opacity-30 cursor-not-allowed' : 'hover:bg-sage cursor-pointer'}">↓</button>
+                    <button type="button" data-rb-rm="${i}" aria-label="Remove stop" class="w-7 h-7 rounded-full border border-sage-border text-xs font-bold text-terracotta hover:bg-[#FEE2E2] cursor-pointer">×</button>
+                  </div>
+                </div>
+                ${legHtml}
+              </div>`;
+            })
+            .join('');
+
+          stopsList.querySelectorAll('button[data-rb-up]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const i = Number(b.getAttribute('data-rb-up'));
+              if (i > 0) {
+                [selected[i - 1], selected[i]] = [selected[i], selected[i - 1]];
+                renderRoute();
+              }
+            });
+          });
+          stopsList.querySelectorAll('button[data-rb-dn]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const i = Number(b.getAttribute('data-rb-dn'));
+              if (i < selected.length - 1) {
+                [selected[i + 1], selected[i]] = [selected[i], selected[i + 1]];
+                renderRoute();
+              }
+            });
+          });
+          stopsList.querySelectorAll('button[data-rb-rm]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const i = Number(b.getAttribute('data-rb-rm'));
+              selected.splice(i, 1);
+              if (limitMsg) limitMsg.textContent = '';
+              renderRoute();
+            });
+          });
+        }
+      }
+
+      const roadEst = Math.round(totalKm * 1.3);
+      if (totalStraightEl) {
+        totalStraightEl.textContent = items.length >= 2
+          ? (hi ? `~${totalKm} किमी (सीधी दूरी)` : `~${totalKm} km straight-line est.`)
+          : (hi ? 'कम से कम 2 चुनें' : 'Pick 2+ stops');
+      }
+      if (totalRoadEl) {
+        totalRoadEl.textContent = items.length >= 2
+          ? (hi ? `अनुमानित सड़क दूरी (~1.3×): लगभग ${roadEst} किमी` : `Rough road estimate (~1.3×): ~${roadEst} km`)
+          : (hi ? 'सड़क अनुमान व मैप लिंक हेतु 2–6 स्थल चुनें।' : 'Choose 2–6 stops to compute legs & Google Maps link.');
+      }
+
+      if (gmapsLink) {
+        const ready = items.length >= 2;
+        gmapsLink.setAttribute('href', buildMapsUrl(items));
+        gmapsLink.classList.toggle('opacity-50', !ready);
+        gmapsLink.classList.toggle('pointer-events-none', !ready);
+      }
+    }
+
+    document.getElementById('rb-clear-btn')?.addEventListener('click', () => {
+      selected = [];
+      if (limitMsg) limitMsg.textContent = '';
+      renderRoute();
+    });
+
+    document.getElementById('rb-print-btn')?.addEventListener('click', () => window.print());
+
+    copyBtn?.addEventListener('click', async () => {
+      const hi = document.documentElement.lang === 'hi';
+      const items = selected.map((s) => stopMap[s]).filter(Boolean);
+      if (items.length < 2) {
+        if (copyFb) copyFb.textContent = hi ? 'कम से कम 2 स्थल चुनें!' : 'Select at least 2 stops first!';
+        return;
+      }
+      let totalKm = 0;
+      const lines = [hi ? 'झरोहर (Jharohar) कस्टम रूट:' : 'Jharohar Custom Jharkhand Route:'];
+      items.forEach((d, i) => {
+        const label = hi ? d.nameHi : d.name;
+        lines.push(`${i + 1}. ${label} (${hi ? d.districtHi : d.district})`);
+        if (i < items.length - 1) {
+          const km = rbHaversineKm(d.lat, d.lng, items[i + 1].lat, items[i + 1].lng);
+          totalKm += km;
+          lines.push(`   ↓ ~${km} km straight-line est.`);
+        }
+      });
+      lines.push(`Total: ~${totalKm} km straight-line est. | Rough road (~1.3x): ~${Math.round(totalKm * 1.3)} km`);
+      lines.push(`Google Maps: ${buildMapsUrl(items)}`);
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        if (copyFb) copyFb.textContent = hi ? 'रूट सारांश कॉपी हो गया!' : 'Route summary copied!';
+      } catch {
+        if (copyFb) copyFb.textContent = hi ? 'क्लिपबोर्ड अवरुद्ध है।' : 'Clipboard blocked — open Google Maps link.';
+      }
+      setTimeout(() => { if (copyFb) copyFb.textContent = ''; }, 3000);
+    });
+
+    window.addEventListener('ej-lang-changed', renderRoute);
+    renderRoute();
   </script>
 </BaseLayout>

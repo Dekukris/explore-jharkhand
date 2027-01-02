@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExamEligibilityCalc from '../../components/ExamEligibilityCalc.astro';
 import examsData from '../../data/exams.json';
 
 const { lastCheckedLabel, lastCheckedLabelHi, officialPortals, exams } = examsData;
@@ -66,6 +67,9 @@ const jsonLd = {
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="#eligibility-calc" class="px-3.5 py-2 rounded-full bg-white/15 border border-white/30 text-white text-xs font-bold hover:bg-white/25 transition-colors" data-en="Age Calculator ↓" data-hi="आयु पात्रता जांचें ↓">
+            Age Calculator ↓
+          </a>
           <a href="https://jacexamportal.in/web_notice/2026_JHTET_PRESS_ADV.pdf" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-[#D69B5C] text-forest-deep text-xs font-bold hover:bg-[#e2aa6e] transition-colors" data-en="JTET Advt. PDF ↗" data-hi="JTET विज्ञप्ति PDF ↗">
             JTET Advt. PDF ↗
           </a>
@@ -311,6 +315,9 @@ const jsonLd = {
       <p class="text-sm text-muted mt-1.5" data-en="Tip: Bookmark exams with ☆ Save to view them under ★ Saved." data-hi="सुझाव: ★ सेव में देखने के लिए परीक्षाओं पर ☆ सेव करें दबाएं।">Tip: Bookmark exams with ☆ Save to view them under ★ Saved.</p>
     </div>
   </section>
+
+  <!-- CMP-02: Zero-API Age & Education Eligibility Calculator -->
+  <ExamEligibilityCalc />
 
   <!-- Why Jharohar Exams Is Better Than Cluttered Job Sites -->
   <section class="bg-mist border-y border-sage-border py-14">

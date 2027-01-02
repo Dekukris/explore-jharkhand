@@ -95,6 +95,16 @@ const schemeList = schemesData.schemes.map((s) => ({
           >
             Copy Checklist
           </button>
+          <a
+            id="wa-share-trips-btn"
+            href="https://wa.me/?text=My%20Jharohar%20Dashboard%20%E2%80%94%20https%3A%2F%2Fjharohar.pages.dev%2Fmy-trips%2F"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-full bg-[#25D366] text-[#06381C] text-xs sm:text-sm font-bold hover:bg-[#3CE07A] transition-colors inline-flex items-center gap-1.5"
+          >
+            <span aria-hidden="true">💬</span>
+            <span data-en="Share via WhatsApp" data-hi="WhatsApp पर शेयर करें">Share via WhatsApp</span>
+          </a>
           <button
             id="clear-all-btn"
             type="button"
@@ -505,6 +515,29 @@ const schemeList = schemesData.schemes.map((s) => ({
             })
             .join('');
         }
+      }
+
+      // 6. Keep WhatsApp share link updated dynamically
+      const waTrips = document.getElementById('wa-share-trips-btn');
+      if (waTrips) {
+        const visitsMap = readJson(VISITS_KEY);
+        const examsMap = readJson(EXAM_TRACK_KEY);
+        const schemesMap = readJson(SCHEME_TRACK_KEY);
+        const lines = [hi ? 'मेरा झरोहर (Jharohar) डैशबोर्ड:' : 'My Jharohar (Explore Jharkhand) Dashboard:'];
+        Object.entries(visitsMap).forEach(([slug, v]) => {
+          const d = destMap[slug];
+          const label = d ? (hi ? d.nameHi : d.name) : (v?.name || slug);
+          lines.push(`${v?.status === 'visited' ? '✅' : '📌'} ${label}`);
+        });
+        Object.keys(examsMap).filter((k) => examsMap[k]).forEach((slug) => {
+          lines.push(`📝 ${examMap[slug]?.shortName || slug}`);
+        });
+        Object.keys(schemesMap).filter((k) => schemesMap[k]).forEach((slug) => {
+          const sc = schemeMap[slug];
+          lines.push(`🏛 ${sc ? (hi ? sc.nameHi : sc.name) : slug}`);
+        });
+        lines.push('https://jharohar.pages.dev/my-trips/');
+        waTrips.setAttribute('href', `https://wa.me/?text=${encodeURIComponent(lines.join('\n'))}`);
       }
     }
 

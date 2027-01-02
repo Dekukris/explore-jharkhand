@@ -19,13 +19,38 @@ const fullHiMap: Record<string, string> = {
   July: 'जुलाई', August: 'अगस्त', September: 'सितंबर', October: 'अक्टूबर', November: 'नवंबर', December: 'दिसंबर',
 };
 const seasonColor: Record<string, string> = {
+  'Peak Winter': '#1E3F2E',
   'Winter Peak': '#1E3F2E',
+  'Pleasant Late Winter': '#2D5A42',
+  'Festive Winter': '#1E3F2E',
+  'Spring Blossom': '#4E7A5B',
   'Spring Transition': '#4E7A5B',
+  'Early Summer': '#B86A3B',
   'Warm Plateau': '#B86A3B',
   'Peak Summer': '#9A542A',
+  'Pre-Monsoon / Onset': '#3B82F6',
   'Monsoon': '#2563EB',
+  'Peak Monsoon': '#1D4ED8',
+  'Post-Monsoon Rebound': '#2D5A42',
   'Post-Monsoon': '#2D5A42',
+  'Golden Post-Monsoon': '#B86A3B',
+  'Prime Travel Season': '#166534',
   'Festive Autumn': '#8C4E2B',
+};
+
+const seasonPillBg: Record<string, string> = {
+  'Peak Winter': 'bg-[#DCFCE7] text-[#166534]',
+  'Pleasant Late Winter': 'bg-[#DCFCE7] text-[#166534]',
+  'Festive Winter': 'bg-[#DCFCE7] text-[#166534]',
+  'Prime Travel Season': 'bg-[#DCFCE7] text-[#166534]',
+  'Spring Blossom': 'bg-sage text-forest',
+  'Early Summer': 'bg-[#FEF3C7] text-[#92400E]',
+  'Peak Summer': 'bg-[#FFEDD5] text-[#9A3412]',
+  'Pre-Monsoon / Onset': 'bg-[#DBEAFE] text-[#1E40AF]',
+  'Monsoon': 'bg-[#DBEAFE] text-[#1E40AF]',
+  'Peak Monsoon': 'bg-[#BFDBFE] text-[#1E3A8A]',
+  'Post-Monsoon Rebound': 'bg-[#E0F2FE] text-[#075985]',
+  'Golden Post-Monsoon': 'bg-[#FEF3C7] text-[#92400E]',
 };
 
 const aliasPlaceLinks: Record<string, string> = {
@@ -59,41 +84,69 @@ const nov = calendar.find((m) => m.month === 'Jan') || calendar[0];
 ---
 
 <div class="jh-season-cal" data-cal-prefix={idPrefix}>
-  <!-- Unique 12-Month Visual Strip -->
-  <div
-    class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-2"
-    role="tablist"
-    aria-label="Select month of the year"
-  >
-    {calendar.map((m) => {
-      const isInit = m.month === 'Jan';
-      const dot = seasonColor[m.season] || '#1E3F2E';
-      return (
-        <button
-          type="button"
-          role="tab"
-          data-month={m.month}
-          aria-selected={isInit ? 'true' : 'false'}
-          class:list={[
-            'jh-month-btn rounded-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 cursor-pointer transition-all',
-            isInit ? 'neu-pill neu-pill-active shadow-md' : 'neu-pill text-ink/80 hover:-translate-y-0.5',
-          ]}
-        >
-          <span class="w-2 h-2 rounded-full" style={`background:${isInit ? '#F5D6AA' : dot}`}></span>
-          <span
-            class="text-xs sm:text-[13px] font-bold tracking-wide"
-            data-en={m.month}
-            data-hi={monthHiMap[m.month] || m.month}
-          >
-            {m.month}
-          </span>
-        </button>
-      );
-    })}
+  <!-- View Switcher: Month Card | Year Matrix -->
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted" data-en="Tap any month or compare the full year" data-hi="कोई भी माह चुनें या पूरा वर्ष एक साथ तुलना करें">
+      Tap any month or compare the full year
+    </p>
+    <div class="inline-flex items-center p-1 rounded-full bg-mist border border-sage-border" role="group" aria-label="Calendar view mode">
+      <button
+        type="button"
+        data-cal-view="card"
+        class="jh-cal-view-btn px-3.5 py-1 rounded-full text-xs font-semibold bg-forest text-white shadow-xs cursor-pointer transition-all"
+        data-en="Month Card"
+        data-hi="मासिक कार्ड"
+      >
+        Month Card
+      </button>
+      <button
+        type="button"
+        data-cal-view="matrix"
+        class="jh-cal-view-btn px-3.5 py-1 rounded-full text-xs font-semibold text-ink/80 hover:text-forest cursor-pointer transition-all"
+        data-en="Year Matrix"
+        data-hi="12-माह तालिका"
+      >
+        Year Matrix
+      </button>
+    </div>
   </div>
 
-  <!-- Active Month Glass-Neumorphic Card -->
-  <div class:list={['mt-5 neu-surface rounded-3xl transition-opacity duration-200', compact ? 'p-5 sm:p-7' : 'p-6 sm:p-8']} aria-live="polite">
+  <div class="jh-cal-card-wrap">
+    <!-- Unique 12-Month Visual Strip -->
+    <div
+      class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-12 gap-2"
+      role="tablist"
+      aria-label="Select month of the year"
+    >
+      {calendar.map((m) => {
+        const isInit = m.month === 'Jan';
+        const dot = seasonColor[m.season] || '#1E3F2E';
+        return (
+          <button
+            type="button"
+            role="tab"
+            data-month={m.month}
+            aria-selected={isInit ? 'true' : 'false'}
+            class:list={[
+              'jh-month-btn rounded-2xl py-2.5 px-2 flex flex-col items-center justify-center gap-1 cursor-pointer transition-all',
+              isInit ? 'neu-pill neu-pill-active shadow-md' : 'neu-pill text-ink/80 hover:-translate-y-0.5',
+            ]}
+          >
+            <span class="w-2 h-2 rounded-full" style={`background:${isInit ? '#F5D6AA' : dot}`}></span>
+            <span
+              class="text-xs sm:text-[13px] font-bold tracking-wide"
+              data-en={m.month}
+              data-hi={monthHiMap[m.month] || m.month}
+            >
+              {m.month}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+
+    <!-- Active Month Glass-Neumorphic Card -->
+    <div class:list={['mt-5 neu-surface rounded-3xl transition-opacity duration-200', compact ? 'p-5 sm:p-7' : 'p-6 sm:p-8']} aria-live="polite">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-5 space-y-3">
         <div class="flex flex-wrap items-center gap-2">
@@ -166,6 +219,54 @@ const nov = calendar.find((m) => m.month === 'Jan') || calendar[0];
         </div>
       </div>
     </div>
+  </div>
+  </div>
+
+  <!-- 12-Month Year Matrix View -->
+  <div class="jh-cal-matrix-wrap hidden overflow-x-auto rounded-3xl border border-sage-border bg-white shadow-sm">
+    <table class="w-full min-w-[760px] text-left border-collapse text-xs">
+      <thead>
+        <tr class="bg-forest-deep text-white text-[11px] uppercase tracking-[0.12em]">
+          <th class="px-4 py-3 font-semibold" data-en="Month" data-hi="माह">Month</th>
+          <th class="px-4 py-3 font-semibold" data-en="Season" data-hi="ऋतु">Season</th>
+          <th class="px-4 py-3 font-semibold" data-en="Crowd" data-hi="भीड़">Crowd</th>
+          <th class="px-4 py-3 font-semibold" data-en="Waterfalls" data-hi="जलप्रपात">Waterfalls</th>
+          <th class="px-4 py-3 font-semibold" data-en="Safari" data-hi="सफारी">Safari</th>
+          <th class="px-4 py-3 font-semibold" data-en="Key Festivals" data-hi="प्रमुख त्योहार">Key Festivals</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-sage-border/75">
+        {calendar.map((m, idx) => (
+          <tr
+            role="button"
+            tabindex="0"
+            data-matrix-month={m.month}
+            class:list={['jh-cal-matrix-row cursor-pointer transition-colors hover:bg-sage/45', idx % 2 === 1 ? 'bg-mist/35' : 'bg-white']}
+          >
+            <td class="px-4 py-3 font-bold text-forest-deep whitespace-nowrap">
+              <span class="inline-flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style={`background:${seasonColor[m.season] || '#1E3F2E'}`}></span>
+                <span data-en={m.fullName} data-hi={fullHiMap[m.fullName] || m.fullName}>{m.fullName}</span>
+              </span>
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              <span class:list={['px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold', seasonPillBg[m.season] || 'bg-sage text-forest']} data-en={m.season} data-hi={(m as any).seasonHi || m.season}>
+                {m.season}
+              </span>
+            </td>
+            <td class="px-4 py-3 text-ink/85 whitespace-nowrap" data-en={m.crowd} data-hi={(m as any).crowdHi || m.crowd}>{m.crowd}</td>
+            <td class="px-4 py-3 text-muted max-w-[180px]" data-en={m.waterfalls} data-hi={(m as any).waterfallsHi || m.waterfalls}>{m.waterfalls}</td>
+            <td class="px-4 py-3 text-muted max-w-[170px]" data-en={m.wildlife} data-hi={(m as any).wildlifeHi || m.wildlife}>{m.wildlife}</td>
+            <td class="px-4 py-3 text-ink/85 max-w-[200px]" data-en={m.festivals.join(' · ')} data-hi={((m as any).festivalsHi || m.festivals).join(' · ')}>
+              {m.festivals.join(' · ')}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="px-4 py-2.5 text-[11px] text-muted bg-mist/60 border-t border-sage-border/75" data-en="Tip: Tap any row to open that month's detailed card & clickable place links." data-hi="सुझाव: विस्तृत कार्ड और स्थल लिंक खोलने के लिए किसी भी माह की पंक्ति पर टैप करें।">
+      Tip: Tap any row to open that month's detailed card &amp; clickable place links.
+    </p>
   </div>
 </div>
 
@@ -272,6 +373,43 @@ const nov = calendar.find((m) => m.month === 'Jan') || calendar[0];
     }
 
     btns.forEach((b) => b.addEventListener('click', () => render(b.dataset.month)));
+
+    // Month Card | Year Matrix switcher
+    const viewBtns = Array.from(root.querySelectorAll('.jh-cal-view-btn'));
+    const cardWrap = root.querySelector('.jh-cal-card-wrap');
+    const matrixWrap = root.querySelector('.jh-cal-matrix-wrap');
+    const matrixRows = Array.from(root.querySelectorAll('.jh-cal-matrix-row'));
+
+    function setView(mode) {
+      viewBtns.forEach((vb) => {
+        const on = vb.dataset.calView === mode;
+        vb.classList.toggle('bg-forest', on);
+        vb.classList.toggle('text-white', on);
+        vb.classList.toggle('shadow-xs', on);
+        vb.classList.toggle('text-ink/80', !on);
+      });
+      cardWrap?.classList.toggle('hidden', mode !== 'card');
+      matrixWrap?.classList.toggle('hidden', mode !== 'matrix');
+    }
+
+    viewBtns.forEach((vb) => vb.addEventListener('click', () => setView(vb.dataset.calView || 'card')));
+    matrixRows.forEach((row) => {
+      const openRow = () => {
+        const code = row.getAttribute('data-matrix-month');
+        if (code) {
+          render(code);
+          setView('card');
+        }
+      };
+      row.addEventListener('click', openRow);
+      row.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openRow();
+        }
+      });
+    });
+
     window.addEventListener('ej-lang-changed', () => render(activeCode));
     render('Jan');
   });

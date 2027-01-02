@@ -172,6 +172,25 @@
         a.textContent = (hi ? data.ctaHi : data.cta) || (hi ? 'विस्तार से देखें →' : 'Explore Guide →');
         actionsEl.appendChild(a);
       }
+      if (data.eatHref || data.eatDistrict !== undefined) {
+        const eatBtn = document.createElement('button');
+        eatBtn.type = 'button';
+        eatBtn.className = 'neu-btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer';
+        eatBtn.textContent = (hi ? data.eatLabelHi : data.eatLabel) || (hi ? 'कहां खाएं देखें ↓' : 'See Where to Eat ↓');
+        eatBtn.addEventListener('click', () => {
+          closeModal();
+          if (data.eatDistrict !== undefined) {
+            window.dispatchEvent(new CustomEvent('ej-food-filter', { detail: { district: data.eatDistrict || '' } }));
+          }
+          const target = document.getElementById('eateries');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (data.eatHref) {
+            window.location.href = data.eatHref;
+          }
+        });
+        actionsEl.appendChild(eatBtn);
+      }
       if (data.mapUrl) {
         const m = document.createElement('a');
         m.href = data.mapUrl;

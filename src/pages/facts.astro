@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import factsData from '../data/facts.json';
+import quizData from '../data/gk_quiz.json';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -39,7 +40,8 @@ const jsonLd = {
         <a href="#timeline" class="px-4 py-2 rounded-full glass-dark text-white text-xs font-semibold hover:bg-white/20 transition-colors" data-en="History Timeline" data-hi="इतिहास समय-रेखा">History Timeline</a>
         <a href="#legends" class="px-4 py-2 rounded-full glass-dark text-white text-xs font-semibold hover:bg-white/20 transition-colors" data-en="Legends & Icons" data-hi="महापुरुष">Legends &amp; Icons</a>
         <a href="#quick-facts" class="px-4 py-2 rounded-full glass-dark text-white text-xs font-semibold hover:bg-white/20 transition-colors" data-en="Quick Revision" data-hi="त्वरित रिवीज़न">Quick Revision</a>
-        <a href="/exams" class="px-4 py-2 rounded-full bg-[#D69B5C] text-forest-deep text-xs font-bold hover:bg-[#e2aa6e] transition-colors" data-en="Active Exams Hub →" data-hi="सक्रिय परीक्षा केंद्र →">Active Exams Hub →</a>
+        <a href="#gk-quiz" class="px-4 py-2 rounded-full bg-[#D69B5C] text-forest-deep text-xs font-bold hover:bg-[#e2aa6e] transition-colors" data-en="GK Quiz & Flashcards" data-hi="GK क्विज़ व फ्लैशकार्ड">GK Quiz &amp; Flashcards</a>
+        <a href="/exams" class="px-4 py-2 rounded-full glass-dark text-white text-xs font-semibold hover:bg-white/20 transition-colors" data-en="Active Exams Hub →" data-hi="सक्रिय परीक्षा केंद्र →">Active Exams Hub →</a>
       </div>
     </div>
   </section>
@@ -184,4 +186,541 @@ const jsonLd = {
       </div>
     </div>
   </section>
+
+  <!-- CMP-04: Interactive Bilingual Quick-Quiz & Study Flashcards -->
+  <section id="gk-quiz" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-20">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Zero-API Practice · 18 Verified Facts" data-hi="निःशुल्क अभ्यास · 18 सत्यापित तथ्य">
+          Zero-API Practice · 18 Verified Facts
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep" data-en="Quick Revision Quiz & Flashcards" data-hi="त्वरित रिवीज़न क्विज़ एवं फ्लैशकार्ड">
+          Quick Revision Quiz &amp; Flashcards
+        </h2>
+        <p class="text-sm text-muted mt-1.5" data-en="Every question is sourced directly from Jharohar's verified State Symbols, Census 2011 Districts, History & Culture pages." data-hi="हर प्रश्न झरोहर के सत्यापित राजकीय प्रतीक, जनगणना 2011 जिलों, इतिहास और संस्कृति पेजों से लिया गया है।">
+          Every question is sourced directly from Jharohar's verified State Symbols, Census 2011 Districts, History &amp; Culture pages.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex items-center p-1 rounded-full bg-mist border border-sage-border" role="tablist" aria-label="GK revision mode">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-gk-tab="quiz"
+            class="gk-tab-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-forest text-white shadow-xs cursor-pointer transition-all"
+            data-en="Quick Quiz (10 Qs)"
+            data-hi="क्विज़ (10 प्रश्न)"
+          >
+            Quick Quiz (10 Qs)
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-gk-tab="cards"
+            class="gk-tab-btn px-4 py-1.5 rounded-full text-xs font-semibold text-ink/80 hover:text-forest cursor-pointer transition-all"
+            data-en="Study Flashcards"
+            data-hi="फ्लैशकार्ड (18)"
+          >
+            Study Flashcards
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 1: Quick Quiz -->
+    <div id="gk-panel-quiz" class="neu-surface rounded-3xl p-6 sm:p-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-sage-border/80">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="gk-progress-text" class="px-3 py-1 rounded-full bg-forest text-[#F5D6AA] text-xs font-bold tabular-nums">Question 1 / 10</span>
+          <span id="gk-topic-badge" class="px-3 py-1 rounded-full bg-sage text-forest text-xs font-semibold">State Symbols</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <span id="gk-score-badge" class="px-3 py-1 rounded-full bg-white border border-sage-border text-forest-deep tabular-nums">Score: 0</span>
+          <span id="gk-best-badge" class="px-3 py-1 rounded-full bg-[#FEF3C7] border border-[#FCD34D] text-[#92400E] tabular-nums">Best: —</span>
+        </div>
+      </div>
+
+      <div class="h-2 rounded-full neu-inset overflow-hidden">
+        <div id="gk-progress-bar" class="h-full bg-forest rounded-full transition-all duration-300" style="width: 10%"></div>
+      </div>
+
+      <!-- Active Question View -->
+      <div id="gk-question-view" class="space-y-5">
+        <h3 id="gk-q-text" class="font-display text-2xl sm:text-[1.7rem] font-semibold text-forest-deep leading-snug"></h3>
+        <div id="gk-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="gk-explain-box" class="hidden rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed space-y-2"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button
+            type="button"
+            id="gk-restart-btn"
+            class="neu-pill px-4 py-2 rounded-full text-xs font-semibold text-muted hover:text-forest cursor-pointer"
+            data-en="↺ Shuffle 10 New"
+            data-hi="↺ 10 नए प्रश्न"
+          >
+            ↺ Shuffle 10 New
+          </button>
+          <button
+            type="button"
+            id="gk-next-btn"
+            class="hidden neu-btn-primary px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
+            data-en="Next Question →"
+            data-hi="अगला प्रश्न →"
+          >
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Result Summary -->
+      <div id="gk-summary-view" class="hidden text-center py-6 space-y-4">
+        <div class="text-5xl" id="gk-summary-emoji">🏆</div>
+        <h3 class="font-display text-3xl font-semibold text-forest-deep" id="gk-summary-title">Quiz Complete!</h3>
+        <p class="font-display text-4xl font-bold text-terracotta tabular-nums" id="gk-summary-score">0 / 10</p>
+        <p class="text-sm text-muted max-w-md mx-auto leading-relaxed" id="gk-summary-msg"></p>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button
+            type="button"
+            id="gk-play-again-btn"
+            class="neu-btn-primary px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
+            data-en="Play 10 New Questions"
+            data-hi="10 नए प्रश्न खेलें"
+          >
+            Play 10 New Questions
+          </button>
+          <button
+            type="button"
+            id="gk-goto-cards-btn"
+            class="neu-pill px-5 py-2.5 rounded-full text-sm font-semibold text-forest cursor-pointer"
+            data-en="Review All 18 Flashcards →"
+            data-hi="सभी 18 फ्लैशकार्ड देखें →"
+          >
+            Review All 18 Flashcards →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Study Flashcards -->
+    <div id="gk-panel-cards" class="hidden neu-surface rounded-3xl p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="fc-counter" class="px-3 py-1 rounded-full bg-forest text-[#F5D6AA] text-xs font-bold tabular-nums">1 / 18</span>
+          <span id="fc-topic" class="px-3 py-1 rounded-full bg-sage text-forest text-xs font-semibold">Topic</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="fc-gotit-count" class="px-3 py-1 rounded-full bg-[#DCFCE7] text-[#166534] border border-[#86EFAC] text-xs font-bold tabular-nums">Got it: 0 / 18</span>
+          <button
+            type="button"
+            id="fc-shuffle-btn"
+            class="neu-pill px-3 py-1 rounded-full text-xs font-semibold text-ink/80 cursor-pointer"
+            data-en="Shuffle"
+            data-hi="क्रम बदलें"
+          >
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <!-- Tactile Flip Card -->
+      <div
+        id="fc-card"
+        role="button"
+        tabindex="0"
+        aria-label="Flip flashcard to reveal answer"
+        class="rounded-3xl border-2 border-sage-border bg-white p-7 sm:p-10 min-h-[250px] flex flex-col justify-center items-center text-center cursor-pointer transition-all hover:border-forest/50 shadow-sm focus:outline-none focus:ring-2 focus:ring-forest/30 select-none"
+      >
+        <p id="fc-side-label" class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold mb-3">Question · Click or press Space</p>
+        <p id="fc-main-text" class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep leading-snug max-w-2xl"></p>
+        <p id="fc-sub-text" class="hidden text-sm text-muted leading-relaxed mt-3 max-w-xl"></p>
+        <a
+          id="fc-source-link"
+          href="/facts"
+          class="hidden mt-4 px-4 py-1.5 rounded-full bg-sage text-forest text-xs font-bold hover:bg-forest hover:text-white transition-colors"
+        ></a>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="fc-prev-btn"
+            class="neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-forest-deep cursor-pointer"
+            data-en="← Prev"
+            data-hi="← पिछला"
+          >
+            ← Prev
+          </button>
+          <button
+            type="button"
+            id="fc-next-btn"
+            class="neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-forest-deep cursor-pointer"
+            data-en="Next →"
+            data-hi="अगला →"
+          >
+            Next →
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="fc-flip-btn"
+            class="neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-forest cursor-pointer"
+            data-en="Flip Card"
+            data-hi="उत्तर देखें"
+          >
+            Flip Card
+          </button>
+          <button
+            type="button"
+            id="fc-gotit-btn"
+            class="neu-btn-primary px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
+            data-en="✓ Got it"
+            data-hi="✓ याद हो गया"
+          >
+            ✓ Got it
+          </button>
+        </div>
+      </div>
+      <p class="text-[11px] text-muted text-center" data-en="Keyboard tip: Press Enter or Space to flip · ← / → arrows to switch cards" data-hi="कीबोर्ड सुझाव: पलटने के लिए Enter या Space दबाएं · कार्ड बदलने हेतु ← / →">
+        Keyboard tip: Press Enter or Space to flip · ← / → arrows to switch cards
+      </p>
+    </div>
+  </section>
+
+  <script define:vars={{ quizData }}>
+    const BEST_KEY = 'ej_gk_best_v1';
+    const QUIZ_SIZE = 10;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+    }
+
+    const getBest = () => {
+      try {
+        const v = Number(localStorage.getItem(BEST_KEY));
+        return Number.isFinite(v) && v > 0 ? v : 0;
+      } catch {
+        return 0;
+      }
+    };
+
+    const setBest = (score) => {
+      const prev = getBest();
+      if (score > prev) {
+        try { localStorage.setItem(BEST_KEY, String(score)); } catch {}
+        return score;
+      }
+      return prev;
+    };
+
+    // Tabs
+    const tabBtns = Array.from(document.querySelectorAll('.gk-tab-btn'));
+    const panelQuiz = document.getElementById('gk-panel-quiz');
+    const panelCards = document.getElementById('gk-panel-cards');
+    let activeTab = 'quiz';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      tabBtns.forEach((b) => {
+        const on = b.dataset.gkTab === tab;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.classList.toggle('bg-forest', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('shadow-xs', on);
+        b.classList.toggle('text-ink/80', !on);
+      });
+      panelQuiz?.classList.toggle('hidden', tab !== 'quiz');
+      panelCards?.classList.toggle('hidden', tab !== 'cards');
+    }
+
+    tabBtns.forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.gkTab || 'quiz')));
+    document.getElementById('gk-goto-cards-btn')?.addEventListener('click', () => switchTab('cards'));
+
+    // --- QUICK QUIZ ---
+    const progressText = document.getElementById('gk-progress-text');
+    const topicBadge = document.getElementById('gk-topic-badge');
+    const scoreBadge = document.getElementById('gk-score-badge');
+    const bestBadge = document.getElementById('gk-best-badge');
+    const progressBar = document.getElementById('gk-progress-bar');
+    const qView = document.getElementById('gk-question-view');
+    const sumView = document.getElementById('gk-summary-view');
+    const qText = document.getElementById('gk-q-text');
+    const optWrap = document.getElementById('gk-options');
+    const expBox = document.getElementById('gk-explain-box');
+    const nextBtn = document.getElementById('gk-next-btn');
+
+    let deck = [];
+    let qIdx = 0;
+    let score = 0;
+    let picked = null; // index chosen for current question or null
+    let finished = false;
+
+    function startQuiz() {
+      deck = shuffle(quizData).slice(0, QUIZ_SIZE);
+      qIdx = 0;
+      score = 0;
+      picked = null;
+      finished = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const hi = document.documentElement.lang === 'hi';
+      const best = getBest();
+      if (bestBadge) bestBadge.textContent = hi ? `सर्वश्रेष्ठ: ${best ? best + '/10' : '—'}` : `Best: ${best ? best + '/10' : '—'}`;
+      if (scoreBadge) scoreBadge.textContent = hi ? `स्कोर: ${score}` : `Score: ${score}`;
+
+      if (finished) {
+        qView?.classList.add('hidden');
+        sumView?.classList.remove('hidden');
+        if (progressText) progressText.textContent = hi ? 'क्विज़ पूर्ण!' : 'Quiz Complete!';
+        if (progressBar) progressBar.style.width = '100%';
+        const emojiEl = document.getElementById('gk-summary-emoji');
+        const titleEl = document.getElementById('gk-summary-title');
+        const scEl = document.getElementById('gk-summary-score');
+        const msgEl = document.getElementById('gk-summary-msg');
+        if (scEl) scEl.textContent = `${score} / ${deck.length}`;
+        if (emojiEl) emojiEl.textContent = score >= 9 ? '🏆' : score >= 7 ? '🎉' : score >= 4 ? '👍' : '📚';
+        if (titleEl) {
+          titleEl.textContent = score >= 9
+            ? (hi ? 'अद्भुत! आप झारखंड GK मास्टर हैं!' : 'Outstanding! Jharkhand GK Master!')
+            : score >= 7
+              ? (hi ? 'बहुत बढ़िया प्रदर्शन!' : 'Great Job!')
+              : (hi ? 'अच्छा प्रयास — एक बार फिर दोहराएं' : 'Good Effort — Keep Revising!');
+        }
+        if (msgEl) {
+          msgEl.textContent = hi
+            ? `आपका सर्वश्रेष्ठ स्कोर ${getBest()}/10 आपके ब्राउज़र में सहेजा गया है। सभी 18 सत्यापित तथ्यों को फ्लैशकार्ड में दोहराएं।`
+            : `Your best score (${getBest()}/10) is saved privately in your browser. Use the Study Flashcards tab to master all 18 verified facts.`;
+        }
+        return;
+      }
+
+      qView?.classList.remove('hidden');
+      sumView?.classList.add('hidden');
+      const item = deck[qIdx];
+      if (!item) return;
+
+      if (progressText) {
+        progressText.textContent = hi ? `प्रश्न ${qIdx + 1} / ${deck.length}` : `Question ${qIdx + 1} / ${deck.length}`;
+      }
+      if (topicBadge) topicBadge.textContent = hi ? item.topicHi : item.topic;
+      if (progressBar) progressBar.style.width = `${Math.round(((qIdx + 1) / deck.length) * 100)}%`;
+      if (qText) qText.textContent = hi ? item.qHi : item.q;
+
+      const opts = hi ? item.optionsHi : item.options;
+      const letters = ['A', 'B', 'C', 'D'];
+      if (optWrap) {
+        optWrap.innerHTML = opts
+          .map((opt, idx) => {
+            let cls = 'bg-white border-sage-border text-ink hover:border-forest hover:bg-mist/60';
+            let icon = letters[idx];
+            if (picked !== null) {
+              if (idx === item.answerIdx) {
+                cls = 'bg-[#DCFCE7] border-[#22C55E] text-[#166534] font-semibold';
+                icon = '✓';
+              } else if (idx === picked) {
+                cls = 'bg-[#FEE2E2] border-[#EF4444] text-[#991B1B]';
+                icon = '✕';
+              } else {
+                cls = 'bg-white/60 border-sage-border/60 text-muted opacity-75';
+              }
+            }
+            return `<button type="button" data-opt-idx="${idx}" ${picked !== null ? 'disabled' : ''} class="w-full text-left px-4 py-3.5 rounded-2xl border-2 transition-all flex items-center gap-3 text-sm ${picked === null ? 'cursor-pointer' : 'cursor-default'} ${cls}">
+              <span class="w-7 h-7 rounded-full bg-mist border border-sage-border/70 flex items-center justify-center text-xs font-bold shrink-0">${icon}</span>
+              <span>${escapeHtml(opt)}</span>
+            </button>`;
+          })
+          .join('');
+
+        if (picked === null) {
+          optWrap.querySelectorAll('button[data-opt-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-opt-idx'));
+              picked = idx;
+              if (idx === item.answerIdx) score++;
+              renderQuiz();
+            });
+          });
+        }
+      }
+
+      if (expBox) {
+        if (picked === null) {
+          expBox.classList.add('hidden');
+        } else {
+          const ok = picked === item.answerIdx;
+          expBox.className = `rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed space-y-2 ${ok ? 'bg-[#F0FDF4] border-[#86EFAC] text-[#166534]' : 'bg-[#FFFBEB] border-[#FCD34D] text-[#78350F]'}`;
+          const headline = ok
+            ? (hi ? '✓ बिल्कुल सही!' : '✓ Correct!')
+            : (hi ? '✕ सही उत्तर हाइलाइट किया गया है' : '✕ Not quite — correct answer highlighted');
+          const expl = hi ? item.explainHi : item.explain;
+          const lnkLbl = hi ? item.linkLabelHi : item.linkLabel;
+          expBox.innerHTML = `<p class="font-bold">${headline}</p>
+            <p class="text-ink/85">${escapeHtml(expl)}</p>
+            <a href="${escapeHtml(item.linkHref)}" class="inline-flex items-center gap-1 font-bold text-forest hover:text-terracotta underline underline-offset-2 text-xs pt-1">${escapeHtml(lnkLbl)}</a>`;
+        }
+      }
+
+      if (nextBtn) {
+        if (picked === null) {
+          nextBtn.classList.add('hidden');
+        } else {
+          nextBtn.classList.remove('hidden');
+          const isLast = qIdx === deck.length - 1;
+          nextBtn.textContent = isLast
+            ? (hi ? 'परिणाम देखें →' : 'See Final Score →')
+            : (hi ? 'अगला प्रश्न →' : 'Next Question →');
+        }
+      }
+    }
+
+    nextBtn?.addEventListener('click', () => {
+      if (qIdx < deck.length - 1) {
+        qIdx++;
+        picked = null;
+      } else {
+        finished = true;
+        setBest(score);
+      }
+      renderQuiz();
+    });
+    document.getElementById('gk-restart-btn')?.addEventListener('click', startQuiz);
+    document.getElementById('gk-play-again-btn')?.addEventListener('click', startQuiz);
+
+    // --- FLASHCARDS ---
+    const fcCounter = document.getElementById('fc-counter');
+    const fcTopic = document.getElementById('fc-topic');
+    const fcGotCount = document.getElementById('fc-gotit-count');
+    const fcCard = document.getElementById('fc-card');
+    const fcSideLabel = document.getElementById('fc-side-label');
+    const fcMain = document.getElementById('fc-main-text');
+    const fcSub = document.getElementById('fc-sub-text');
+    const fcLink = document.getElementById('fc-source-link');
+    const fcFlipBtn = document.getElementById('fc-flip-btn');
+    const fcGotBtn = document.getElementById('fc-gotit-btn');
+
+    let fcDeck = [...quizData];
+    let fcIdx = 0;
+    let fcFlipped = false;
+    const fcGotSet = new Set();
+
+    function renderCard() {
+      const hi = document.documentElement.lang === 'hi';
+      const item = fcDeck[fcIdx];
+      if (!item) return;
+
+      if (fcCounter) fcCounter.textContent = `${fcIdx + 1} / ${fcDeck.length}`;
+      if (fcTopic) fcTopic.textContent = hi ? item.topicHi : item.topic;
+      if (fcGotCount) {
+        fcGotCount.textContent = hi
+          ? `याद हो गए: ${fcGotSet.size} / ${fcDeck.length}`
+          : `Got it: ${fcGotSet.size} / ${fcDeck.length}`;
+      }
+
+      const key = item.q;
+      const isGot = fcGotSet.has(key);
+      if (fcGotBtn) {
+        fcGotBtn.textContent = isGot
+          ? (hi ? '★ याद है (हटाएं)' : '★ Marked Got it')
+          : (hi ? '✓ याद हो गया' : '✓ Got it');
+      }
+      if (fcFlipBtn) {
+        fcFlipBtn.textContent = fcFlipped
+          ? (hi ? 'प्रश्न देखें' : 'Show Question')
+          : (hi ? 'उत्तर देखें' : 'Reveal Answer');
+      }
+
+      if (fcFlipped) {
+        fcCard?.classList.remove('bg-white', 'border-sage-border');
+        fcCard?.classList.add('bg-[#F4FBF5]', 'border-[#22C55E]');
+        if (fcSideLabel) fcSideLabel.textContent = hi ? 'उत्तर · पलटने हेतु क्लिक करें' : 'Answer · Click to flip back';
+        const ans = (hi ? item.optionsHi : item.options)[item.answerIdx];
+        if (fcMain) fcMain.textContent = ans;
+        if (fcSub) {
+          fcSub.textContent = hi ? item.explainHi : item.explain;
+          fcSub.classList.remove('hidden');
+        }
+        if (fcLink) {
+          fcLink.textContent = hi ? item.linkLabelHi : item.linkLabel;
+          fcLink.setAttribute('href', item.linkHref);
+          fcLink.classList.remove('hidden');
+        }
+      } else {
+        fcCard?.classList.add('bg-white', 'border-sage-border');
+        fcCard?.classList.remove('bg-[#F4FBF5]', 'border-[#22C55E]');
+        if (fcSideLabel) fcSideLabel.textContent = hi ? 'प्रश्न · उत्तर हेतु क्लिक करें या Space दबाएं' : 'Question · Click or press Space';
+        if (fcMain) fcMain.textContent = hi ? item.qHi : item.q;
+        fcSub?.classList.add('hidden');
+        fcLink?.classList.add('hidden');
+      }
+    }
+
+    function flipCard() {
+      fcFlipped = !fcFlipped;
+      renderCard();
+    }
+    function prevCard() {
+      fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length;
+      fcFlipped = false;
+      renderCard();
+    }
+    function nextCard() {
+      fcIdx = (fcIdx + 1) % fcDeck.length;
+      fcFlipped = false;
+      renderCard();
+    }
+
+    fcCard?.addEventListener('click', (e) => {
+      if (e.target.closest('a')) return;
+      flipCard();
+    });
+    fcCard?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevCard();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        nextCard();
+      }
+    });
+    fcFlipBtn?.addEventListener('click', flipCard);
+    document.getElementById('fc-prev-btn')?.addEventListener('click', prevCard);
+    document.getElementById('fc-next-btn')?.addEventListener('click', nextCard);
+    document.getElementById('fc-shuffle-btn')?.addEventListener('click', () => {
+      fcDeck = shuffle(quizData);
+      fcIdx = 0;
+      fcFlipped = false;
+      renderCard();
+    });
+    fcGotBtn?.addEventListener('click', () => {
+      const item = fcDeck[fcIdx];
+      if (!item) return;
+      if (fcGotSet.has(item.q)) fcGotSet.delete(item.q);
+      else fcGotSet.add(item.q);
+      renderCard();
+    });
+
+    window.addEventListener('ej-lang-changed', () => {
+      renderQuiz();
+      renderCard();
+    });
+
+    startQuiz();
+    renderCard();
+  </script>
 </BaseLayout>
