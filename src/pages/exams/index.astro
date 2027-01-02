@@ -31,6 +31,11 @@ const jsonLd = {
   <!-- Calm Editorial Exam Hero -->
   <section class="pt-28 pb-12 bg-gradient-to-b from-forest-deep via-[#173527] to-[#1E4331] text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-white/75 mb-4">
+        <a href="/" class="hover:text-white underline-offset-2 hover:underline" data-i18n="nav.home">Home</a>
+        <span>/</span>
+        <span class="text-white font-semibold" data-i18n="nav.exams">Exams</span>
+      </nav>
       <div class="flex flex-wrap items-center gap-2.5 mb-4">
         <span class="px-3.5 py-1 rounded-full bg-white/14 border border-white/25 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5D6AA]" data-en="Jharohar Exam Desk · Zero Ads" data-hi="झरोहर परीक्षा केंद्र · बिना विज्ञापन">
           Jharohar Exam Desk · Zero Ads
@@ -43,24 +48,31 @@ const jsonLd = {
       <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.08] max-w-4xl" data-en="Active Jharkhand Exams & Official Updates" data-hi="झारखंड की सक्रिय परीक्षाएं और आधिकारिक अपडेट">
         Active Jharkhand Exams &amp; Official Updates
       </h1>
-      <p class="mt-4 text-base sm:text-lg text-white/82 max-w-2xl leading-relaxed" data-en="Sorted by popularity & live urgency — clean bilingual (EN / हिंदी) guides with syllabus links to Jharkhand Kosh & all 24 Districts, direct .gov.in portals, and zero clickbait." data-hi="लोकप्रियता व ताजा समय-सीमा के क्रम में — हिंदी व अंग्रेजी में साफ गाइड, झारखंड कोष से जुड़े सिलेबस और सीधे आधिकारिक .gov.in लिंक।">
-        Sorted by popularity &amp; live urgency — clean bilingual (EN / हिंदी) guides with syllabus links to Jharkhand Kosh &amp; all 24 Districts, direct .gov.in portals, and zero clickbait.
+      <p class="mt-4 text-base sm:text-lg text-white/82 max-w-2xl leading-relaxed" data-en="Sorted by popularity & live urgency — clean bilingual (EN / हिंदी) guides with direct official PDFs, syllabus links to Jharkhand Kosh & all 24 Districts, and zero clickbait." data-hi="लोकप्रियता व ताजा समय-सीमा के क्रम में — हिंदी व अंग्रेजी में साफ गाइड, सीधी आधिकारिक PDFs, और झारखंड कोष व सभी 24 जिलों से जुड़े लिंक।">
+        Sorted by popularity &amp; live urgency — clean bilingual (EN / हिंदी) guides with direct official PDFs, syllabus links to Jharkhand Kosh &amp; all 24 Districts, and zero clickbait.
       </p>
 
-      <!-- Live Urgent Strip -->
-      <div class="mt-7 rounded-2xl bg-white/10 backdrop-blur border border-white/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- Live Urgent Strip with Clickable Links -->
+      <div class="mt-7 rounded-2xl bg-white/10 backdrop-blur border border-white/20 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="flex items-start gap-3">
           <span class="w-2.5 h-2.5 rounded-full bg-[#4ADE80] animate-pulse mt-1.5 shrink-0"></span>
-          <div class="text-sm">
+          <div class="text-sm leading-relaxed">
             <strong class="text-[#F5D6AA]" data-en={`Live Now (${activeCount} active notices): `} data-hi={`अभी सक्रिय (${activeCount} प्रमुख नोटिस): `}>Live Now ({activeCount} active notices): </strong>
-            <span class="text-white/90" data-en="JTET 2026 Answer-Key Objection Window (till 11 Jan 2027) · Dhanbad & Garhwa district notices." data-hi="JTET 2026 आंसर-की आपत्ति विंडो (11 जनवरी 2027 तक) · धनबाद व गढ़वा जिला नोटिस।">
-              JTET 2026 Answer-Key Objection Window (till 11 Jan 2027) · Dhanbad &amp; Garhwa district notices.
-            </span>
+            <a href="/exams/jtet" class="text-white underline decoration-[#F5D6AA]/60 underline-offset-2 hover:text-[#F5D6AA] font-medium" data-en="JTET 2026 Objection Window (till 11 Jan)" data-hi="JTET 2026 आपत्ति विंडो (11 जन तक)">JTET 2026 Objection Window (till 11 Jan)</a>
+            <span class="text-white/60 mx-1.5">·</span>
+            <a href="https://dhanbad.nic.in/notice_category/recruitment/" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-[#F5D6AA]/60 underline-offset-2 hover:text-[#F5D6AA] font-medium" data-en="Dhanbad DHS ↗" data-hi="धनबाद DHS ↗">Dhanbad DHS ↗</a>
+            <span class="text-white/60 mx-1.5">·</span>
+            <a href="https://garhwa.nic.in/notice_category/recruitment/" target="_blank" rel="noopener noreferrer" class="text-white underline decoration-[#F5D6AA]/60 underline-offset-2 hover:text-[#F5D6AA] font-medium" data-en="Garhwa Claims (1–20 Jan) ↗" data-hi="गढ़वा दावा/आपत्ति (1–20 जन) ↗">Garhwa Claims (1–20 Jan) ↗</a>
           </div>
         </div>
-        <a href="/exams/jtet" class="px-4 py-2 rounded-full bg-white text-forest-deep text-xs font-bold shrink-0 self-start sm:self-auto hover:bg-mist transition-colors" data-en="Open JTET 2026 →" data-hi="JTET 2026 खोलें →">
-          Open JTET 2026 →
-        </a>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="https://jacexamportal.in/web_notice/2026_JHTET_PRESS_ADV.pdf" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-full bg-[#D69B5C] text-forest-deep text-xs font-bold hover:bg-[#e2aa6e] transition-colors" data-en="JTET Advt. PDF ↗" data-hi="JTET विज्ञप्ति PDF ↗">
+            JTET Advt. PDF ↗
+          </a>
+          <a href="/exams/jtet" class="px-4 py-2 rounded-full bg-white text-forest-deep text-xs font-bold hover:bg-mist transition-colors" data-en="Open JTET 2026 →" data-hi="JTET 2026 खोलें →">
+            Open JTET 2026 →
+          </a>
+        </div>
       </div>
     </div>
   </section>

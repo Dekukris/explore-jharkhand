@@ -6,8 +6,8 @@
     {
       "name": "JPSC Official Portal",
       "nameHi": "JPSC आधिकारिक पोर्टल",
-      "role": "Civil Services, ACF/FRO, Judiciary, Lectureship",
-      "roleHi": "सिविल सेवा, वन सेवा, न्यायिक व प्राध्यापक भर्ती",
+      "role": "Civil Services (Advt. 01/2026), ACF/FRO, Judiciary",
+      "roleHi": "सिविल सेवा (विज्ञापन 01/2026), वन सेवा, न्यायिक भर्ती",
       "url": "https://www.jpsc.gov.in/"
     },
     {
@@ -18,25 +18,25 @@
       "url": "https://jssc.jharkhand.gov.in/"
     },
     {
-      "name": "JAC Official Portal",
-      "nameHi": "JAC आधिकारिक पोर्टल",
-      "role": "Class 10th/12th Board & JTET",
-      "roleHi": "मैट्रिक (10वीं), इंटर (12वीं) बोर्ड एवं JTET",
-      "url": "https://jac.jharkhand.gov.in/"
+      "name": "JAC Main & Exam Portal",
+      "nameHi": "JAC मुख्य व परीक्षा पोर्टल",
+      "role": "Class 10th/12th Board & JTET 2026 Notices",
+      "roleHi": "मैट्रिक (10वीं), इंटर (12वीं) बोर्ड एवं JTET 2026 नोटिस",
+      "url": "https://jacexamportal.in/notice.html"
     },
     {
-      "name": "JCECEB Official Portal",
-      "nameHi": "JCECEB आधिकारिक पोर्टल",
+      "name": "JCECEB Important Notices",
+      "nameHi": "JCECEB महत्वपूर्ण नोटिस",
       "role": "Polytechnic (PECE), B.Ed, Agriculture, Nursing",
       "roleHi": "पॉलिटेक्निक (PECE), बी.एड, कृषि, नर्सिंग प्रवेश",
-      "url": "https://jceceb.jharkhand.gov.in/"
+      "url": "https://jceceb.jharkhand.gov.in/Links/imp_notices.aspx"
     },
     {
-      "name": "District Recruitment Notices",
-      "nameHi": "जिला स्तरीय भर्ती सूचनाएं (*.nic.in)",
-      "role": "Live district notices (e.g., Dhanbad, Garhwa, Ranchi)",
-      "roleHi": "धनबाद, गढ़वा, रांची आदि जिलों की सीधी भर्ती सूचनाएं",
-      "url": "https://www.jharkhand.gov.in/"
+      "name": "District Recruitment (*.nic.in)",
+      "nameHi": "जिला स्तरीय भर्ती (*.nic.in)",
+      "role": "Dhanbad, Garhwa & all 24 district notices",
+      "roleHi": "धनबाद, गढ़वा व सभी 24 जिलों की सीधी भर्ती सूचनाएं",
+      "url": "https://dhanbad.nic.in/notice_category/recruitment/"
     }
   ],
   "exams": [
@@ -57,23 +57,57 @@
       "urgentBannerHi": "आंसर-की आपत्ति विंडो: 30 दिसंबर 2026 – 11 जनवरी 2027",
       "vacancies": "Eligibility Test (Paper 1 & 2)",
       "vacanciesHi": "पात्रता परीक्षा (पेपर 1 व 2)",
-      "summary": "Conducted on 1 Nov 2026 by JAC (Advt. No. 62/2026). Provisional answer keys released on 24 Dec 2026 — candidates can raise objections online with valid proof till 11 Jan 2027.",
-      "summaryHi": "जैक द्वारा 1 नवंबर 2026 को आयोजित (विज्ञापन 62/2026)। प्रोविजनल आंसर-की 24 दिसंबर 2026 को जारी हुई — 11 जनवरी 2027 तक साक्ष्य सहित ऑनलाइन आपत्ति दर्ज की जा सकती है।",
-      "eligibility": "Paper 1 (Classes 1–5): Inter + D.El.Ed / equivalent. Paper 2 (Classes 6–8): Graduation + B.Ed / D.El.Ed (as per official Advt. 62/2026).",
-      "eligibilityHi": "पेपर 1 (कक्षा 1–5): इंटर + D.El.Ed / समकक्ष। पेपर 2 (कक्षा 6–8): स्नातक + B.Ed / D.El.Ed (आधिकारिक विज्ञापन 62/2026 देखें)।",
-      "feeSummary": "Refer to official JAC Advt. No. 62/2026 fee schedule.",
-      "feeSummaryHi": "शुल्क विवरण के लिए आधिकारिक JAC विज्ञापन 62/2026 देखें।",
+      "summary": "Conducted on 1 Nov 2026 by JAC (original Advt. No. 24/2026; exam/admit-card Notice No. 62/2026 dated 28 Sep 2026). Provisional answer keys released on 24 Dec 2026 — candidates can raise objections online with valid proof till 11 Jan 2027.",
+      "summaryHi": "जैक द्वारा 1 नवंबर 2026 को आयोजित (मूल विज्ञापन 24/2026; परीक्षा नोटिस 62/2026 दिनांक 28 सितंबर 2026)। प्रोविजनल आंसर-की 24 दिसंबर 2026 को जारी हुई — 11 जनवरी 2027 तक साक्ष्य सहित ऑनलाइन आपत्ति दर्ज की जा सकती है।",
+      "eligibility": "Paper 1 (Classes 1–5): Inter + D.El.Ed / equivalent. Paper 2 (Classes 6–8): Graduation + B.Ed / D.El.Ed (refer to official Press Advt. 24/2026 & Notice 62/2026).",
+      "eligibilityHi": "पेपर 1 (कक्षा 1–5): इंटर + D.El.Ed / समकक्ष। पेपर 2 (कक्षा 6–8): स्नातक + B.Ed / D.El.Ed (आधिकारिक विज्ञप्ति 24/2026 व नोटिस 62/2026 देखें)।",
+      "feeSummary": "Refer to official JAC JHTET 2026 Press Advertisement / Notification fee schedule.",
+      "feeSummaryHi": "शुल्क विवरण के लिए आधिकारिक JAC JHTET 2026 विज्ञप्ति / अधिसूचना देखें।",
       "selectionProcess": "Written OMR Exam (Paper 1 / Paper 2) → Answer Key & Objections → Final Result & Eligibility Certificate.",
       "selectionProcessHi": "लिखित OMR परीक्षा (पेपर 1 / पेपर 2) → आंसर-की व आपत्ति → अंतिम परिणाम व पात्रता प्रमाण-पत्र।",
       "keyDates": [
-        { "event": "Exam Date (Held)", "eventHi": "परीक्षा तिथि (संपन्न)", "date": "01 Nov 2026", "dateHi": "01 नवंबर 2026" },
-        { "event": "Provisional Answer Key", "eventHi": "प्रोविजनल आंसर-की जारी", "date": "24 Dec 2026", "dateHi": "24 दिसंबर 2026" },
-        { "event": "Objection Window", "eventHi": "आपत्ति दर्ज करने की तिथि", "date": "30 Dec 2026 – 11 Jan 2027", "dateHi": "30 दिसंबर 2026 – 11 जनवरी 2027" },
-        { "event": "Final Result (Expected)", "eventHi": "अंतिम परिणाम (संभावित)", "date": "Check official portal", "dateHi": "आधिकारिक पोर्टल पर देखें" }
+        {
+          "event": "Exam Date (Held)",
+          "eventHi": "परीक्षा तिथि (संपन्न)",
+          "date": "01 Nov 2026",
+          "dateHi": "01 नवंबर 2026",
+          "url": "https://jacexamportal.in/jhtet.html"
+        },
+        {
+          "event": "Provisional Answer Key",
+          "eventHi": "प्रोविजनल आंसर-की जारी",
+          "date": "24 Dec 2026",
+          "dateHi": "24 दिसंबर 2026",
+          "url": "https://jacexamportal.in/jhtet.html"
+        },
+        {
+          "event": "Objection Window",
+          "eventHi": "आपत्ति दर्ज करने की तिथि",
+          "date": "30 Dec 2026 – 11 Jan 2027",
+          "dateHi": "30 दिसंबर 2026 – 11 जनवरी 2027",
+          "url": "https://jacexamportal.in/jhtet.html"
+        },
+        {
+          "event": "Final Result (Expected)",
+          "eventHi": "अंतिम परिणाम (संभावित)",
+          "date": "Check official portal",
+          "dateHi": "आधिकारिक पोर्टल पर देखें",
+          "url": "https://jac.jharkhand.gov.in/"
+        }
       ],
       "pattern": [
-        { "stage": "Paper 1 (Classes 1–5)", "stageHi": "पेपर 1 (कक्षा 1–5)", "subjects": "CDP, Languages (incl. Regional), Mathematics, EVS", "subjectsHi": "बाल विकास, भाषाएं (क्षेत्रीय भाषा सहित), गणित, पर्यावरण" },
-        { "stage": "Paper 2 (Classes 6–8)", "stageHi": "पेपर 2 (कक्षा 6–8)", "subjects": "CDP, Languages, Maths/Science OR Social Studies", "subjectsHi": "बाल विकास, भाषाएं, गणित/विज्ञान या सामाजिक अध्ययन" }
+        {
+          "stage": "Paper 1 (Classes 1–5)",
+          "stageHi": "पेपर 1 (कक्षा 1–5)",
+          "subjects": "CDP, Languages (incl. Regional), Mathematics, EVS",
+          "subjectsHi": "बाल विकास, भाषाएं (क्षेत्रीय भाषा सहित), गणित, पर्यावरण"
+        },
+        {
+          "stage": "Paper 2 (Classes 6–8)",
+          "stageHi": "पेपर 2 (कक्षा 6–8)",
+          "subjects": "CDP, Languages, Maths/Science OR Social Studies",
+          "subjectsHi": "बाल विकास, भाषाएं, गणित/विज्ञान या सामाजिक अध्ययन"
+        }
       ],
       "checklist": [
         "Download provisional answer key PDF & match OMR copy",
@@ -88,8 +122,26 @@
         "रसीद/पावती संख्या सुरक्षित रखें"
       ],
       "studyLinks": [
-        { "label": "Jharkhand Kosh (Facts & Symbols)", "labelHi": "झारखंड कोष (तथ्य व प्रतीक)", "href": "/facts" },
-        { "label": "Culture, Tribes & Festivals", "labelHi": "संस्कृति, जनजातियां व पर्व", "href": "/culture" }
+        {
+          "label": "Jharkhand Kosh (Facts & Symbols)",
+          "labelHi": "झारखंड कोष (तथ्य व प्रतीक)",
+          "href": "/facts"
+        },
+        {
+          "label": "Culture, Tribes & Festivals",
+          "labelHi": "संस्कृति, जनजातियां व पर्व",
+          "href": "/culture"
+        },
+        {
+          "label": "Ranchi (JAC HQ District)",
+          "labelHi": "रांची (JAC मुख्यालय जिला)",
+          "href": "/districts/ranchi"
+        },
+        {
+          "label": "All 24 Districts & Languages",
+          "labelHi": "सभी 24 जिले व भाषाएं",
+          "href": "/districts"
+        }
       ],
       "faqs": [
         {
@@ -107,9 +159,40 @@
       ],
       "officialUrl": "https://jac.jharkhand.gov.in/",
       "officialLabel": "JAC Official Portal",
-      "sourceNote": "Compiled from JAC/public reports (Advt. 62/2026, updated Dec 2026). Confirm official objection links directly on jac.jharkhand.gov.in / jacexamportal.in.",
-      "sourceNoteHi": "सार्वजनिक रिपोर्ट व JAC सूचना (विज्ञापन 62/2026) पर आधारित — अंतिम पुष्टि jac.jharkhand.gov.in / jacexamportal.in पर करें।",
-      "lastVerified": "2027-01-02"
+      "sourceNote": "Linked directly to verified official JAC pages (jacexamportal.in/jhtet.html & 2026_JHTET_PRESS_ADV.pdf, Notice 62/2026 against Advt. 24/2026). Confirm live objection links directly on JAC portals.",
+      "sourceNoteHi": "सत्यापित आधिकारिक JAC पेज (jacexamportal.in/jhtet.html व 2026_JHTET_PRESS_ADV.pdf) से सीधे जुड़ा। अंतिम आपत्ति लिंक पोर्टल पर जांचें।",
+      "lastVerified": "2027-01-02",
+      "advtRef": {
+        "label": "JHTET 2026 Press Advt. PDF",
+        "labelHi": "JHTET 2026 विज्ञप्ति PDF",
+        "url": "https://jacexamportal.in/web_notice/2026_JHTET_PRESS_ADV.pdf"
+      },
+      "documents": [
+        {
+          "label": "JHTET 2026 Press Advertisement (PDF)",
+          "labelHi": "JHTET 2026 प्रेस विज्ञप्ति (PDF)",
+          "type": "PDF",
+          "url": "https://jacexamportal.in/web_notice/2026_JHTET_PRESS_ADV.pdf"
+        },
+        {
+          "label": "JHTET 2026 Official Exam Page",
+          "labelHi": "JHTET 2026 आधिकारिक परीक्षा पेज",
+          "type": "PORTAL",
+          "url": "https://jacexamportal.in/jhtet.html"
+        },
+        {
+          "label": "JAC Downloads & Web Notices",
+          "labelHi": "JAC डाउनलोड व वेब नोटिस",
+          "type": "NOTICE",
+          "url": "https://jacexamportal.in/notice.html"
+        },
+        {
+          "label": "JAC Main Portal (jac.jharkhand.gov.in)",
+          "labelHi": "JAC मुख्य पोर्टल",
+          "type": "PORTAL",
+          "url": "https://jac.jharkhand.gov.in/"
+        }
+      ]
     },
     {
       "slug": "jpsc-civil-services",
@@ -137,14 +220,47 @@
       "selectionProcess": "Preliminary (2 Objective Papers) → Mains (6 Written Papers) → Interview (Personality Test).",
       "selectionProcessHi": "प्रारंभिक परीक्षा (2 वस्तुनिष्ठ पेपर) → मुख्य परीक्षा (6 लिखित पेपर) → साक्षात्कार।",
       "keyDates": [
-        { "event": "Notification (Advt. 01/2026)", "eventHi": "विज्ञापन संख्या 01/2026", "date": "Jan 2026", "dateHi": "जनवरी 2026" },
-        { "event": "Prelims (Reported)", "eventHi": "प्रारंभिक परीक्षा (रिपोर्ट)", "date": "Apr 2026", "dateHi": "अप्रैल 2026" },
-        { "event": "Mains / Official Press Release", "eventHi": "मुख्य परीक्षा / प्रेस विज्ञप्ति", "date": "Track on jpsc.gov.in", "dateHi": "jpsc.gov.in पर देखें" }
+        {
+          "event": "Notification (Advt. 01/2026)",
+          "eventHi": "विज्ञापन संख्या 01/2026",
+          "date": "Jan 2026",
+          "dateHi": "जनवरी 2026",
+          "url": "https://www.jpsc.gov.in/data/Advertisement_01_26_dated_29_01_2026-1.pdf"
+        },
+        {
+          "event": "Prelims (Reported)",
+          "eventHi": "प्रारंभिक परीक्षा (रिपोर्ट)",
+          "date": "Apr 2026",
+          "dateHi": "अप्रैल 2026",
+          "url": "https://www.jpsc.gov.in/Examination-Links.php"
+        },
+        {
+          "event": "Mains / Official Press Release",
+          "eventHi": "मुख्य परीक्षा / प्रेस विज्ञप्ति",
+          "date": "Track on jpsc.gov.in",
+          "dateHi": "jpsc.gov.in पर देखें",
+          "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf"
+        }
       ],
       "pattern": [
-        { "stage": "Prelims Paper I", "stageHi": "प्रारंभिक पेपर I", "subjects": "General Studies (History, Geography, Polity, Economy, Science)", "subjectsHi": "सामान्य अध्ययन (इतिहास, भूगोल, राजव्यवस्था, अर्थशास्त्र, विज्ञान)" },
-        { "stage": "Prelims Paper II", "stageHi": "प्रारंभिक पेपर II", "subjects": "Jharkhand Special GS (History, Movements, Tribes, Festivals, Land Laws)", "subjectsHi": "झारखंड विशेष (इतिहास, आंदोलन, जनजातियां, संस्कृति, भूमि कानून)" },
-        { "stage": "Mains (6 Papers)", "stageHi": "मुख्य परीक्षा (6 पेपर)", "subjects": "Hindi/English, Language & Lit, Social Sciences, Science, Economy", "subjectsHi": "हिंदी/अंग्रेजी, भाषा व साहित्य, सामाजिक विज्ञान, विज्ञान, अर्थव्यवस्था" }
+        {
+          "stage": "Prelims Paper I",
+          "stageHi": "प्रारंभिक पेपर I",
+          "subjects": "General Studies (History, Geography, Polity, Economy, Science)",
+          "subjectsHi": "सामान्य अध्ययन (इतिहास, भूगोल, राजव्यवस्था, अर्थशास्त्र, विज्ञान)"
+        },
+        {
+          "stage": "Prelims Paper II",
+          "stageHi": "प्रारंभिक पेपर II",
+          "subjects": "Jharkhand Special GS (History, Movements, Tribes, Festivals, Land Laws)",
+          "subjectsHi": "झारखंड विशेष (इतिहास, आंदोलन, जनजातियां, संस्कृति, भूमि कानून)"
+        },
+        {
+          "stage": "Mains (6 Papers)",
+          "stageHi": "मुख्य परीक्षा (6 पेपर)",
+          "subjects": "Hindi/English, Language & Lit, Social Sciences, Science, Economy",
+          "subjectsHi": "हिंदी/अंग्रेजी, भाषा व साहित्य, सामाजिक विज्ञान, विज्ञान, अर्थव्यवस्था"
+        }
       ],
       "checklist": [
         "Master Jharkhand History (Santhal Hul, Ulgulan, Nagvanshi, Chero)",
@@ -159,9 +275,26 @@
         "मुख्य परीक्षा/नोटिस हेतु साप्ताहिक jpsc.gov.in जांचें"
       ],
       "studyLinks": [
-        { "label": "All 24 Districts (Census 2011 + ST%)", "labelHi": "सभी 24 जिले (Census 2011 व ST%)", "href": "/districts" },
-        { "label": "Jharkhand Kosh (History, Symbols, Legends)", "labelHi": "झारखंड कोष (इतिहास, प्रतीक, महापुरुष)", "href": "/facts" },
-        { "label": "Festivals, Artforms & Tribal Culture", "labelHi": "पर्व, लोक कला व आदिवासी संस्कृति", "href": "/culture" }
+        {
+          "label": "Jharkhand Kosh (History & Timeline)",
+          "labelHi": "झारखंड कोष (इतिहास व समय-रेखा)",
+          "href": "/facts#timeline"
+        },
+        {
+          "label": "All 24 Districts (Census 2011 + ST%)",
+          "labelHi": "सभी 24 जिले (Census 2011 व ST%)",
+          "href": "/districts"
+        },
+        {
+          "label": "Legends (Birsa Munda, Sidho-Kanhu)",
+          "labelHi": "महापुरुष (बिरसा मुंडा, सिद्धो-कान्हू)",
+          "href": "/facts#legends"
+        },
+        {
+          "label": "Ranchi (JPSC HQ District)",
+          "labelHi": "रांची (JPSC मुख्यालय जिला)",
+          "href": "/districts/ranchi"
+        }
       ],
       "faqs": [
         {
@@ -175,7 +308,38 @@
       "officialLabel": "JPSC Official Portal",
       "sourceNote": "References JPSC Advt. No. 01/2026 notices published on jpsc.gov.in (incl. 29-07-2026 notice). Verify live Mains/court updates directly on jpsc.gov.in.",
       "sourceNoteHi": "jpsc.gov.in के विज्ञापन 01/2026 नोटिस पर आधारित। ताजा मुख्य परीक्षा व विज्ञप्ति jpsc.gov.in पर सत्यापित करें।",
-      "lastVerified": "2027-01-02"
+      "lastVerified": "2027-01-02",
+      "advtRef": {
+        "label": "Advt. No. 01/2026 Full PDF",
+        "labelHi": "विज्ञापन संख्या 01/2026 पूर्ण PDF",
+        "url": "https://www.jpsc.gov.in/data/Advertisement_01_26_dated_29_01_2026-1.pdf"
+      },
+      "documents": [
+        {
+          "label": "Official Advt. No. 01/2026 Notification (PDF)",
+          "labelHi": "आधिकारिक विज्ञापन संख्या 01/2026 (PDF)",
+          "type": "PDF",
+          "url": "https://www.jpsc.gov.in/data/Advertisement_01_26_dated_29_01_2026-1.pdf"
+        },
+        {
+          "label": "Press Release — 103 Posts (29 Jan 2026 PDF)",
+          "labelHi": "प्रेस विज्ञप्ति — 103 पद (29 जन 2026 PDF)",
+          "type": "PDF",
+          "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_29_01_2026.pdf"
+        },
+        {
+          "label": "Mains Date Change Notice (09 Jul 2026 PDF)",
+          "labelHi": "मुख्य परीक्षा तिथि सूचना (09 जुला 2026 PDF)",
+          "type": "PDF",
+          "url": "https://www.jpsc.gov.in/data/Press_Release_01_26_dated_09_07_2026.pdf"
+        },
+        {
+          "label": "JPSC Recent Examinations & Status",
+          "labelHi": "JPSC परीक्षा स्थिति व लिंक",
+          "type": "PORTAL",
+          "url": "https://www.jpsc.gov.in/Examination-Links.php"
+        }
+      ]
     },
     {
       "slug": "jac-board-2027",
@@ -203,13 +367,41 @@
       "selectionProcess": "Theory Written Exams (3 hrs + 15 min reading) + Practical / Internal Assessment.",
       "selectionProcessHi": "लिखित सैद्धांतिक परीक्षा (3 घंटे + 15 मिनट पढ़ने हेतु) + प्रायोगिक / आंतरिक मूल्यांकन।",
       "keyDates": [
-        { "event": "Application Form Last Date", "eventHi": "आवेदन फॉर्म की अंतिम तिथि", "date": "26 Nov 2026 (Closed)", "dateHi": "26 नवंबर 2026 (समाप्त)" },
-        { "event": "Admit Card", "eventHi": "एडमिट कार्ड", "date": "Expected Jan 2027", "dateHi": "जनवरी 2027 में संभावित" },
-        { "event": "Exam Window (Tentative)", "eventHi": "परीक्षा अवधि (संभावित)", "date": "Feb – Mar 2027*", "dateHi": "फरवरी – मार्च 2027*" }
+        {
+          "event": "Application Form Last Date",
+          "eventHi": "आवेदन फॉर्म की अंतिम तिथि",
+          "date": "26 Nov 2026 (Closed)",
+          "dateHi": "26 नवंबर 2026 (समाप्त)",
+          "url": "https://jacexamportal.in/notice.html"
+        },
+        {
+          "event": "Admit Card",
+          "eventHi": "एडमिट कार्ड",
+          "date": "Expected Jan 2027",
+          "dateHi": "जनवरी 2027 में संभावित",
+          "url": "https://jac.jharkhand.gov.in/"
+        },
+        {
+          "event": "Exam Window (Tentative)",
+          "eventHi": "परीक्षा अवधि (संभावित)",
+          "date": "Feb – Mar 2027*",
+          "dateHi": "फरवरी – मार्च 2027*",
+          "url": "https://jacexamportal.in/notice.html"
+        }
       ],
       "pattern": [
-        { "stage": "Matric (Class 10)", "stageHi": "मैट्रिक (कक्षा 10)", "subjects": "Hindi, English, Maths, Science, Social Science, Optional/Regional", "subjectsHi": "हिंदी, अंग्रेजी, गणित, विज्ञान, सामाजिक विज्ञान, ऐच्छिक/क्षेत्रीय" },
-        { "stage": "Inter (Class 12)", "stageHi": "इंटर (कक्षा 12)", "subjects": "Science, Commerce & Arts streams (5 subjects + practicals)", "subjectsHi": "विज्ञान, वाणिज्य व कला संकाय (5 विषय + प्रैक्टिकल)" }
+        {
+          "stage": "Matric (Class 10)",
+          "stageHi": "मैट्रिक (कक्षा 10)",
+          "subjects": "Hindi, English, Maths, Science, Social Science, Optional/Regional",
+          "subjectsHi": "हिंदी, अंग्रेजी, गणित, विज्ञान, सामाजिक विज्ञान, ऐच्छिक/क्षेत्रीय"
+        },
+        {
+          "stage": "Inter (Class 12)",
+          "stageHi": "इंटर (कक्षा 12)",
+          "subjects": "Science, Commerce & Arts streams (5 subjects + practicals)",
+          "subjectsHi": "विज्ञान, वाणिज्य व कला संकाय (5 विषय + प्रैक्टिकल)"
+        }
       ],
       "checklist": [
         "Collect school-stamped admit card & check subject codes carefully",
@@ -224,8 +416,21 @@
         "परीक्षा केंद्र पर 45 मिनट पहले पहुंचें"
       ],
       "studyLinks": [
-        { "label": "Jharkhand Kosh (Quick Revision Facts)", "labelHi": "झारखंड कोष (त्वरित रिवीज़न तथ्य)", "href": "/facts" },
-        { "label": "Map & 24 Districts", "labelHi": "मानचित्र व 24 जिले", "href": "/map" }
+        {
+          "label": "Jharkhand Kosh (Quick Revision Facts)",
+          "labelHi": "झारखंड कोष (त्वरित रिवीज़न तथ्य)",
+          "href": "/facts#quick-facts"
+        },
+        {
+          "label": "State Symbols & Formation",
+          "labelHi": "राजकीय प्रतीक व स्थापना",
+          "href": "/facts#symbols"
+        },
+        {
+          "label": "Interactive Map & 24 Districts",
+          "labelHi": "मानचित्र व 24 जिले",
+          "href": "/map"
+        }
       ],
       "faqs": [
         {
@@ -239,7 +444,26 @@
       "officialLabel": "JAC Official Portal",
       "sourceNote": "*Tentative window cited across Shiksha/Testbook (Dec 2026–Jan 2027). Always download the signed timetable PDF from jac.jharkhand.gov.in.",
       "sourceNoteHi": "*संभावित तिथि शिक्षा/टेस्टबुक रिपोर्ट पर आधारित। अंतिम टाइम-टेबल jac.jharkhand.gov.in से डाउनलोड करें।",
-      "lastVerified": "2027-01-02"
+      "lastVerified": "2027-01-02",
+      "advtRef": {
+        "label": "JAC 2027 Notice & Forms Board",
+        "labelHi": "JAC 2027 नोटिस व फॉर्म पोर्टल",
+        "url": "https://jacexamportal.in/notice.html"
+      },
+      "documents": [
+        {
+          "label": "JAC Downloads, Fee Structures & Web Notices",
+          "labelHi": "JAC डाउनलोड, शुल्क व वेब नोटिस",
+          "type": "NOTICE",
+          "url": "https://jacexamportal.in/notice.html"
+        },
+        {
+          "label": "JAC Main Official Portal",
+          "labelHi": "JAC मुख्य आधिकारिक पोर्टल",
+          "type": "PORTAL",
+          "url": "https://jac.jharkhand.gov.in/"
+        }
+      ]
     },
     {
       "slug": "jssc-cgl-technical",
@@ -267,14 +491,47 @@
       "selectionProcess": "Mains Written Examination (3 Papers) → Document Verification & Merit List.",
       "selectionProcessHi": "मुख्य लिखित परीक्षा (3 पेपर) → दस्तावेज़ सत्यापन व मेरिट सूची।",
       "keyDates": [
-        { "event": "Advt. 01/2026 Release", "eventHi": "विज्ञापन 01/2026 जारी", "date": "07 May 2026", "dateHi": "07 मई 2026" },
-        { "event": "Application Last Date", "eventHi": "आवेदन अंतिम तिथि", "date": "20 Jul 2026 (Closed)", "dateHi": "20 जुलाई 2026 (बंद)" },
-        { "event": "Exam / Admit Card / Result", "eventHi": "परीक्षा / एडमिट कार्ड / परिणाम", "date": "Check jssc.jharkhand.gov.in", "dateHi": "jssc.jharkhand.gov.in पर जांचें" }
+        {
+          "event": "Advt. 01/2026 Release",
+          "eventHi": "विज्ञापन 01/2026 जारी",
+          "date": "07 May 2026",
+          "dateHi": "07 मई 2026",
+          "url": "https://jssc.jharkhand.gov.in/"
+        },
+        {
+          "event": "Application Last Date",
+          "eventHi": "आवेदन अंतिम तिथि",
+          "date": "20 Jul 2026 (Closed)",
+          "dateHi": "20 जुलाई 2026 (बंद)",
+          "url": "https://jssc.jharkhand.gov.in/"
+        },
+        {
+          "event": "Exam / Admit Card / Result",
+          "eventHi": "परीक्षा / एडमिट कार्ड / परिणाम",
+          "date": "Check jssc.jharkhand.gov.in",
+          "dateHi": "jssc.jharkhand.gov.in पर जांचें",
+          "url": "https://jssc.jharkhand.gov.in/"
+        }
       ],
       "pattern": [
-        { "stage": "Paper I (Qualifying)", "stageHi": "पेपर I (क्वालिफाइंग)", "subjects": "Hindi & English Language (30% qualifying)", "subjectsHi": "हिंदी व अंग्रेजी भाषा (30% अर्हक)" },
-        { "stage": "Paper II (Merit)", "stageHi": "पेपर II (मेरिट)", "subjects": "Regional/Tribal Language (Nagpuri, Khortha, Kurmali, Santali, Hindi, etc.)", "subjectsHi": "क्षेत्रीय/जनजातीय भाषा (नागपुरी, खोरठा, कुड़माली, संताली, हिंदी आदि)" },
-        { "stage": "Paper III (Merit)", "stageHi": "पेपर III (मेरिट)", "subjects": "Technical Subject, GK (incl. Jharkhand), Maths, Reasoning & Computer", "subjectsHi": "तकनीकी विषय, सामान्य ज्ञान (झारखंड सहित), गणित, रीजनिंग व कंप्यूटर" }
+        {
+          "stage": "Paper I (Qualifying)",
+          "stageHi": "पेपर I (क्वालिफाइंग)",
+          "subjects": "Hindi & English Language (30% qualifying)",
+          "subjectsHi": "हिंदी व अंग्रेजी भाषा (30% अर्हक)"
+        },
+        {
+          "stage": "Paper II (Merit)",
+          "stageHi": "पेपर II (मेरिट)",
+          "subjects": "Regional/Tribal Language (Nagpuri, Khortha, Kurmali, Santali, Hindi, etc.)",
+          "subjectsHi": "क्षेत्रीय/जनजातीय भाषा (नागपुरी, खोरठा, कुड़माली, संताली, हिंदी आदि)"
+        },
+        {
+          "stage": "Paper III (Merit)",
+          "stageHi": "पेपर III (मेरिट)",
+          "subjects": "Technical Subject, GK (incl. Jharkhand), Maths, Reasoning & Computer",
+          "subjectsHi": "तकनीकी विषय, सामान्य ज्ञान (झारखंड सहित), गणित, रीजनिंग व कंप्यूटर"
+        }
       ],
       "checklist": [
         "Pick your strongest Paper II regional/tribal language carefully",
@@ -289,8 +546,21 @@
         "रद्द/पुनः परीक्षा नोटिस केवल jssc.jharkhand.gov.in से जांचें"
       ],
       "studyLinks": [
-        { "label": "All 24 Districts & Languages", "labelHi": "सभी 24 जिले व भाषाएं", "href": "/districts" },
-        { "label": "Jharkhand Kosh (Symbols & History)", "labelHi": "झारखंड कोष (प्रतीक व इतिहास)", "href": "/facts" }
+        {
+          "label": "All 24 Districts & Languages",
+          "labelHi": "सभी 24 जिले व भाषाएं",
+          "href": "/districts"
+        },
+        {
+          "label": "Jharkhand Kosh (Symbols & History)",
+          "labelHi": "झारखंड कोष (प्रतीक व इतिहास)",
+          "href": "/facts"
+        },
+        {
+          "label": "Culture & Tribal Festivals",
+          "labelHi": "संस्कृति व आदिवासी पर्व",
+          "href": "/culture"
+        }
       ],
       "faqs": [
         {
@@ -304,7 +574,20 @@
       "officialLabel": "JSSC Official Portal",
       "sourceNote": "Summarised from public reporting (Dec 2026). Always verify official advertisement status directly on jssc.jharkhand.gov.in.",
       "sourceNoteHi": "दिसंबर 2026 की सार्वजनिक रिपोर्ट पर आधारित। आधिकारिक पुष्टि jssc.jharkhand.gov.in पर करें।",
-      "lastVerified": "2027-01-02"
+      "lastVerified": "2027-01-02",
+      "advtRef": {
+        "label": "JSSC Official Portal (Advt. 01/2026)",
+        "labelHi": "JSSC आधिकारिक पोर्टल (विज्ञापन 01/2026)",
+        "url": "https://jssc.jharkhand.gov.in/"
+      },
+      "documents": [
+        {
+          "label": "JSSC Official Notices & Advertisements",
+          "labelHi": "JSSC आधिकारिक नोटिस व विज्ञापन",
+          "type": "PORTAL",
+          "url": "https://jssc.jharkhand.gov.in/"
+        }
+      ]
     },
     {
       "slug": "jssc-inter-level",
@@ -330,12 +613,34 @@
       "selectionProcess": "Preliminary / Written Exam → Skill Test (where applicable) → Document Verification.",
       "selectionProcessHi": "लिखित परीक्षा (प्री/मुख्य) → कौशल परीक्षा (पद अनुसार) → दस्तावेज़ सत्यापन।",
       "keyDates": [
-        { "event": "Correction Window (Extended)", "eventHi": "संशोधन विंडो (बढ़ी हुई)", "date": "06–08 Sep 2026 (Closed)", "dateHi": "06–08 सितंबर 2026 (बंद)" },
-        { "event": "Exam Date", "eventHi": "परीक्षा तिथि", "date": "To Be Announced", "dateHi": "शीघ्र घोषित होगी" }
+        {
+          "event": "Correction Window (Extended)",
+          "eventHi": "संशोधन विंडो (बढ़ी हुई)",
+          "date": "06–08 Sep 2026 (Closed)",
+          "dateHi": "06–08 सितंबर 2026 (बंद)",
+          "url": "https://jssc.jharkhand.gov.in/"
+        },
+        {
+          "event": "Exam Date",
+          "eventHi": "परीक्षा तिथि",
+          "date": "To Be Announced",
+          "dateHi": "शीघ्र घोषित होगी",
+          "url": "https://jssc.jharkhand.gov.in/"
+        }
       ],
       "pattern": [
-        { "stage": "Language & Regional Paper", "stageHi": "भाषा व क्षेत्रीय पेपर", "subjects": "Hindi/English + Selected Regional Language", "subjectsHi": "हिंदी/अंग्रेजी + चयनित क्षेत्रीय भाषा" },
-        { "stage": "General Knowledge", "stageHi": "सामान्य ज्ञान", "subjects": "Jharkhand GK, General Science, Computer & Hindi Typing basics", "subjectsHi": "झारखंड GK, सामान्य विज्ञान, कंप्यूटर व हिंदी टाइपिंग" }
+        {
+          "stage": "Language & Regional Paper",
+          "stageHi": "भाषा व क्षेत्रीय पेपर",
+          "subjects": "Hindi/English + Selected Regional Language",
+          "subjectsHi": "हिंदी/अंग्रेजी + चयनित क्षेत्रीय भाषा"
+        },
+        {
+          "stage": "General Knowledge",
+          "stageHi": "सामान्य ज्ञान",
+          "subjects": "Jharkhand GK, General Science, Computer & Hindi Typing basics",
+          "subjectsHi": "झारखंड GK, सामान्य विज्ञान, कंप्यूटर व हिंदी टाइपिंग"
+        }
       ],
       "checklist": [
         "Practise Hindi KrutiDev / Mangal typing regularly if applying for LDC",
@@ -348,8 +653,16 @@
         "परीक्षा तिथि हेतु साप्ताहिक jssc.jharkhand.gov.in देखें"
       ],
       "studyLinks": [
-        { "label": "Jharkhand Kosh", "labelHi": "झारखंड कोष", "href": "/facts" },
-        { "label": "24 Districts Directory", "labelHi": "24 जिलों की सूची", "href": "/districts" }
+        {
+          "label": "Jharkhand Kosh (Quick GK)",
+          "labelHi": "झारखंड कोष (त्वरित GK)",
+          "href": "/facts"
+        },
+        {
+          "label": "24 Districts Directory",
+          "labelHi": "24 जिलों की सूची",
+          "href": "/districts"
+        }
       ],
       "faqs": [
         {
@@ -363,7 +676,20 @@
       "officialLabel": "JSSC Official Portal",
       "sourceNote": "Dates referenced from Testbook public listing (2026). Confirm live exam schedule directly at jssc.jharkhand.gov.in.",
       "sourceNoteHi": "सार्वजनिक रिपोर्ट पर आधारित — अंतिम पुष्टि jssc.jharkhand.gov.in पर करें।",
-      "lastVerified": "2027-01-02"
+      "lastVerified": "2027-01-02",
+      "advtRef": {
+        "label": "JSSC Inter Level Portal",
+        "labelHi": "JSSC इंटर लेवल आधिकारिक पोर्टल",
+        "url": "https://jssc.jharkhand.gov.in/"
+      },
+      "documents": [
+        {
+          "label": "JSSC Official Portal (Notices & Exam Dates)",
+          "labelHi": "JSSC आधिकारिक पोर्टल (नोटिस व तिथि)",
+          "type": "PORTAL",
+          "url": "https://jssc.jharkhand.gov.in/"
+        }
+      ]
     },
     {
       "slug": "jharkhand-police-constable",
@@ -389,11 +715,27 @@
       "selectionProcess": "Physical Efficiency Test (PET/PST) → Medical Test → Written Examination (varies by rule update).",
       "selectionProcessHi": "शारीरिक दक्षता परीक्षा (PET/PST) → मेडिकल → लिखित परीक्षा (नियम अनुसार)।",
       "keyDates": [
-        { "event": "2027 Notification", "eventHi": "2027 विज्ञापन", "date": "Expected / Watch Portal", "dateHi": "संभावित / पोर्टल देखें" }
+        {
+          "event": "2027 Notification",
+          "eventHi": "2027 विज्ञापन",
+          "date": "Expected / Watch Portal",
+          "dateHi": "संभावित / पोर्टल देखें",
+          "url": "https://jssc.jharkhand.gov.in/"
+        }
       ],
       "pattern": [
-        { "stage": "PET / PST", "stageHi": "फिजिकल (PET / PST)", "subjects": "Endurance running & height/chest standards (confirm latest rules)", "subjectsHi": "दौड़ एवं लंबाई/सीना मानक (ताजा नियम जांचें)" },
-        { "stage": "Written Papers", "stageHi": "लिखित परीक्षा", "subjects": "Regional Language, Hindi, Jharkhand GK, Maths & General Knowledge", "subjectsHi": "क्षेत्रीय भाषा, हिंदी, झारखंड GK, गणित व सामान्य ज्ञान" }
+        {
+          "stage": "PET / PST",
+          "stageHi": "फिजिकल (PET / PST)",
+          "subjects": "Endurance running & height/chest standards (confirm latest rules)",
+          "subjectsHi": "दौड़ एवं लंबाई/सीना मानक (ताजा नियम जांचें)"
+        },
+        {
+          "stage": "Written Papers",
+          "stageHi": "लिखित परीक्षा",
+          "subjects": "Regional Language, Hindi, Jharkhand GK, Maths & General Knowledge",
+          "subjectsHi": "क्षेत्रीय भाषा, हिंदी, झारखंड GK, गणित व सामान्य ज्ञान"
+        }
       ],
       "checklist": [
         "Build steady morning running stamina safely",
@@ -406,8 +748,16 @@
         "झारखंड के जिले, नदियां व इतिहास की मूल तैयारी करें"
       ],
       "studyLinks": [
-        { "label": "All 24 Districts & Map", "labelHi": "सभी 24 जिले व मैप", "href": "/districts" },
-        { "label": "Jharkhand Kosh", "labelHi": "झारखंड कोष", "href": "/facts" }
+        {
+          "label": "All 24 Districts & Map",
+          "labelHi": "सभी 24 जिले व मैप",
+          "href": "/districts"
+        },
+        {
+          "label": "Jharkhand History Timeline",
+          "labelHi": "झारखंड इतिहास समय-रेखा",
+          "href": "/facts#timeline"
+        }
       ],
       "faqs": [
         {
@@ -421,7 +771,20 @@
       "officialLabel": "JSSC Official Portal",
       "sourceNote": "Watchlist entry for aspirants preparing ahead of official 2027 recruitment notifications.",
       "sourceNoteHi": "आगामी 2027 भर्ती की अग्रिम तैयारी करने वाले अभ्यर्थियों के लिए वॉचलिस्ट।",
-      "lastVerified": "2027-01-02"
+      "lastVerified": "2027-01-02",
+      "advtRef": {
+        "label": "JSSC Police Watch Portal",
+        "labelHi": "JSSC पुलिस भर्ती पोर्टल",
+        "url": "https://jssc.jharkhand.gov.in/"
+      },
+      "documents": [
+        {
+          "label": "JSSC Official Website (New Advertisements)",
+          "labelHi": "JSSC आधिकारिक वेबसाइट (नए विज्ञापन)",
+          "type": "PORTAL",
+          "url": "https://jssc.jharkhand.gov.in/"
+        }
+      ]
     },
     {
       "slug": "jceceb-polytechnic-2027",
@@ -447,11 +810,28 @@
       "selectionProcess": "OMR Entrance Exam (Physics, Chemistry, Mathematics) → Merit Rank → Online Counselling.",
       "selectionProcessHi": "OMR प्रवेश परीक्षा (भौतिकी, रसायन, गणित) → रैंक → ऑनलाइन काउंसलिंग।",
       "keyDates": [
-        { "event": "2026 Cycle Notice", "eventHi": "2026 चक्र", "date": "Completed (Dec 2026 updates)", "dateHi": "संपन्न (दिसंबर 2026 अपडेट)" },
-        { "event": "PECE 2027 Application", "eventHi": "PECE 2027 आवेदन", "date": "Expected Spring 2027", "dateHi": "वसंत 2027 में संभावित" }
+        {
+          "event": "2026 Cycle Notice",
+          "eventHi": "2026 चक्र",
+          "date": "Completed (Dec 2026 updates)",
+          "dateHi": "संपन्न (दिसंबर 2026 अपडेट)",
+          "url": "https://jceceb.jharkhand.gov.in/exm_notice/179.pdf"
+        },
+        {
+          "event": "PECE 2027 Application",
+          "eventHi": "PECE 2027 आवेदन",
+          "date": "Expected Spring 2027",
+          "dateHi": "वसंत 2027 में संभावित",
+          "url": "https://jceceb.jharkhand.gov.in/Links/imp_notices.aspx"
+        }
       ],
       "pattern": [
-        { "stage": "Single Objective Paper", "stageHi": "एकल वस्तुनिष्ठ पेपर", "subjects": "Physics (50), Chemistry (50), Mathematics (50) — Class 10 NCERT level", "subjectsHi": "भौतिकी (50), रसायन (50), गणित (50) — 10वीं स्तर" }
+        {
+          "stage": "Single Objective Paper",
+          "stageHi": "एकल वस्तुनिष्ठ पेपर",
+          "subjects": "Physics (50), Chemistry (50), Mathematics (50) — Class 10 NCERT level",
+          "subjectsHi": "भौतिकी (50), रसायन (50), गणित (50) — 10वीं स्तर"
+        }
       ],
       "checklist": [
         "Focus strongly on Class 10 NCERT Science & Maths formulas",
@@ -464,7 +844,21 @@
         "2027 विवरणिका हेतु jceceb.jharkhand.gov.in देखते रहें"
       ],
       "studyLinks": [
-        { "label": "Districts (Colleges & Towns)", "labelHi": "सभी 24 जिले", "href": "/districts" }
+        {
+          "label": "All 24 Districts (Colleges & Towns)",
+          "labelHi": "सभी 24 जिले",
+          "href": "/districts"
+        },
+        {
+          "label": "Ranchi District Guide",
+          "labelHi": "रांची जिला गाइड",
+          "href": "/districts/ranchi"
+        },
+        {
+          "label": "Dhanbad District Guide",
+          "labelHi": "धनबाद जिला गाइड",
+          "href": "/districts/dhanbad"
+        }
       ],
       "faqs": [
         {
@@ -478,7 +872,38 @@
       "officialLabel": "JCECEB Official Portal",
       "sourceNote": "Verified official board site jceceb.jharkhand.gov.in (updated 30 Dec 2026 notices).",
       "sourceNoteHi": "आधिकारिक बोर्ड साइट jceceb.jharkhand.gov.in पर आधारित।",
-      "lastVerified": "2027-01-02"
+      "lastVerified": "2027-01-02",
+      "advtRef": {
+        "label": "JCECEB Important Notices",
+        "labelHi": "JCECEB महत्वपूर्ण नोटिस",
+        "url": "https://jceceb.jharkhand.gov.in/Links/imp_notices.aspx"
+      },
+      "documents": [
+        {
+          "label": "Important Notices Board (imp_notices.aspx)",
+          "labelHi": "महत्वपूर्ण नोटिस बोर्ड",
+          "type": "NOTICE",
+          "url": "https://jceceb.jharkhand.gov.in/Links/imp_notices.aspx"
+        },
+        {
+          "label": "Downloads, Counselling & Merit Lists",
+          "labelHi": "डाउनलोड, काउंसलिंग व मेरिट सूची",
+          "type": "NOTICE",
+          "url": "https://jceceb.jharkhand.gov.in/Links/download.aspx"
+        },
+        {
+          "label": "Polytechnic Notice PDF (179.pdf — 2026 ref)",
+          "labelHi": "पॉलिटेक्निक नोटिस PDF (179.pdf)",
+          "type": "PDF",
+          "url": "https://jceceb.jharkhand.gov.in/exm_notice/179.pdf"
+        },
+        {
+          "label": "JCECEB Main Official Portal",
+          "labelHi": "JCECEB मुख्य आधिकारिक पोर्टल",
+          "type": "PORTAL",
+          "url": "https://jceceb.jharkhand.gov.in/"
+        }
+      ]
     },
     {
       "slug": "jssc-excise-constable",
@@ -504,11 +929,28 @@
       "selectionProcess": "Physical Test → Written CBT/OMR → Medical & Document Verification.",
       "selectionProcessHi": "शारीरिक परीक्षा → लिखित परीक्षा → मेडिकल व दस्तावेज़ सत्यापन।",
       "keyDates": [
-        { "event": "Written CBT Exam", "eventHi": "लिखित परीक्षा", "date": "Apr 2026 (Held)", "dateHi": "अप्रैल 2026 (संपन्न)" },
-        { "event": "Final Merit List", "eventHi": "अंतिम मेरिट सूची", "date": "28 Jul 2026 (Out)", "dateHi": "28 जुलाई 2026 (जारी)" }
+        {
+          "event": "Written CBT Exam",
+          "eventHi": "लिखित परीक्षा",
+          "date": "Apr 2026 (Held)",
+          "dateHi": "अप्रैल 2026 (संपन्न)",
+          "url": "https://jssc.jharkhand.gov.in/"
+        },
+        {
+          "event": "Final Merit List",
+          "eventHi": "अंतिम मेरिट सूची",
+          "date": "28 Jul 2026 (Out)",
+          "dateHi": "28 जुलाई 2026 (जारी)",
+          "url": "https://jssc.jharkhand.gov.in/"
+        }
       ],
       "pattern": [
-        { "stage": "3 Written Papers", "stageHi": "3 लिखित पेपर", "subjects": "Language, Regional Language & General Knowledge (incl. Jharkhand)", "subjectsHi": "भाषा, क्षेत्रीय भाषा व सामान्य ज्ञान (झारखंड सहित)" }
+        {
+          "stage": "3 Written Papers",
+          "stageHi": "3 लिखित पेपर",
+          "subjects": "Language, Regional Language & General Knowledge (incl. Jharkhand)",
+          "subjectsHi": "भाषा, क्षेत्रीय भाषा व सामान्य ज्ञान (झारखंड सहित)"
+        }
       ],
       "checklist": [
         "Download official final merit PDF only from jssc.jharkhand.gov.in",
@@ -519,7 +961,11 @@
         "दस्तावेज़ सत्यापन हेतु मूल प्रमाण-पत्र सुरक्षित रखें"
       ],
       "studyLinks": [
-        { "label": "Jharkhand Kosh", "labelHi": "झारखंड कोष", "href": "/facts" }
+        {
+          "label": "Jharkhand Kosh",
+          "labelHi": "झारखंड कोष",
+          "href": "/facts"
+        }
       ],
       "faqs": [
         {
@@ -533,7 +979,20 @@
       "officialLabel": "JSSC Official Portal",
       "sourceNote": "Summarised from public reporting (Testbook/Adda247, Jul 2026–Jan 2027).",
       "sourceNoteHi": "सार्वजनिक रिपोर्ट (जुलाई 2026–जनवरी 2027) पर आधारित।",
-      "lastVerified": "2027-01-02"
+      "lastVerified": "2027-01-02",
+      "advtRef": {
+        "label": "JSSC Results Section",
+        "labelHi": "JSSC परिणाम अनुभाग",
+        "url": "https://jssc.jharkhand.gov.in/"
+      },
+      "documents": [
+        {
+          "label": "JSSC Official Portal (Final Merit PDF)",
+          "labelHi": "JSSC आधिकारिक पोर्टल (मेरिट PDF)",
+          "type": "PORTAL",
+          "url": "https://jssc.jharkhand.gov.in/"
+        }
+      ]
     },
     {
       "slug": "jpsc-forest-service",
@@ -559,11 +1018,28 @@
       "selectionProcess": "Prelims → Mains → Physical Test & Interview.",
       "selectionProcessHi": "प्रीलिम्स → मेन्स → शारीरिक परीक्षा व साक्षात्कार।",
       "keyDates": [
-        { "event": "Latest Press Release", "eventHi": "ताजा प्रेस विज्ञप्ति", "date": "10 Aug 2026", "dateHi": "10 अगस्त 2026" },
-        { "event": "Further Schedule", "eventHi": "आगामी कार्यक्रम", "date": "Check jpsc.gov.in", "dateHi": "jpsc.gov.in पर देखें" }
+        {
+          "event": "Latest Press Release",
+          "eventHi": "ताजा प्रेस विज्ञप्ति",
+          "date": "10 Aug 2026",
+          "dateHi": "10 अगस्त 2026",
+          "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf"
+        },
+        {
+          "event": "Further Schedule",
+          "eventHi": "आगामी कार्यक्रम",
+          "date": "Check jpsc.gov.in",
+          "dateHi": "jpsc.gov.in पर देखें",
+          "url": "https://www.jpsc.gov.in/Examination-Links.php"
+        }
       ],
       "pattern": [
-        { "stage": "GS & Forestry/Science", "stageHi": "GS एवं वानिकी/विज्ञान", "subjects": "General Studies, Jharkhand Forests, Wildlife & Optional Science", "subjectsHi": "सामान्य अध्ययन, झारखंड वन, वन्यजीव व वैकल्पिक विज्ञान" }
+        {
+          "stage": "GS & Forestry/Science",
+          "stageHi": "GS एवं वानिकी/विज्ञान",
+          "subjects": "General Studies, Jharkhand Forests, Wildlife & Optional Science",
+          "subjectsHi": "सामान्य अध्ययन, झारखंड वन, वन्यजीव व वैकल्पिक विज्ञान"
+        }
       ],
       "checklist": [
         "Revise Jharkhand wildlife sanctuaries (Betla, Dalma, Hazaribagh, Mahuadanr)",
@@ -574,8 +1050,26 @@
         "साक्षात्कार/फिजिकल तिथियों हेतु jpsc.gov.in जांचें"
       ],
       "studyLinks": [
-        { "label": "Wildlife Sanctuaries & Forests", "labelHi": "वन्यजीव अभयारण्य एवं वन", "href": "/categories/wildlife" },
-        { "label": "Jharkhand Kosh", "labelHi": "झारखंड कोष", "href": "/facts" }
+        {
+          "label": "Betla National Park",
+          "labelHi": "बेतला राष्ट्रीय उद्यान",
+          "href": "/destinations/betla-national-park"
+        },
+        {
+          "label": "Dalma Wildlife Sanctuary",
+          "labelHi": "दलमा वन्यजीव अभयारण्य",
+          "href": "/destinations/dalma-wildlife-sanctuary"
+        },
+        {
+          "label": "Hazaribagh Wildlife Sanctuary",
+          "labelHi": "हजारीबाग वन्यजीव अभयारण्य",
+          "href": "/destinations/hazaribagh-wildlife-sanctuary"
+        },
+        {
+          "label": "All Wildlife Destinations",
+          "labelHi": "सभी वन्यजीव स्थल",
+          "href": "/categories/wildlife"
+        }
       ],
       "faqs": [
         {
@@ -589,7 +1083,32 @@
       "officialLabel": "JPSC Official Portal",
       "sourceNote": "Referenced directly from jpsc.gov.in press release listing (dated 10-08-2026).",
       "sourceNoteHi": "jpsc.gov.in की प्रेस विज्ञप्ति (10-08-2026) पर आधारित।",
-      "lastVerified": "2027-01-02"
+      "lastVerified": "2027-01-02",
+      "advtRef": {
+        "label": "ACF/FRO Press Release (10 Aug 2026 PDF)",
+        "labelHi": "ACF/FRO प्रेस विज्ञप्ति (10 अग 2026 PDF)",
+        "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf"
+      },
+      "documents": [
+        {
+          "label": "ACF & FRO Postponement Notice (10 Aug 2026 PDF)",
+          "labelHi": "ACF व FRO स्थगन सूचना (10 अग 2026 PDF)",
+          "type": "PDF",
+          "url": "https://www.jpsc.gov.in/data/Press_Release_03_24_dated_10_08_2026.pdf"
+        },
+        {
+          "label": "FRO Advt. 04/2024 Physical Notice (14 Jul 2026 PDF)",
+          "labelHi": "FRO विज्ञापन 04/2024 सूचना (14 जुला 2026 PDF)",
+          "type": "PDF",
+          "url": "https://www.jpsc.gov.in/data/Press_Release_04_24_dated_14_07_2026.pdf"
+        },
+        {
+          "label": "JPSC Examination Links & Status",
+          "labelHi": "JPSC परीक्षा लिंक व स्थिति",
+          "type": "PORTAL",
+          "url": "https://www.jpsc.gov.in/Examination-Links.php"
+        }
+      ]
     },
     {
       "slug": "district-notices-jan-2027",
@@ -617,11 +1136,28 @@
       "selectionProcess": "Document scrutiny, merit/walk-in/written test per district notice.",
       "selectionProcessHi": "दस्तावेज़ जांच, मेरिट/साक्षात्कार/लिखित परीक्षा (नोटिस अनुसार)।",
       "keyDates": [
-        { "event": "Dhanbad DHS Notice (Adv. 01/25-26)", "eventHi": "धनबाद DHS नोटिस", "date": "31 Dec 2026 – 05 Jan 2027", "dateHi": "31 दिसंबर 2026 – 05 जनवरी 2027" },
-        { "event": "Garhwa Claims / Objections", "eventHi": "गढ़वा दावा / आपत्ति", "date": "01 Jan – 20 Jan 2027", "dateHi": "01 जनवरी – 20 जनवरी 2027" }
+        {
+          "event": "Dhanbad DHS Notice (Adv. 01/25-26)",
+          "eventHi": "धनबाद DHS नोटिस",
+          "date": "31 Dec 2026 – 05 Jan 2027",
+          "dateHi": "31 दिसंबर 2026 – 05 जनवरी 2027",
+          "url": "https://dhanbad.nic.in/notice_category/recruitment/"
+        },
+        {
+          "event": "Garhwa Claims / Objections",
+          "eventHi": "गढ़वा दावा / आपत्ति",
+          "date": "01 Jan – 20 Jan 2027",
+          "dateHi": "01 जनवरी – 20 जनवरी 2027",
+          "url": "https://garhwa.nic.in/notice_category/recruitment/"
+        }
       ],
       "pattern": [
-        { "stage": "Direct District Portals", "stageHi": "सीधे जिला पोर्टल", "subjects": "Open your district page on Jharohar for its official *.nic.in link", "subjectsHi": "अपना जिला पोर्टल लिंक पाने के लिए Jharohar के /districts पेज पर जाएं" }
+        {
+          "stage": "Direct District Portals",
+          "stageHi": "सीधे जिला पोर्टल",
+          "subjects": "Open your district page on Jharohar for its official *.nic.in link",
+          "subjectsHi": "अपना जिला पोर्टल लिंक पाने के लिए Jharohar के /districts पेज पर जाएं"
+        }
       ],
       "checklist": [
         "Open your home district on Jharohar (/districts) → click Official Portal",
@@ -634,7 +1170,21 @@
         "केवल *.nic.in पर उपलब्ध हस्ताक्षरित PDF पर भरोसा करें"
       ],
       "studyLinks": [
-        { "label": "All 24 District Official Portals", "labelHi": "सभी 24 जिलों के आधिकारिक पोर्टल", "href": "/districts" }
+        {
+          "label": "Dhanbad District Guide",
+          "labelHi": "धनबाद जिला गाइड",
+          "href": "/districts/dhanbad"
+        },
+        {
+          "label": "Garhwa District Guide",
+          "labelHi": "गढ़वा जिला गाइड",
+          "href": "/districts/garhwa"
+        },
+        {
+          "label": "All 24 District Official Portals",
+          "labelHi": "सभी 24 जिलों के आधिकारिक पोर्टल",
+          "href": "/districts"
+        }
       ],
       "faqs": [
         {
@@ -648,7 +1198,32 @@
       "officialLabel": "Dhanbad Recruitment Notice",
       "sourceNote": "Live examples observed on dhanbad.nic.in (31 Dec 2026) and garhwa.nic.in (01 Jan 2027).",
       "sourceNoteHi": "dhanbad.nic.in व garhwa.nic.in पर 01–02 जनवरी 2027 को देखे गए लाइव नोटिस।",
-      "lastVerified": "2027-01-02"
+      "lastVerified": "2027-01-02",
+      "advtRef": {
+        "label": "Dhanbad Recruitment Notices",
+        "labelHi": "धनबाद भर्ती नोटिस बोर्ड",
+        "url": "https://dhanbad.nic.in/notice_category/recruitment/"
+      },
+      "documents": [
+        {
+          "label": "Dhanbad Recruitment Notices (dhanbad.nic.in)",
+          "labelHi": "धनबाद भर्ती नोटिस (dhanbad.nic.in)",
+          "type": "NOTICE",
+          "url": "https://dhanbad.nic.in/notice_category/recruitment/"
+        },
+        {
+          "label": "Garhwa Recruitment Notices (garhwa.nic.in)",
+          "labelHi": "गढ़वा भर्ती नोटिस (garhwa.nic.in)",
+          "type": "NOTICE",
+          "url": "https://garhwa.nic.in/notice_category/recruitment/"
+        },
+        {
+          "label": "Jharkhand State Portal (jharkhand.gov.in)",
+          "labelHi": "झारखंड राज्य पोर्टल",
+          "type": "PORTAL",
+          "url": "https://www.jharkhand.gov.in/"
+        }
+      ]
     }
   ]
 }

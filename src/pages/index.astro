@@ -90,14 +90,66 @@ const jsonLd = {
   ],
 };
 
-const searchItems = destinations.map((d) => ({
-  slug: d.slug,
-  name: d.name,
-  district: d.district,
-  category: d.category,
-  tagline: d.tagline,
-  image: d.image,
-}));
+const searchItems = [
+  ...examsData.exams.map((e) => ({
+    type: 'EXAM',
+    typeHi: 'परीक्षा',
+    badgeClass: 'bg-[#DCFCE7] text-[#166534]',
+    title: e.shortName,
+    titleHi: e.nameHi.split('(')[0].trim(),
+    sub: `${e.board} · ${e.statusLabel}`,
+    subHi: `${e.boardHi} · ${e.statusLabelHi}`,
+    href: `/exams/${e.slug}`,
+    keywords: `${e.shortName} ${e.name} ${e.nameHi} ${e.board} ${e.level} exam jpsc jssc jac jtet`,
+  })),
+  ...destinations.map((d) => ({
+    type: 'TOURIST',
+    typeHi: 'पर्यटन',
+    badgeClass: 'bg-sage text-forest',
+    title: d.name,
+    titleHi: d.name,
+    sub: `${d.district} · ${d.tagline}`,
+    subHi: `${d.district} · ${d.tagline}`,
+    href: `/destinations/${d.slug}`,
+    image: d.image,
+    keywords: `${d.name} ${d.district} ${d.category} ${d.tagline}`,
+  })),
+  ...allDistricts.map((d) => ({
+    type: 'DISTRICT',
+    typeHi: 'जिला',
+    badgeClass: 'bg-[#E0F2FE] text-[#075985]',
+    title: `${d.name} District`,
+    titleHi: `${d.nameHi || d.name} जिला`,
+    sub: `${d.divisionName} · HQ: ${d.hq}`,
+    subHi: `${d.divisionNameHi || d.divisionName} · मुख्यालय: ${d.hq}`,
+    href: `/districts/${d.slug}`,
+    image: d.heroImage,
+    keywords: `${d.name} ${d.nameHi || ''} ${d.divisionName} ${d.hq} district jila`,
+  })),
+  ...foodData.dishes.map((dish) => ({
+    type: 'FOOD',
+    typeHi: 'खान-पान',
+    badgeClass: 'bg-[#F5EAE1] text-terracotta',
+    title: dish.name,
+    titleHi: dish.nameHi || dish.name,
+    sub: `${dish.tag} · ${dish.priceRange}`,
+    subHi: `${dish.tagHi || dish.tag} · ${dish.priceRange}`,
+    href: '/food',
+    image: dish.image,
+    keywords: `${dish.name} ${dish.nameHi || ''} ${dish.tag} food dish khana`,
+  })),
+  ...factsData.legends.map((l) => ({
+    type: 'LEGEND',
+    typeHi: 'महापुरुष',
+    badgeClass: 'bg-[#FEF3C7] text-[#92400E]',
+    title: l.name,
+    titleHi: l.nameHi,
+    sub: l.tag,
+    subHi: l.tagHi,
+    href: `/facts#legends`,
+    keywords: `${l.name} ${l.nameHi} ${l.tag} legend history gk facts`,
+  })),
+];
 
 const categoryCounts = categories.map((c) => ({
   ...c,
@@ -213,15 +265,15 @@ const categoryCounts = categories.map((c) => ({
         ></div>
       </div>
 
-      <!-- Quick Discovery Chips -->
+      <!-- Quick Trending Chips Across ALL Pillars -->
       <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs">
-        <span class="text-white/75 mr-1 font-medium" data-i18n="common.popular">Popular:</span>
+        <span class="text-white/75 mr-1 font-medium" data-i18n="common.popular">Trending:</span>
         {[
+          { label: 'JTET 2026', hi: 'JTET 2026', href: '/exams/jtet' },
+          { label: 'JPSC Civil', hi: 'JPSC सिविल सेवा', href: '/exams/jpsc-civil-services' },
+          { label: 'Jharkhand Kosh', hi: 'झारखंड कोष', href: '/facts' },
           { label: 'Netarhat', hi: 'नेतरहाट', href: '/destinations/netarhat' },
           { label: 'Lohardaga', hi: 'लोहरदगा', href: '/districts/lohardaga' },
-          { label: 'Hundru Falls', hi: 'हुंडरू जलप्रपात', href: '/destinations/hundru-falls' },
-          { label: 'Patratu Valley', hi: 'पतरातू घाटी', href: '/destinations/patratu-valley' },
-          { label: 'Betla National Park', hi: 'बेतला राष्ट्रीय उद्यान', href: '/destinations/betla-national-park' },
           { label: 'Food & Stalls', hi: 'खान-पान व स्टॉल', href: '/food' },
         ].map((chip) => (
           <a
@@ -236,8 +288,8 @@ const categoryCounts = categories.map((c) => ({
       </div>
     </div>
 
-    <!-- Bottom Hero Controls + Dynamic Photo Credit (kept above floating stats bar) -->
-    <div class="absolute bottom-14 sm:bottom-16 inset-x-0 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
+    <!-- Bottom Hero Controls + Dynamic Photo Credit -->
+    <div class="absolute bottom-16 sm:bottom-20 inset-x-0 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2" aria-label="Hero photograph selector">
         {heroSlides.map((slide, idx) => (
           <button
@@ -262,20 +314,272 @@ const categoryCounts = categories.map((c) => ({
     </div>
   </section>
 
-  <!-- Curated Quick Stats Band -->
-  <section class="relative z-10 -mt-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="neu-surface rounded-2xl grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-sage-border/80">
+  <!-- Aesthetic Boxed Super-Portal Launcher Grid (All 8 Pillars!) -->
+  <section id="portal-hub" class="relative z-10 -mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-3">
       {[
-        { num: String(destinations.length), key: 'stats.dest', label: 'Curated destinations with verified credits' },
-        { num: '24', key: 'stats.dist', label: 'Districts — every single one has a full guide' },
-        { num: '143 m', key: 'stats.lodh', label: "Lodh Falls — Jharkhand's tallest cascade" },
-        { num: 'Free', key: 'stats.free', label: 'Zero paywalls, student & JTDC stay info' },
-      ].map((stat) => (
-        <div class="px-5 py-5 sm:py-6 text-center">
-          <div class="font-display text-2xl sm:text-3xl font-semibold text-forest tabular-nums">{stat.num}</div>
-          <p class="text-xs sm:text-[13px] text-muted mt-1 leading-snug" data-i18n={stat.key}>{stat.label}</p>
-        </div>
+        {
+          href: '/exams',
+          en: 'Exams',
+          hi: 'परीक्षा',
+          subEn: '10 Active',
+          subHi: '10 सक्रिय',
+          badgeEn: 'LIVE',
+          badgeHi: 'लाइव',
+          iconBg: 'bg-[#DCFCE7] text-[#166534]',
+          accent: 'border-[#86EFAC] bg-gradient-to-b from-[#F4FCF6] to-white',
+          icon: 'M9 12h6m-6 4h4M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z',
+        },
+        {
+          href: '/facts',
+          en: 'Facts',
+          hi: 'झारखंड कोष',
+          subEn: 'GK & History',
+          subHi: 'तथ्य व इतिहास',
+          iconBg: 'bg-[#FEF3C7] text-[#92400E]',
+          accent: 'border-sage-border bg-white',
+          icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
+        },
+        {
+          href: '/destinations',
+          en: 'Tourism',
+          hi: 'पर्यटन',
+          subEn: '15 Iconic',
+          subHi: '15 स्थल',
+          iconBg: 'bg-sage text-forest',
+          accent: 'border-sage-border bg-white',
+          icon: 'M3 20l5-10 4 6 3-4 6 8H3z',
+        },
+        {
+          href: '/districts',
+          en: 'Districts',
+          hi: '24 जिले',
+          subEn: 'All 24 Guides',
+          subHi: '5 प्रमंडल',
+          iconBg: 'bg-[#E0F2FE] text-[#075985]',
+          accent: 'border-sage-border bg-white',
+          icon: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7',
+        },
+        {
+          href: '/food',
+          en: 'Food',
+          hi: 'खान-पान',
+          subEn: '12 Dishes',
+          subHi: '12 व्यंजन',
+          iconBg: 'bg-[#F5EAE1] text-terracotta',
+          accent: 'border-sage-border bg-white',
+          icon: 'M4 3v7a4 4 0 004 4v7M8 3v7M16 3c0 4 0 7 4 7v11',
+        },
+        {
+          href: '/culture',
+          en: 'Culture',
+          hi: 'संस्कृति',
+          subEn: '12-Mo Calendar',
+          subHi: 'पर्व कैलेंडर',
+          iconBg: 'bg-[#F3E8FF] text-[#6B21A8]',
+          accent: 'border-sage-border bg-white',
+          icon: 'M12 3l2.4 5.2L20 9l-4 4 .9 5.7L12 16l-4.9 2.7L8 13 4 9l5.6-.8L12 3z',
+        },
+        {
+          href: '/map',
+          en: 'Map',
+          hi: 'मानचित्र',
+          subEn: 'GPS + GMaps',
+          subHi: 'GPS व रूट',
+          iconBg: 'bg-[#DCFCE7] text-forest',
+          accent: 'border-sage-border bg-white',
+          icon: 'M12 21s-7-5.6-7-11a7 7 0 1114 0c0 5.4-7 11-7 11zm0-8.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
+        },
+        {
+          href: '/stays',
+          en: 'Stays',
+          hi: 'आवास',
+          subEn: 'JTDC & Dorms',
+          subHi: 'सरकारी आवास',
+          iconBg: 'bg-[#FCE7F3] text-[#9D174D]',
+          accent: 'border-sage-border bg-white',
+          icon: 'M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1v-9.5z',
+        },
+      ].map((tile) => (
+        <a
+          href={tile.href}
+          class:list={[
+            'relative rounded-2xl border p-3 sm:p-3.5 flex flex-col items-center text-center gap-2 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-200 group',
+            tile.accent,
+          ]}
+        >
+          {tile.badgeEn && (
+            <span class="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full bg-[#16A34A] text-white text-[8.5px] font-extrabold tracking-wider shadow-sm flex items-center gap-1" data-en={tile.badgeEn} data-hi={tile.badgeHi}>
+              {tile.badgeEn}
+            </span>
+          )}
+          <span class:list={['w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105', tile.iconBg]}>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d={tile.icon} />
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <div class="font-display text-[14px] font-semibold text-forest-deep group-hover:text-canopy transition-colors" data-en={tile.en} data-hi={tile.hi}>
+              {tile.en}
+            </div>
+            <div class="text-[10.5px] text-muted mt-0.5" data-en={tile.subEn} data-hi={tile.subHi}>
+              {tile.subEn}
+            </div>
+          </div>
+        </a>
       ))}
+    </div>
+  </section>
+
+  <!-- Live Jharkhand Pulse Bar (Clickable Official Updates) -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div class="rounded-2xl bg-forest-deep text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-md text-xs">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#22C55E]/20 border border-[#86EFAC]/40 text-[#BBF7D0] font-bold uppercase tracking-[0.12em] text-[10px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse"></span>
+          <span data-en="Live Updates" data-hi="ताजा अपडेट">Live Updates</span>
+        </span>
+        <a href="/exams/jtet" class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2 font-medium" data-en="JTET 2026 Objection Window (till 11 Jan)" data-hi="JTET 2026 आपत्ति विंडो (11 जन तक)">JTET 2026 Objection Window (till 11 Jan)</a>
+        <span class="text-white/35">•</span>
+        <a href="https://jacexamportal.in/web_notice/2026_JHTET_PRESS_ADV.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2" data-en="JHTET Advt. PDF ↗" data-hi="JHTET विज्ञप्ति PDF ↗">JHTET Advt. PDF ↗</a>
+        <span class="text-white/35">•</span>
+        <a href="https://dhanbad.nic.in/notice_category/recruitment/" target="_blank" rel="noopener noreferrer" class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2" data-en="Dhanbad DHS ↗" data-hi="धनबाद DHS ↗">Dhanbad DHS ↗</a>
+        <span class="text-white/35">•</span>
+        <a href="https://garhwa.nic.in/notice_category/recruitment/" target="_blank" rel="noopener noreferrer" class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2" data-en="Garhwa Claims (1–20 Jan) ↗" data-hi="गढ़वा दावा/आपत्ति (1–20 जन) ↗">Garhwa Claims (1–20 Jan) ↗</a>
+      </div>
+      <a href="/exams" class="text-[#F5D6AA] font-bold hover:underline shrink-0" data-en="Exam Desk →" data-hi="परीक्षा केंद्र →">Exam Desk →</a>
+    </div>
+  </section>
+
+  <!-- Super-Portal Command Center: Active Exams + Jharkhand Kosh -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-2">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
+      <!-- Left: Active Exams Command Center -->
+      <div class="lg:col-span-8 neu-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div>
+            <p class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">
+              <span class="w-2 h-2 rounded-full bg-[#16A34A]" aria-hidden="true"></span>
+              <span data-en={`Jharkhand Exams · Verified ${examsData.lastCheckedLabel}`} data-hi={`झारखंड परीक्षाएं · सत्यापित ${examsData.lastCheckedLabelHi}`}>
+                Jharkhand Exams · Verified {examsData.lastCheckedLabel}
+              </span>
+            </p>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1" data-en="Active & Upcoming Exams (Ad-Free)" data-hi="सक्रिय व आगामी परीक्षाएं (बिना विज्ञापन)">
+              Active &amp; Upcoming Exams (Ad-Free)
+            </h2>
+            <p class="text-xs sm:text-sm text-muted mt-1 max-w-xl" data-en="Every official notice & PDF link opens directly — zero pop-ups, zero fake buttons, EN / हिंदी ready." data-hi="हर आधिकारिक नोटिस व PDF लिंक सीधे खुलता है — शून्य विज्ञापन, हिंदी व अंग्रेजी में।">
+              Every official notice &amp; PDF link opens directly — zero pop-ups, zero fake buttons, EN / हिंदी ready.
+            </p>
+          </div>
+          <a href="/exams" class="neu-btn-primary px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap self-start shrink-0" data-en="All 10 Exams →" data-hi="सभी 10 परीक्षाएं →">
+            All 10 Exams →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {topExams.map((exam) => {
+            const isUrgent = exam.status === 'active-window';
+            const docLink = (exam as any).advtRef?.url || exam.officialUrl;
+            const docLabel = (exam as any).advtRef?.label ? 'PDF / Notice ↗' : 'Official ↗';
+            const docLabelHi = (exam as any).advtRef?.label ? 'PDF / नोटिस ↗' : 'आधिकारिक ↗';
+            return (
+              <article
+                class:list={[
+                  'rounded-2xl p-4 border transition-all duration-200 flex flex-col justify-between gap-2.5 group',
+                  isUrgent
+                    ? 'bg-[#FDF6F0] border-terracotta/45 hover:border-terracotta hover:shadow-md'
+                    : 'bg-canvas border-sage-border hover:border-forest/45 hover:shadow-md',
+                ]}
+              >
+                <div class="space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <span
+                      class:list={[
+                        'inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.08em]',
+                        isUrgent ? 'bg-terracotta text-white' : 'bg-sage text-forest',
+                      ]}
+                      data-en={exam.statusLabel}
+                      data-hi={exam.statusLabelHi}
+                    >
+                      {exam.statusLabel}
+                    </span>
+                    <span class="text-[10.5px] font-semibold text-muted tabular-nums">#{exam.rank}</span>
+                  </div>
+                  <div>
+                    <h3 class="font-display text-lg font-semibold text-forest-deep leading-snug">
+                      <a href={`/exams/${exam.slug}`} class="hover:text-canopy transition-colors" data-en={exam.shortName} data-hi={exam.nameHi.split('(')[0].trim()}>
+                        {exam.shortName}
+                      </a>
+                    </h3>
+                    <p class="text-[11.5px] text-muted mt-0.5" data-en={`${exam.board} · ${exam.level}`} data-hi={`${exam.boardHi} · ${exam.levelHi}`}>
+                      {exam.board} · {exam.level}
+                    </p>
+                  </div>
+                  <p
+                    class:list={['text-[11.5px] font-medium leading-snug', isUrgent ? 'text-terracotta' : 'text-forest']}
+                    data-en={exam.urgentBanner || exam.vacancies}
+                    data-hi={exam.urgentBannerHi || exam.vacanciesHi}
+                  >
+                    {exam.urgentBanner || exam.vacancies}
+                  </p>
+                </div>
+                <div class="pt-2.5 border-t border-sage-border/70 flex items-center justify-between gap-2 text-[11.5px]">
+                  <a href={docLink} target="_blank" rel="noopener noreferrer" class="font-semibold text-forest hover:text-terracotta underline decoration-forest/35 underline-offset-2" data-en={docLabel} data-hi={docLabelHi}>
+                    {docLabel}
+                  </a>
+                  <a href={`/exams/${exam.slug}`} class="font-bold text-forest-deep hover:text-terracotta transition-colors" data-en="Open Guide →" data-hi="गाइड खोलें →">
+                    Open Guide →
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Right: Jharkhand Kosh (Deep Interconnected Links!) -->
+      <div class="lg:col-span-4 rounded-3xl bg-forest-deep text-white p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-xl relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-canopy/30 blur-2xl pointer-events-none" aria-hidden="true"></div>
+        <div class="relative z-10">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-ochre" data-en="Jharkhand Kosh · Facts & GK" data-hi="झारखंड कोष · तथ्य व GK">
+            Jharkhand Kosh · Facts &amp; GK
+          </p>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold mt-1.5 leading-tight" data-en="History, Symbols & Legends" data-hi="इतिहास, प्रतीक व महापुरुष">
+            History, Symbols &amp; Legends
+          </h2>
+          <p class="text-xs sm:text-sm text-white/78 mt-2 leading-relaxed" data-en="Built for JPSC/JSSC aspirants & curious readers — jump directly into any chapter:" data-hi="JPSC/JSSC अभ्यर्थियों व पाठकों के लिए — सीधे किसी भी अध्याय में जाएं:">
+            Built for JPSC/JSSC aspirants &amp; curious readers — jump directly into any chapter:
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            {[
+              { href: '/facts#symbols', en: 'State Symbols →', hi: 'राजकीय प्रतीक →' },
+              { href: '/facts#timeline', en: 'History Timeline →', hi: 'इतिहास समय-रेखा →' },
+              { href: '/facts#legends', en: '8 Legends →', hi: 'महापुरुष →' },
+              { href: '/facts#quick-facts', en: 'Quick Facts →', hi: 'प्रमुख तथ्य →' },
+            ].map((lk) => (
+              <a href={lk.href} class="px-3 py-1.5 rounded-xl bg-white/12 hover:bg-white hover:text-forest-deep border border-white/15 text-[11px] font-semibold transition-colors" data-en={lk.en} data-hi={lk.hi}>
+                {lk.en}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-3 gap-2 pt-3 border-t border-white/15">
+          {spotlightFacts.map((f) => (
+            <a href="/facts#quick-facts" class="rounded-xl bg-white/10 hover:bg-white/20 p-2.5 text-center backdrop-blur-sm transition-colors">
+              <div class="font-display text-sm sm:text-base font-semibold text-ochre leading-tight tabular-nums">{f.num}</div>
+              <div class="text-[10px] text-white/80 mt-0.5 leading-tight line-clamp-2" data-en={f.title.split(':')[0]} data-hi={f.titleHi.split(':')[0]}>
+                {f.title.split(':')[0]}
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <a href="/facts" class="relative z-10 inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white text-forest-deep text-xs font-bold hover:bg-mist transition-colors">
+          <span data-en="Open Full Jharkhand Kosh" data-hi="पूरा झारखंड कोष खोलें">Open Full Jharkhand Kosh</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -473,118 +777,6 @@ const categoryCounts = categories.map((c) => ({
           ))}
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Phase 1 Spotlight: Active Jharkhand Exams & Jharkhand Kosh -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-2">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
-      <!-- Left: Active Exams Tracker -->
-      <div class="lg:col-span-8 neu-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
-        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-          <div>
-            <p class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">
-              <span class="w-2 h-2 rounded-full bg-terracotta" aria-hidden="true"></span>
-              <span data-en={`Jharkhand Exams · Checked ${examsData.lastCheckedLabel}`} data-hi={`झारखंड परीक्षाएं · अपडेट ${examsData.lastCheckedLabelHi}`}>
-                Jharkhand Exams · Checked {examsData.lastCheckedLabel}
-              </span>
-            </p>
-            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1" data-en="Active & Upcoming Exams (Ad-Free)" data-hi="सक्रिय व आगामी परीक्षाएं (बिना विज्ञापन)">
-              Active &amp; Upcoming Exams (Ad-Free)
-            </h2>
-            <p class="text-xs sm:text-sm text-muted mt-1 max-w-xl" data-en="Ranked by popularity — direct .gov.in / .nic.in links, bilingual EN/HI dates, and prep checklists." data-hi="लोकप्रियता के क्रम में — सीधे आधिकारिक .gov.in / .nic.in लिंक, हिंदी/अंग्रेज़ी जानकारी और तैयारी चेकलिस्ट।">
-              Ranked by popularity — direct .gov.in / .nic.in links, bilingual EN/HI dates, and prep checklists.
-            </p>
-          </div>
-          <a href="/exams" class="neu-btn-primary px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap self-start shrink-0" data-en="All 10 Exams →" data-hi="सभी 10 परीक्षाएं →">
-            All 10 Exams →
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          {topExams.map((exam) => {
-            const isUrgent = exam.status === 'active-window';
-            return (
-              <a
-                href={`/exams/${exam.slug}`}
-                class:list={[
-                  'rounded-2xl p-4 border transition-all duration-200 flex flex-col justify-between gap-2.5 group',
-                  isUrgent
-                    ? 'bg-[#FDF6F0] border-terracotta/45 hover:border-terracotta hover:shadow-md'
-                    : 'bg-canvas border-sage-border hover:border-forest/45 hover:shadow-md',
-                ]}
-              >
-                <div class="flex items-start justify-between gap-2">
-                  <span
-                    class:list={[
-                      'inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.1em]',
-                      isUrgent ? 'bg-terracotta text-white' : 'bg-sage text-forest',
-                    ]}
-                    data-en={exam.statusLabel}
-                    data-hi={exam.statusLabelHi}
-                  >
-                    {exam.statusLabel}
-                  </span>
-                  <span class="text-[10.5px] font-semibold text-muted tabular-nums">#{exam.rank}</span>
-                </div>
-                <div>
-                  <h3 class="font-display text-lg font-semibold text-forest-deep group-hover:text-canopy transition-colors leading-snug" data-en={exam.shortName} data-hi={exam.nameHi.split('(')[0].trim()}>
-                    {exam.shortName}
-                  </h3>
-                  <p class="text-[11.5px] text-muted mt-0.5" data-en={`${exam.board} · ${exam.level}`} data-hi={`${exam.boardHi} · ${exam.levelHi}`}>
-                    {exam.board} · {exam.level}
-                  </p>
-                </div>
-                <p
-                  class:list={[
-                    'text-[11.5px] font-medium leading-snug',
-                    isUrgent ? 'text-terracotta' : 'text-forest',
-                  ]}
-                  data-en={exam.urgentBanner || exam.vacancies}
-                  data-hi={exam.urgentBannerHi || exam.vacanciesHi}
-                >
-                  {exam.urgentBanner || exam.vacancies}
-                </p>
-              </a>
-            );
-          })}
-        </div>
-      </div>
-
-      <!-- Right: Jharkhand Kosh (Facts & GK) -->
-      <a
-        href="/facts"
-        class="lg:col-span-4 rounded-3xl bg-forest-deep text-white p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-xl hover:shadow-2xl transition-all group relative overflow-hidden"
-      >
-        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-canopy/30 blur-2xl pointer-events-none" aria-hidden="true"></div>
-        <div class="relative z-10">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-ochre" data-en="Jharkhand Kosh · Facts & GK" data-hi="झारखंड कोष · तथ्य व GK">
-            Jharkhand Kosh · Facts &amp; GK
-          </p>
-          <h2 class="font-display text-2xl sm:text-3xl font-semibold mt-1.5 leading-tight" data-en="History, Symbols & Legends" data-hi="इतिहास, प्रतीक व महापुरुष">
-            History, Symbols &amp; Legends
-          </h2>
-          <p class="text-xs sm:text-sm text-white/78 mt-2 leading-relaxed" data-en="Built for curious readers and JPSC/JSSC aspirants — verified timeline from Tilka Manjhi & Santhal Hul to Birsa Munda." data-hi="पाठकों व JPSC/JSSC अभ्यर्थियों के लिए — तिलका मांझी, संताल हूल, बिरसा मुंडा और राज्य प्रतीकों का प्रामाणिक संग्रह।">
-            Built for curious readers and JPSC/JSSC aspirants — verified timeline from Tilka Manjhi &amp; Santhal Hul to Birsa Munda.
-          </p>
-        </div>
-
-        <div class="relative z-10 grid grid-cols-3 gap-2 pt-3 border-t border-white/15">
-          {spotlightFacts.map((f) => (
-            <div class="rounded-xl bg-white/10 p-2.5 text-center backdrop-blur-sm">
-              <div class="font-display text-sm sm:text-base font-semibold text-ochre leading-tight tabular-nums">{f.num}</div>
-              <div class="text-[10px] text-white/80 mt-0.5 leading-tight line-clamp-2" data-en={f.title.split(':')[0]} data-hi={f.titleHi.split(':')[0]}>
-                {f.title.split(':')[0]}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div class="relative z-10 flex items-center justify-between text-xs font-semibold text-white pt-1">
-          <span data-en="Open Jharkhand Kosh" data-hi="झारखंड कोष खोलें">Open Jharkhand Kosh</span>
-          <span class="group-hover:translate-x-1 transition-transform" aria-hidden="true">→</span>
-        </div>
-      </a>
     </div>
   </section>
 
@@ -1127,38 +1319,52 @@ const categoryCounts = categories.map((c) => ({
       if (!q) {
         resultsBox.classList.add('hidden');
         resultsBox.innerHTML = '';
-        return;
+        return [];
       }
+      const isHi = document.documentElement.lang === 'hi';
       const matches = searchItems
-        .filter(
-          (item) =>
-            item.name.toLowerCase().includes(q) ||
-            item.district.toLowerCase().includes(q) ||
-            item.category.toLowerCase().includes(q) ||
-            item.tagline.toLowerCase().includes(q)
-        )
-        .slice(0, 6);
+        .filter((item) => item.keywords.toLowerCase().includes(q))
+        .slice(0, 7);
 
       if (matches.length === 0) {
-        const isHi = document.documentElement.lang === 'hi';
         resultsBox.innerHTML = isHi
-          ? `<div class="px-5 py-4 text-sm text-muted">"${escapeHtml(query.trim())}" के लिए कोई सटीक परिणाम नहीं मिला। सभी स्थान देखने के लिए खोजें बटन दबाएं।</div>`
-          : `<div class="px-5 py-4 text-sm text-muted">No exact match for "${escapeHtml(query.trim())}". Press Discover to browse all destinations.</div>`;
+          ? `<div class="px-5 py-4 text-sm text-muted">"${escapeHtml(query.trim())}" के लिए कोई सटीक परिणाम नहीं मिला। JTET, JPSC, नेतरहाट, लोहरदगा या धुस्का खोजें।</div>`
+          : `<div class="px-5 py-4 text-sm text-muted">No exact match for "${escapeHtml(query.trim())}". Try JTET, JPSC, Netarhat, Lohardaga, or Dhuska.</div>`;
       } else {
         resultsBox.innerHTML = matches
-          .map(
-            (m) => `<a href="/destinations/${escapeHtml(m.slug)}" class="flex items-center gap-3.5 px-4 py-3 hover:bg-mist transition-colors border-b last:border-b-0 border-sage-border/60" role="option">
-              <img src="${escapeHtml(m.image)}" alt="" class="w-12 h-9 rounded-lg object-cover shrink-0 bg-mist" />
+          .map((m) => {
+            const title = isHi ? (m.titleHi || m.title) : m.title;
+            const sub = isHi ? (m.subHi || m.sub) : m.sub;
+            const badge = isHi ? (m.typeHi || m.type) : m.type;
+            const thumb = m.image
+              ? `<img src="${escapeHtml(m.image)}" alt="" class="w-11 h-9 rounded-lg object-cover shrink-0 bg-mist" />`
+              : `<div class="w-11 h-9 rounded-lg bg-forest-deep text-[#F5D6AA] flex items-center justify-center text-[11px] font-bold shrink-0">${escapeHtml(m.type === 'EXAM' ? 'EX' : 'GK')}</div>`;
+            return `<a href="${escapeHtml(m.href)}" class="flex items-center gap-3 px-4 py-3 hover:bg-mist transition-colors border-b last:border-b-0 border-sage-border/60" role="option">
+              ${thumb}
               <div class="min-w-0 flex-1">
-                <div class="text-sm font-semibold text-forest-deep truncate">${escapeHtml(m.name)}</div>
-                <div class="text-xs text-muted truncate">${escapeHtml(m.district)} · ${escapeHtml(m.tagline)}</div>
+                <div class="text-sm font-semibold text-forest-deep truncate">${escapeHtml(title)}</div>
+                <div class="text-xs text-muted truncate">${escapeHtml(sub)}</div>
               </div>
-              <span class="text-xs font-medium text-forest capitalize shrink-0">${escapeHtml(m.category)}</span>
-            </a>`
-          )
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wide shrink-0 ${escapeHtml(m.badgeClass)}">${escapeHtml(badge)}</span>
+            </a>`;
+          })
           .join('');
       }
       resultsBox.classList.remove('hidden');
+      return matches;
+    }
+
+    const searchForm = document.getElementById('hero-search-form');
+    if (searchForm && input) {
+      searchForm.addEventListener('submit', (e) => {
+        const q = input.value.trim();
+        if (!q) return;
+        const hits = searchItems.filter((item) => item.keywords.toLowerCase().includes(q.toLowerCase()));
+        if (hits.length > 0 && hits[0].type !== 'TOURIST') {
+          e.preventDefault();
+          window.location.href = hits[0].href;
+        }
+      });
     }
 
     if (input && resultsBox) {

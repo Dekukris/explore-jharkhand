@@ -9,17 +9,18 @@ interface Props {
 const { heroNav = false, currentPath } = Astro.props;
 
 const links = [
-  { href: '/destinations', label: 'Destinations', key: 'nav.destinations' },
-  { href: '/districts', label: 'Districts', key: 'nav.districts' },
-  { href: '/exams', label: 'Exams', key: 'nav.exams', liveDot: true },
-  { href: '/facts', label: 'Facts', key: 'nav.facts' },
-  { href: '/map', label: 'Map', key: 'nav.map' },
-  { href: '/food', label: 'Food', key: 'nav.food' },
-  { href: '/culture', label: 'Culture', key: 'nav.culture' },
+  { href: '/', label: 'Home', key: 'nav.home', icon: 'M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1v-9.5z' },
+  { href: '/exams', label: 'Exams', key: 'nav.exams', liveDot: true, icon: 'M9 12h6m-6 4h4M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z' },
+  { href: '/facts', label: 'Facts', key: 'nav.facts', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
+  { href: '/destinations', label: 'Tourism', key: 'nav.tourism', icon: 'M3 20l5-10 4 6 3-4 6 8H3z' },
+  { href: '/districts', label: 'Districts', key: 'nav.districts', icon: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7' },
+  { href: '/food', label: 'Food', key: 'nav.food', icon: 'M4 3v7a4 4 0 004 4v7M8 3v7M16 3c0 4 0 7 4 7v11' },
+  { href: '/culture', label: 'Culture', key: 'nav.culture', icon: 'M12 3l2.4 5.2L20 9l-4 4 .9 5.7L12 16l-4.9 2.7L8 13 4 9l5.6-.8L12 3z' },
+  { href: '/map', label: 'Map', key: 'nav.map', icon: 'M12 21s-7-5.6-7-11a7 7 0 1114 0c0 5.4-7 11-7 11zm0-8.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z' },
 ];
 
 const mobileExtraLinks = [
-  { href: '/stays', label: 'Stays', key: 'nav.stays' },
+  { href: '/stays', label: 'Stays & Booking', key: 'nav.stays' },
   { href: '/plan', label: 'Plan & Budget', key: 'nav.planBudget' },
   { href: '/guides', label: 'Travel Guides', key: 'nav.guides' },
   { href: '/about', label: 'About & Photo Credits', key: 'nav.about' },
@@ -27,7 +28,11 @@ const mobileExtraLinks = [
 ];
 
 const isActive = (href: string) =>
-  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+  href === '/'
+    ? currentPath === '/'
+    : href === '/destinations'
+      ? currentPath.startsWith('/destinations') || currentPath.startsWith('/categories')
+      : currentPath.startsWith(href);
 ---
 
 <header
@@ -38,51 +43,55 @@ const isActive = (href: string) =>
     heroNav ? 'glass-nav-hero text-white' : 'glass-nav text-ink',
   ]}
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-[72px] gap-2">
       <!-- Brand -->
-      <a
-        href="/"
-        aria-label="Jharohar — Explore Jharkhand Home"
-        class="shrink-0"
-      >
+      <a href="/" aria-label="Jharohar — Explore Jharkhand Home" class="shrink-0">
         <JharoharLogo size="sm" />
       </a>
 
-      <!-- Desktop Nav -->
-      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-0.5">
+      <!-- Desktop Aesthetic Boxed Portal Dock (Home FIRST!) -->
+      <nav
+        aria-label="Primary portal navigation"
+        class:list={[
+          'hidden lg:flex items-center gap-0.5 p-1 rounded-2xl border transition-all nav-dock',
+          heroNav
+            ? 'bg-forest-deep/45 border-white/20 backdrop-blur-md'
+            : 'bg-mist/90 border-sage-border shadow-inner',
+        ]}
+      >
         {links.map((link) => {
           const active = isActive(link.href);
           return (
             <a
               href={link.href}
               data-active={active ? 'true' : 'false'}
+              data-live={link.liveDot ? 'true' : 'false'}
               class:list={[
-                'px-2.5 py-2 rounded-full text-[13px] font-medium transition-colors duration-200 nav-link whitespace-nowrap inline-flex items-center gap-1.5',
+                'px-2.5 xl:px-3 py-1.5 rounded-xl text-[12px] xl:text-[12.5px] font-semibold transition-all duration-200 nav-link whitespace-nowrap inline-flex items-center gap-1.5',
                 active
                   ? heroNav
-                    ? 'bg-white/22 text-white'
-                    : 'bg-forest text-white'
+                    ? 'bg-white text-forest-deep shadow-sm'
+                    : 'bg-forest text-white shadow-sm'
                   : heroNav
                     ? 'text-white/90 hover:text-white hover:bg-white/15'
-                    : 'text-ink/80 hover:text-forest hover:bg-mist',
+                    : 'text-ink/80 hover:text-forest hover:bg-white hover:shadow-xs',
               ]}
             >
-              <span data-i18n={link.key}>{link.label}</span>
               {link.liveDot && (
-                <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0" aria-hidden="true"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80] shrink-0 live-nav-dot" aria-hidden="true"></span>
               )}
+              <span data-i18n={link.key}>{link.label}</span>
             </a>
           );
         })}
       </nav>
 
-      <!-- Desktop Actions: Language Switcher + My Trips + Plan CTA -->
+      <!-- Desktop Actions: Language Switcher + Saved Icon + Plan CTA -->
       <div class="hidden lg:flex items-center gap-1.5 shrink-0">
-        <!-- Tactile EN | हिंदी Language Switcher -->
         <div
           class:list={[
-            'lang-switcher inline-flex items-center rounded-full p-0.5 border text-[11.5px] font-semibold transition-colors',
+            'lang-switcher inline-flex items-center rounded-xl p-0.5 border text-[11px] font-semibold transition-colors',
             heroNav
               ? 'bg-white/12 border-white/25 text-white'
               : 'bg-mist border-sage-border text-ink',
@@ -94,7 +103,7 @@ const isActive = (href: string) =>
             type="button"
             data-lang="en"
             aria-pressed="true"
-            class="lang-toggle-btn is-active px-2.5 py-1 rounded-full cursor-pointer transition-all whitespace-nowrap"
+            class="lang-toggle-btn is-active px-2 py-1 rounded-lg cursor-pointer transition-all whitespace-nowrap"
           >
             EN
           </button>
@@ -102,7 +111,7 @@ const isActive = (href: string) =>
             type="button"
             data-lang="hi"
             aria-pressed="false"
-            class="lang-toggle-btn px-2.5 py-1 rounded-full cursor-pointer transition-all whitespace-nowrap"
+            class="lang-toggle-btn px-2 py-1 rounded-lg cursor-pointer transition-all whitespace-nowrap"
           >
             हिंदी
           </button>
@@ -110,39 +119,35 @@ const isActive = (href: string) =>
 
         <a
           href="/my-trips"
+          aria-label="My saved trips & bookmarks"
           data-active={isActive('/my-trips') ? 'true' : 'false'}
           class:list={[
-            'px-2.5 py-2 rounded-full text-[12.5px] font-medium transition-colors duration-200 nav-link inline-flex items-center gap-1 whitespace-nowrap',
-            isActive('/my-trips')
-              ? heroNav
-                ? 'bg-white/22 text-white'
-                : 'bg-forest text-white'
-              : heroNav
-                ? 'text-white/90 hover:text-white hover:bg-white/15'
-                : 'text-ink/85 hover:text-forest hover:bg-mist',
+            'p-2 rounded-xl border transition-colors nav-icon-btn relative inline-flex items-center justify-center',
+            heroNav
+              ? 'bg-white/10 border-white/20 text-white hover:bg-white/20'
+              : 'bg-mist border-sage-border text-ink hover:bg-white hover:text-forest',
           ]}
         >
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
           </svg>
-          <span data-i18n="nav.myTrips">My Trips</span>
           <span
             id="nav-saved-count"
-            class="hidden px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-terracotta text-white leading-none tabular-nums"
+            class="hidden absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-bold bg-terracotta text-white flex items-center justify-center leading-none tabular-nums"
           >0</span>
         </a>
 
         <a
-          href="/plan"
-          data-i18n="nav.planTrip"
+          href="/stays"
+          data-i18n="nav.stays"
           class:list={[
-            'px-3.5 py-2 rounded-full text-[12.5px] font-semibold transition-all duration-200 nav-cta whitespace-nowrap',
+            'hidden xl:inline-flex px-3 py-2 rounded-xl text-[12px] font-semibold transition-all duration-200 nav-cta whitespace-nowrap',
             heroNav
-              ? 'bg-white text-forest hover:bg-mist shadow-sm'
+              ? 'bg-white text-forest-deep hover:bg-mist shadow-sm'
               : 'bg-forest text-white hover:bg-canopy shadow-sm',
           ]}
         >
-          Plan Trip
+          Stays
         </a>
       </div>
 
@@ -150,7 +155,7 @@ const isActive = (href: string) =>
       <div class="flex lg:hidden items-center gap-1">
         <div
           class:list={[
-            'lang-switcher inline-flex items-center rounded-full p-0.5 border text-[10.5px] font-semibold',
+            'lang-switcher inline-flex items-center rounded-xl p-0.5 border text-[10.5px] font-semibold',
             heroNav
               ? 'bg-white/15 border-white/25 text-white'
               : 'bg-mist border-sage-border text-ink',
@@ -158,10 +163,10 @@ const isActive = (href: string) =>
           role="group"
           aria-label="Language selector"
         >
-          <button type="button" data-lang="en" aria-pressed="true" class="lang-toggle-btn is-active px-2 py-1 rounded-full cursor-pointer">
+          <button type="button" data-lang="en" aria-pressed="true" class="lang-toggle-btn is-active px-2 py-1 rounded-lg cursor-pointer">
             EN
           </button>
-          <button type="button" data-lang="hi" aria-pressed="false" class="lang-toggle-btn px-2 py-1 rounded-full cursor-pointer">
+          <button type="button" data-lang="hi" aria-pressed="false" class="lang-toggle-btn px-2 py-1 rounded-lg cursor-pointer">
             हिं
           </button>
         </div>
@@ -204,43 +209,50 @@ const isActive = (href: string) =>
     </div>
   </div>
 
-  <!-- Mobile Menu Drawer -->
+  <!-- Mobile Aesthetic Icon-Box Drawer -->
   <div
     id="mobile-menu"
-    class="hidden lg:hidden bg-canvas/98 backdrop-blur-xl border-t border-sage-border text-ink shadow-xl max-h-[82vh] overflow-y-auto"
+    class="hidden lg:hidden bg-canvas/98 backdrop-blur-xl border-t border-sage-border text-ink shadow-xl max-h-[84vh] overflow-y-auto"
   >
-    <nav aria-label="Mobile navigation" class="px-4 py-4 space-y-1 max-w-7xl mx-auto">
-      <div class="grid grid-cols-2 gap-1.5 pb-3 border-b border-sage-border">
-        {links.map((link) => (
-          <a
-            href={link.href}
-            class:list={[
-              'px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors text-center inline-flex items-center justify-center gap-1.5',
-              link.liveDot ? 'col-span-2' : '',
-              isActive(link.href)
-                ? 'bg-forest text-white'
-                : link.liveDot
-                  ? 'bg-[#FDF6F0] text-terracotta border border-terracotta/30 hover:bg-terracotta hover:text-white'
-                  : 'bg-mist/80 text-ink hover:bg-sage hover:text-forest',
-            ]}
-          >
-            {link.liveDot && (
-              <span class="w-1.5 h-1.5 rounded-full bg-current shrink-0" aria-hidden="true"></span>
-            )}
-            <span data-i18n={link.key}>{link.label}</span>
-          </a>
-        ))}
+    <nav aria-label="Mobile navigation" class="px-4 py-4 space-y-3 max-w-7xl mx-auto">
+      <div class="grid grid-cols-2 gap-2 pb-3 border-b border-sage-border">
+        {links.map((link) => {
+          const active = isActive(link.href);
+          return (
+            <a
+              href={link.href}
+              class:list={[
+                'p-3 rounded-2xl border text-sm font-semibold transition-all flex items-center gap-2.5 shadow-xs',
+                active
+                  ? 'bg-forest text-white border-forest'
+                  : link.liveDot
+                    ? 'bg-[#FDF6F0] text-terracotta border-terracotta/35 hover:bg-terracotta hover:text-white'
+                    : 'bg-white text-forest-deep border-sage-border hover:bg-sage',
+              ]}
+            >
+              <span class:list={['w-8 h-8 rounded-xl flex items-center justify-center shrink-0', active ? 'bg-white/20 text-white' : link.liveDot ? 'bg-terracotta/15 text-terracotta' : 'bg-mist text-forest']}>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d={link.icon} />
+                </svg>
+              </span>
+              <span class="flex items-center gap-1.5 min-w-0 truncate">
+                <span data-i18n={link.key}>{link.label}</span>
+                {link.liveDot && <span class="w-1.5 h-1.5 rounded-full bg-[#22C55E] shrink-0"></span>}
+              </span>
+            </a>
+          );
+        })}
       </div>
-      <div class="pt-2 space-y-1">
+      <div class="grid grid-cols-2 gap-1.5">
         {mobileExtraLinks.map((link) => (
           <a
             href={link.href}
             data-i18n={link.key}
             class:list={[
-              'block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors',
+              'px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors text-center',
               isActive(link.href)
                 ? 'bg-forest text-white'
-                : 'text-ink/85 hover:bg-mist hover:text-forest',
+                : 'bg-mist text-ink/85 hover:bg-sage hover:text-forest',
             ]}
           >
             {link.label}
@@ -260,6 +272,9 @@ const isActive = (href: string) =>
   .glass-nav-hero .lang-switcher .lang-toggle-btn.is-active {
     background: #FFFFFF;
     color: #132A1E;
+  }
+  .glass-nav .live-nav-dot {
+    background: #16A34A;
   }
 </style>
 
@@ -282,7 +297,8 @@ const isActive = (href: string) =>
   function syncSavedBadge() {
     try {
       const visits = JSON.parse(localStorage.getItem('ej_visits_v1') || '{}');
-      const count = Object.keys(visits).length;
+      const exams = JSON.parse(localStorage.getItem('ej_exam_track_v1') || '{}');
+      const count = Object.keys(visits).length + Object.keys(exams).length;
       const dBadge = document.getElementById('nav-saved-count');
       const mBadge = document.getElementById('nav-saved-count-mobile');
       if (dBadge) {
@@ -300,12 +316,35 @@ const isActive = (href: string) =>
   window.addEventListener('storage', syncSavedBadge);
 
   if (header && header.dataset.heroNav === 'true') {
+    const dock = header.querySelector('.nav-dock');
+    const iconBtn = header.querySelector('.nav-icon-btn');
+
     const updateNav = () => {
       const scrolled = window.scrollY > 56;
       header.classList.toggle('glass-nav-hero', !scrolled);
       header.classList.toggle('text-white', !scrolled);
       header.classList.toggle('glass-nav', scrolled);
       header.classList.toggle('text-ink', scrolled);
+
+      if (dock) {
+        if (scrolled) {
+          dock.classList.remove('bg-forest-deep/45', 'border-white/20', 'backdrop-blur-md');
+          dock.classList.add('bg-mist/90', 'border-sage-border', 'shadow-inner');
+        } else {
+          dock.classList.add('bg-forest-deep/45', 'border-white/20', 'backdrop-blur-md');
+          dock.classList.remove('bg-mist/90', 'border-sage-border', 'shadow-inner');
+        }
+      }
+
+      if (iconBtn) {
+        if (scrolled) {
+          iconBtn.classList.remove('bg-white/10', 'border-white/20', 'text-white', 'hover:bg-white/20');
+          iconBtn.classList.add('bg-mist', 'border-sage-border', 'text-ink', 'hover:bg-white', 'hover:text-forest');
+        } else {
+          iconBtn.classList.add('bg-white/10', 'border-white/20', 'text-white', 'hover:bg-white/20');
+          iconBtn.classList.remove('bg-mist', 'border-sage-border', 'text-ink', 'hover:bg-white', 'hover:text-forest');
+        }
+      }
 
       header.querySelectorAll('.lang-switcher').forEach((sw) => {
         if (scrolled) {
@@ -319,22 +358,17 @@ const isActive = (href: string) =>
 
       header.querySelectorAll('.nav-link').forEach((el) => {
         const active = el.getAttribute('data-active') === 'true';
+        el.classList.remove('bg-white', 'text-forest-deep', 'bg-forest', 'text-white', 'text-white/90', 'hover:text-white', 'hover:bg-white/15', 'text-ink/80', 'hover:text-forest', 'hover:bg-white', 'hover:shadow-xs', 'shadow-sm');
         if (scrolled) {
-          el.classList.remove('text-white/90', 'hover:text-white', 'hover:bg-white/15', 'bg-white/22');
           if (active) {
-            el.classList.remove('text-ink/80', 'text-ink/85', 'hover:text-forest', 'hover:bg-mist');
-            el.classList.add('bg-forest', 'text-white');
+            el.classList.add('bg-forest', 'text-white', 'shadow-sm');
           } else {
-            el.classList.remove('bg-forest', 'text-white');
-            el.classList.add('text-ink/80', 'hover:text-forest', 'hover:bg-mist');
+            el.classList.add('text-ink/80', 'hover:text-forest', 'hover:bg-white', 'hover:shadow-xs');
           }
         } else {
-          el.classList.remove('text-ink/80', 'text-ink/85', 'hover:text-forest', 'hover:bg-mist', 'bg-forest');
           if (active) {
-            el.classList.remove('text-white/90', 'hover:bg-white/15');
-            el.classList.add('bg-white/22', 'text-white');
+            el.classList.add('bg-white', 'text-forest-deep', 'shadow-sm');
           } else {
-            el.classList.remove('bg-white/22');
             el.classList.add('text-white/90', 'hover:text-white', 'hover:bg-white/15');
           }
         }
@@ -343,10 +377,10 @@ const isActive = (href: string) =>
       const cta = header.querySelector('.nav-cta');
       if (cta) {
         if (scrolled) {
-          cta.classList.remove('bg-white', 'text-forest', 'hover:bg-mist');
+          cta.classList.remove('bg-white', 'text-forest-deep', 'hover:bg-mist');
           cta.classList.add('bg-forest', 'text-white', 'hover:bg-canopy');
         } else {
-          cta.classList.add('bg-white', 'text-forest', 'hover:bg-mist');
+          cta.classList.add('bg-white', 'text-forest-deep', 'hover:bg-mist');
           cta.classList.remove('bg-forest', 'text-white', 'hover:bg-canopy');
         }
       }

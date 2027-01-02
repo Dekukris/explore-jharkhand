@@ -10,7 +10,9 @@ export function getStaticPaths() {
 }
 
 const { exam } = Astro.props;
-const others = examsData.exams.filter((e) => e.slug !== exam.slug).slice(0, 4);
+const others = examsData.exams.filter((e) => e.slug !== exam.slug).slice(0, 5);
+const docs = (exam as any).documents || [];
+const advtRef = (exam as any).advtRef;
 
 const faqJsonLd = exam.faqs?.length
   ? {
@@ -30,19 +32,25 @@ const statusStyle: Record<string, string> = {
   'awaited': 'bg-white/20 text-white border border-white/30',
   'result-out': 'bg-[#DBEAFE] text-[#1E40AF]',
 };
+
+const docBadgeStyle: Record<string, string> = {
+  PDF: 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]',
+  NOTICE: 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]',
+  PORTAL: 'bg-sage text-forest border-sage-border',
+};
 ---
 
 <BaseLayout
-  title={`${exam.shortName} — Syllabus, Dates & Official Guide`}
+  title={`${exam.shortName} — Syllabus, Official PDFs & Guide`}
   description={exam.summary}
   jsonLd={faqJsonLd}
 >
   <section class="pt-28 pb-12 bg-gradient-to-b from-forest-deep to-[#1D4230] text-white">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-white/75 mb-4">
-        <a href="/" class="hover:text-white" data-i18n="nav.home">Home</a>
+        <a href="/" class="hover:text-white underline-offset-2 hover:underline" data-i18n="nav.home">Home</a>
         <span>/</span>
-        <a href="/exams" class="hover:text-white" data-en="Exams" data-hi="परीक्षाएं">Exams</a>
+        <a href="/exams" class="hover:text-white underline-offset-2 hover:underline" data-en="Exams" data-hi="परीक्षाएं">Exams</a>
         <span>/</span>
         <span class="text-white font-medium" data-en={exam.shortName} data-hi={exam.nameHi}>{exam.shortName}</span>
       </nav>
@@ -72,10 +80,20 @@ const statusStyle: Record<string, string> = {
           href={exam.officialUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="px-5 py-2.5 rounded-full bg-white text-forest-deep text-sm font-bold hover:bg-mist transition-colors"
+          class="px-5 py-2.5 rounded-full bg-white text-forest-deep text-sm font-bold hover:bg-mist transition-colors inline-flex items-center gap-1.5"
         >
           <span data-en={`${exam.officialLabel} ↗`} data-hi="आधिकारिक पोर्टल खोलें ↗">{exam.officialLabel} ↗</span>
         </a>
+        {advtRef && advtRef.url !== exam.officialUrl && (
+          <a
+            href={advtRef.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full bg-[#D69B5C] text-forest-deep text-sm font-bold hover:bg-[#e2aa6e] transition-colors inline-flex items-center gap-1.5"
+          >
+            <span data-en={`${advtRef.label} ↗`} data-hi={`${advtRef.labelHi} ↗`}>{advtRef.label} ↗</span>
+          </a>
+        )}
         <button
           type="button"
           id="detail-track-btn"
@@ -93,7 +111,15 @@ const statusStyle: Record<string, string> = {
     <div class="neu-surface rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-sage-border/80">
       <div class="p-5">
         <p class="text-[10.5px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Board / Body" data-hi="बोर्ड / आयोग">Board / Body</p>
-        <p class="font-display text-lg font-semibold text-forest-deep mt-1" data-en={exam.board} data-hi={exam.boardHi}>{exam.board}</p>
+        <a
+          href={exam.officialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-display text-lg font-semibold text-forest-deep hover:text-terracotta transition-colors mt-1 inline-flex items-center gap-1"
+        >
+          <span data-en={exam.board} data-hi={exam.boardHi}>{exam.board}</span>
+          <span class="text-xs text-forest">↗</span>
+        </a>
       </div>
       <div class="p-5">
         <p class="text-[10.5px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Vacancies" data-hi="पद / प्रकृति">Vacancies</p>
@@ -111,33 +137,129 @@ const statusStyle: Record<string, string> = {
   </section>
 
   <!-- Main Content -->
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-    <!-- Key Dates -->
-    <div class="neu-surface rounded-3xl p-6 sm:p-8">
-      <h2 class="font-display text-2xl font-semibold text-forest-deep mb-5" data-en="Important Dates" data-hi="महत्वपूर्ण तिथियां">Important Dates</h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-        {exam.keyDates.map((d: any) => (
-          <div class="rounded-2xl bg-white border border-sage-border p-4 flex items-center justify-between gap-3">
-            <span class="text-sm text-ink/85 font-medium" data-en={d.event} data-hi={d.eventHi}>{d.event}</span>
-            <span class="text-xs sm:text-sm font-bold text-forest text-right" data-en={d.date} data-hi={d.dateHi}>{d.date}</span>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <!-- Official Documents, PDFs & Direct Notice Links -->
+    {docs.length > 0 && (
+      <div class="rounded-3xl bg-[#F4F8F2] border border-forest/20 p-6 sm:p-7 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.2em] text-terracotta font-semibold" data-en="Verified Official Links · Direct Access" data-hi="सत्यापित आधिकारिक लिंक · सीधा एक्सेस">
+              Verified Official Links · Direct Access
+            </p>
+            <h2 class="font-display text-2xl font-semibold text-forest-deep mt-0.5" data-en="Official Documents, PDFs & Notice Boards" data-hi="आधिकारिक दस्तावेज़, PDF एवं नोटिस बोर्ड">
+              Official Documents, PDFs &amp; Notice Boards
+            </h2>
           </div>
-        ))}
+          <span class="px-3 py-1 rounded-full bg-white border border-sage-border text-[11px] font-semibold text-forest" data-en="Opens official site ↗" data-hi="आधिकारिक साइट खुलती है ↗">
+            Opens official site ↗
+          </span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {docs.map((doc: any) => (
+            <a
+              href={doc.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="rounded-2xl bg-white border border-sage-border hover:border-forest hover:shadow-md transition-all p-4 flex items-center justify-between gap-3 group"
+            >
+              <div class="flex items-center gap-3 min-w-0">
+                <span class:list={['px-2.5 py-1 rounded-lg text-[10px] font-bold border shrink-0 tracking-wide', docBadgeStyle[doc.type] || docBadgeStyle.PORTAL]}>
+                  {doc.type}
+                </span>
+                <span class="text-sm font-semibold text-forest-deep group-hover:text-canopy transition-colors truncate" data-en={doc.label} data-hi={doc.labelHi}>
+                  {doc.label}
+                </span>
+              </div>
+              <span class="text-forest font-bold shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- Key Dates (EVERY official reference is clickable!) -->
+    <div class="neu-surface rounded-3xl p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <h2 class="font-display text-2xl font-semibold text-forest-deep" data-en="Important Dates" data-hi="महत्वपूर्ण तिथियां">Important Dates</h2>
+        <span class="text-xs text-muted" data-en="Tap any underlined date to open official link ↗" data-hi="आधिकारिक लिंक खोलने हेतु तिथि पर टैप करें ↗">
+          Tap any underlined date to open official link ↗
+        </span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        {exam.keyDates.map((d: any) => {
+          const targetUrl = d.url || exam.officialUrl;
+          const isExternalPrompt = /check|track|official|portal|gov\.in|nic\.in|advt|notice|dhanbad|garhwa/i.test(String(d.date)) || /check|track|official|advt|notice/i.test(String(d.event));
+          return (
+            <div class="rounded-2xl bg-white border border-sage-border p-4 flex items-center justify-between gap-3">
+              <span class="text-sm text-ink/85 font-medium" data-en={d.event} data-hi={d.eventHi}>{d.event}</span>
+              {d.url || isExternalPrompt ? (
+                <a
+                  href={targetUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs sm:text-sm font-bold text-forest hover:text-terracotta underline decoration-forest/40 underline-offset-2 text-right inline-flex items-center gap-1 shrink-0 transition-colors"
+                >
+                  <span data-en={d.date} data-hi={d.dateHi}>{d.date}</span>
+                  <span class="text-[11px]" aria-hidden="true">↗</span>
+                </a>
+              ) : (
+                <span class="text-xs sm:text-sm font-bold text-forest text-right shrink-0" data-en={d.date} data-hi={d.dateHi}>{d.date}</span>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
 
-    <!-- Eligibility, Fee & Selection -->
+    <!-- Eligibility, Fee & Selection (with clickable document links!) -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="neu-card rounded-2xl p-6">
-        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Eligibility" data-hi="योग्यता">Eligibility</p>
-        <p class="text-sm text-ink/85 leading-relaxed mt-2" data-en={exam.eligibility} data-hi={exam.eligibilityHi}>{exam.eligibility}</p>
+      <div class="neu-card rounded-2xl p-6 flex flex-col justify-between gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Eligibility" data-hi="योग्यता">Eligibility</p>
+          <p class="text-sm text-ink/85 leading-relaxed mt-2" data-en={exam.eligibility} data-hi={exam.eligibilityHi}>{exam.eligibility}</p>
+        </div>
+        {advtRef && (
+          <a
+            href={advtRef.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-bold text-forest hover:text-terracotta underline decoration-forest/40 underline-offset-2 inline-flex items-center gap-1 pt-2 border-t border-sage-border/70"
+          >
+            <span data-en={`Verify in ${advtRef.label} ↗`} data-hi={`${advtRef.labelHi} में जांचें ↗`}>Verify in {advtRef.label} ↗</span>
+          </a>
+        )}
       </div>
-      <div class="neu-card rounded-2xl p-6">
-        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Fee Guidance" data-hi="आवेदन शुल्क">Fee Guidance</p>
-        <p class="text-sm text-ink/85 leading-relaxed mt-2" data-en={exam.feeSummary} data-hi={exam.feeSummaryHi}>{exam.feeSummary}</p>
+
+      <div class="neu-card rounded-2xl p-6 flex flex-col justify-between gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Fee Guidance" data-hi="आवेदन शुल्क">Fee Guidance</p>
+          <p class="text-sm text-ink/85 leading-relaxed mt-2" data-en={exam.feeSummary} data-hi={exam.feeSummaryHi}>{exam.feeSummary}</p>
+        </div>
+        {advtRef && (
+          <a
+            href={advtRef.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-bold text-forest hover:text-terracotta underline decoration-forest/40 underline-offset-2 inline-flex items-center gap-1 pt-2 border-t border-sage-border/70"
+          >
+            <span data-en={`Check Fee in ${advtRef.label} ↗`} data-hi={`${advtRef.labelHi} में शुल्क देखें ↗`}>Check Fee in {advtRef.label} ↗</span>
+          </a>
+        )}
       </div>
-      <div class="neu-card rounded-2xl p-6">
-        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Selection Stages" data-hi="चयन प्रक्रिया">Selection Stages</p>
-        <p class="text-sm text-ink/85 leading-relaxed mt-2" data-en={exam.selectionProcess} data-hi={exam.selectionProcessHi}>{exam.selectionProcess}</p>
+
+      <div class="neu-card rounded-2xl p-6 flex flex-col justify-between gap-3">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Selection Stages" data-hi="चयन प्रक्रिया">Selection Stages</p>
+          <p class="text-sm text-ink/85 leading-relaxed mt-2" data-en={exam.selectionProcess} data-hi={exam.selectionProcessHi}>{exam.selectionProcess}</p>
+        </div>
+        <a
+          href={exam.officialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs font-bold text-forest hover:text-terracotta underline decoration-forest/40 underline-offset-2 inline-flex items-center gap-1 pt-2 border-t border-sage-border/70"
+        >
+          <span data-en={`Official ${exam.board} Portal ↗`} data-hi={`${exam.boardHi} आधिकारिक पोर्टल ↗`}>Official {exam.board} Portal ↗</span>
+        </a>
       </div>
     </div>
 
@@ -173,13 +295,13 @@ const statusStyle: Record<string, string> = {
       </div>
     </div>
 
-    <!-- Study Cross-Links -->
+    <!-- Interconnected Study Links (Kosh, Districts, Culture, Wildlife!) -->
     <div class="rounded-3xl bg-forest-deep text-white p-6 sm:p-8">
-      <p class="text-[11px] uppercase tracking-[0.2em] text-[#F5D6AA] font-semibold" data-en="Free Built-In Study Material" data-hi="मुफ्त झारखंड GK अध्ययन सामग्री">
-        Free Built-In Study Material
+      <p class="text-[11px] uppercase tracking-[0.2em] text-[#F5D6AA] font-semibold" data-en="Interconnected Jharohar Study Links" data-hi="झरोहर में जुड़ी मुफ्त अध्ययन सामग्री">
+        Interconnected Jharohar Study Links
       </p>
-      <h2 class="font-display text-2xl font-semibold mt-1" data-en="Prepare Jharkhand GK right inside Jharohar" data-hi="झरोहर के अंदर ही झारखंड GK की तैयारी करें">
-        Prepare Jharkhand GK right inside Jharohar
+      <h2 class="font-display text-2xl font-semibold mt-1" data-en="Prepare Jharkhand GK & explore mentioned places" data-hi="झारखंड GK पढ़ें और संबंधित स्थान देखें">
+        Prepare Jharkhand GK &amp; explore mentioned places
       </h2>
       <div class="mt-5 flex flex-wrap gap-3">
         {exam.studyLinks.map((lnk: any) => (
@@ -206,9 +328,21 @@ const statusStyle: Record<string, string> = {
       </div>
     )}
 
-    <p class="text-xs text-muted rounded-2xl bg-mist border border-sage-border p-4 leading-relaxed" data-en={exam.sourceNote} data-hi={exam.sourceNoteHi}>
-      {exam.sourceNote}
-    </p>
+    <div class="rounded-2xl bg-mist border border-sage-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <p class="text-xs text-muted leading-relaxed" data-en={exam.sourceNote} data-hi={exam.sourceNoteHi}>
+        {exam.sourceNote}
+      </p>
+      <a
+        href={advtRef?.url || exam.officialUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-4 py-2 rounded-full bg-forest text-white text-xs font-semibold hover:bg-canopy transition-colors shrink-0 self-start sm:self-auto"
+        data-en="Verify on Official Site ↗"
+        data-hi="आधिकारिक साइट पर सत्यापित करें ↗"
+      >
+        Verify on Official Site ↗
+      </a>
+    </div>
 
     <!-- Other Exams -->
     <div class="pt-4 border-t border-sage-border">
@@ -219,6 +353,9 @@ const statusStyle: Record<string, string> = {
             {o.shortName} →
           </a>
         ))}
+        <a href="/exams" class="neu-pill px-4 py-2 rounded-full text-xs font-bold text-terracotta" data-en="All 10 Exams →" data-hi="सभी 10 परीक्षाएं →">
+          All 10 Exams →
+        </a>
       </div>
     </div>
   </section>
