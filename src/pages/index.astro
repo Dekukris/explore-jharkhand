@@ -166,9 +166,9 @@ const categoryCounts = categories.map((c) => ({
   jsonLd={jsonLd}
 >
   <!-- Full-Width Hero Section -->
-  <section class="relative min-h-[88vh] max-h-[960px] flex items-center justify-center overflow-hidden bg-forest-deep">
+  <section class="relative z-20 min-h-[88vh] max-h-[960px] flex items-center justify-center bg-forest-deep">
     <!-- Rotating Background Slides -->
-    <div id="hero-slides" class="absolute inset-0">
+    <div id="hero-slides" class="absolute inset-0 overflow-hidden">
       {heroSlides.map((slide, idx) => (
         <div
           class:list={[
@@ -192,20 +192,20 @@ const categoryCounts = categories.map((c) => ({
     </div>
 
     <!-- Hero Content -->
-    <div class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-32 sm:pb-36 text-center">
+    <div class="relative z-30 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-32 sm:pb-36 text-center">
       <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-[#F5D6AA] mb-4 drop-shadow" data-i18n="hero.eyebrow">
-        Johar Jharkhand! · The Chotanagpur Plateau
+        Johar Jharkhand! · One Portal for All of Jharkhand
       </p>
       <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[1.06] tracking-tight drop-shadow-sm max-w-4xl mx-auto" data-i18n="hero.title">
-        Where sal forests meet thundering waterfalls
+        Exams, heritage, waterfalls &amp; flavours — all in one home
       </h1>
       <p class="mt-5 text-base sm:text-lg text-white/88 max-w-2xl mx-auto leading-relaxed" data-i18n="hero.subtitle">
-        Plan authentic journeys across Jharkhand—from Netarhat's pine sunrises and Ranchi's
-        cascade circuits to Betla's wildlife corridors and centuries-old terracotta temples.
+        Jharkhand’s ad-free bilingual hub for active government &amp; board exams, state facts &amp; history,
+        all 24 districts, authentic food, tribal culture, and interactive maps.
       </p>
 
       <!-- Floating Glass Search Bar -->
-      <div class="mt-9 max-w-3xl mx-auto relative">
+      <div class="mt-9 max-w-3xl mx-auto relative z-40">
         <form
           id="hero-search-form"
           action="/destinations"
