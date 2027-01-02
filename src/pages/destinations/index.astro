@@ -84,7 +84,7 @@ const seasonOptions = [
               id="filter-search"
               type="search"
               placeholder="Search name, district, river or landmark..."
-              data-i18n-placeholder="hero.searchPh"
+              data-i18n-placeholder="hero.searchPlaceholder"
               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink placeholder:text-muted/75 focus:outline-none focus:ring-2 focus:ring-forest/25"
             />
           </div>
@@ -140,6 +140,8 @@ const seasonOptions = [
       <button
         id="reset-filters-btn"
         type="button"
+        data-en="Reset all filters"
+        data-hi="सभी फ़िल्टर हटाएं"
         class="hidden text-xs font-semibold text-terracotta hover:text-forest transition-colors cursor-pointer underline underline-offset-4"
       >
         Reset all filters
@@ -157,13 +159,15 @@ const seasonOptions = [
       id="empty-state"
       class="hidden text-center py-20 px-6 rounded-3xl bg-mist border border-sage-border mt-6"
     >
-      <h2 class="font-display text-2xl font-semibold text-forest-deep">No destinations match those filters</h2>
-      <p class="text-sm text-muted mt-2 max-w-md mx-auto">
+      <h2 class="font-display text-2xl font-semibold text-forest-deep" data-en="No destinations match those filters" data-hi="इन फ़िल्टर से कोई स्थल नहीं मिला">No destinations match those filters</h2>
+      <p class="text-sm text-muted mt-2 max-w-md mx-auto" data-en="Try broadening your search keyword, selecting another season, or clearing all active filters." data-hi="कृपया अलग खोज शब्द लिखें, दूसरा मौसम चुनें, या सभी फ़िल्टर हटाएं।">
         Try broadening your search keyword, selecting another season, or clearing all active filters.
       </p>
       <button
         id="empty-reset-btn"
         type="button"
+        data-en="Show all destinations"
+        data-hi="सभी स्थल दिखाएं"
         class="mt-6 px-6 py-2.5 rounded-full bg-forest text-white text-sm font-semibold hover:bg-canopy transition-colors cursor-pointer"
       >
         Show all destinations
@@ -244,7 +248,10 @@ const seasonOptions = [
       });
       sorted.forEach((el) => grid.appendChild(el));
 
-      countEl.innerHTML = `Showing <strong class="text-ink">${visible.length}</strong> ${visible.length === 1 ? 'destination' : 'destinations'}`;
+      const hi = document.documentElement.lang === 'hi';
+      countEl.innerHTML = hi
+        ? `<strong class="text-ink">${visible.length}</strong> स्थल दिख रहे हैं`
+        : `Showing <strong class="text-ink">${visible.length}</strong> ${visible.length === 1 ? 'destination' : 'destinations'}`;
       const hasFilters = Boolean(q || activeCat || dist || season || sort !== 'featured');
       resetBtn.classList.toggle('hidden', !hasFilters);
       emptyState.classList.toggle('hidden', visible.length > 0);
@@ -273,6 +280,7 @@ const seasonOptions = [
     sortSelect.addEventListener('change', applyFilters);
     resetBtn.addEventListener('click', resetAll);
     emptyResetBtn.addEventListener('click', resetAll);
+    window.addEventListener('ej-lang-changed', applyFilters);
 
     applyFilters();
   </script>

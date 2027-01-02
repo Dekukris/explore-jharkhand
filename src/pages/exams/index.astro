@@ -101,6 +101,7 @@ const jsonLd = {
             { id: 'upcoming', en: '🟡 Upcoming 2027', hi: '🟡 आगामी 2027' },
             { id: 'awaited', en: '⏳ Date / Process', hi: '⏳ तिथि / प्रक्रिया' },
             { id: 'result-out', en: '🔵 Result Out', hi: '🔵 परिणाम जारी' },
+            { id: 'saved', en: '★ Saved', hi: '★ सेव' },
           ].map((s, idx) => (
             <button
               type="button"
@@ -142,7 +143,17 @@ const jsonLd = {
             </button>
           ))}
         </div>
-        <p id="exam-count" class="text-xs font-medium text-muted"></p>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="inline-flex items-center p-1 rounded-full bg-mist border border-sage-border" role="group" aria-label="View mode">
+            <button type="button" data-view="cards" class="exam-view-btn px-3 py-1 rounded-full text-xs font-semibold bg-forest text-white shadow-xs cursor-pointer transition-all" data-en="Cards" data-hi="कार्ड">
+              Cards
+            </button>
+            <button type="button" data-view="matrix" class="exam-view-btn px-3 py-1 rounded-full text-xs font-semibold text-ink/80 hover:text-forest cursor-pointer transition-all" data-en="Compact Matrix" data-hi="तालिका">
+              Compact Matrix
+            </button>
+          </div>
+          <p id="exam-count" class="text-xs font-medium text-muted"></p>
+        </div>
       </div>
     </div>
   </section>
@@ -153,8 +164,10 @@ const jsonLd = {
       {sortedExams.map((exam) => (
         <article
           class="exam-card neu-card rounded-3xl p-6 flex flex-col justify-between gap-5"
+          data-slug={exam.slug}
           data-status={exam.status}
           data-level={exam.level}
+          data-deadline={(exam as any).deadlineIso || ''}
           data-search={`${exam.shortName} ${exam.name} ${exam.nameHi} ${exam.board} ${exam.level}`.toLowerCase()}
         >
           <div class="space-y-3.5">
@@ -170,6 +183,12 @@ const jsonLd = {
                 >
                   {exam.statusLabel}
                 </span>
+                {(exam as any).deadlineIso && (
+                  <span
+                    class="exam-countdown hidden px-2.5 py-0.5 rounded-full text-[10.5px] font-bold bg-terracotta text-white tabular-nums"
+                    data-deadline={(exam as any).deadlineIso}
+                  ></span>
+                )}
               </div>
               <button
                 type="button"
@@ -230,6 +249,66 @@ const jsonLd = {
           </div>
         </article>
       ))}
+    </div>
+
+    <!-- Compact Matrix View -->
+    <div id="exams-matrix-wrap" class="hidden overflow-x-auto rounded-3xl border border-sage-border bg-white shadow-sm">
+      <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="bg-forest-deep text-white text-[11px] uppercase tracking-[0.12em]">
+            <th class="px-4 py-3.5 font-semibold">#</th>
+            <th class="px-4 py-3.5 font-semibold" data-en="Exam" data-hi="परीक्षा">Exam</th>
+            <th class="px-4 py-3.5 font-semibold" data-en="Board / Level" data-hi="बोर्ड / स्तर">Board / Level</th>
+            <th class="px-4 py-3.5 font-semibold" data-en="Status / Countdown" data-hi="स्थिति / समय-सीमा">Status / Countdown</th>
+            <th class="px-4 py-3.5 font-semibold" data-en="Posts" data-hi="पद">Posts</th>
+            <th class="px-4 py-3.5 font-semibold text-right" data-en="Action" data-hi="लिंक">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-sage-border/80">
+          {sortedExams.map((exam, idx) => (
+            <tr
+              class:list={['exam-matrix-row transition-colors hover:bg-mist/70', idx % 2 === 1 ? 'bg-mist/35' : 'bg-white']}
+              data-slug={exam.slug}
+              data-status={exam.status}
+              data-level={exam.level}
+              data-search={`${exam.shortName} ${exam.name} ${exam.nameHi} ${exam.board} ${exam.level}`.toLowerCase()}
+            >
+              <td class="px-4 py-3 font-bold text-forest-deep tabular-nums">#{exam.rank}</td>
+              <td class="px-4 py-3">
+                <a href={`/exams/${exam.slug}`} class="font-semibold text-forest-deep hover:text-terracotta transition-colors" data-en={exam.shortName} data-hi={exam.nameHi.split('(')[0].trim()}>
+                  {exam.shortName}
+                </a>
+              </td>
+              <td class="px-4 py-3 text-muted">
+                <span data-en={exam.board} data-hi={exam.boardHi}>{exam.board}</span> · <span data-en={exam.level} data-hi={exam.levelHi}>{exam.level}</span>
+              </td>
+              <td class="px-4 py-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class:list={['px-2.5 py-0.5 rounded-full text-[10px] font-semibold border whitespace-nowrap', statusStyle[exam.status] || statusStyle.awaited]} data-en={exam.statusLabel} data-hi={exam.statusLabelHi}>
+                    {exam.statusLabel}
+                  </span>
+                  {(exam as any).deadlineIso && (
+                    <span class="exam-countdown hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-terracotta text-white tabular-nums whitespace-nowrap" data-deadline={(exam as any).deadlineIso}></span>
+                  )}
+                </div>
+              </td>
+              <td class="px-4 py-3 text-ink/80" data-en={exam.vacancies} data-hi={exam.vacanciesHi}>{exam.vacancies}</td>
+              <td class="px-4 py-3 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" data-track-slug={exam.slug} class="exam-track-btn neu-pill px-2 py-1 rounded-full text-[11px] font-semibold text-ink/75 cursor-pointer" aria-label={`Save ${exam.shortName}`}>☆</button>
+                  <a href={exam.officialUrl} target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-mist text-forest font-semibold text-[11px] hover:bg-sage">↗</a>
+                  <a href={`/exams/${exam.slug}`} class="px-2.5 py-1 rounded-full bg-forest text-white font-semibold text-[11px] hover:bg-canopy" data-en="Guide" data-hi="गाइड">Guide</a>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div id="exams-empty" class="hidden text-center py-14 px-6 rounded-3xl bg-mist border border-sage-border mt-6">
+      <p class="font-display text-xl font-semibold text-forest-deep" data-en="No exams match those filters" data-hi="इन फ़िल्टर से कोई परीक्षा नहीं मिली">No exams match those filters</p>
+      <p class="text-sm text-muted mt-1.5" data-en="Tip: Bookmark exams with ☆ Save to view them under ★ Saved." data-hi="सुझाव: ★ सेव में देखने के लिए परीक्षाओं पर ☆ सेव करें दबाएं।">Tip: Bookmark exams with ☆ Save to view them under ★ Saved.</p>
     </div>
   </section>
 
@@ -298,14 +377,47 @@ const jsonLd = {
     const searchEl = document.getElementById('exam-search') as HTMLInputElement | null;
     const statusPills = Array.from(document.querySelectorAll<HTMLButtonElement>('.exam-status-pill'));
     const levelPills = Array.from(document.querySelectorAll<HTMLButtonElement>('.exam-level-pill'));
+    const viewBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.exam-view-btn'));
+    const cardsGrid = document.getElementById('exams-grid');
+    const matrixWrap = document.getElementById('exams-matrix-wrap');
+    const emptyEl = document.getElementById('exams-empty');
     const cards = Array.from(document.querySelectorAll<HTMLElement>('.exam-card'));
+    const matrixRows = Array.from(document.querySelectorAll<HTMLElement>('.exam-matrix-row'));
     const countEl = document.getElementById('exam-count');
     let activeStatus = '';
     let activeLevel = '';
+    let activeView: 'cards' | 'matrix' = 'cards';
 
     const getSaved = (): Record<string, boolean> => {
       try { return JSON.parse(localStorage.getItem(TRACK_KEY) || '{}'); } catch { return {}; }
     };
+
+    function syncCountdowns() {
+      const hi = document.documentElement.lang === 'hi';
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+      document.querySelectorAll<HTMLElement>('.exam-countdown').forEach((el) => {
+        const iso = el.dataset.deadline;
+        if (!iso) return;
+        const parts = iso.split('-').map(Number);
+        if (parts.length !== 3) return;
+        const targetUtc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+        const diffDays = Math.round((targetUtc - todayUtc) / 86400000);
+        if (diffDays > 0) {
+          el.textContent = hi ? `${diffDays} दिन शेष` : `${diffDays} ${diffDays === 1 ? 'day' : 'days'} left`;
+          el.classList.remove('hidden', 'bg-sage', 'text-forest', 'bg-forest-deep');
+          el.classList.add('bg-terracotta', 'text-white');
+        } else if (diffDays === 0) {
+          el.textContent = hi ? 'आज अंतिम दिन!' : 'Closes today!';
+          el.classList.remove('hidden', 'bg-sage', 'text-forest');
+          el.classList.add('bg-terracotta', 'text-white');
+        } else {
+          el.textContent = hi ? 'अवधि समाप्त — पोर्टल जांचें' : 'Window closed — verify portal';
+          el.classList.remove('hidden', 'bg-terracotta', 'text-white');
+          el.classList.add('bg-sage', 'text-forest');
+        }
+      });
+    }
 
     function syncTrackBtns() {
       const saved = getSaved();
@@ -314,7 +426,11 @@ const jsonLd = {
         const slug = btn.dataset.trackSlug || '';
         const on = !!saved[slug];
         btn.classList.toggle('neu-pill-active', on);
-        btn.textContent = on ? (hi ? '★ सेव है' : '★ Saved') : (hi ? '☆ सेव करें' : '☆ Save');
+        if (btn.closest('table')) {
+          btn.textContent = on ? '★' : '☆';
+        } else {
+          btn.textContent = on ? (hi ? '★ सेव है' : '★ Saved') : (hi ? '☆ सेव करें' : '☆ Save');
+        }
       });
     }
 
@@ -325,13 +441,27 @@ const jsonLd = {
         if (saved[slug]) delete saved[slug];
         else saved[slug] = true;
         try { localStorage.setItem(TRACK_KEY, JSON.stringify(saved)); } catch {}
-        syncTrackBtns();
+        window.dispatchEvent(new Event('ej-visits-updated'));
+        applyFilter();
       });
     });
+
+    function syncView() {
+      viewBtns.forEach((b) => {
+        const on = b.dataset.view === activeView;
+        b.classList.toggle('bg-forest', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('shadow-xs', on);
+        b.classList.toggle('text-ink/80', !on);
+      });
+      cardsGrid?.classList.toggle('hidden', activeView !== 'cards');
+      matrixWrap?.classList.toggle('hidden', activeView !== 'matrix');
+    }
 
     function applyFilter() {
       const q = (searchEl?.value || '').trim().toLowerCase();
       const hi = document.documentElement.lang === 'hi';
+      const saved = getSaved();
       if (searchEl) {
         searchEl.placeholder = hi ? (searchEl.dataset.hiPh || '') : (searchEl.dataset.enPh || '');
       }
@@ -346,20 +476,34 @@ const jsonLd = {
         p.classList.toggle('text-ink/80', !on);
       });
       let shown = 0;
+      const matches = (el: HTMLElement) => {
+        const stMatch =
+          !activeStatus ||
+          (activeStatus === 'saved' ? !!saved[el.dataset.slug || ''] : el.dataset.status === activeStatus);
+        return (
+          stMatch &&
+          (!activeLevel || el.dataset.level === activeLevel) &&
+          (!q || (el.dataset.search || '').includes(q))
+        );
+      };
       cards.forEach((c) => {
-        const ok =
-          (!activeStatus || c.dataset.status === activeStatus) &&
-          (!activeLevel || c.dataset.level === activeLevel) &&
-          (!q || (c.dataset.search || '').includes(q));
+        const ok = matches(c);
         c.classList.toggle('hidden', !ok);
         if (ok) shown++;
       });
+      matrixRows.forEach((r) => {
+        r.classList.toggle('hidden', !matches(r));
+      });
+      emptyEl?.classList.toggle('hidden', shown > 0);
       if (countEl) {
         countEl.textContent = hi ? `${shown} परीक्षाएं दिख रही हैं` : `Showing ${shown} of ${cards.length} exams`;
       }
       syncTrackBtns();
+      syncCountdowns();
+      syncView();
     }
 
+    viewBtns.forEach((b) => b.addEventListener('click', () => { activeView = b.dataset.view === 'matrix' ? 'matrix' : 'cards'; syncView(); }));
     statusPills.forEach((p) => p.addEventListener('click', () => { activeStatus = p.dataset.status || ''; applyFilter(); }));
     levelPills.forEach((p) => p.addEventListener('click', () => { activeLevel = p.dataset.level || ''; applyFilter(); }));
     searchEl?.addEventListener('input', applyFilter);

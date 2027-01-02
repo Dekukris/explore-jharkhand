@@ -28,9 +28,30 @@ const seasonColor: Record<string, string> = {
   'Festive Autumn': '#8C4E2B',
 };
 
-const destLinks = Object.fromEntries(
-  destinations.map((d) => [d.name.toLowerCase(), `/destinations/${d.slug}`])
-);
+const aliasPlaceLinks: Record<string, string> = {
+  'patratu valley': '/destinations/patratu-valley',
+  'patratu valley viewpoints': '/destinations/patratu-valley',
+  'maluti temples': '/destinations/maluti-temples',
+  'maluti': '/destinations/maluti-temples',
+  'hazaribagh sanctuary': '/destinations/hazaribagh-wildlife-sanctuary',
+  'hazaribagh (sohrai art)': '/districts/hazaribagh',
+  'hazaribagh': '/districts/hazaribagh',
+  'dalma sanctuary': '/destinations/dalma-wildlife-sanctuary',
+  'dalma (elephants near waterholes)': '/destinations/dalma-wildlife-sanctuary',
+  'jagannath temple': '/destinations/jagannath-temple',
+  'deoghar': '/destinations/baidyanath-temple',
+  'deoghar (pilgrimage)': '/destinations/baidyanath-temple',
+  'ranchi (sarhul processions)': '/districts/ranchi',
+  'ranchi food markets (rugra season!)': '/food?district=ranchi',
+  'jonha upper view': '/destinations/jonha-falls',
+  'hundru (upper decks)': '/destinations/hundru-falls',
+  'hundru & dassam falls': '/destinations/hundru-falls',
+  'netarhat evenings': '/destinations/netarhat',
+};
+const destLinks: Record<string, string> = {
+  ...aliasPlaceLinks,
+  ...Object.fromEntries(destinations.map((d) => [d.name.toLowerCase(), `/destinations/${d.slug}`])),
+};
 const destNamesHi = Object.fromEntries(
   destinations.map((d) => [d.name.toLowerCase(), (destinationsHi as Record<string, any>)[d.slug]?.name || d.name])
 );
@@ -182,7 +203,7 @@ const nov = calendar.find((m) => m.month === 'Jan') || calendar[0];
     const elWl = root.querySelector('.jh-cal-wildlife');
     const elFest = root.querySelector('.jh-cal-festivals');
     const elPlaces = root.querySelector('.jh-cal-places');
-    let activeCode = 'Nov';
+    let activeCode = 'Jan';
 
     function render(code) {
       activeCode = code;

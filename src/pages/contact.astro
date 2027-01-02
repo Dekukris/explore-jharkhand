@@ -27,7 +27,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <div class="lg:col-span-7 neu-surface rounded-3xl p-6 sm:p-9">
         <h2 class="font-display text-2xl font-semibold text-forest-deep">Send a Note</h2>
         <p class="text-sm text-muted mt-1.5">
-          Because Jharohar is deployed as a static zero-backend site on Cloudflare Workers Static Assets,
+          Because Jharohar is deployed as a static zero-backend site on Cloudflare Pages,
           this form validates locally and demonstrates a submission preview without storing personal
           data on a paid server.
         </p>
@@ -167,8 +167,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             Want to deploy a live contact endpoint?
           </h3>
           <p>
-            Because this project ships on Cloudflare Workers Static Assets, connecting real email delivery later
-            takes just a few lines via a Cloudflare Worker or a free form endpoint—zero
+            Because this project ships as a static site on Cloudflare Pages, connecting real email delivery later
+            takes just a few lines via a serverless endpoint or a free form service—zero
             database required.
           </p>
         </div>
@@ -203,7 +203,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       }
 
       form.classList.add('hidden');
-      successDetail.textContent = `Thanks, ${name}. Your note regarding "${topic}" passed client-side validation. (Static demo mode: connect a Cloudflare Pages Function to deliver submissions.)`;
+      successDetail.textContent = `Thanks, ${name}. Your note regarding "${topic}" passed client-side validation. (Static demo mode on Cloudflare Pages — no data is sent to a server yet.)`;
       successEl.classList.remove('hidden');
     });
 

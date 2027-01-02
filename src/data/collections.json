@@ -348,7 +348,9 @@
           "districtHref": "/districts/ramgarh",
           "districtLabel": "Ramgarh",
           "districtLabelHi": "रामगढ़",
-          "image": "/images/destinations/chandil-dam.jpg",
+          "image": "/images/destinations/patratu-valley.jpg",
+          "photoNote": "Representative Patratu Valley & reservoir view",
+          "photoNoteHi": "प्रतीकात्मक पतरातू घाटी व जलाशय दृश्य",
           "mapsQuery": "Patratu Dam Jharkhand"
         },
         {
@@ -420,6 +422,8 @@
           "districtLabel": "Jamshedpur",
           "districtLabelHi": "जमशेदपुर",
           "image": "/images/destinations/dalma-sanctuary.jpg",
+          "photoNote": "Representative Dalma/Jamshedpur view",
+          "photoNoteHi": "प्रतीकात्मक दलमा/जमशेदपुर दृश्य",
           "mapsQuery": "Jubilee Park Jamshedpur"
         },
         {

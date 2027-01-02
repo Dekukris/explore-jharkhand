@@ -371,7 +371,16 @@ const jsonLd = {
                 {districtStays.map((stay) => (
                   <div class="rounded-xl bg-white border border-sage-border p-3 text-xs">
                     <div class="font-semibold text-forest-deep">{stay.name}</div>
-                    <div class="text-muted mt-0.5">{stay.type} · {stay.phone}</div>
+                    <div class="text-muted mt-0.5 tabular-nums">
+                      {stay.type} ·{' '}
+                      {/^\d[\d\s-]+$/.test(stay.phone.trim()) ? (
+                        <a href={`tel:${stay.phone.replace(/[^\d+]/g, '')}`} class="text-forest font-semibold underline decoration-forest/40 hover:text-terracotta transition-colors">
+                          {stay.phone}
+                        </a>
+                      ) : (
+                        <span>{stay.phone}</span>
+                      )}
+                    </div>
                   </div>
                 ))}
                 <a href="/stays" class="inline-block text-xs font-semibold text-forest hover:text-terracotta transition-colors" data-i18n="nav.staysGuide">

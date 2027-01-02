@@ -31,7 +31,9 @@ import staysData from '../data/stays.json';
     <div>
       <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Government-Managed Properties" data-hi="सरकारी प्रबंधन वाले आवास">Government-Managed Properties</p>
       <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep tracking-tight" data-en="JTDC Hotels & Forest Rest Houses" data-hi="JTDC होटल और वन विश्राम गृह">JTDC Hotels &amp; Forest Rest Houses</h2>
-      <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl" data-en="Compiled from the official Jharkhand Tourism directory (tourism.jharkhand.gov.in), Jharkhand Biodiversity Board, and Wikipedia. Always confirm current tariffs directly." data-hi="आधिकारिक झारखंड पर्यटन निर्देशिका (tourism.jharkhand.gov.in), जैव विविधता बोर्ड व विकिपीडिया से संकलित — किराए व उपलब्धता की पुष्टि सीधे करें।">Compiled from the official Jharkhand Tourism contact directory (tourism.jharkhand.gov.in), Jharkhand Biodiversity Board, and Wikipedia. Always confirm current tariffs and availability directly.</p>
+      <p class="text-sm sm:text-base text-muted mt-2 max-w-2xl">
+        <span data-en="Compiled from the official Jharkhand Tourism directory (" data-hi="आधिकारिक झारखंड पर्यटन निर्देशिका (">Compiled from the official Jharkhand Tourism directory (</span><a href="https://tourism.jharkhand.gov.in/" target="_blank" rel="noopener noreferrer" class="text-forest underline hover:text-terracotta font-medium">tourism.jharkhand.gov.in</a><span data-en="), Jharkhand Biodiversity Board, and Wikipedia. Always confirm current tariffs directly." data-hi="), जैव विविधता बोर्ड व विकिपीडिया से संकलित — किराए व उपलब्धता की पुष्टि सीधे करें।">), Jharkhand Biodiversity Board, and Wikipedia. Always confirm current tariffs directly.</span>
+      </p>
     </div>
 
     <div class="mt-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -47,7 +49,16 @@ import staysData from '../data/stays.json';
           <p class="text-xs text-muted mt-1">{stay.address}</p>
           <p class="text-sm text-ink/85 leading-relaxed mt-3 flex-1">{stay.features}</p>
           <div class="mt-4 pt-3.5 border-t border-sage-border/80 space-y-1 text-xs">
-            <p class="font-semibold text-forest tabular-nums"><span data-en="Official desk: " data-hi="आधिकारिक संपर्क: ">Official desk: </span>{stay.phone}</p>
+            <p class="font-semibold text-forest tabular-nums">
+              <span data-en="Official desk: " data-hi="आधिकारिक संपर्क: ">Official desk: </span>
+              {/^\d[\d\s-]+$/.test(stay.phone.trim()) ? (
+                <a href={`tel:${stay.phone.replace(/[^\d+]/g, '')}`} class="underline decoration-forest/40 hover:text-terracotta transition-colors">
+                  {stay.phone}
+                </a>
+              ) : (
+                <span>{stay.phone}</span>
+              )}
+            </p>
             <p class="text-muted">{stay.verifyNote}</p>
           </div>
         </article>
@@ -97,15 +108,38 @@ import staysData from '../data/stays.json';
               </tr>
             </thead>
             <tbody class="divide-y divide-sage-border/80">
-              {staysData.convenienceContacts.map((c, idx) => (
-                <tr class={idx % 2 === 1 ? 'bg-mist/45' : 'bg-white'}>
-                  <td class="px-5 py-3.5">
-                    <div class="font-semibold text-forest-deep">{c.label}</div>
-                    <div class="text-xs text-muted mt-0.5">{c.note}</div>
-                  </td>
-                  <td class="px-5 py-3.5 font-semibold text-ink tabular-nums">{c.value}</td>
-                </tr>
-              ))}
+              {staysData.convenienceContacts.map((c, idx) => {
+                const emailMatch = c.note.match(/[\w.+-]+@[\w-]+\.[\w.-]+/);
+                const noteParts = emailMatch ? c.note.split(emailMatch[0]) : [c.note];
+                const isPhone = /^\d[\d\s-]+$/.test(c.value.trim());
+                return (
+                  <tr class={idx % 2 === 1 ? 'bg-mist/45' : 'bg-white'}>
+                    <td class="px-5 py-3.5">
+                      <div class="font-semibold text-forest-deep">{c.label}</div>
+                      <div class="text-xs text-muted mt-0.5">
+                        {emailMatch ? (
+                          <>
+                            {noteParts[0]}
+                            <a href={`mailto:${emailMatch[0]}`} class="text-forest underline hover:text-terracotta font-medium">{emailMatch[0]}</a>
+                            {noteParts[1]}
+                          </>
+                        ) : (
+                          c.note
+                        )}
+                      </div>
+                    </td>
+                    <td class="px-5 py-3.5 font-semibold text-ink tabular-nums">
+                      {isPhone ? (
+                        <a href={`tel:${c.value.replace(/[^\d+]/g, '')}`} class="text-forest underline decoration-forest/40 hover:text-terracotta transition-colors">
+                          {c.value}
+                        </a>
+                      ) : (
+                        c.value
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

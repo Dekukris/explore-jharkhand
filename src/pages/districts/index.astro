@@ -5,11 +5,30 @@ import districtsData from '../../data/districts.json';
 
 const { divisions, districts } = districtsData;
 const featuredCount = districts.filter((d) => d.featured).length;
+const parsePop = (val?: string) => Number(String(val || '0').replace(/[^\d.]/g, '')) || 0;
+const comparePayload = districts.map((d) => ({
+  slug: d.slug,
+  name: d.name,
+  nameHi: d.nameHi || d.name,
+  divisionName: d.divisionName,
+  divisionNameHi: d.divisionNameHi || d.divisionName,
+  hq: d.hq,
+  bestTime: d.bestTime,
+  bestTimeHi: d.bestTimeHi || d.bestTime,
+  famousFor: d.famousFor || [],
+  population: d.demographics?.population || '—',
+  popNum: parsePop(d.demographics?.population),
+  areaKm2: d.demographics?.areaKm2 || 0,
+  densityPerKm2: d.demographics?.densityPerKm2 || 0,
+  stPct: d.demographics?.stPct || 0,
+  topTribes: d.demographics?.topTribes || '—',
+  heroImage: d.heroImage,
+}));
 ---
 
 <BaseLayout
   title="Explore Jharkhand by District (All 24 Districts)"
-  description="Complete travel guides for all 24 districts of Jharkhand across 5 administrative divisions—including Ranchi, Lohardaga, Latehar, Ramgarh, Deoghar, Dumka, Giridih, Hazaribagh, Simdega, West Singhbhum, and more."
+  description="Complete travel guides, Census 2011 sortable comparison table, and side-by-side district comparator for all 24 districts of Jharkhand across 5 administrative divisions."
 >
   <section class="pt-28 pb-12 bg-mist border-b border-sage-border">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -25,31 +44,46 @@ const featuredCount = districts.filter((d) => d.featured).length;
         verified highlights, rail/road connectivity, and official portal links.
       </p>
 
-      <!-- Filters -->
+      <!-- Filters + View Mode Switcher -->
       <div class="mt-8 neu-surface rounded-2xl p-4 sm:p-5 space-y-4">
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by division">
-          <button
-            type="button"
-            class="div-pill neu-pill neu-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
-            data-div=""
-            data-i18n="dist.all24"
-          >
-            All 24 Districts
-          </button>
-          {divisions.map((div) => (
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by division">
             <button
               type="button"
-              class="div-pill neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink/85 cursor-pointer"
-              data-div={div.id}
-              data-en={div.name}
-              data-hi={div.nameHi || div.name}
+              class="div-pill neu-pill neu-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
+              data-div=""
+              data-i18n="dist.all24"
             >
-              {div.name}
+              All 24 Districts
             </button>
-          ))}
+            {divisions.map((div) => (
+              <button
+                type="button"
+                class="div-pill neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink/85 cursor-pointer"
+                data-div={div.id}
+                data-en={div.name}
+                data-hi={div.nameHi || div.name}
+              >
+                {div.name}
+              </button>
+            ))}
+          </div>
+
+          <!-- Cards | Census Table | Compare 2 -->
+          <div class="inline-flex items-center p-1 rounded-full bg-mist border border-sage-border shrink-0" role="group" aria-label="District display mode">
+            <button type="button" data-dist-view="cards" class="dist-view-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-forest text-white shadow-xs cursor-pointer transition-all" data-en="Cards" data-hi="कार्ड">
+              Cards
+            </button>
+            <button type="button" data-dist-view="table" class="dist-view-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-ink/80 hover:text-forest cursor-pointer transition-all" data-en="Census Table" data-hi="जनगणना तालिका">
+              Census Table
+            </button>
+            <button type="button" data-dist-view="compare" class="dist-view-btn px-3.5 py-1.5 rounded-full text-xs font-semibold text-ink/80 hover:text-forest cursor-pointer transition-all" data-en="Compare 2" data-hi="2 की तुलना">
+              Compare 2
+            </button>
+          </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+        <div id="dist-search-row" class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
           <div class="relative flex-1">
             <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
@@ -73,9 +107,9 @@ const featuredCount = districts.filter((d) => d.featured).length;
     </div>
   </section>
 
-  <!-- All 24 District Cards (Every single one clickable!) -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+  <!-- Main Content -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-16">
+    <div id="dist-section-hdr" class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
       <SectionHeader
         eyebrow="Complete Directory"
         title="All 24 districts of Jharkhand"
@@ -86,6 +120,7 @@ const featuredCount = districts.filter((d) => d.featured).length;
       </p>
     </div>
 
+    <!-- 1. CARDS VIEW -->
     <div id="districts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
       {districts.map((dist) => (
         <a
@@ -146,19 +181,232 @@ const featuredCount = districts.filter((d) => d.featured).length;
         </a>
       ))}
     </div>
+
+    <!-- 2. CENSUS 2011 SORTABLE TABLE VIEW -->
+    <div id="districts-table-wrap" class="hidden space-y-3">
+      <p class="text-xs text-muted" data-en="Click any column header to sort numerically or alphabetically. Source: Census of India 2011." data-hi="संख्या या नाम के अनुसार क्रमबद्ध करने के लिए किसी भी कॉलम शीर्षक पर क्लिक करें। स्रोत: भारत की जनगणना 2011।">
+        Click any column header to sort numerically or alphabetically. Source: Census of India 2011.
+      </p>
+      <div class="overflow-x-auto rounded-3xl border border-sage-border bg-white shadow-sm">
+        <table id="census-table" class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-forest-deep text-white text-[11px] uppercase tracking-[0.1em]">
+              <th class="px-4 py-3.5 font-semibold"><button type="button" data-sort="name" class="sort-th inline-flex items-center gap-1 cursor-pointer hover:text-[#F5D6AA]"><span data-en="District" data-hi="जिला">District</span> <span class="sort-ind opacity-60">↕</span></button></th>
+              <th class="px-4 py-3.5 font-semibold"><button type="button" data-sort="division" class="sort-th inline-flex items-center gap-1 cursor-pointer hover:text-[#F5D6AA]"><span data-en="Division" data-hi="प्रमंडल">Division</span> <span class="sort-ind opacity-60">↕</span></button></th>
+              <th class="px-4 py-3.5 font-semibold" data-en="HQ" data-hi="मुख्यालय">HQ</th>
+              <th class="px-4 py-3.5 font-semibold text-right"><button type="button" data-sort="pop" class="sort-th inline-flex items-center gap-1 cursor-pointer hover:text-[#F5D6AA]"><span data-en="Population" data-hi="जनसंख्या">Population</span> <span class="sort-ind opacity-60">↕</span></button></th>
+              <th class="px-4 py-3.5 font-semibold text-right"><button type="button" data-sort="area" class="sort-th inline-flex items-center gap-1 cursor-pointer hover:text-[#F5D6AA]"><span data-en="Area (km²)" data-hi="क्षेत्रफल (किमी²)">Area (km²)</span> <span class="sort-ind opacity-60">↕</span></button></th>
+              <th class="px-4 py-3.5 font-semibold text-right"><button type="button" data-sort="density" class="sort-th inline-flex items-center gap-1 cursor-pointer hover:text-[#F5D6AA]"><span data-en="Density" data-hi="घनत्व">Density</span> <span class="sort-ind opacity-60">↕</span></button></th>
+              <th class="px-4 py-3.5 font-semibold text-right"><button type="button" data-sort="st" class="sort-th inline-flex items-center gap-1 cursor-pointer hover:text-[#F5D6AA]"><span data-en="ST %" data-hi="ST %">ST %</span> <span class="sort-ind opacity-60">↕</span></button></th>
+              <th class="px-4 py-3.5 font-semibold" data-en="Top Tribes" data-hi="प्रमुख जनजातियां">Top Tribes</th>
+            </tr>
+          </thead>
+          <tbody id="census-tbody" class="divide-y divide-sage-border/80">
+            {districts.map((dist, idx) => (
+              <tr
+                class:list={['dist-row hover:bg-mist/75 transition-colors', idx % 2 === 1 ? 'bg-mist/35' : 'bg-white']}
+                data-div={dist.division}
+                data-featured={dist.featured ? 'true' : 'false'}
+                data-hay={`${dist.name} ${dist.nameHi || ''} ${dist.hq} ${dist.divisionName} ${dist.tagline} ${(dist.famousFor || []).join(' ')}`.toLowerCase()}
+                data-name={dist.name}
+                data-division={dist.divisionName}
+                data-pop={parsePop(dist.demographics?.population)}
+                data-area={dist.demographics?.areaKm2 || 0}
+                data-density={dist.demographics?.densityPerKm2 || 0}
+                data-st={dist.demographics?.stPct || 0}
+              >
+                <td class="px-4 py-3 font-semibold whitespace-nowrap">
+                  <a href={`/districts/${dist.slug}`} class="text-forest-deep hover:text-terracotta underline decoration-sage-border hover:decoration-terracotta underline-offset-2" data-en={dist.name} data-hi={dist.nameHi || dist.name}>
+                    {dist.name}
+                  </a>
+                </td>
+                <td class="px-4 py-3 text-muted whitespace-nowrap" data-en={dist.divisionName} data-hi={dist.divisionNameHi || dist.divisionName}>{dist.divisionName}</td>
+                <td class="px-4 py-3 text-ink/85 whitespace-nowrap">{dist.hq}</td>
+                <td class="px-4 py-3 text-right tabular-nums font-medium text-ink">{dist.demographics?.population || '—'}</td>
+                <td class="px-4 py-3 text-right tabular-nums text-ink/85">{dist.demographics?.areaKm2?.toLocaleString('en-IN') || '—'}</td>
+                <td class="px-4 py-3 text-right tabular-nums text-ink/85">{dist.demographics?.densityPerKm2?.toLocaleString('en-IN') || '—'}</td>
+                <td class="px-4 py-3 text-right tabular-nums font-semibold text-forest">{dist.demographics?.stPct ?? '—'}%</td>
+                <td class="px-4 py-3 text-xs text-muted min-w-[160px]">{dist.demographics?.topTribes || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 3. COMPARE 2 DISTRICTS VIEW -->
+    <div id="districts-compare-wrap" class="hidden space-y-6">
+      <div class="neu-surface rounded-3xl p-5 sm:p-7">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div>
+            <label for="cmp-dist-a" class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta mb-1.5" data-en="District A" data-hi="जिला A">District A</label>
+            <select id="cmp-dist-a" class="w-full px-4 py-3 rounded-xl bg-white border border-sage-border text-sm font-semibold text-forest-deep focus:outline-none focus:ring-2 focus:ring-forest/30 cursor-pointer">
+              {districts.map((d) => (
+                <option value={d.slug} selected={d.slug === 'ranchi'}>{d.name}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label for="cmp-dist-b" class="block text-[11px] font-semibold uppercase tracking-[0.16em] text-terracotta mb-1.5" data-en="District B" data-hi="जिला B">District B</label>
+            <select id="cmp-dist-b" class="w-full px-4 py-3 rounded-xl bg-white border border-sage-border text-sm font-semibold text-forest-deep focus:outline-none focus:ring-2 focus:ring-forest/30 cursor-pointer">
+              {districts.map((d) => (
+                <option value={d.slug} selected={d.slug === 'lohardaga'}>{d.name}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div id="cmp-result" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </div>
   </section>
 
-  <script>
-    const cards = Array.from(document.querySelectorAll<HTMLElement>('.dist-card'));
-    const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.div-pill'));
-    const search = document.getElementById('dist-search') as HTMLInputElement;
-    const onlyGuides = document.getElementById('only-guides') as HTMLInputElement;
-    const countEl = document.getElementById('dist-count')!;
+  <script define:vars={{ comparePayload }}>
+    const cards = Array.from(document.querySelectorAll('.dist-card'));
+    const rows = Array.from(document.querySelectorAll('.dist-row'));
+    const tbody = document.getElementById('census-tbody');
+    const pills = Array.from(document.querySelectorAll('.div-pill'));
+    const viewBtns = Array.from(document.querySelectorAll('.dist-view-btn'));
+    const search = document.getElementById('dist-search');
+    const onlyGuides = document.getElementById('only-guides');
+    const countEl = document.getElementById('dist-count');
+    const searchRow = document.getElementById('dist-search-row');
+    const gridWrap = document.getElementById('districts-grid');
+    const tableWrap = document.getElementById('districts-table-wrap');
+    const compareWrap = document.getElementById('districts-compare-wrap');
+    const cmpA = document.getElementById('cmp-dist-a');
+    const cmpB = document.getElementById('cmp-dist-b');
+    const cmpResult = document.getElementById('cmp-result');
     let activeDiv = '';
+    let activeView = 'cards';
+    let sortKey = 'name';
+    let sortDir = 1;
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
+    }
+
+    function syncCompareOptions() {
+      const hi = document.documentElement.lang === 'hi';
+      [cmpA, cmpB].forEach((sel) => {
+        if (!sel) return;
+        Array.from(sel.options).forEach((opt) => {
+          const d = comparePayload.find((x) => x.slug === opt.value);
+          if (d) opt.textContent = hi ? `${d.nameHi} (${d.divisionNameHi})` : `${d.name} (${d.divisionName})`;
+        });
+      });
+    }
+
+    function renderCompare() {
+      if (!cmpA || !cmpB || !cmpResult) return;
+      const hi = document.documentElement.lang === 'hi';
+      const a = comparePayload.find((d) => d.slug === cmpA.value);
+      const b = comparePayload.find((d) => d.slug === cmpB.value);
+      if (!a || !b) return;
+      cmpResult.innerHTML = [a, b]
+        .map((d, i) => {
+          const other = i === 0 ? b : a;
+          const badgePop = d.popNum > other.popNum ? `<span class="ml-1.5 text-[10px] font-bold text-forest">▲</span>` : '';
+          const badgeArea = d.areaKm2 > other.areaKm2 ? `<span class="ml-1.5 text-[10px] font-bold text-forest">▲</span>` : '';
+          const badgeSt = d.stPct > other.stPct ? `<span class="ml-1.5 text-[10px] font-bold text-terracotta">▲</span>` : '';
+          return `<article class="rounded-2xl bg-white border border-sage-border overflow-hidden flex flex-col shadow-sm">
+            <div class="relative h-36 bg-mist">
+              <img src="${esc(d.heroImage)}" alt="${esc(d.name)}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/85 via-forest-deep/20 to-transparent"></div>
+              <div class="absolute bottom-3 left-4 right-4 text-white">
+                <p class="text-[10.5px] uppercase tracking-[0.14em] text-[#F5D6AA] font-semibold">${esc(hi ? d.divisionNameHi : d.divisionName)} · HQ: ${esc(d.hq)}</p>
+                <h3 class="font-display text-2xl font-semibold leading-tight">${esc(hi ? d.nameHi : d.name)}</h3>
+              </div>
+            </div>
+            <div class="p-5 space-y-3 text-xs sm:text-sm flex-1 flex flex-col justify-between">
+              <dl class="space-y-2.5">
+                <div class="flex justify-between border-b border-sage-border/70 pb-1.5">
+                  <dt class="text-muted">${hi ? 'जनसंख्या (2011)' : 'Population (2011)'}</dt>
+                  <dd class="font-bold text-forest-deep tabular-nums">${esc(d.population)}${badgePop}</dd>
+                </div>
+                <div class="flex justify-between border-b border-sage-border/70 pb-1.5">
+                  <dt class="text-muted">${hi ? 'क्षेत्रफल' : 'Area'}</dt>
+                  <dd class="font-bold text-forest-deep tabular-nums">${d.areaKm2.toLocaleString('en-IN')} km²${badgeArea}</dd>
+                </div>
+                <div class="flex justify-between border-b border-sage-border/70 pb-1.5">
+                  <dt class="text-muted">${hi ? 'घनत्व' : 'Density'}</dt>
+                  <dd class="font-bold text-forest-deep tabular-nums">${d.densityPerKm2.toLocaleString('en-IN')} /km²</dd>
+                </div>
+                <div class="border-b border-sage-border/70 pb-2">
+                  <div class="flex justify-between">
+                    <dt class="text-muted">${hi ? 'जनजातीय हिस्सा (ST%)' : 'Tribal Share (ST%)'}</dt>
+                    <dd class="font-bold text-forest tabular-nums">${d.stPct}%${badgeSt}</dd>
+                  </div>
+                  <div class="mt-1.5 h-2 rounded-full bg-mist overflow-hidden">
+                    <div class="h-full rounded-full bg-gradient-to-r from-forest to-moss" style="width:${Math.min(100, d.stPct)}%"></div>
+                  </div>
+                </div>
+                <div class="border-b border-sage-border/70 pb-1.5">
+                  <dt class="text-muted text-xs">${hi ? 'प्रमुख जनजातियां' : 'Major Tribes (2011)'}</dt>
+                  <dd class="font-medium text-ink mt-0.5 text-xs">${esc(d.topTribes)}</dd>
+                </div>
+                <div class="border-b border-sage-border/70 pb-1.5">
+                  <dt class="text-muted text-xs">${hi ? 'सर्वोत्तम समय' : 'Best Time'}</dt>
+                  <dd class="font-medium text-ink mt-0.5 text-xs">${esc(hi ? d.bestTimeHi : d.bestTime)}</dd>
+                </div>
+                <div>
+                  <dt class="text-muted text-xs">${hi ? 'प्रसिद्ध विशेषताएं' : 'Famous For'}</dt>
+                  <dd class="flex flex-wrap gap-1 mt-1">${d.famousFor.map((t) => `<span class="px-2 py-0.5 rounded-full bg-mist text-ink/80 text-[11px] border border-sage-border/70">${esc(t)}</span>`).join('')}</dd>
+                </div>
+              </dl>
+              <a href="/districts/${encodeURIComponent(d.slug)}" class="neu-btn-primary text-center py-2.5 rounded-full text-xs font-semibold mt-4">
+                ${hi ? `${esc(d.nameHi)} गाइड खोलें →` : `Open ${esc(d.name)} Guide →`}
+              </a>
+            </div>
+          </article>`;
+        })
+        .join('');
+    }
+
+    function sortRows() {
+      if (!tbody) return;
+      const numericKeys = new Set(['pop', 'area', 'density', 'st']);
+      const sorted = [...rows].sort((a, b) => {
+        if (numericKeys.has(sortKey)) {
+          return (Number(a.dataset[sortKey] || 0) - Number(b.dataset[sortKey] || 0)) * sortDir;
+        }
+        return String(a.dataset[sortKey] || '').localeCompare(String(b.dataset[sortKey] || '')) * sortDir;
+      });
+      sorted.forEach((r, i) => {
+        r.classList.toggle('bg-mist/35', i % 2 === 1);
+        r.classList.toggle('bg-white', i % 2 === 0);
+        tbody.appendChild(r);
+      });
+      document.querySelectorAll('.sort-th').forEach((btn) => {
+        const ind = btn.querySelector('.sort-ind');
+        if (!ind) return;
+        if (btn.dataset.sort === sortKey) {
+          ind.textContent = sortDir === 1 ? '▲' : '▼';
+          ind.classList.remove('opacity-60');
+        } else {
+          ind.textContent = '↕';
+          ind.classList.add('opacity-60');
+        }
+      });
+    }
+
+    function syncView() {
+      viewBtns.forEach((b) => {
+        const on = b.dataset.distView === activeView;
+        b.classList.toggle('bg-forest', on);
+        b.classList.toggle('text-white', on);
+        b.classList.toggle('shadow-xs', on);
+        b.classList.toggle('text-ink/80', !on);
+      });
+      gridWrap?.classList.toggle('hidden', activeView !== 'cards');
+      tableWrap?.classList.toggle('hidden', activeView !== 'table');
+      compareWrap?.classList.toggle('hidden', activeView !== 'compare');
+      searchRow?.classList.toggle('hidden', activeView === 'compare');
+      if (activeView === 'compare') renderCompare();
+    }
 
     function apply() {
-      const q = search.value.trim().toLowerCase();
-      const featOnly = onlyGuides.checked;
+      const q = (search?.value || '').trim().toLowerCase();
+      const featOnly = !!onlyGuides?.checked;
       const hi = document.documentElement.lang === 'hi';
       pills.forEach((p) => {
         const match = (p.dataset.div || '') === activeDiv;
@@ -166,23 +414,31 @@ const featuredCount = districts.filter((d) => d.featured).length;
         p.classList.toggle('text-ink/85', !match);
       });
       let shown = 0;
+      const check = (c) =>
+        (!activeDiv || c.dataset.div === activeDiv) &&
+        (!featOnly || c.dataset.featured === 'true') &&
+        (!q || (c.dataset.hay || '').includes(q));
       cards.forEach((c) => {
-        const ok =
-          (!activeDiv || c.dataset.div === activeDiv) &&
-          (!featOnly || c.dataset.featured === 'true') &&
-          (!q || (c.dataset.hay || '').includes(q));
+        const ok = check(c);
         c.classList.toggle('hidden', !ok);
         if (ok) shown++;
       });
-      countEl.innerHTML = hi
-        ? `<strong class="text-ink">${shown}</strong> जिले दिख रहे हैं`
-        : `Showing <strong class="text-ink">${shown}</strong> ${shown === 1 ? 'district' : 'districts'}`;
+      rows.forEach((r) => {
+        r.classList.toggle('hidden', !check(r));
+      });
+      if (countEl) {
+        countEl.innerHTML = hi
+          ? `<strong class="text-ink">${shown}</strong> जिले दिख रहे हैं`
+          : `Showing <strong class="text-ink">${shown}</strong> ${shown === 1 ? 'district' : 'districts'}`;
+      }
+      syncCompareOptions();
+      if (activeView === 'compare') renderCompare();
     }
 
-    // Allow deep-linking via ?div= or ?q=
     const params = new URLSearchParams(window.location.search);
     if (params.get('div')) activeDiv = params.get('div') || '';
-    if (params.get('q')) search.value = params.get('q') || '';
+    if (params.get('q') && search) search.value = params.get('q') || '';
+    if (params.get('view') === 'table' || params.get('view') === 'compare') activeView = params.get('view');
 
     pills.forEach((p) =>
       p.addEventListener('click', () => {
@@ -190,9 +446,27 @@ const featuredCount = districts.filter((d) => d.featured).length;
         apply();
       })
     );
-    search.addEventListener('input', apply);
-    onlyGuides.addEventListener('change', apply);
+    viewBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        activeView = b.dataset.distView || 'cards';
+        syncView();
+      })
+    );
+    document.querySelectorAll('.sort-th').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.sort || 'name';
+        if (sortKey === k) sortDir *= -1;
+        else { sortKey = k; sortDir = k === 'name' || k === 'division' ? 1 : -1; }
+        sortRows();
+      })
+    );
+    cmpA?.addEventListener('change', renderCompare);
+    cmpB?.addEventListener('change', renderCompare);
+    search?.addEventListener('input', apply);
+    onlyGuides?.addEventListener('change', apply);
     window.addEventListener('ej-lang-changed', apply);
+
+    syncView();
     apply();
   </script>
 </BaseLayout>

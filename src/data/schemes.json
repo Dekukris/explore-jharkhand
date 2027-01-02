@@ -28,6 +28,20 @@
         { "label": "Official MMMSY Portal", "labelHi": "आधिकारिक MMMSY पोर्टल", "url": "https://mmmsy.jharkhand.gov.in/", "type": "PORTAL" },
         { "label": "myScheme Official Profile (JMMSY)", "labelHi": "myScheme आधिकारिक विवरण", "url": "https://www.myscheme.gov.in/schemes/jmmsy", "type": "GUIDE" }
       ],
+      "howToApply": "Apply via the official MMMSY portal, rural BDO/Panchayat camp, or urban Zonal/Anganwadi desk (verify active window locally).",
+      "howToApplyHi": "आधिकारिक MMMSY पोर्टल, ग्रामीण BDO/पंचायत शिविर या शहरी अंचल/आंगनबाड़ी केंद्र से आवेदन करें (सक्रिय तिथि की पुष्टि करें)।",
+      "docsChecklist": [
+        "Aadhaar Card (linked to mobile & bank)",
+        "Aadhaar-seeded Bank Account Passbook",
+        "Jharkhand Residency Proof / Voter ID",
+        "Ration Card (if applicable)"
+      ],
+      "docsChecklistHi": [
+        "आधार कार्ड (मोबाइल व बैंक से लिंक)",
+        "आधार-लिंक बैंक खाता पासबुक",
+        "झारखंड निवास प्रमाण / मतदाता पहचान पत्र",
+        "राशन कार्ड (यदि लागू हो)"
+      ],
       "relatedLinks": [
         { "label": "All 24 Districts (Apply Locally)", "labelHi": "सभी 24 जिले (स्थानीय जानकारी)", "href": "/districts" },
         { "label": "Active Jharkhand Exams", "labelHi": "सक्रिय झारखंड परीक्षाएं", "href": "/exams" }
@@ -56,6 +70,20 @@
         { "label": "myScheme Official GSCC Page", "labelHi": "myScheme आधिकारिक विवरण", "url": "https://www.myscheme.gov.in/schemes/gsccs", "type": "GUIDE" },
         { "label": "Jharkhand State Portal", "labelHi": "झारखंड राज्य पोर्टल", "url": "https://www.jharkhand.gov.in/", "type": "PORTAL" }
       ],
+      "howToApply": "Check current GSCC guidelines on myScheme and official Higher & Technical Education Dept. portal notifications.",
+      "howToApplyHi": "myScheme व उच्च एवं तकनीकी शिक्षा विभाग के आधिकारिक पोर्टल पर नवीनतम प्रक्रिया जांचें।",
+      "docsChecklist": [
+        "Aadhaar Card & Passport-size Photo",
+        "Class 10th & 12th Marksheets (Jharkhand)",
+        "Institution Admission / Fee Structure Letter",
+        "Bank Account Passbook & Income Proof"
+      ],
+      "docsChecklistHi": [
+        "आधार कार्ड व पासपोर्ट आकार फोटो",
+        "10वीं व 12वीं की अंकतालिका (झारखंड)",
+        "संस्थान प्रवेश व शुल्क विवरण पत्र",
+        "बैंक पासबुक व आय प्रमाण-पत्र"
+      ],
       "relatedLinks": [
         { "label": "PECE Polytechnic 2027", "labelHi": "PECE पॉलिटेक्निक 2027", "href": "/exams/jceceb-polytechnic-2027" },
         { "label": "JAC Board 2027", "labelHi": "JAC बोर्ड 2027", "href": "/exams/jac-board-2027" }
@@ -83,6 +111,22 @@
       "docs": [
         { "label": "e-Kalyan Scholarship Portal", "labelHi": "ई-कल्याण आधिकारिक पोर्टल", "url": "https://ekalyan.cgg.gov.in/", "type": "PORTAL" },
         { "label": "Jharkhand State Portal", "labelHi": "झारखंड राज्य पोर्टल", "url": "https://www.jharkhand.gov.in/", "type": "PORTAL" }
+      ],
+      "howToApply": "Register online on ekalyan.cgg.gov.in during the open session window and submit institute verification.",
+      "howToApplyHi": "खुले सत्र के दौरान ekalyan.cgg.gov.in पर ऑनलाइन पंजीकरण कर संस्थान से सत्यापन कराएं।",
+      "docsChecklist": [
+        "Aadhaar Card & Aadhaar-seeded Bank Passbook",
+        "JharSewa Caste Certificate (ST/SC/BC)",
+        "JharSewa Income Certificate (≤ ₹2.5L cap)",
+        "JharSewa Residential (Domicile) Certificate",
+        "Bonafide Certificate & Previous Marksheet"
+      ],
+      "docsChecklistHi": [
+        "आधार कार्ड व आधार-लिंक बैंक पासबुक",
+        "झारसेवा जाति प्रमाण-पत्र (ST/SC/BC)",
+        "झारसेवा आय प्रमाण-पत्र (₹2.5 लाख सीमा)",
+        "झारसेवा आवासीय (निवास) प्रमाण-पत्र",
+        "बोनाफाइड प्रमाण-पत्र व पिछली अंकतालिका"
       ],
       "relatedLinks": [
         { "label": "JAC 10th & 12th Board 2027", "labelHi": "JAC 10वीं व 12वीं बोर्ड 2027", "href": "/exams/jac-board-2027" },
@@ -113,6 +157,22 @@
         { "label": "myScheme Official Profile (English)", "labelHi": "myScheme विवरण (English)", "url": "https://www.myscheme.gov.in/schemes/mgjsmoss", "type": "GUIDE" },
         { "label": "myScheme Official Profile (हिंदी)", "labelHi": "myScheme विवरण (हिंदी)", "url": "https://www.myscheme.gov.in/hi/schemes/mgjsmoss", "type": "GUIDE" }
       ],
+      "howToApply": "Submit application online at mgos.jharkhand.gov.in with university offer letter when annual applications open.",
+      "howToApplyHi": "वार्षिक आवेदन खुलने पर mgos.jharkhand.gov.in पर विश्वविद्यालय प्रवेश प्रस्ताव सहित ऑनलाइन आवेदन करें।",
+      "docsChecklist": [
+        "Passport, Aadhaar & Jharkhand Domicile",
+        "Caste / Community Certificate (JharSewa)",
+        "Bachelor's Degree & Academic Transcripts",
+        "Eligible University Offer Letter",
+        "Family Income Certificate"
+      ],
+      "docsChecklistHi": [
+        "पासपोर्ट, आधार व झारखंड निवास प्रमाण",
+        "जाति / समुदाय प्रमाण-पत्र (झारसेवा)",
+        "स्नातक डिग्री व अंकतालिका",
+        "चयनित विश्वविद्यालय का प्रवेश प्रस्ताव",
+        "पारिवारिक आय प्रमाण-पत्र"
+      ],
       "relatedLinks": [
         { "label": "About Jaipal Singh Munda", "labelHi": "जयपाल सिंह मुंडा का परिचय", "href": "/facts#legends" },
         { "label": "Khunti (Home District)", "labelHi": "खूंटी (गृह जिला)", "href": "/districts/khunti" }
@@ -141,6 +201,20 @@
         { "label": "myScheme Official AAY Guide", "labelHi": "myScheme आधिकारिक विवरण", "url": "https://www.myscheme.gov.in/schemes/aay", "type": "GUIDE" },
         { "label": "Jharkhand State Portal", "labelHi": "झारखंड राज्य पोर्टल", "url": "https://www.jharkhand.gov.in/", "type": "PORTAL" }
       ],
+      "howToApply": "Apply through Gram Sabha / Panchayat or Block Development Office (BDO) camps; verify status on official rural development notices.",
+      "howToApplyHi": "ग्राम सभा / पंचायत या प्रखंड (BDO) शिविर के माध्यम से आवेदन करें; आधिकारिक ग्रामीण विकास सूचना जांचें।",
+      "docsChecklist": [
+        "Aadhaar Card (applicant & family)",
+        "Bank Account Passbook (DBT-ready)",
+        "Ration Card / Job Card (if held)",
+        "Caste / Income Certificate (if applicable)"
+      ],
+      "docsChecklistHi": [
+        "आधार कार्ड (आवेदक व परिवार)",
+        "बैंक खाता पासबुक (DBT सक्रिय)",
+        "राशन कार्ड / जॉब कार्ड (यदि उपलब्ध हो)",
+        "जाति / आय प्रमाण-पत्र (यदि लागू हो)"
+      ],
       "relatedLinks": [
         { "label": "Browse All 24 Districts", "labelHi": "सभी 24 जिले देखें", "href": "/districts" }
       ]
@@ -167,6 +241,18 @@
       "docs": [
         { "label": "myScheme Official BHGY Guide", "labelHi": "myScheme आधिकारिक विवरण", "url": "https://www.myscheme.gov.in/schemes/bhgy", "type": "GUIDE" },
         { "label": "UMANG Official Scheme Page", "labelHi": "UMANG आधिकारिक पेज", "url": "https://web.umang.gov.in/landing/scheme/detail/bhgy.html", "type": "PORTAL" }
+      ],
+      "howToApply": "Submit a proposal through your Gram Panchayat and Gram Sabha (or check UMANG / myScheme BHGY page).",
+      "howToApplyHi": "अपनी ग्राम पंचायत व ग्राम सभा के माध्यम से आवेदन करें (या UMANG / myScheme BHGY विवरण देखें)।",
+      "docsChecklist": [
+        "MGNREGA Job Card",
+        "Aadhaar Card & Bank Passbook",
+        "Land Record / Gram Sabha Consent"
+      ],
+      "docsChecklistHi": [
+        "मनरेगा (MGNREGA) जॉब कार्ड",
+        "आधार कार्ड व बैंक पासबुक",
+        "भूमि विवरण / ग्राम सभा सहमति"
       ],
       "relatedLinks": [
         { "label": "About Bhagwan Birsa Munda", "labelHi": "भगवान बिरसा मुंडा के बारे में", "href": "/facts#legends" },
@@ -196,6 +282,18 @@
         { "label": "Official JKRMY Portal", "labelHi": "आधिकारिक JKRMY पोर्टल", "url": "https://jkrmy.jharkhand.gov.in/", "type": "PORTAL" },
         { "label": "Paddy Procurement (Uparjan Portal)", "labelHi": "धान अधिप्राप्ति (उपार्जन पोर्टल)", "url": "https://uparjan.jharkhand.gov.in/", "type": "PORTAL" }
       ],
+      "howToApply": "Check eligibility & e-KYC on jkrmy.jharkhand.gov.in or visit your crop-loan bank branch / Pragya Kendra.",
+      "howToApplyHi": "jkrmy.jharkhand.gov.in पर पात्रता व e-KYC जांचें या अपनी बैंक शाखा / प्रज्ञा केंद्र जाएं।",
+      "docsChecklist": [
+        "Aadhaar Card (for e-KYC)",
+        "Ration Card",
+        "KCC / Short-Term Crop Loan Passbook"
+      ],
+      "docsChecklistHi": [
+        "आधार कार्ड (e-KYC हेतु)",
+        "राशन कार्ड",
+        "KCC / फसल ऋण बैंक पासबुक"
+      ],
       "relatedLinks": [
         { "label": "All 24 Districts", "labelHi": "सभी 24 जिले", "href": "/districts" }
       ]
@@ -224,6 +322,18 @@
         { "label": "SMART-PDS Ration Portal", "labelHi": "SMART-PDS राशन पोर्टल", "url": "https://smartpds.jharkhand.gov.in/", "type": "PORTAL" },
         { "label": "Forest & Climate Dept. Portal", "labelHi": "वन एवं पर्यावरण विभाग", "url": "https://forest.jharkhand.gov.in/", "type": "PORTAL" },
         { "label": "Urban Municipal Services (SUDA)", "labelHi": "नगर निकाय सेवाएं (SUDA)", "url": "https://municipalservices.jharkhand.gov.in/", "type": "PORTAL" }
+      ],
+      "howToApply": "Use official state portals online or visit your nearest Pragya Kendra (JharSewa) for certificates, PDS, or call 181 for grievances.",
+      "howToApplyHi": "आधिकारिक राज्य पोर्टल ऑनलाइन उपयोग करें या प्रमाण-पत्र/राशन हेतु नज़दीकी प्रज्ञा केंद्र (झारसेवा) जाएं; शिकायत हेतु 181 पर कॉल करें।",
+      "docsChecklist": [
+        "Aadhaar Card & Mobile Number",
+        "Existing Ration Card (for PDS updates)",
+        "Address / Identity Proof (as needed)"
+      ],
+      "docsChecklistHi": [
+        "आधार कार्ड व मोबाइल नंबर",
+        "वर्तमान राशन कार्ड (PDS सुधार हेतु)",
+        "पता / पहचान प्रमाण (आवश्यकता अनुसार)"
       ],
       "relatedLinks": [
         { "label": "Active Jharkhand Exams", "labelHi": "सक्रिय झारखंड परीक्षाएं", "href": "/exams" },

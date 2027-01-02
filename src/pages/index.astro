@@ -7,6 +7,7 @@ import PhotoCreditBadge from '../components/PhotoCreditBadge.astro';
 import SeasonCalendar from '../components/SeasonCalendar.astro';
 import BookingHub from '../components/BookingHub.astro';
 import destinations from '../data/destinations.json';
+import destinationsHi from '../data/destinations_hi.json';
 import categories from '../data/categories.json';
 import culture from '../data/culture.json';
 import districtsData from '../data/districts.json';
@@ -16,6 +17,8 @@ import factsData from '../data/facts.json';
 import schemesData from '../data/schemes.json';
 import collectionsData from '../data/collections.json';
 
+const activeExams = examsData.exams.filter((e) => e.status === 'active-window');
+const activeExamsCount = activeExams.length;
 const topExams = examsData.exams.slice(0, 4);
 const topSchemes = schemesData.schemes.slice(0, 4);
 const curatedCols = collectionsData.collections;
@@ -106,18 +109,21 @@ const searchItems = [
     href: `/exams/${e.slug}`,
     keywords: `${e.shortName} ${e.name} ${e.nameHi} ${e.board} ${e.level} exam jpsc jssc jac jtet`,
   })),
-  ...destinations.map((d) => ({
-    type: 'TOURIST',
-    typeHi: 'पर्यटन',
-    badgeClass: 'bg-sage text-forest',
-    title: d.name,
-    titleHi: d.name,
-    sub: `${d.district} · ${d.tagline}`,
-    subHi: `${d.district} · ${d.tagline}`,
-    href: `/destinations/${d.slug}`,
-    image: d.image,
-    keywords: `${d.name} ${d.district} ${d.category} ${d.tagline}`,
-  })),
+  ...destinations.map((d) => {
+    const hiDest = (destinationsHi as Record<string, any>)[d.slug] || {};
+    return {
+      type: 'TOURIST',
+      typeHi: 'पर्यटन',
+      badgeClass: 'bg-sage text-forest',
+      title: d.name,
+      titleHi: hiDest.name || d.name,
+      sub: `${d.district} · ${d.tagline}`,
+      subHi: `${hiDest.district || d.district} · ${hiDest.tagline || d.tagline}`,
+      href: `/destinations/${d.slug}`,
+      image: d.image,
+      keywords: `${d.name} ${hiDest.name || ''} ${d.district} ${hiDest.district || ''} ${d.category} ${d.tagline} ${hiDest.tagline || ''}`,
+    };
+  }),
   ...allDistricts.map((d) => ({
     type: 'DISTRICT',
     typeHi: 'जिला',
@@ -161,7 +167,7 @@ const searchItems = [
     titleHi: s.nameHi,
     sub: `${s.category} · ${s.badge}`,
     subHi: `${s.categoryHi} · ${s.badgeHi}`,
-    href: '/schemes',
+    href: `/schemes#${s.slug}`,
     keywords: `${s.name} ${s.nameHi} ${s.category} yojana scheme policy`,
   })),
   ...collectionsData.collections.map((c) => ({
@@ -175,6 +181,42 @@ const searchItems = [
     href: `/collections/${c.slug}`,
     image: c.heroImage,
     keywords: `${c.title} ${c.titleHi} ${c.tag} couple ranchi ramgarh jamshedpur 1 day winter best now`,
+  })),
+  ...culture.festivals.map((f: any) => ({
+    type: 'CULTURE',
+    typeHi: 'संस्कृति',
+    badgeClass: 'bg-[#FCE7F3] text-[#9D174D]',
+    title: f.name,
+    titleHi: f.nameHi || f.name,
+    sub: `${f.season} · Festival`,
+    subHi: `${f.seasonHi || f.season} · पर्व`,
+    href: '/culture',
+    image: f.image,
+    keywords: `${f.name} ${f.nameHi || ''} ${f.season} festival parv tyohar culture`,
+  })),
+  ...culture.artforms.map((a: any) => ({
+    type: 'CULTURE',
+    typeHi: 'संस्कृति',
+    badgeClass: 'bg-[#FCE7F3] text-[#9D174D]',
+    title: a.name,
+    titleHi: a.nameHi || a.name,
+    sub: a.recognition || 'Tribal Art & Craft',
+    subHi: a.recognitionHi || a.recognition || 'जनजातीय कला व शिल्प',
+    href: '/culture',
+    image: a.image,
+    keywords: `${a.name} ${a.nameHi || ''} ${a.recognition || ''} art craft dance mural culture`,
+  })),
+  ...factsData.stateSymbols.map((sym: any) => ({
+    type: 'SYMBOL',
+    typeHi: 'प्रतीक',
+    badgeClass: 'bg-[#FEF3C7] text-[#92400E]',
+    title: `${sym.name} (${sym.type})`,
+    titleHi: `${sym.nameHi || sym.name} (${sym.typeHi || sym.type})`,
+    sub: sym.latin || sym.fact,
+    subHi: sym.factHi || sym.fact,
+    href: '/facts#symbols',
+    image: sym.image,
+    keywords: `${sym.name} ${sym.nameHi || ''} ${sym.type} ${sym.typeHi || ''} state symbol prateek gk`,
   })),
 ];
 
@@ -349,8 +391,8 @@ const categoryCounts = categories.map((c) => ({
           href: '/exams',
           en: 'Exams',
           hi: 'परीक्षा',
-          subEn: '10 Active',
-          subHi: '10 सक्रिय',
+          subEn: `${activeExamsCount} Live · ${examsData.exams.length} Tracked`,
+          subHi: `${activeExamsCount} सक्रिय · ${examsData.exams.length} कुल`,
           badgeEn: 'LIVE',
           badgeHi: 'लाइव',
           iconBg: 'bg-[#DCFCE7] text-[#166534]',
@@ -458,21 +500,42 @@ const categoryCounts = categories.map((c) => ({
     </div>
   </section>
 
-  <!-- Live Jharkhand Pulse Bar (Clickable Official Updates) -->
+  <!-- Live Jharkhand Pulse Bar (Driven dynamically from examsData active-window entries) -->
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
     <div class="rounded-2xl bg-forest-deep text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-md text-xs">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#22C55E]/20 border border-[#86EFAC]/40 text-[#BBF7D0] font-bold uppercase tracking-[0.12em] text-[10px]">
           <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse"></span>
-          <span data-en="Live Updates" data-hi="ताजा अपडेट">Live Updates</span>
+          <span data-en={`Live Updates (${activeExamsCount})`} data-hi={`ताजा अपडेट (${activeExamsCount})`}>Live Updates ({activeExamsCount})</span>
         </span>
-        <a href="/exams/jtet" class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2 font-medium" data-en="JTET 2026 Objection Window (till 11 Jan)" data-hi="JTET 2026 आपत्ति विंडो (11 जन तक)">JTET 2026 Objection Window (till 11 Jan)</a>
-        <span class="text-white/35">•</span>
-        <a href="https://jacexamportal.in/web_notice/2026_JHTET_PRESS_ADV.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2" data-en="JHTET Advt. PDF ↗" data-hi="JHTET विज्ञप्ति PDF ↗">JHTET Advt. PDF ↗</a>
-        <span class="text-white/35">•</span>
-        <a href="https://dhanbad.nic.in/notice_category/recruitment/" target="_blank" rel="noopener noreferrer" class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2" data-en="Dhanbad DHS ↗" data-hi="धनबाद DHS ↗">Dhanbad DHS ↗</a>
-        <span class="text-white/35">•</span>
-        <a href="https://garhwa.nic.in/notice_category/recruitment/" target="_blank" rel="noopener noreferrer" class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2" data-en="Garhwa Claims (1–20 Jan) ↗" data-hi="गढ़वा दावा/आपत्ति (1–20 जन) ↗">Garhwa Claims (1–20 Jan) ↗</a>
+        {activeExams.map((ex, idx) => (
+          <>
+            {idx > 0 && <span class="text-white/35">•</span>}
+            <a
+              href={`/exams/${ex.slug}`}
+              class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2 font-medium"
+              data-en={`${ex.shortName} · ${ex.statusLabel}`}
+              data-hi={`${ex.nameHi.split('(')[0].trim()} · ${ex.statusLabelHi}`}
+            >
+              {ex.shortName} · {ex.statusLabel}
+            </a>
+            {(ex as any).advtRef?.url && (
+              <>
+                <span class="text-white/35">·</span>
+                <a
+                  href={(ex as any).advtRef.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2 text-white/85"
+                  data-en={`${(ex as any).advtRef.label.replace(/PDF$/i, '').trim()} ↗`}
+                  data-hi={`${(ex as any).advtRef.labelHi || (ex as any).advtRef.label} ↗`}
+                >
+                  {(ex as any).advtRef.label.replace(/PDF$/i, '').trim()} ↗
+                </a>
+              </>
+            )}
+          </>
+        ))}
       </div>
       <a href="/exams" class="text-[#F5D6AA] font-bold hover:underline shrink-0" data-en="Exam Desk →" data-hi="परीक्षा केंद्र →">Exam Desk →</a>
     </div>
@@ -498,8 +561,8 @@ const categoryCounts = categories.map((c) => ({
               Every official notice &amp; PDF link opens directly — zero pop-ups, zero fake buttons, EN / हिंदी ready.
             </p>
           </div>
-          <a href="/exams" class="neu-btn-primary px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap self-start shrink-0" data-en="All 10 Exams →" data-hi="सभी 10 परीक्षाएं →">
-            All 10 Exams →
+          <a href="/exams" class="neu-btn-primary px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap self-start shrink-0" data-en={`All ${examsData.exams.length} Exams →`} data-hi={`सभी ${examsData.exams.length} परीक्षाएं →`}>
+            All {examsData.exams.length} Exams →
           </a>
         </div>
 
@@ -674,7 +737,7 @@ const categoryCounts = categories.map((c) => ({
                 <div class="flex items-center gap-1.5 mb-0.5">
                   <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-[#F3E8FF] text-[#6B21A8]" data-en={s.badge} data-hi={s.badgeHi}>{s.badge}</span>
                 </div>
-                <a href="/schemes" class="font-display text-[15px] font-semibold text-forest-deep hover:text-canopy leading-snug block truncate" data-en={s.name} data-hi={s.nameHi}>
+                <a href={`/schemes#${s.slug}`} class="font-display text-[15px] font-semibold text-forest-deep hover:text-canopy leading-snug block truncate" data-en={s.name} data-hi={s.nameHi}>
                   {s.name}
                 </a>
                 <p class="text-[11px] text-muted truncate" data-en={s.category} data-hi={s.categoryHi}>{s.category}</p>
@@ -1447,9 +1510,11 @@ const categoryCounts = categories.map((c) => ({
             const title = isHi ? (m.titleHi || m.title) : m.title;
             const sub = isHi ? (m.subHi || m.sub) : m.sub;
             const badge = isHi ? (m.typeHi || m.type) : m.type;
+            const iconMap = { EXAM: 'EX', SCHEME: 'SC', GUIDE: 'TR', LEGEND: 'GK', CULTURE: 'CU', SYMBOL: 'GK' };
+            const fallbackCode = iconMap[m.type] || 'JH';
             const thumb = m.image
               ? `<img src="${escapeHtml(m.image)}" alt="" class="w-11 h-9 rounded-lg object-cover shrink-0 bg-mist" />`
-              : `<div class="w-11 h-9 rounded-lg bg-forest-deep text-[#F5D6AA] flex items-center justify-center text-[11px] font-bold shrink-0">${escapeHtml(m.type === 'EXAM' ? 'EX' : 'GK')}</div>`;
+              : `<div class="w-11 h-9 rounded-lg bg-forest-deep text-[#F5D6AA] flex items-center justify-center text-[11px] font-bold shrink-0">${escapeHtml(fallbackCode)}</div>`;
             return `<a href="${escapeHtml(m.href)}" class="flex items-center gap-3 px-4 py-3 hover:bg-mist transition-colors border-b last:border-b-0 border-sage-border/60" role="option">
               ${thumb}
               <div class="min-w-0 flex-1">

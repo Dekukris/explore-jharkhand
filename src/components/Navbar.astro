@@ -300,7 +300,8 @@ const isActive = (href: string) =>
     try {
       const visits = JSON.parse(localStorage.getItem('ej_visits_v1') || '{}');
       const exams = JSON.parse(localStorage.getItem('ej_exam_track_v1') || '{}');
-      const count = Object.keys(visits).length + Object.keys(exams).length;
+      const schemes = JSON.parse(localStorage.getItem('ej_scheme_track_v1') || '{}');
+      const count = Object.keys(visits).length + Object.keys(exams).length + Object.keys(schemes).length;
       const dBadge = document.getElementById('nav-saved-count');
       const mBadge = document.getElementById('nav-saved-count-mobile');
       if (dBadge) {

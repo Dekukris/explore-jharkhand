@@ -217,14 +217,30 @@ const { budgetStyles, circuits, verifiedDistancesFromRanchi, hubs } = hubsData;
           </tr>
         </thead>
         <tbody class="divide-y divide-sage-border/80">
-          {verifiedDistancesFromRanchi.map((row, idx) => (
-            <tr class={idx % 2 === 1 ? 'bg-mist/45' : 'bg-white'}>
-              <td class="px-5 py-3.5 font-semibold text-forest-deep">{row.destination}</td>
-              <td class="px-5 py-3.5 font-medium text-ink tabular-nums">{row.distanceLabel}</td>
-              <td class="px-5 py-3.5 text-muted">{row.type}</td>
-              <td class="px-5 py-3.5 text-xs text-muted">{row.source}</td>
-            </tr>
-          ))}
+          {verifiedDistancesFromRanchi.map((row, idx) => {
+            const norm = row.destination.toLowerCase();
+            const match = destinations.find(
+              (d) =>
+                d.name.toLowerCase() === norm ||
+                norm.includes(d.name.toLowerCase().split('(')[0].split('&')[0].trim())
+            );
+            return (
+              <tr class={idx % 2 === 1 ? 'bg-mist/45' : 'bg-white'}>
+                <td class="px-5 py-3.5 font-semibold text-forest-deep">
+                  {match ? (
+                    <a href={`/destinations/${match.slug}`} class="text-forest-deep hover:text-terracotta underline decoration-sage-border hover:decoration-terracotta underline-offset-2 transition-colors">
+                      {row.destination} →
+                    </a>
+                  ) : (
+                    row.destination
+                  )}
+                </td>
+                <td class="px-5 py-3.5 font-medium text-ink tabular-nums">{row.distanceLabel}</td>
+                <td class="px-5 py-3.5 text-muted">{row.type}</td>
+                <td class="px-5 py-3.5 text-xs text-muted">{row.source}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>

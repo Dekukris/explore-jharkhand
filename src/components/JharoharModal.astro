@@ -88,11 +88,25 @@
     const actionsEl = document.getElementById('jm-actions')!;
 
     let lastData: any = null;
+    let lastTrigger: HTMLElement | null = null;
+
+    function openModal(data: any, trigger: HTMLElement | null) {
+      lastTrigger = trigger;
+      render(data);
+      modal!.classList.remove('hidden');
+      modal!.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => closeBtn.focus());
+    }
 
     function closeModal() {
       modal!.classList.add('hidden');
       modal!.classList.remove('flex');
       document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
     }
 
     function render(data: any) {
@@ -174,18 +188,28 @@
       if (!trigger) return;
       try {
         const data = JSON.parse(trigger.dataset.jhDetail || '{}');
-        render(data);
-        modal!.classList.remove('hidden');
-        modal!.classList.add('flex');
-        document.body.style.overflow = 'hidden';
+        openModal(data, trigger);
       } catch {}
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !modal!.classList.contains('hidden')) {
+        closeModal();
+        return;
+      }
+      if (e.key === 'Enter' || e.key === ' ') {
+        const trigger = (e.target as HTMLElement)?.closest('[data-jh-detail]') as HTMLElement | null;
+        if (!trigger || trigger.tagName === 'BUTTON' || trigger.tagName === 'A') return;
+        if (e.key === ' ') e.preventDefault();
+        try {
+          const data = JSON.parse(trigger.dataset.jhDetail || '{}');
+          openModal(data, trigger);
+        } catch {}
+      }
     });
 
     closeBtn.addEventListener('click', closeModal);
     backdrop.addEventListener('click', closeModal);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal!.classList.contains('hidden')) closeModal();
-    });
     window.addEventListener('ej-lang-changed', () => {
       if (lastData && !modal!.classList.contains('hidden')) render(lastData);
     });

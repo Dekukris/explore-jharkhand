@@ -441,7 +441,16 @@ const gmapsUrl = district.hqCoords
                 <h3 class="font-display text-xl font-semibold text-forest-deep mt-2.5">{s.name}</h3>
                 <p class="text-xs text-muted mt-1">{s.address}</p>
                 <p class="text-sm text-ink/85 mt-3 leading-relaxed">{s.features}</p>
-                <p class="text-xs text-forest font-semibold mt-3"><span data-en="Contact: " data-hi="संपर्क: ">Contact: </span>{s.phone}</p>
+                <p class="text-xs text-forest font-semibold mt-3 tabular-nums">
+                  <span data-en="Contact: " data-hi="संपर्क: ">Contact: </span>
+                  {/^\d[\d\s-]+$/.test(s.phone.trim()) ? (
+                    <a href={`tel:${s.phone.replace(/[^\d+]/g, '')}`} class="underline decoration-forest/40 hover:text-terracotta transition-colors">
+                      {s.phone}
+                    </a>
+                  ) : (
+                    <span>{s.phone}</span>
+                  )}
+                </p>
               </article>
             ))}
           </div>

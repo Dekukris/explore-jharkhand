@@ -1,206 +1,565 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import destinations from '../data/destinations.json';
+import destinationsHi from '../data/destinations_hi.json';
+import districtsData from '../data/districts.json';
+import examsData from '../data/exams.json';
+import schemesData from '../data/schemes.json';
+
+const destList = destinations.map((d) => {
+  const hi = (destinationsHi as Record<string, any>)[d.slug] || {};
+  const matchedDist = districtsData.districts.find(
+    (dist) =>
+      dist.destinationSlugs?.includes(d.slug) ||
+      dist.name.toLowerCase() === d.district.toLowerCase()
+  );
+  return {
+    slug: d.slug,
+    name: d.name,
+    nameHi: hi.name || d.name,
+    district: d.district,
+    districtHi: hi.district || d.district,
+    division: matchedDist?.division || '',
+    image: d.image,
+  };
+});
+
+const divisions = districtsData.divisions.map((div) => ({
+  id: div.id,
+  name: div.name,
+  nameHi: div.nameHi || div.name,
+  totalDistricts: districtsData.districts.filter((d) => d.division === div.id).length,
+}));
+
+const examList = examsData.exams.map((e) => ({
+  slug: e.slug,
+  shortName: e.shortName,
+  name: e.name,
+  nameHi: e.nameHi.split('(')[0].trim(),
+  board: e.board,
+  boardHi: e.boardHi,
+  statusLabel: e.statusLabel,
+  statusLabelHi: e.statusLabelHi,
+  officialUrl: e.officialUrl,
+  totalSteps: (e.checklist || []).length,
+}));
+
+const schemeList = schemesData.schemes.map((s) => ({
+  slug: s.slug,
+  name: s.name,
+  nameHi: s.nameHi,
+  category: s.category,
+  categoryHi: s.categoryHi,
+  badge: s.badge,
+  badgeHi: s.badgeHi,
+  officialUrl: s.officialUrl,
+  totalDocs: ((s as any).docsChecklist || []).length,
+}));
 ---
 
 <BaseLayout
-  title="My Site Visits & Saved Notes"
-  description="Your private browser-saved Jharkhand checklist: track visited destinations, wishlist stops, district progress, and personal travel notes."
+  title="My Trips, Saved Exams & Schemes"
+  description="Your private browser-saved Jharkhand dashboard: track visited places, wishlist stops, bookmarked exams with prep progress, saved govt schemes with doc readiness, 5-division explorer badges, and printable trip cards."
 >
-  <section class="pt-28 pb-12 bg-mist border-b border-sage-border">
+  <section class="pt-28 pb-10 bg-mist border-b border-sage-border print-compact">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5" data-en="Personal Travel Log · Local Only" data-hi="निजी यात्रा लॉग · केवल ब्राउज़र में">
-        Personal Travel Log · Local Only
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-terracotta mb-2.5" data-en="Personal Dashboard · Local Browser Only" data-hi="निजी डैशबोर्ड · केवल ब्राउज़र में">
+        Personal Dashboard · Local Browser Only
       </p>
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep" data-en="My Trips & Site Visits" data-hi="मेरी यात्राएं और विज़िट लॉग">
-            My Trips &amp; Site Visits
+          <h1 class="font-display text-4xl sm:text-5xl font-semibold text-forest-deep" data-en="My Trips & Saved Hub" data-hi="मेरी यात्रा, परीक्षाएं व योजनाएं">
+            My Trips &amp; Saved Hub
           </h1>
-          <p class="mt-3 text-base text-muted max-w-2xl leading-relaxed" data-en="Everything here is saved privately in your browser (zero login, zero paid database). Mark places visited or add notes on any destination page to build your Jharkhand journal." data-hi="यहां सबकुछ आपके ब्राउज़र में निजी रूप से सुरक्षित रहता है (कोई लॉगिन या पेड डेटाबेस नहीं)। किसी भी स्थल पर विज़िट या टिप्पणी जोड़कर अपनी यात्रा डायरी बनाएं।">
-            Everything here is saved privately in your browser (zero login, zero paid database).
-            Mark places visited or add notes on any destination page to build your Jharkhand journal.
+          <p class="mt-3 text-base text-muted max-w-2xl leading-relaxed" data-en="Everything here stays privately in your browser (zero login, zero paid database). Track places, exams, schemes, doc checklists, and personal field notes in one place." data-hi="सबकुछ आपके ब्राउज़र में निजी रूप से सुरक्षित रहता है (कोई लॉगिन या पेड डेटाबेस नहीं)। स्थल, परीक्षाएं, योजनाएं, दस्तावेज़ चेकलिस्ट व नोट्स एक ही जगह देखें।">
+            Everything here stays privately in your browser (zero login, zero paid database).
+            Track places, exams, schemes, doc checklists, and personal field notes in one place.
           </p>
         </div>
-        <div class="flex gap-2.5">
+        <div class="flex flex-wrap gap-2 no-print">
+          <button
+            id="print-card-btn"
+            type="button"
+            data-en="Print / Save PDF Trip Card"
+            data-hi="प्रिंट / PDF सेव करें"
+            class="neu-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-forest cursor-pointer"
+          >
+            Print / Save PDF Trip Card
+          </button>
           <button
             id="copy-summary-btn"
             type="button"
             data-en="Copy Checklist"
             data-hi="चेकलिस्ट कॉपी करें"
-            class="neu-btn-primary px-5 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
+            class="neu-btn-primary px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold cursor-pointer"
           >
             Copy Checklist
           </button>
           <button
             id="clear-all-btn"
             type="button"
-            data-en="Clear Log"
-            data-hi="लॉग साफ करें"
+            data-en="Clear All"
+            data-hi="सब साफ करें"
             class="neu-pill px-4 py-2.5 rounded-full text-xs font-semibold text-terracotta cursor-pointer"
           >
-            Clear Log
+            Clear All
           </button>
         </div>
       </div>
 
       <!-- Progress Summary -->
-      <div class="mt-8 neu-surface rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
+      <div class="mt-7 neu-surface rounded-2xl p-5 sm:p-6 grid grid-cols-2 lg:grid-cols-5 gap-5">
         <div>
-          <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Places Visited" data-hi="घूमे गए स्थान">Places Visited</p>
-          <p id="stat-visited" class="font-display text-3xl font-semibold text-forest-deep mt-1 tabular-nums">0 / {destinations.length}</p>
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-terracotta font-semibold" data-en="Places Visited" data-hi="घूमे गए स्थान">Places Visited</p>
+          <p id="stat-visited" class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1 tabular-nums">0 / {destList.length}</p>
         </div>
         <div>
-          <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Want to Visit" data-hi="घूमने की इच्छा">Want to Visit</p>
-          <p id="stat-wishlist" class="font-display text-3xl font-semibold text-forest-deep mt-1 tabular-nums">0</p>
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-terracotta font-semibold" data-en="Want to Visit" data-hi="घूमने की इच्छा">Want to Visit</p>
+          <p id="stat-wishlist" class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1 tabular-nums">0</p>
         </div>
         <div>
-          <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Notes Saved" data-hi="सहेजी गई टिप्पणियां">Notes Saved</p>
-          <p id="stat-notes" class="font-display text-3xl font-semibold text-forest-deep mt-1 tabular-nums">0</p>
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-terracotta font-semibold" data-en="Saved Exams" data-hi="सेव परीक्षाएं">Saved Exams</p>
+          <p id="stat-exams" class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1 tabular-nums">0</p>
         </div>
-        <div class="sm:col-span-3">
+        <div>
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-terracotta font-semibold" data-en="Saved Schemes" data-hi="सेव योजनाएं">Saved Schemes</p>
+          <p id="stat-schemes" class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1 tabular-nums">0</p>
+        </div>
+        <div>
+          <p class="text-[10.5px] uppercase tracking-[0.14em] text-terracotta font-semibold" data-en="Notes Saved" data-hi="सहेजी टिप्पणियां">Notes Saved</p>
+          <p id="stat-notes" class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1 tabular-nums">0</p>
+        </div>
+        <div class="col-span-2 lg:col-span-5">
           <div class="h-2.5 rounded-full neu-inset overflow-hidden">
             <div id="visit-progress-bar" class="h-full bg-forest rounded-full transition-all duration-500" style="width: 0%"></div>
           </div>
           <p id="copy-feedback" class="text-xs text-forest font-semibold mt-2 min-h-[1rem]"></p>
         </div>
       </div>
+
+      <!-- Tab Bar -->
+      <div class="mt-6 flex flex-wrap gap-2 no-print" role="tablist" aria-label="Saved hub sections">
+        <button type="button" role="tab" aria-selected="true" data-mt-tab="trips" class="mt-tab-btn neu-pill neu-pill-active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold cursor-pointer" data-en="Trips & Wishlist" data-hi="यात्राएं व इच्छा सूची">
+          Trips &amp; Wishlist
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-mt-tab="exams" class="mt-tab-btn neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink/85 cursor-pointer" data-en="Saved Exams" data-hi="सेव परीक्षाएं">
+          Saved Exams
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-mt-tab="schemes" class="mt-tab-btn neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink/85 cursor-pointer" data-en="Saved Schemes" data-hi="सेव योजनाएं">
+          Saved Schemes
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-mt-tab="badges" class="mt-tab-btn neu-pill px-4 py-2 rounded-full text-xs sm:text-sm font-semibold text-ink/85 cursor-pointer" data-en="5-Division Badges & Notes" data-hi="5-प्रमंडल बैज व नोट्स">
+          5-Division Badges &amp; Notes
+        </button>
+      </div>
     </div>
   </section>
 
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-12">
-    <div>
-      <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-5" data-en="Saved & Visited Places" data-hi="सहेजे व घूमे गए स्थल">Saved &amp; Visited Places</h2>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <!-- TAB 1: Trips & Wishlist -->
+    <div id="mt-panel-trips" class="mt-panel space-y-5">
+      <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep" data-en="Saved & Visited Places" data-hi="सहेजे व घूमे गए स्थल">Saved &amp; Visited Places</h2>
       <div id="saved-places-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </div>
 
-    <div>
-      <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mb-5" data-en="Your Comments & Field Notes" data-hi="आपकी टिप्पणियां व अनुभव">Your Comments &amp; Field Notes</h2>
-      <div id="saved-notes-list" class="space-y-4"></div>
+    <!-- TAB 2: Saved Exams -->
+    <div id="mt-panel-exams" class="mt-panel hidden space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep" data-en="Saved Exams & Prep Progress" data-hi="सेव परीक्षाएं व तैयारी प्रगति">Saved Exams &amp; Prep Progress</h2>
+        <a href="/exams" class="text-xs font-semibold text-forest hover:text-terracotta no-print" data-en="Browse all exams →" data-hi="सभी परीक्षाएं देखें →">Browse all exams →</a>
+      </div>
+      <div id="saved-exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </div>
+
+    <!-- TAB 3: Saved Schemes -->
+    <div id="mt-panel-schemes" class="mt-panel hidden space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep" data-en="Saved Schemes & Doc Readiness" data-hi="सेव योजनाएं व दस्तावेज़ तैयारी">Saved Schemes &amp; Doc Readiness</h2>
+        <a href="/schemes" class="text-xs font-semibold text-forest hover:text-terracotta no-print" data-en="Browse all schemes →" data-hi="सभी योजनाएं देखें →">Browse all schemes →</a>
+      </div>
+      <div id="saved-schemes-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </div>
+
+    <!-- TAB 4: 5-Division Explorer Badges & Notes -->
+    <div id="mt-panel-badges" class="mt-panel hidden space-y-10">
+      <div class="space-y-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep" data-en="5-Division Explorer Badges" data-hi="5-प्रमंडल एक्सप्लोरर बैज">5-Division Explorer Badges</h2>
+          <p class="text-sm text-muted mt-1" data-en="Mark at least one destination visited in each of Jharkhand's 5 administrative divisions to unlock its explorer badge." data-hi="हर प्रमंडल का बैज अनलॉक करने के लिए उस प्रमंडल के कम से कम एक स्थल को 'मैं घूम चुका/चुकी हूं' चिह्नित करें।">
+            Mark at least one destination visited in each of Jharkhand's 5 administrative divisions to unlock its explorer badge.
+          </p>
+        </div>
+        <div id="division-badges-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+
+      <div class="space-y-4">
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep" data-en="Your Comments & Field Notes" data-hi="आपकी टिप्पणियां व अनुभव">Your Comments &amp; Field Notes</h2>
+        <div id="saved-notes-list" class="space-y-4"></div>
+      </div>
     </div>
   </section>
 
-  <script define:vars={{ destinations }}>
+  <style>
+    @media print {
+      :global(header),
+      :global(footer),
+      :global(#ej-preloader),
+      :global(#ej-progress-bar),
+      .no-print {
+        display: none !important;
+      }
+      .print-compact {
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+        background: #fff !important;
+        border: none !important;
+      }
+      .mt-panel.hidden {
+        display: block !important;
+        margin-top: 1.5rem !important;
+      }
+      :global(body) {
+        background: #fff !important;
+        color: #111 !important;
+      }
+      :global(.neu-surface),
+      :global(.neu-card) {
+        box-shadow: none !important;
+        border: 1px solid #d1d5db !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+
+  <script define:vars={{ destList, divisions, examList, schemeList }}>
     const VISITS_KEY = 'ej_visits_v1';
     const COMMENTS_KEY = 'ej_comments_v1';
-    const destMap = Object.fromEntries(destinations.map((d) => [d.slug, d]));
+    const EXAM_TRACK_KEY = 'ej_exam_track_v1';
+    const EXAM_CHECKS_KEY = 'ej_exam_checks_v1';
+    const SCHEME_TRACK_KEY = 'ej_scheme_track_v1';
+    const SCHEME_DOCS_KEY = 'ej_scheme_docs_v1';
+
+    const destMap = Object.fromEntries(destList.map((d) => [d.slug, d]));
+    const examMap = Object.fromEntries(examList.map((e) => [e.slug, e]));
+    const schemeMap = Object.fromEntries(schemeList.map((s) => [s.slug, s]));
 
     const statVisited = document.getElementById('stat-visited');
     const statWishlist = document.getElementById('stat-wishlist');
+    const statExams = document.getElementById('stat-exams');
+    const statSchemes = document.getElementById('stat-schemes');
     const statNotes = document.getElementById('stat-notes');
     const progressBar = document.getElementById('visit-progress-bar');
     const placesGrid = document.getElementById('saved-places-grid');
+    const examsGrid = document.getElementById('saved-exams-grid');
+    const schemesGrid = document.getElementById('saved-schemes-grid');
+    const badgesGrid = document.getElementById('division-badges-grid');
     const notesList = document.getElementById('saved-notes-list');
     const copyFeedback = document.getElementById('copy-feedback');
+    const tabBtns = Array.from(document.querySelectorAll('.mt-tab-btn'));
+    const panels = {
+      trips: document.getElementById('mt-panel-trips'),
+      exams: document.getElementById('mt-panel-exams'),
+      schemes: document.getElementById('mt-panel-schemes'),
+      badges: document.getElementById('mt-panel-badges'),
+    };
+    let activeTab = 'trips';
 
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
     }
 
+    function readJson(key) {
+      try { return JSON.parse(localStorage.getItem(key) || '{}'); } catch { return {}; }
+    }
+
+    function syncTabs() {
+      tabBtns.forEach((b) => {
+        const on = b.dataset.mtTab === activeTab;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.classList.toggle('neu-pill-active', on);
+        b.classList.toggle('text-ink/85', !on);
+      });
+      Object.entries(panels).forEach(([k, el]) => el?.classList.toggle('hidden', k !== activeTab));
+    }
+
     function render() {
-      let visits = {};
-      let comments = {};
-      try { visits = JSON.parse(localStorage.getItem(VISITS_KEY) || '{}'); } catch {}
-      try { comments = JSON.parse(localStorage.getItem(COMMENTS_KEY) || '{}'); } catch {}
+      const hi = document.documentElement.lang === 'hi';
+      const visits = readJson(VISITS_KEY);
+      const comments = readJson(COMMENTS_KEY);
+      const savedExams = readJson(EXAM_TRACK_KEY);
+      const examChecks = readJson(EXAM_CHECKS_KEY);
+      const savedSchemes = readJson(SCHEME_TRACK_KEY);
+      const schemeDocs = readJson(SCHEME_DOCS_KEY);
 
       const entries = Object.entries(visits);
-      const visited = entries.filter(([, v]) => v.status === 'visited');
-      const wishlist = entries.filter(([, v]) => v.status === 'wishlist');
+      const visited = entries.filter(([, v]) => v?.status === 'visited');
+      const wishlist = entries.filter(([, v]) => v?.status === 'wishlist');
+      const examSlugs = Object.keys(savedExams).filter((k) => savedExams[k]);
+      const schemeSlugs = Object.keys(savedSchemes).filter((k) => savedSchemes[k]);
       const allNotes = Object.entries(comments).flatMap(([slug, arr]) =>
         (arr || []).map((n) => ({ slug, ...n }))
       );
 
-      statVisited.textContent = `${visited.length} / ${destinations.length}`;
-      statWishlist.textContent = String(wishlist.length);
-      statNotes.textContent = String(allNotes.length);
-      progressBar.style.width = `${Math.round((visited.length / destinations.length) * 100)}%`;
+      if (statVisited) statVisited.textContent = `${visited.length} / ${destList.length}`;
+      if (statWishlist) statWishlist.textContent = String(wishlist.length);
+      if (statExams) statExams.textContent = String(examSlugs.length);
+      if (statSchemes) statSchemes.textContent = String(schemeSlugs.length);
+      if (statNotes) statNotes.textContent = String(allNotes.length);
+      if (progressBar) progressBar.style.width = `${Math.round((visited.length / destList.length) * 100)}%`;
 
-      if (entries.length === 0) {
-        placesGrid.innerHTML = `<div class="md:col-span-2 lg:col-span-3 neu-card rounded-2xl p-8 text-center">
-          <p class="font-display text-xl font-semibold text-forest-deep">Your Jharkhand log is empty</p>
-          <p class="text-sm text-muted mt-2">Open any destination page and tap <strong>Want to Visit</strong> or <strong>I Have Visited</strong> to start tracking.</p>
-          <a href="/destinations" class="inline-block mt-5 px-6 py-2.5 rounded-full bg-forest text-white text-sm font-semibold">Browse Destinations →</a>
-        </div>`;
-      } else {
-        placesGrid.innerHTML = entries
-          .map(([slug, v]) => {
-            const d = destMap[slug];
-            return `<article class="neu-card rounded-2xl overflow-hidden flex flex-col">
-              ${d ? `<img src="${d.image}" alt="${escapeHtml(d.name)}" class="w-full h-36 object-cover" />` : ''}
-              <div class="p-5 flex-1 flex flex-col">
-                <span class="w-fit px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${v.status === 'visited' ? 'bg-forest text-white' : 'bg-sage text-forest'}">
-                  ${v.status === 'visited' ? '✓ Visited' : 'Saved · Wishlist'}
-                </span>
-                <h3 class="font-display text-xl font-semibold text-forest-deep mt-2">${escapeHtml(v.name || slug)}</h3>
-                <p class="text-xs text-muted mt-0.5">${escapeHtml(v.district || '')}</p>
-                <div class="mt-4 pt-3 border-t border-sage-border/75 flex items-center justify-between text-xs">
-                  <a href="/destinations/${slug}" class="font-semibold text-forest hover:text-terracotta">Open guide →</a>
-                  <button type="button" data-rm="${slug}" class="text-muted hover:text-terracotta cursor-pointer underline">Remove</button>
+      // 1. Places Grid
+      if (placesGrid) {
+        if (entries.length === 0) {
+          placesGrid.innerHTML = `<div class="md:col-span-2 lg:col-span-3 neu-card rounded-2xl p-8 text-center">
+            <p class="font-display text-xl font-semibold text-forest-deep">${hi ? 'आपकी यात्रा सूची अभी खाली है' : 'Your Jharkhand trip log is empty'}</p>
+            <p class="text-sm text-muted mt-2">${hi ? 'किसी भी पर्यटन स्थल पर जाएं और <strong>घूमने की इच्छा</strong> या <strong>मैं घूम चुका/चुकी हूं</strong> चुनें।' : 'Open any destination page and tap <strong>Want to Visit</strong> or <strong>I Have Visited</strong> to start tracking.'}</p>
+            <a href="/destinations" class="inline-block mt-5 px-6 py-2.5 rounded-full bg-forest text-white text-sm font-semibold no-print">${hi ? 'स्थल देखें →' : 'Browse Destinations →'}</a>
+          </div>`;
+        } else {
+          placesGrid.innerHTML = entries
+            .map(([slug, v]) => {
+              const d = destMap[slug];
+              const safeSlug = encodeURIComponent(slug);
+              const title = d ? (hi ? d.nameHi : d.name) : (v?.name || slug);
+              const dist = d ? (hi ? d.districtHi : d.district) : (v?.district || '');
+              return `<article class="neu-card rounded-2xl overflow-hidden flex flex-col">
+                ${d ? `<img src="${escapeHtml(d.image)}" alt="${escapeHtml(title)}" class="w-full h-36 object-cover" />` : ''}
+                <div class="p-5 flex-1 flex flex-col">
+                  <span class="w-fit px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${v?.status === 'visited' ? 'bg-forest text-white' : 'bg-sage text-forest'}">
+                    ${v?.status === 'visited' ? (hi ? '✓ घूम चुके' : '✓ Visited') : (hi ? 'सेव · इच्छा सूची' : 'Saved · Wishlist')}
+                  </span>
+                  <h3 class="font-display text-xl font-semibold text-forest-deep mt-2">${escapeHtml(title)}</h3>
+                  <p class="text-xs text-muted mt-0.5">${escapeHtml(dist)}</p>
+                  <div class="mt-4 pt-3 border-t border-sage-border/75 flex items-center justify-between text-xs no-print">
+                    <a href="/destinations/${safeSlug}" class="font-semibold text-forest hover:text-terracotta">${hi ? 'गाइड खोलें →' : 'Open guide →'}</a>
+                    <button type="button" data-rm-place="${escapeHtml(slug)}" class="text-muted hover:text-terracotta cursor-pointer underline">${hi ? 'हटाएं' : 'Remove'}</button>
+                  </div>
                 </div>
-              </div>
-            </article>`;
-          })
-          .join('');
+              </article>`;
+            })
+            .join('');
 
-        placesGrid.querySelectorAll('[data-rm]').forEach((b) => {
-          b.addEventListener('click', () => {
-            const s = b.getAttribute('data-rm');
-            delete visits[s];
-            localStorage.setItem(VISITS_KEY, JSON.stringify(visits));
-            window.dispatchEvent(new Event('ej-visits-updated'));
-            render();
+          placesGrid.querySelectorAll('[data-rm-place]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const s = b.getAttribute('data-rm-place');
+              delete visits[s];
+              try { localStorage.setItem(VISITS_KEY, JSON.stringify(visits)); } catch {}
+              window.dispatchEvent(new Event('ej-visits-updated'));
+              render();
+            });
           });
-        });
+        }
       }
 
-      if (allNotes.length === 0) {
-        notesList.innerHTML = `<div class="rounded-2xl border border-dashed border-sage-border bg-white/70 p-6 text-center text-sm text-muted">
-          You haven't posted any destination notes yet.
-        </div>`;
-      } else {
-        notesList.innerHTML = allNotes
-          .map(
-            (n) => `<article class="neu-card rounded-2xl p-5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <a href="/destinations/${n.slug}" class="font-display text-lg font-semibold text-forest-deep hover:text-terracotta">
-                  ${escapeHtml(destMap[n.slug]?.name || n.slug)}
-                </a>
-                <span class="text-xs text-terracotta font-semibold">${'★'.repeat(n.rating || 5)}</span>
+      // 2. Saved Exams Grid
+      if (examsGrid) {
+        if (examSlugs.length === 0) {
+          examsGrid.innerHTML = `<div class="md:col-span-2 neu-card rounded-2xl p-8 text-center">
+            <p class="font-display text-xl font-semibold text-forest-deep">${hi ? 'कोई परीक्षा सेव नहीं है' : 'No saved exams yet'}</p>
+            <p class="text-sm text-muted mt-2">${hi ? 'तैयारी प्रगति ट्रैक करने के लिए किसी भी परीक्षा पर <strong>☆ सेव करें</strong> दबाएं।' : 'Tap <strong>☆ Save</strong> on any exam card or detail page to track your prep checklist here.'}</p>
+            <a href="/exams" class="inline-block mt-5 px-6 py-2.5 rounded-full bg-forest text-white text-sm font-semibold no-print">${hi ? 'परीक्षा केंद्र खोलें →' : 'Open Exam Desk →'}</a>
+          </div>`;
+        } else {
+          examsGrid.innerHTML = examSlugs
+            .map((slug) => {
+              const ex = examMap[slug];
+              const safeSlug = encodeURIComponent(slug);
+              const checks = examChecks[slug] || {};
+              const done = Object.values(checks).filter(Boolean).length;
+              const total = ex ? ex.totalSteps : 0;
+              const pct = total ? Math.round((done / total) * 100) : 0;
+              const title = ex ? (hi ? ex.nameHi : ex.shortName) : slug;
+              const sub = ex ? `${hi ? ex.boardHi : ex.board} · ${hi ? ex.statusLabelHi : ex.statusLabel}` : '';
+              return `<article class="neu-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-display text-xl font-semibold text-forest-deep">${escapeHtml(title)}</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sage text-forest tabular-nums shrink-0">${done}/${total} ${hi ? 'पूर्ण' : 'done'}</span>
+                  </div>
+                  <p class="text-xs text-muted">${escapeHtml(sub)}</p>
+                  <div class="h-2 rounded-full bg-mist overflow-hidden">
+                    <div class="h-full rounded-full bg-forest transition-all" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-sage-border/75 flex flex-wrap items-center justify-between gap-2 text-xs no-print">
+                  <div class="flex items-center gap-3">
+                    <a href="/exams/${safeSlug}" class="font-semibold text-forest hover:text-terracotta">${hi ? 'गाइड व चेकलिस्ट →' : 'Open guide →'}</a>
+                    ${ex ? `<a href="${escapeHtml(ex.officialUrl)}" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-forest underline">${hi ? 'आधिकारिक ↗' : 'Official ↗'}</a>` : ''}
+                  </div>
+                  <button type="button" data-rm-exam="${escapeHtml(slug)}" class="text-muted hover:text-terracotta cursor-pointer underline">${hi ? 'हटाएं' : 'Remove'}</button>
+                </div>
+              </article>`;
+            })
+            .join('');
+
+          examsGrid.querySelectorAll('[data-rm-exam]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const s = b.getAttribute('data-rm-exam');
+              delete savedExams[s];
+              try { localStorage.setItem(EXAM_TRACK_KEY, JSON.stringify(savedExams)); } catch {}
+              window.dispatchEvent(new Event('ej-visits-updated'));
+              render();
+            });
+          });
+        }
+      }
+
+      // 3. Saved Schemes Grid
+      if (schemesGrid) {
+        if (schemeSlugs.length === 0) {
+          schemesGrid.innerHTML = `<div class="md:col-span-2 neu-card rounded-2xl p-8 text-center">
+            <p class="font-display text-xl font-semibold text-forest-deep">${hi ? 'कोई योजना सेव नहीं है' : 'No saved schemes yet'}</p>
+            <p class="text-sm text-muted mt-2">${hi ? 'दस्तावेज़ तैयारी ट्रैक करने के लिए किसी भी योजना पर <strong>☆ सेव करें</strong> दबाएं।' : 'Bookmark any scheme on the Schemes Hub to track your document readiness here.'}</p>
+            <a href="/schemes" class="inline-block mt-5 px-6 py-2.5 rounded-full bg-forest text-white text-sm font-semibold no-print">${hi ? 'योजनाएं देखें →' : 'Open Schemes Hub →'}</a>
+          </div>`;
+        } else {
+          schemesGrid.innerHTML = schemeSlugs
+            .map((slug) => {
+              const sc = schemeMap[slug];
+              const safeSlug = encodeURIComponent(slug);
+              const docs = schemeDocs[slug] || {};
+              const done = Object.values(docs).filter(Boolean).length;
+              const total = sc ? sc.totalDocs : 0;
+              const pct = total ? Math.round((done / total) * 100) : 0;
+              const title = sc ? (hi ? sc.nameHi : sc.name) : slug;
+              const sub = sc ? `${hi ? sc.categoryHi : sc.category} · ${hi ? sc.badgeHi : sc.badge}` : '';
+              return `<article class="neu-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-display text-lg font-semibold text-forest-deep leading-snug">${escapeHtml(title)}</h3>
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#F3E8FF] text-[#6B21A8] tabular-nums shrink-0">${done}/${total} ${hi ? 'तैयार' : 'ready'}</span>
+                  </div>
+                  <p class="text-xs text-muted">${escapeHtml(sub)}</p>
+                  <div class="h-2 rounded-full bg-mist overflow-hidden">
+                    <div class="h-full rounded-full bg-terracotta transition-all" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                <div class="pt-3 border-t border-sage-border/75 flex flex-wrap items-center justify-between gap-2 text-xs no-print">
+                  <div class="flex items-center gap-3">
+                    <a href="/schemes#${safeSlug}" class="font-semibold text-forest hover:text-terracotta">${hi ? 'दस्तावेज़ देखें →' : 'Open checklist →'}</a>
+                    ${sc ? `<a href="${escapeHtml(sc.officialUrl)}" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-forest underline">${hi ? 'पोर्टल ↗' : 'Portal ↗'}</a>` : ''}
+                  </div>
+                  <button type="button" data-rm-scheme="${escapeHtml(slug)}" class="text-muted hover:text-terracotta cursor-pointer underline">${hi ? 'हटाएं' : 'Remove'}</button>
+                </div>
+              </article>`;
+            })
+            .join('');
+
+          schemesGrid.querySelectorAll('[data-rm-scheme]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const s = b.getAttribute('data-rm-scheme');
+              delete savedSchemes[s];
+              try { localStorage.setItem(SCHEME_TRACK_KEY, JSON.stringify(savedSchemes)); } catch {}
+              window.dispatchEvent(new Event('ej-visits-updated'));
+              render();
+            });
+          });
+        }
+      }
+
+      // 4. 5-Division Explorer Badges
+      if (badgesGrid) {
+        const divCounts = {};
+        visited.forEach(([slug]) => {
+          const d = destMap[slug];
+          if (d?.division) divCounts[d.division] = (divCounts[d.division] || 0) + 1;
+        });
+        badgesGrid.innerHTML = divisions
+          .map((div) => {
+            const count = divCounts[div.id] || 0;
+            const unlocked = count > 0;
+            return `<a href="/districts?div=${encodeURIComponent(div.id)}" class="rounded-2xl p-4 border text-center transition-all ${unlocked ? 'bg-gradient-to-b from-[#F4FCF6] to-white border-[#86EFAC] shadow-sm' : 'bg-mist/70 border-sage-border opacity-80'}">
+              <div class="text-2xl mb-1.5">${unlocked ? '🏅' : '🧭'}</div>
+              <div class="font-display text-sm font-semibold text-forest-deep">${escapeHtml(hi ? div.nameHi : div.name)}</div>
+              <div class="text-[11px] font-semibold mt-1 ${unlocked ? 'text-forest' : 'text-muted'}">
+                ${unlocked
+                  ? (hi ? `अनलॉक · ${count} स्थल घूमे` : `Unlocked · ${count} visited`)
+                  : (hi ? `${div.totalDistricts} जिले · बाकी` : `${div.totalDistricts} districts · Locked`)}
               </div>
-              <p class="text-sm text-ink/85 mt-2">${escapeHtml(n.text)}</p>
-              <p class="text-xs text-muted mt-2">— ${escapeHtml(n.author)} ${n.month ? `· ${escapeHtml(n.month)}` : ''}</p>
-            </article>`
-          )
+            </a>`;
+          })
           .join('');
+      }
+
+      // 5. Personal Field Notes
+      if (notesList) {
+        if (allNotes.length === 0) {
+          notesList.innerHTML = `<div class="rounded-2xl border border-dashed border-sage-border bg-white/70 p-6 text-center text-sm text-muted">
+            ${hi ? 'आपने अभी कोई यात्रा टिप्पणी नहीं सहेजी है।' : "You haven't posted any destination notes yet."}
+          </div>`;
+        } else {
+          notesList.innerHTML = allNotes
+            .map((n) => {
+              const d = destMap[n.slug];
+              const label = d ? (hi ? d.nameHi : d.name) : n.slug;
+              return `<article class="neu-card rounded-2xl p-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <a href="/destinations/${encodeURIComponent(n.slug)}" class="font-display text-lg font-semibold text-forest-deep hover:text-terracotta">
+                    ${escapeHtml(label)}
+                  </a>
+                  <span class="text-xs text-terracotta font-semibold">${'★'.repeat(n.rating || 5)}</span>
+                </div>
+                <p class="text-sm text-ink/85 mt-2">${escapeHtml(n.text)}</p>
+                <p class="text-xs text-muted mt-2">— ${escapeHtml(n.author)} ${n.month ? `· ${escapeHtml(n.month)}` : ''}</p>
+              </article>`;
+            })
+            .join('');
+        }
       }
     }
 
-    document.getElementById('copy-summary-btn').addEventListener('click', async () => {
-      let visits = {};
-      try { visits = JSON.parse(localStorage.getItem(VISITS_KEY) || '{}'); } catch {}
-      const lines = ['My Jharohar (Explore Jharkhand) Checklist:'];
-      Object.entries(visits).forEach(([, v]) => {
-        lines.push(`${v.status === 'visited' ? '[x]' : '[ ]'} ${v.name} (${v.district})`);
-      });
-      if (lines.length === 1) lines.push('(No places saved yet)');
-      try {
-        await navigator.clipboard.writeText(lines.join('\n'));
-        copyFeedback.textContent = 'Checklist copied to clipboard!';
-      } catch {
-        copyFeedback.textContent = 'Copy ready — select items manually if clipboard is blocked.';
-      }
-      setTimeout(() => (copyFeedback.textContent = ''), 3000);
+    tabBtns.forEach((b) =>
+      b.addEventListener('click', () => {
+        activeTab = b.dataset.mtTab || 'trips';
+        syncTabs();
+      })
+    );
+
+    document.getElementById('print-card-btn')?.addEventListener('click', () => {
+      window.print();
     });
 
-    document.getElementById('clear-all-btn').addEventListener('click', () => {
-      if (confirm('Clear all locally saved visits and personal notes?')) {
-        localStorage.removeItem(VISITS_KEY);
-        localStorage.removeItem(COMMENTS_KEY);
+    document.getElementById('copy-summary-btn')?.addEventListener('click', async () => {
+      const hi = document.documentElement.lang === 'hi';
+      const visits = readJson(VISITS_KEY);
+      const savedExams = readJson(EXAM_TRACK_KEY);
+      const savedSchemes = readJson(SCHEME_TRACK_KEY);
+      const lines = ['My Jharohar (Explore Jharkhand) Dashboard:'];
+      Object.entries(visits).forEach(([, v]) => {
+        lines.push(`${v?.status === 'visited' ? '[x]' : '[ ]'} Place: ${v?.name || ''} (${v?.district || ''})`);
+      });
+      Object.keys(savedExams).filter((k) => savedExams[k]).forEach((slug) => {
+        lines.push(`[E] Exam: ${examMap[slug]?.shortName || slug}`);
+      });
+      Object.keys(savedSchemes).filter((k) => savedSchemes[k]).forEach((slug) => {
+        lines.push(`[S] Scheme: ${schemeMap[slug]?.name || slug}`);
+      });
+      if (lines.length === 1) lines.push('(Nothing saved yet)');
+      try {
+        await navigator.clipboard.writeText(lines.join('\n'));
+        if (copyFeedback) copyFeedback.textContent = hi ? 'चेकलिस्ट कॉपी हो गई!' : 'Checklist copied to clipboard!';
+      } catch {
+        if (copyFeedback) copyFeedback.textContent = hi ? 'क्लिपबोर्ड अवरुद्ध है — मैनुअल कॉपी करें।' : 'Copy ready — select items manually if clipboard is blocked.';
+      }
+      setTimeout(() => { if (copyFeedback) copyFeedback.textContent = ''; }, 3000);
+    });
+
+    document.getElementById('clear-all-btn')?.addEventListener('click', () => {
+      const hi = document.documentElement.lang === 'hi';
+      const msg = hi
+        ? 'क्या आप सभी सहेजे स्थल, परीक्षाएं, योजनाएं, चेकलिस्ट और नोट्स हटाना चाहते हैं?'
+        : 'Clear all locally saved visits, exams, schemes, checklists, and personal notes?';
+      if (confirm(msg)) {
+        [VISITS_KEY, COMMENTS_KEY, EXAM_TRACK_KEY, EXAM_CHECKS_KEY, SCHEME_TRACK_KEY, SCHEME_DOCS_KEY].forEach((k) => {
+          try { localStorage.removeItem(k); } catch {}
+        });
         window.dispatchEvent(new Event('ej-visits-updated'));
         render();
       }
     });
 
+    window.addEventListener('ej-lang-changed', render);
+    syncTabs();
     render();
   </script>
 </BaseLayout>

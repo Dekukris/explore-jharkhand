@@ -35,10 +35,10 @@ export const TRANSLATIONS = {
     'gmaps.routeFromMe': 'Directions on Google Maps ↗',
     'gmaps.routeShort': 'Route ↗',
 
-    'hero.eyebrow': 'Johar Jharkhand! · The Chotanagpur Plateau',
-    'hero.title': 'Where sal forests meet thundering waterfalls',
+    'hero.eyebrow': 'Johar Jharkhand! · One Portal for All of Jharkhand',
+    'hero.title': 'Exams, heritage, waterfalls & flavours — all in one home',
     'hero.subtitle':
-      "Plan authentic journeys across Jharkhand—from Netarhat's pine sunrises and Ranchi's cascade circuits to Betla's wildlife corridors and centuries-old terracotta temples.",
+      'Jharkhand’s ad-free bilingual hub for active government & board exams, state facts & history, all 24 districts, authentic food, tribal culture, and interactive maps.',
     'hero.searchPlaceholder': 'Search Netarhat, Lohardaga, Hundru Falls, Betla...',
 
     'stats.dest': 'Curated destinations with verified credits',
@@ -84,11 +84,11 @@ export const TRANSLATIONS = {
 
     'trio.distBadge': '24 Districts · 5 Divisions',
     'trio.distTitle': 'District-Wise Explorer',
-    'trio.distDesc': 'Browse every single Jharkhand district—with history, Census 2011 demographics, tribal diversity, culture, languages, and Google Maps routes.',
+    'trio.distDesc': 'Browse every single Jharkhand district—from Ranchi and Lohardaga to Deoghar, Dumka, Simdega, and West Singhbhum—each with its own dedicated guide page.',
     'trio.distCta': 'Browse all 24 districts →',
     'trio.foodBadge': '12 Dishes · 16 Verified Spots',
     'trio.foodTitle': 'Food & Where to Eat',
-    'trio.foodDesc': 'Know what to order (Dhuska, Chilka Roti, Rugra, Dal Pitha, Arsa Roti, Deoghar Peda), approximate prices, and real popular hubs across 8 districts.',
+    'trio.foodDesc': 'Know what to order (Dhuska, Rugra, Litti Chokha, Deoghar Peda), approximate prices, and real popular street stalls, sweet shops, and tribal kitchens.',
     'trio.foodCta': 'Explore the food guide →',
     'trio.stayBadge': 'Students & Convenience',
     'trio.stayTitle': 'Govt Stays & Budget Tips',

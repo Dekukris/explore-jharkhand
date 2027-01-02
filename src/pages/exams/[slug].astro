@@ -349,12 +349,12 @@ const docBadgeStyle: Record<string, string> = {
       <p class="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta mb-3" data-en="More Active Jharkhand Exams" data-hi="अन्य प्रमुख झारखंड परीक्षाएं">More Active Jharkhand Exams</p>
       <div class="flex flex-wrap gap-2.5">
         {others.map((o) => (
-          <a href={`/exams/${o.slug}`} class="neu-pill px-4 py-2 rounded-full text-xs font-semibold text-forest-deep" data-en={`${o.shortName} →`} data-hi={`${o.nameHi} →`}>
+          <a href={`/exams/${o.slug}`} class="neu-pill px-4 py-2 rounded-full text-xs font-semibold text-forest-deep" data-en={`${o.shortName} →`} data-hi={`${o.nameHi.split('(')[0].trim()} →`}>
             {o.shortName} →
           </a>
         ))}
-        <a href="/exams" class="neu-pill px-4 py-2 rounded-full text-xs font-bold text-terracotta" data-en="All 10 Exams →" data-hi="सभी 10 परीक्षाएं →">
-          All 10 Exams →
+        <a href="/exams" class="neu-pill px-4 py-2 rounded-full text-xs font-bold text-terracotta" data-en={`All ${examsData.exams.length} Exams →`} data-hi={`सभी ${examsData.exams.length} परीक्षाएं →`}>
+          All {examsData.exams.length} Exams →
         </a>
       </div>
     </div>
@@ -377,6 +377,7 @@ const docBadgeStyle: Record<string, string> = {
         const s = getSaved();
         if (s[slug]) delete s[slug]; else s[slug] = true;
         try { localStorage.setItem(TRACK_KEY, JSON.stringify(s)); } catch {}
+        window.dispatchEvent(new Event('ej-visits-updated'));
         sync();
       });
       window.addEventListener('ej-lang-changed', sync);
