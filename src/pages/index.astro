@@ -101,7 +101,7 @@ const searchItems = [
   ...examsData.exams.map((e) => ({
     type: 'EXAM',
     typeHi: 'परीक्षा',
-    badgeClass: 'bg-[#DCFCE7] text-[#166534]',
+    badgeClass: 'bg-forest text-[#F6F4EE]',
     title: e.shortName,
     titleHi: e.nameHi.split('(')[0].trim(),
     sub: `${e.board} · ${e.statusLabel}`,
@@ -127,7 +127,7 @@ const searchItems = [
   ...allDistricts.map((d) => ({
     type: 'DISTRICT',
     typeHi: 'जिला',
-    badgeClass: 'bg-[#E0F2FE] text-[#075985]',
+    badgeClass: 'bg-mist text-forest-deep',
     title: `${d.name} District`,
     titleHi: `${d.nameHi || d.name} जिला`,
     sub: `${d.divisionName} · HQ: ${d.hq}`,
@@ -151,7 +151,7 @@ const searchItems = [
   ...factsData.legends.map((l) => ({
     type: 'LEGEND',
     typeHi: 'महापुरुष',
-    badgeClass: 'bg-[#FEF3C7] text-[#92400E]',
+    badgeClass: 'bg-[#F4ECDF] text-[#7D5224]',
     title: l.name,
     titleHi: l.nameHi,
     sub: l.tag,
@@ -162,7 +162,7 @@ const searchItems = [
   ...schemesData.schemes.map((s) => ({
     type: 'SCHEME',
     typeHi: 'योजना',
-    badgeClass: 'bg-[#F3E8FF] text-[#6B21A8]',
+    badgeClass: 'bg-mist text-forest border border-sage-border',
     title: s.name,
     titleHi: s.nameHi,
     sub: `${s.category} · ${s.badge}`,
@@ -173,7 +173,7 @@ const searchItems = [
   ...collectionsData.collections.map((c) => ({
     type: 'GUIDE',
     typeHi: 'ट्रिप गाइड',
-    badgeClass: 'bg-[#FCE7F3] text-[#9D174D]',
+    badgeClass: 'bg-[#FBF3EC] text-terracotta',
     title: c.title,
     titleHi: c.titleHi,
     sub: `${c.tag} · ${c.bestWindow}`,
@@ -185,7 +185,7 @@ const searchItems = [
   ...culture.festivals.map((f: any) => ({
     type: 'CULTURE',
     typeHi: 'संस्कृति',
-    badgeClass: 'bg-[#FCE7F3] text-[#9D174D]',
+    badgeClass: 'bg-[#F4ECDF] text-[#7D5224]',
     title: f.name,
     titleHi: f.nameHi || f.name,
     sub: `${f.season} · Festival`,
@@ -197,7 +197,7 @@ const searchItems = [
   ...culture.artforms.map((a: any) => ({
     type: 'CULTURE',
     typeHi: 'संस्कृति',
-    badgeClass: 'bg-[#FCE7F3] text-[#9D174D]',
+    badgeClass: 'bg-[#F4ECDF] text-[#7D5224]',
     title: a.name,
     titleHi: a.nameHi || a.name,
     sub: a.recognition || 'Tribal Art & Craft',
@@ -209,7 +209,7 @@ const searchItems = [
   ...factsData.stateSymbols.map((sym: any) => ({
     type: 'SYMBOL',
     typeHi: 'प्रतीक',
-    badgeClass: 'bg-[#FEF3C7] text-[#92400E]',
+    badgeClass: 'bg-[#F4ECDF] text-[#7D5224]',
     title: `${sym.name} (${sym.type})`,
     titleHi: `${sym.nameHi || sym.name} (${sym.typeHi || sym.type})`,
     sub: sym.latin || sym.fact,
@@ -234,8 +234,8 @@ const categoryCounts = categories.map((c) => ({
   heroNav={true}
   jsonLd={jsonLd}
 >
-  <!-- Full-Width Hero Section -->
-  <section class="relative z-20 min-h-[88vh] max-h-[960px] flex items-center justify-center bg-forest-deep">
+  <!-- Full-Width Editorial Hero Section -->
+  <section class="relative z-20 min-h-[86vh] max-h-[920px] flex items-center justify-center bg-forest-deep editorial-grain">
     <!-- Rotating Background Slides -->
     <div id="hero-slides" class="absolute inset-0 overflow-hidden">
       {heroSlides.map((slide, idx) => (
@@ -256,36 +256,38 @@ const categoryCounts = categories.map((c) => ({
           />
         </div>
       ))}
-      <div class="absolute inset-0 bg-gradient-to-b from-forest-deep/65 via-forest-deep/40 to-forest-deep/80" />
-      <div class="absolute inset-0 bg-gradient-to-r from-forest-deep/50 via-transparent to-forest-deep/35" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0F231A]/70 via-[#0F231A]/38 to-[#0F231A]/82" />
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(15,35,26,0.52)_100%)]" />
     </div>
 
     <!-- Hero Content -->
-    <div class="relative z-30 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-32 sm:pb-36 text-center">
-      <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-[#F5D6AA] mb-4 drop-shadow" data-i18n="hero.eyebrow">
-        Johar Jharkhand! · One Portal for All of Jharkhand
+    <div class="relative z-30 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-32 sm:pb-36 text-center">
+      <p class="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#E6C596] mb-5 drop-shadow">
+        <span class="w-6 h-px bg-[#E6C596]/70 hidden sm:inline-block" aria-hidden="true"></span>
+        <span data-i18n="hero.eyebrow">Johar Jharkhand! · One Portal for All of Jharkhand</span>
+        <span class="w-6 h-px bg-[#E6C596]/70 hidden sm:inline-block" aria-hidden="true"></span>
       </p>
-      <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold text-white leading-[1.06] tracking-tight drop-shadow-sm max-w-4xl mx-auto" data-i18n="hero.title">
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.35rem] font-medium text-[#F6F4EE] leading-[1.06] tracking-[-0.025em] drop-shadow-sm max-w-4xl mx-auto" data-i18n="hero.title">
         Exams, heritage, waterfalls &amp; flavours — all in one home
       </h1>
-      <p class="mt-5 text-base sm:text-lg text-white/88 max-w-2xl mx-auto leading-relaxed" data-i18n="hero.subtitle">
+      <p class="mt-5 text-[15px] sm:text-[17px] text-[#F6F4EE]/82 max-w-2xl mx-auto leading-relaxed font-normal" data-i18n="hero.subtitle">
         Jharkhand’s ad-free bilingual hub for active government &amp; board exams, state facts &amp; history,
         all 24 districts, authentic food, tribal culture, and interactive maps.
       </p>
 
-      <!-- Floating Glass Search Bar -->
-      <div class="mt-9 max-w-3xl mx-auto relative z-40">
+      <!-- Floating Architectural Search Bar -->
+      <div class="mt-9 max-w-2xl mx-auto relative z-40">
         <form
           id="hero-search-form"
           action="/destinations"
           method="get"
-          class="glass-card rounded-2xl p-2 sm:p-2.5 flex flex-col sm:flex-row gap-2 items-stretch shadow-2xl"
+          class="glass-card rounded-2xl p-1.5 sm:p-2 flex flex-col sm:flex-row gap-1.5 items-stretch"
           role="search"
           aria-label="Search Jharkhand destinations"
         >
           <div class="relative flex-1 flex items-center">
             <svg
-              class="w-5 h-5 text-forest/65 ml-3.5 shrink-0"
+              class="w-4 h-4 text-forest/60 ml-3.5 shrink-0"
               fill="none"
               stroke="currentColor"
               stroke-width="2"
@@ -301,14 +303,14 @@ const categoryCounts = categories.map((c) => ({
               autocomplete="off"
               placeholder="Search Netarhat, Lohardaga, Hundru Falls, Betla..."
               data-i18n-placeholder="hero.searchPlaceholder"
-              class="w-full bg-transparent px-3 py-3 text-ink placeholder:text-muted/80 text-sm sm:text-base focus:outline-none"
+              class="w-full bg-transparent px-3 py-2.5 text-ink placeholder:text-muted/80 text-sm sm:text-[15px] focus:outline-none"
             />
           </div>
 
           <select
             name="category"
             aria-label="Filter by category"
-            class="bg-white/85 border border-sage-border rounded-xl px-3.5 py-3 text-sm font-medium text-ink focus:outline-none focus:ring-2 focus:ring-forest/30 sm:w-44"
+            class="bg-canvas/85 border border-sage-border rounded-xl px-3 py-2.5 text-[13px] font-medium text-ink focus:outline-none focus:ring-2 focus:ring-ochre/40 sm:w-40"
           >
             <option value="" data-i18n="common.allCategories">All Categories</option>
             {categories.map((cat) => (
@@ -319,7 +321,7 @@ const categoryCounts = categories.map((c) => ({
           <button
             type="submit"
             data-i18n="common.discover"
-            class="px-6 py-3 rounded-xl bg-forest text-white font-semibold text-sm hover:bg-canopy transition-colors shadow-sm cursor-pointer shrink-0"
+            class="px-6 py-2.5 rounded-xl bg-forest text-[#F6F4EE] font-semibold text-sm hover:bg-canopy transition-colors cursor-pointer shrink-0"
           >
             Discover
           </button>
@@ -328,15 +330,15 @@ const categoryCounts = categories.map((c) => ({
         <!-- Instant Autocomplete Dropdown -->
         <div
           id="hero-search-results"
-          class="hidden absolute left-0 right-0 mt-2 bg-white/98 backdrop-blur-xl rounded-2xl border border-sage-border shadow-2xl overflow-hidden text-left z-30"
+          class="hidden absolute left-0 right-0 mt-2 bg-surface/98 backdrop-blur-xl rounded-2xl border border-sage-border shadow-2xl overflow-hidden text-left z-30"
           role="listbox"
           aria-label="Matching destinations"
         ></div>
       </div>
 
-      <!-- Quick Trending Chips Across ALL Pillars -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs">
-        <span class="text-white/75 mr-1 font-medium" data-i18n="common.popular">Trending:</span>
+      <!-- Quiet Editorial Quick Links -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[12px]">
+        <span class="text-[#E6C596]/80 uppercase tracking-[0.18em] text-[10px] font-semibold" data-i18n="common.popular">Trending</span>
         {[
           { label: 'JTET 2026', hi: 'JTET 2026', href: '/exams/jtet' },
           { label: 'JPSC Civil', hi: 'JPSC सिविल सेवा', href: '/exams/jpsc-civil-services' },
@@ -349,7 +351,7 @@ const categoryCounts = categories.map((c) => ({
             href={chip.href}
             data-en={chip.label}
             data-hi={chip.hi}
-            class="px-3.5 py-1.5 rounded-full glass-dark text-white/90 hover:bg-white hover:text-forest transition-colors font-medium"
+            class="text-[#F6F4EE]/86 hover:text-[#E6C596] underline decoration-white/30 hover:decoration-[#E6C596] underline-offset-4 transition-colors font-medium"
           >
             {chip.label}
           </a>
@@ -364,8 +366,8 @@ const categoryCounts = categories.map((c) => ({
           <button
             type="button"
             class:list={[
-              'hero-dot h-2 rounded-full transition-all duration-300 cursor-pointer',
-              idx === 0 ? 'w-8 bg-white' : 'w-2 bg-white/45 hover:bg-white/75',
+              'hero-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer',
+              idx === 0 ? 'w-8 bg-[#E6C596]' : 'w-2 bg-white/45 hover:bg-white/75',
             ]}
             data-target={idx}
             aria-label={`Show ${slide.caption}`}
@@ -383,9 +385,9 @@ const categoryCounts = categories.map((c) => ({
     </div>
   </section>
 
-  <!-- Aesthetic Boxed Super-Portal Launcher Grid (All 8 Pillars!) -->
-  <section id="portal-hub" class="relative z-10 -mt-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 sm:gap-3">
+  <!-- Unified Architectural Concierge Strip (All 8 Pillars, Quiet-Luxury Palette) -->
+  <section id="portal-hub" class="relative z-10 -mt-11 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="concierge-strip rounded-2xl overflow-hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8">
       {[
         {
           href: '/exams',
@@ -393,10 +395,7 @@ const categoryCounts = categories.map((c) => ({
           hi: 'परीक्षा',
           subEn: `${activeExamsCount} Live · ${examsData.exams.length} Tracked`,
           subHi: `${activeExamsCount} सक्रिय · ${examsData.exams.length} कुल`,
-          badgeEn: 'LIVE',
-          badgeHi: 'लाइव',
-          iconBg: 'bg-[#DCFCE7] text-[#166534]',
-          accent: 'border-[#86EFAC] bg-gradient-to-b from-[#F4FCF6] to-white',
+          isLive: true,
           icon: 'M9 12h6m-6 4h4M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z',
         },
         {
@@ -405,8 +404,6 @@ const categoryCounts = categories.map((c) => ({
           hi: 'झारखंड कोष',
           subEn: 'GK & History',
           subHi: 'तथ्य व इतिहास',
-          iconBg: 'bg-[#FEF3C7] text-[#92400E]',
-          accent: 'border-sage-border bg-white',
           icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
         },
         {
@@ -415,8 +412,6 @@ const categoryCounts = categories.map((c) => ({
           hi: 'पर्यटन',
           subEn: '15 Iconic',
           subHi: '15 स्थल',
-          iconBg: 'bg-sage text-forest',
-          accent: 'border-sage-border bg-white',
           icon: 'M3 20l5-10 4 6 3-4 6 8H3z',
         },
         {
@@ -425,8 +420,6 @@ const categoryCounts = categories.map((c) => ({
           hi: '24 जिले',
           subEn: 'All 24 Guides',
           subHi: '5 प्रमंडल',
-          iconBg: 'bg-[#E0F2FE] text-[#075985]',
-          accent: 'border-sage-border bg-white',
           icon: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7',
         },
         {
@@ -435,8 +428,6 @@ const categoryCounts = categories.map((c) => ({
           hi: 'खान-पान',
           subEn: '12 Dishes',
           subHi: '12 व्यंजन',
-          iconBg: 'bg-[#F5EAE1] text-terracotta',
-          accent: 'border-sage-border bg-white',
           icon: 'M4 3v7a4 4 0 004 4v7M8 3v7M16 3c0 4 0 7 4 7v11',
         },
         {
@@ -445,8 +436,6 @@ const categoryCounts = categories.map((c) => ({
           hi: 'संस्कृति',
           subEn: '12-Mo Calendar',
           subHi: 'पर्व कैलेंडर',
-          iconBg: 'bg-[#F3E8FF] text-[#6B21A8]',
-          accent: 'border-sage-border bg-white',
           icon: 'M12 3l2.4 5.2L20 9l-4 4 .9 5.7L12 16l-4.9 2.7L8 13 4 9l5.6-.8L12 3z',
         },
         {
@@ -455,8 +444,6 @@ const categoryCounts = categories.map((c) => ({
           hi: 'मानचित्र',
           subEn: 'GPS + GMaps',
           subHi: 'GPS व रूट',
-          iconBg: 'bg-[#DCFCE7] text-forest',
-          accent: 'border-sage-border bg-white',
           icon: 'M12 21s-7-5.6-7-11a7 7 0 1114 0c0 5.4-7 11-7 11zm0-8.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
         },
         {
@@ -465,33 +452,36 @@ const categoryCounts = categories.map((c) => ({
           hi: 'आवास',
           subEn: 'JTDC & Dorms',
           subHi: 'सरकारी आवास',
-          iconBg: 'bg-[#FCE7F3] text-[#9D174D]',
-          accent: 'border-sage-border bg-white',
           icon: 'M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1v-9.5z',
         },
-      ].map((tile) => (
+      ].map((tile, idx) => (
         <a
           href={tile.href}
           class:list={[
-            'relative rounded-2xl border p-3 sm:p-3.5 flex flex-col items-center text-center gap-2 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-200 group',
-            tile.accent,
+            'relative px-3 py-4 sm:py-4.5 flex flex-col items-center text-center gap-2 transition-all duration-200 group border-sage-border/75 hover:bg-mist/70',
+            idx % 2 === 1 ? 'border-l' : '',
+            idx >= 2 ? 'border-t sm:border-t-0' : '',
+            idx % 4 !== 0 ? 'sm:border-l' : 'sm:border-l-0',
+            idx >= 4 ? 'sm:border-t lg:border-t-0' : '',
+            idx !== 0 ? 'lg:border-l' : 'lg:border-l-0',
           ]}
         >
-          {tile.badgeEn && (
-            <span class="absolute -top-2 right-2 px-1.5 py-0.5 rounded-full bg-[#16A34A] text-white text-[8.5px] font-extrabold tracking-wider shadow-sm flex items-center gap-1" data-en={tile.badgeEn} data-hi={tile.badgeHi}>
-              {tile.badgeEn}
+          {tile.isLive && (
+            <span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-terracotta/10 text-terracotta text-[8.5px] font-bold tracking-[0.12em]">
+              <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+              <span data-en="LIVE" data-hi="लाइव">LIVE</span>
             </span>
           )}
-          <span class:list={['w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105', tile.iconBg]}>
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <span class="w-9 h-9 rounded-full bg-mist/90 border border-sage-border/70 flex items-center justify-center text-forest group-hover:bg-forest group-hover:text-[#F6F4EE] group-hover:border-forest transition-all duration-200">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d={tile.icon} />
             </svg>
           </span>
           <div class="leading-tight">
-            <div class="font-display text-[14px] font-semibold text-forest-deep group-hover:text-canopy transition-colors" data-en={tile.en} data-hi={tile.hi}>
+            <div class="font-display text-[14.5px] font-semibold text-forest-deep group-hover:text-terracotta transition-colors" data-en={tile.en} data-hi={tile.hi}>
               {tile.en}
             </div>
-            <div class="text-[10.5px] text-muted mt-0.5" data-en={tile.subEn} data-hi={tile.subHi}>
+            <div class="text-[10.5px] text-muted mt-0.5 tracking-[0.01em]" data-en={tile.subEn} data-hi={tile.subHi}>
               {tile.subEn}
             </div>
           </div>
@@ -500,33 +490,33 @@ const categoryCounts = categories.map((c) => ({
     </div>
   </section>
 
-  <!-- Live Jharkhand Pulse Bar (Driven dynamically from examsData active-window entries) -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-    <div class="rounded-2xl bg-forest-deep text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 shadow-md text-xs">
+  <!-- Whisper-Clean Editorial Updates Wire -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+    <div class="border-y border-sage-border py-2.5 px-2 flex flex-wrap items-center justify-between gap-2.5 text-xs">
       <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#22C55E]/20 border border-[#86EFAC]/40 text-[#BBF7D0] font-bold uppercase tracking-[0.12em] text-[10px]">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80] animate-pulse"></span>
-          <span data-en={`Live Updates (${activeExamsCount})`} data-hi={`ताजा अपडेट (${activeExamsCount})`}>Live Updates ({activeExamsCount})</span>
+        <span class="inline-flex items-center gap-1.5 font-bold uppercase tracking-[0.16em] text-[10px] text-terracotta">
+          <span class="w-1.5 h-1.5 rounded-full bg-terracotta animate-pulse"></span>
+          <span data-en={`Live (${activeExamsCount})`} data-hi={`ताजा (${activeExamsCount})`}>Live ({activeExamsCount})</span>
         </span>
         {activeExams.map((ex, idx) => (
           <>
-            {idx > 0 && <span class="text-white/35">•</span>}
+            {idx > 0 && <span class="text-sage-border">·</span>}
             <a
               href={`/exams/${ex.slug}`}
-              class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2 font-medium"
-              data-en={`${ex.shortName} · ${ex.statusLabel}`}
-              data-hi={`${ex.nameHi.split('(')[0].trim()} · ${ex.statusLabelHi}`}
+              class="text-forest-deep hover:text-terracotta underline decoration-sage-border hover:decoration-terracotta underline-offset-4 font-semibold transition-colors"
+              data-en={`${ex.shortName} — ${ex.statusLabel}`}
+              data-hi={`${ex.nameHi.split('(')[0].trim()} — ${ex.statusLabelHi}`}
             >
-              {ex.shortName} · {ex.statusLabel}
+              {ex.shortName} — {ex.statusLabel}
             </a>
             {(ex as any).advtRef?.url && (
               <>
-                <span class="text-white/35">·</span>
+                <span class="text-sage-border">/</span>
                 <a
                   href={(ex as any).advtRef.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="hover:text-[#F5D6AA] underline decoration-white/35 underline-offset-2 text-white/85"
+                  class="text-muted hover:text-forest underline decoration-sage-border underline-offset-4 transition-colors"
                   data-en={`${(ex as any).advtRef.label.replace(/PDF$/i, '').trim()} ↗`}
                   data-hi={`${(ex as any).advtRef.labelHi || (ex as any).advtRef.label} ↗`}
                 >
@@ -537,27 +527,26 @@ const categoryCounts = categories.map((c) => ({
           </>
         ))}
       </div>
-      <a href="/exams" class="text-[#F5D6AA] font-bold hover:underline shrink-0" data-en="Exam Desk →" data-hi="परीक्षा केंद्र →">Exam Desk →</a>
+      <a href="/exams" class="text-forest font-semibold hover:text-terracotta transition-colors shrink-0 uppercase tracking-[0.12em] text-[10.5px]" data-en="Exam Desk →" data-hi="परीक्षा केंद्र →">Exam Desk →</a>
     </div>
   </section>
 
   <!-- Super-Portal Command Center: Active Exams + Jharkhand Kosh -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-2">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-2">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
       <!-- Left: Active Exams Command Center -->
-      <div class="lg:col-span-8 neu-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+      <div class="lg:col-span-8 neu-surface rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
-            <p class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta">
-              <span class="w-2 h-2 rounded-full bg-[#16A34A]" aria-hidden="true"></span>
+            <p class="editorial-kicker">
               <span data-en={`Jharkhand Exams · Verified ${examsData.lastCheckedLabel}`} data-hi={`झारखंड परीक्षाएं · सत्यापित ${examsData.lastCheckedLabelHi}`}>
                 Jharkhand Exams · Verified {examsData.lastCheckedLabel}
               </span>
             </p>
-            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1" data-en="Active & Upcoming Exams (Ad-Free)" data-hi="सक्रिय व आगामी परीक्षाएं (बिना विज्ञापन)">
+            <h2 class="font-display text-2xl sm:text-[2.1rem] font-medium text-forest-deep mt-2 leading-tight" data-en="Active & Upcoming Exams (Ad-Free)" data-hi="सक्रिय व आगामी परीक्षाएं (बिना विज्ञापन)">
               Active &amp; Upcoming Exams (Ad-Free)
             </h2>
-            <p class="text-xs sm:text-sm text-muted mt-1 max-w-xl" data-en="Every official notice & PDF link opens directly — zero pop-ups, zero fake buttons, EN / हिंदी ready." data-hi="हर आधिकारिक नोटिस व PDF लिंक सीधे खुलता है — शून्य विज्ञापन, हिंदी व अंग्रेजी में।">
+            <p class="text-[13.5px] text-muted mt-1.5 max-w-xl" data-en="Every official notice & PDF link opens directly — zero pop-ups, zero fake buttons, EN / हिंदी ready." data-hi="हर आधिकारिक नोटिस व PDF लिंक सीधे खुलता है — शून्य विज्ञापन, हिंदी व अंग्रेजी में।">
               Every official notice &amp; PDF link opens directly — zero pop-ups, zero fake buttons, EN / हिंदी ready.
             </p>
           </div>
@@ -566,7 +555,7 @@ const categoryCounts = categories.map((c) => ({
           </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {topExams.map((exam) => {
             const isUrgent = exam.status === 'active-window';
             const docLink = (exam as any).advtRef?.url || exam.officialUrl;
@@ -575,29 +564,29 @@ const categoryCounts = categories.map((c) => ({
             return (
               <article
                 class:list={[
-                  'rounded-2xl p-4 border transition-all duration-200 flex flex-col justify-between gap-2.5 group',
+                  'rounded-xl p-4 sm:p-5 border transition-all duration-200 flex flex-col justify-between gap-3 group',
                   isUrgent
-                    ? 'bg-[#FDF6F0] border-terracotta/45 hover:border-terracotta hover:shadow-md'
-                    : 'bg-canvas border-sage-border hover:border-forest/45 hover:shadow-md',
+                    ? 'bg-[#FBF5EF] border-terracotta/35 hover:border-terracotta/70 hover:shadow-md'
+                    : 'bg-canvas/70 border-sage-border hover:border-ochre/60 hover:bg-surface hover:shadow-sm',
                 ]}
               >
                 <div class="space-y-2">
                   <div class="flex items-start justify-between gap-2">
                     <span
                       class:list={[
-                        'inline-block px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.08em]',
-                        isUrgent ? 'bg-terracotta text-white' : 'bg-sage text-forest',
+                        'inline-block px-2.5 py-0.5 rounded-full text-[9.5px] font-semibold uppercase tracking-[0.12em]',
+                        isUrgent ? 'bg-terracotta text-[#F6F4EE]' : 'bg-mist text-forest border border-sage-border/80',
                       ]}
                       data-en={exam.statusLabel}
                       data-hi={exam.statusLabelHi}
                     >
                       {exam.statusLabel}
                     </span>
-                    <span class="text-[10.5px] font-semibold text-muted tabular-nums">#{exam.rank}</span>
+                    <span class="text-[10.5px] font-medium text-muted tabular-nums">0{exam.rank}</span>
                   </div>
                   <div>
                     <h3 class="font-display text-lg font-semibold text-forest-deep leading-snug">
-                      <a href={`/exams/${exam.slug}`} class="hover:text-canopy transition-colors" data-en={exam.shortName} data-hi={exam.nameHi.split('(')[0].trim()}>
+                      <a href={`/exams/${exam.slug}`} class="hover:text-terracotta transition-colors" data-en={exam.shortName} data-hi={exam.nameHi.split('(')[0].trim()}>
                         {exam.shortName}
                       </a>
                     </h3>
@@ -606,18 +595,18 @@ const categoryCounts = categories.map((c) => ({
                     </p>
                   </div>
                   <p
-                    class:list={['text-[11.5px] font-medium leading-snug', isUrgent ? 'text-terracotta' : 'text-forest']}
+                    class:list={['text-[12px] font-medium leading-snug', isUrgent ? 'text-terracotta' : 'text-forest']}
                     data-en={exam.urgentBanner || exam.vacancies}
                     data-hi={exam.urgentBannerHi || exam.vacanciesHi}
                   >
                     {exam.urgentBanner || exam.vacancies}
                   </p>
                 </div>
-                <div class="pt-2.5 border-t border-sage-border/70 flex items-center justify-between gap-2 text-[11.5px]">
-                  <a href={docLink} target="_blank" rel="noopener noreferrer" class="font-semibold text-forest hover:text-terracotta underline decoration-forest/35 underline-offset-2" data-en={docLabel} data-hi={docLabelHi}>
+                <div class="pt-3 border-t border-sage-border/75 flex items-center justify-between gap-2 text-[11.5px]">
+                  <a href={docLink} target="_blank" rel="noopener noreferrer" class="font-medium text-muted hover:text-forest underline decoration-sage-border hover:decoration-forest underline-offset-4" data-en={docLabel} data-hi={docLabelHi}>
                     {docLabel}
                   </a>
-                  <a href={`/exams/${exam.slug}`} class="font-bold text-forest-deep hover:text-terracotta transition-colors" data-en="Open Guide →" data-hi="गाइड खोलें →">
+                  <a href={`/exams/${exam.slug}`} class="font-semibold text-forest-deep hover:text-terracotta transition-colors" data-en="Open Guide →" data-hi="गाइड खोलें →">
                     Open Guide →
                   </a>
                 </div>
@@ -627,45 +616,44 @@ const categoryCounts = categories.map((c) => ({
         </div>
       </div>
 
-      <!-- Right: Jharkhand Kosh (Deep Interconnected Links!) -->
-      <div class="lg:col-span-4 rounded-3xl bg-forest-deep text-white p-6 sm:p-7 flex flex-col justify-between gap-5 shadow-xl relative overflow-hidden">
-        <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-canopy/30 blur-2xl pointer-events-none" aria-hidden="true"></div>
+      <!-- Right: Jharkhand Kosh (Deep Pine Editorial Monograph Card) -->
+      <div class="lg:col-span-4 rounded-2xl bg-forest-deep text-[#F6F4EE] p-6 sm:p-8 flex flex-col justify-between gap-6 border border-ochre/25 editorial-grain overflow-hidden shadow-lg">
         <div class="relative z-10">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-ochre" data-en="Jharkhand Kosh · Facts & GK" data-hi="झारखंड कोष · तथ्य व GK">
+          <p class="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-[#E6C596]" data-en="Jharkhand Kosh · Facts & GK" data-hi="झारखंड कोष · तथ्य व GK">
             Jharkhand Kosh · Facts &amp; GK
           </p>
-          <h2 class="font-display text-2xl sm:text-3xl font-semibold mt-1.5 leading-tight" data-en="History, Symbols & Legends" data-hi="इतिहास, प्रतीक व महापुरुष">
+          <h2 class="font-display text-2xl sm:text-[2rem] font-medium mt-2 leading-tight" data-en="History, Symbols & Legends" data-hi="इतिहास, प्रतीक व महापुरुष">
             History, Symbols &amp; Legends
           </h2>
-          <p class="text-xs sm:text-sm text-white/78 mt-2 leading-relaxed" data-en="Built for JPSC/JSSC aspirants & curious readers — jump directly into any chapter:" data-hi="JPSC/JSSC अभ्यर्थियों व पाठकों के लिए — सीधे किसी भी अध्याय में जाएं:">
+          <p class="text-[13px] text-[#F6F4EE]/76 mt-2.5 leading-relaxed" data-en="Built for JPSC/JSSC aspirants & curious readers — jump directly into any chapter:" data-hi="JPSC/JSSC अभ्यर्थियों व पाठकों के लिए — सीधे किसी भी अध्याय में जाएं:">
             Built for JPSC/JSSC aspirants &amp; curious readers — jump directly into any chapter:
           </p>
-          <div class="mt-4 flex flex-wrap gap-2">
+          <div class="mt-5 flex flex-wrap gap-2">
             {[
               { href: '/facts#symbols', en: 'State Symbols →', hi: 'राजकीय प्रतीक →' },
               { href: '/facts#timeline', en: 'History Timeline →', hi: 'इतिहास समय-रेखा →' },
               { href: '/facts#legends', en: '8 Legends →', hi: 'महापुरुष →' },
               { href: '/facts#quick-facts', en: 'Quick Facts →', hi: 'प्रमुख तथ्य →' },
             ].map((lk) => (
-              <a href={lk.href} class="px-3 py-1.5 rounded-xl bg-white/12 hover:bg-white hover:text-forest-deep border border-white/15 text-[11px] font-semibold transition-colors" data-en={lk.en} data-hi={lk.hi}>
+              <a href={lk.href} class="px-3 py-1.5 rounded-full bg-white/8 hover:bg-[#E6C596] hover:text-forest-deep border border-white/18 hover:border-[#E6C596] text-[11px] font-medium transition-all" data-en={lk.en} data-hi={lk.hi}>
                 {lk.en}
               </a>
             ))}
           </div>
         </div>
 
-        <div class="relative z-10 grid grid-cols-3 gap-2 pt-3 border-t border-white/15">
+        <div class="relative z-10 grid grid-cols-3 gap-2 pt-4 border-t border-white/14">
           {spotlightFacts.map((f) => (
-            <a href="/facts#quick-facts" class="rounded-xl bg-white/10 hover:bg-white/20 p-2.5 text-center backdrop-blur-sm transition-colors">
-              <div class="font-display text-sm sm:text-base font-semibold text-ochre leading-tight tabular-nums">{f.num}</div>
-              <div class="text-[10px] text-white/80 mt-0.5 leading-tight line-clamp-2" data-en={f.title.split(':')[0]} data-hi={f.titleHi.split(':')[0]}>
+            <a href="/facts#quick-facts" class="rounded-xl bg-white/6 hover:bg-white/12 border border-white/10 p-2.5 text-center transition-colors">
+              <div class="font-display text-sm sm:text-base font-semibold text-[#E6C596] leading-tight tabular-nums">{f.num}</div>
+              <div class="text-[10px] text-[#F6F4EE]/78 mt-1 leading-tight line-clamp-2" data-en={f.title.split(':')[0]} data-hi={f.titleHi.split(':')[0]}>
                 {f.title.split(':')[0]}
               </div>
             </a>
           ))}
         </div>
 
-        <a href="/facts" class="relative z-10 inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white text-forest-deep text-xs font-bold hover:bg-mist transition-colors">
+        <a href="/facts" class="relative z-10 inline-flex items-center justify-between px-4 py-3 rounded-xl bg-[#F6F4EE] text-forest-deep text-xs font-semibold hover:bg-[#E6C596] transition-colors">
           <span data-en="Open Full Jharkhand Kosh" data-hi="पूरा झारखंड कोष खोलें">Open Full Jharkhand Kosh</span>
           <span aria-hidden="true">→</span>
         </a>
@@ -677,13 +665,13 @@ const categoryCounts = categories.map((c) => ({
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-2">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
       <!-- Left: Curated Trips (Best Now, Ranchi 1-Day, Couples!) -->
-      <div class="lg:col-span-7 neu-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+      <div class="lg:col-span-7 neu-surface rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta" data-en="Hand-Picked · January 2027" data-hi="विशेष चयन · जनवरी 2027">
+            <p class="editorial-kicker" data-en="Hand-Picked · January 2027" data-hi="विशेष चयन · जनवरी 2027">
               Hand-Picked · January 2027
             </p>
-            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1" data-en="Best Now, 1-Day & Couples Guides" data-hi="अभी घूमने योग्य, 1-दिन व कपल्स गाइड">
+            <h2 class="font-display text-2xl sm:text-[2rem] font-medium text-forest-deep mt-2 leading-tight" data-en="Best Now, 1-Day & Couples Guides" data-hi="अभी घूमने योग्य, 1-दिन व कपल्स गाइड">
               Best Now, 1-Day &amp; Couples Guides
             </h2>
           </div>
@@ -692,22 +680,22 @@ const categoryCounts = categories.map((c) => ({
           </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {curatedCols.map((c, idx) => (
             <a
               href={`/collections/${c.slug}`}
               class:list={[
-                'rounded-2xl overflow-hidden border border-sage-border bg-white hover:border-forest hover:shadow-md transition-all flex group',
+                'rounded-xl overflow-hidden border border-sage-border bg-canvas/55 hover:bg-surface hover:border-ochre/60 hover:shadow-md transition-all flex group',
                 idx === 0 ? 'sm:col-span-2 flex-col sm:flex-row' : 'flex-col',
               ]}
             >
-              <div class:list={['relative bg-mist overflow-hidden shrink-0', idx === 0 ? 'sm:w-48 aspect-[16/10] sm:aspect-auto' : 'aspect-[16/9]']}>
-                <img src={c.heroImage} alt={c.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class:list={['relative bg-mist overflow-hidden shrink-0', idx === 0 ? 'sm:w-52 aspect-[16/10] sm:aspect-auto' : 'aspect-[16/9]']}>
+                <img src={c.heroImage} alt={c.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               </div>
-              <div class="p-3.5 flex flex-col justify-between gap-1.5 min-w-0 flex-1">
-                <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-terracotta truncate" data-en={c.tag} data-hi={c.tagHi}>{c.tag}</span>
-                <h3 class="font-display text-base font-semibold text-forest-deep group-hover:text-canopy leading-snug" data-en={c.title} data-hi={c.titleHi}>{c.title}</h3>
-                <span class="text-[11px] font-semibold text-forest" data-en={`${c.spots.length} stops · Open →`} data-hi={`${c.spots.length} स्थल · देखें →`}>{c.spots.length} stops · Open →</span>
+              <div class="p-4 flex flex-col justify-between gap-1.5 min-w-0 flex-1">
+                <span class="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-terracotta truncate" data-en={c.tag} data-hi={c.tagHi}>{c.tag}</span>
+                <h3 class="font-display text-[17px] font-semibold text-forest-deep group-hover:text-terracotta leading-snug transition-colors" data-en={c.title} data-hi={c.titleHi}>{c.title}</h3>
+                <span class="text-[11px] font-medium text-forest mt-0.5" data-en={`${c.spots.length} stops · Read Guide →`} data-hi={`${c.spots.length} स्थल · गाइड पढ़ें →`}>{c.spots.length} stops · Read Guide →</span>
               </div>
             </a>
           ))}
@@ -715,13 +703,13 @@ const categoryCounts = categories.map((c) => ({
       </div>
 
       <!-- Right: Trending Govt Schemes & Policies -->
-      <div class="lg:col-span-5 neu-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+      <div class="lg:col-span-5 neu-surface rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta" data-en="Trending · Citizen Portals" data-hi="ट्रेंडिंग · सरकारी योजनाएं">
-              Trending · Citizen Portals
+            <p class="editorial-kicker" data-en="Citizen Portals" data-hi="सरकारी योजनाएं">
+              Citizen Portals
             </p>
-            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1" data-en="Govt Schemes & Policies" data-hi="योजनाएं व छात्रवृत्ति">
+            <h2 class="font-display text-2xl sm:text-[2rem] font-medium text-forest-deep mt-2 leading-tight" data-en="Govt Schemes & Policies" data-hi="योजनाएं व छात्रवृत्ति">
               Govt Schemes &amp; Policies
             </h2>
           </div>
@@ -730,28 +718,28 @@ const categoryCounts = categories.map((c) => ({
           </a>
         </div>
 
-        <div class="space-y-2.5 flex-1">
+        <div class="divide-y divide-sage-border/80 flex-1 border-y border-sage-border/80">
           {topSchemes.map((s) => (
-            <div class="rounded-2xl bg-white border border-sage-border hover:border-forest/45 transition-all p-3.5 flex items-center justify-between gap-3">
+            <div class="py-3.5 flex items-center justify-between gap-3 group">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 mb-0.5">
-                  <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-[#F3E8FF] text-[#6B21A8]" data-en={s.badge} data-hi={s.badgeHi}>{s.badge}</span>
+                  <span class="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-terracotta" data-en={s.badge} data-hi={s.badgeHi}>{s.badge}</span>
                 </div>
-                <a href={`/schemes#${s.slug}`} class="font-display text-[15px] font-semibold text-forest-deep hover:text-canopy leading-snug block truncate" data-en={s.name} data-hi={s.nameHi}>
+                <a href={`/schemes#${s.slug}`} class="font-display text-[16px] font-semibold text-forest-deep group-hover:text-terracotta leading-snug block truncate transition-colors" data-en={s.name} data-hi={s.nameHi}>
                   {s.name}
                 </a>
-                <p class="text-[11px] text-muted truncate" data-en={s.category} data-hi={s.categoryHi}>{s.category}</p>
+                <p class="text-[11.5px] text-muted truncate" data-en={s.category} data-hi={s.categoryHi}>{s.category}</p>
               </div>
-              <a href={s.officialUrl} target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-mist hover:bg-forest hover:text-white text-forest text-[11px] font-bold shrink-0 transition-colors" data-en="Portal ↗" data-hi="पोर्टल ↗">
+              <a href={s.officialUrl} target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full border border-sage-border bg-canvas hover:bg-forest hover:text-[#F6F4EE] hover:border-forest text-forest text-[11px] font-semibold shrink-0 transition-all" data-en="Portal ↗" data-hi="पोर्टल ↗">
                 Portal ↗
               </a>
             </div>
           ))}
         </div>
 
-        <div class="pt-3 border-t border-sage-border/75 flex items-center justify-between text-xs">
+        <div class="flex items-center justify-between text-xs">
           <span class="text-muted" data-en="Helpline: 181 (Jan Samvad)" data-hi="हेल्पलाइन: 181 (जन संवाद)">Helpline: 181 (Jan Samvad)</span>
-          <a href="/schemes" class="font-bold text-forest hover:text-terracotta transition-colors" data-en="Open Schemes Hub →" data-hi="सभी योजनाएं देखें →">Open Schemes Hub →</a>
+          <a href="/schemes" class="font-semibold text-forest hover:text-terracotta transition-colors" data-en="Open Schemes Hub →" data-hi="सभी योजनाएं देखें →">Open Schemes Hub →</a>
         </div>
       </div>
     </div>

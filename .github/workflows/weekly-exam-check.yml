@@ -1,0 +1,74 @@
+name: Weekly Exam Portal Monitor
+
+on:
+  schedule:
+    # Every Monday at 09:00 AM IST (03:30 UTC)
+    - cron: '30 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-exams:
+    name: Check official exam portals & deadlines
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run exam portal & live site check
+        run: |
+          python3 scripts/check_exam_portals.py \
+            --report monitor-report.md \
+            --status-json monitor-status.json
+
+      - name: Publish report to job summary
+        run: cat monitor-report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create or update rolling monitor issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          LABEL="exam-monitor"
+          TITLE="[Weekly Monitor] Exam Portals & Deadlines"
+
+          # Ensure label exists (ignore error if already present)
+          gh label create "$LABEL" \
+            --repo "$REPO" \
+            --color "173326" \
+            --description "Automated weekly exam link & deadline health check" \
+            2>/dev/null || true
+
+          ISSUE_NUM=$(gh issue list \
+            --repo "$REPO" \
+            --label "$LABEL" \
+            --state open \
+            --limit 1 \
+            --json number \
+            --jq '.[0].number // empty')
+
+          HAS_ALERTS=$(python3 -c "import json; print('true' if json.load(open('monitor-status.json'))['has_alerts'] else 'false')")
+
+          if [ -n "$ISSUE_NUM" ]; then
+            gh issue edit "$ISSUE_NUM" --repo "$REPO" --body-file monitor-report.md
+            if [ "$HAS_ALERTS" = "true" ]; then
+              SUMMARY=$(python3 -c "import json; d=json.load(open('monitor-status.json')); print(f\"⚠️ Alert on {d['date']}: expired={d['expired_count']}, closing_soon={d['soon_count']}, portal_fail={d['portal_fail']}, live_fail={d['live_fail']}.\")")
+              gh issue comment "$ISSUE_NUM" --repo "$REPO" --body "$SUMMARY"
+            fi
+          else
+            gh issue create \
+              --repo "$REPO" \
+              --title "$TITLE" \
+              --label "$LABEL" \
+              --body-file monitor-report.md
+          fi

@@ -52,14 +52,14 @@ const isActive = (href: string) =>
         <JharoharLogo size="sm" />
       </a>
 
-      <!-- Desktop Aesthetic Boxed Portal Dock (Home FIRST!) -->
+      <!-- Desktop Editorial Pill Dock (Home FIRST!) -->
       <nav
         aria-label="Primary portal navigation"
         class:list={[
-          'hidden lg:flex items-center gap-0.5 p-1 rounded-2xl border transition-all nav-dock',
+          'hidden lg:flex items-center gap-0.5 px-1.5 py-1 rounded-full border transition-all nav-dock',
           heroNav
-            ? 'bg-forest-deep/45 border-white/20 backdrop-blur-md'
-            : 'bg-mist/90 border-sage-border shadow-inner',
+            ? 'bg-forest-deep/38 border-white/18 backdrop-blur-md'
+            : 'bg-surface/85 border-sage-border/90 shadow-xs',
         ]}
       >
         {links.map((link) => {
@@ -70,18 +70,18 @@ const isActive = (href: string) =>
               data-active={active ? 'true' : 'false'}
               data-live={link.liveDot ? 'true' : 'false'}
               class:list={[
-                'px-2.5 xl:px-3 py-1.5 rounded-xl text-[12px] xl:text-[12.5px] font-semibold transition-all duration-200 nav-link whitespace-nowrap inline-flex items-center gap-1.5',
+                'px-2.5 xl:px-3 py-1.5 rounded-full text-[11.5px] xl:text-[12px] font-medium tracking-[0.01em] transition-all duration-200 nav-link whitespace-nowrap inline-flex items-center gap-1.5',
                 active
                   ? heroNav
-                    ? 'bg-white text-forest-deep shadow-sm'
-                    : 'bg-forest text-white shadow-sm'
+                    ? 'bg-[#F6F4EE] text-forest-deep font-semibold shadow-sm'
+                    : 'bg-forest text-[#F6F4EE] font-semibold shadow-xs'
                   : heroNav
-                    ? 'text-white/90 hover:text-white hover:bg-white/15'
-                    : 'text-ink/80 hover:text-forest hover:bg-white hover:shadow-xs',
+                    ? 'text-white/88 hover:text-white hover:bg-white/12'
+                    : 'text-ink/78 hover:text-forest hover:bg-mist/80',
               ]}
             >
               {link.liveDot && (
-                <span class="w-1.5 h-1.5 rounded-full bg-[#4ADE80] shrink-0 live-nav-dot" aria-hidden="true"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-ochre shrink-0 live-nav-dot" aria-hidden="true"></span>
               )}
               <span data-i18n={link.key}>{link.label}</span>
             </a>
@@ -93,10 +93,10 @@ const isActive = (href: string) =>
       <div class="hidden lg:flex items-center gap-1.5 shrink-0">
         <div
           class:list={[
-            'lang-switcher inline-flex items-center rounded-xl p-0.5 border text-[11px] font-semibold transition-colors',
+            'lang-switcher inline-flex items-center rounded-full p-0.5 border text-[11px] font-semibold transition-colors',
             heroNav
-              ? 'bg-white/12 border-white/25 text-white'
-              : 'bg-mist border-sage-border text-ink',
+              ? 'bg-forest-deep/35 border-white/22 text-white backdrop-blur-md'
+              : 'bg-surface border-sage-border text-ink',
           ]}
           role="group"
           aria-label="Language selector"
@@ -105,7 +105,7 @@ const isActive = (href: string) =>
             type="button"
             data-lang="en"
             aria-pressed="true"
-            class="lang-toggle-btn is-active px-2 py-1 rounded-lg cursor-pointer transition-all whitespace-nowrap"
+            class="lang-toggle-btn is-active px-2.5 py-1 rounded-full cursor-pointer transition-all whitespace-nowrap"
           >
             EN
           </button>
@@ -113,7 +113,7 @@ const isActive = (href: string) =>
             type="button"
             data-lang="hi"
             aria-pressed="false"
-            class="lang-toggle-btn px-2 py-1 rounded-lg cursor-pointer transition-all whitespace-nowrap"
+            class="lang-toggle-btn px-2.5 py-1 rounded-full cursor-pointer transition-all whitespace-nowrap"
           >
             हिंदी
           </button>
@@ -124,18 +124,18 @@ const isActive = (href: string) =>
           aria-label="My saved trips & bookmarks"
           data-active={isActive('/my-trips') ? 'true' : 'false'}
           class:list={[
-            'p-2 rounded-xl border transition-colors nav-icon-btn relative inline-flex items-center justify-center',
+            'p-2 rounded-full border transition-colors nav-icon-btn relative inline-flex items-center justify-center',
             heroNav
-              ? 'bg-white/10 border-white/20 text-white hover:bg-white/20'
-              : 'bg-mist border-sage-border text-ink hover:bg-white hover:text-forest',
+              ? 'bg-forest-deep/35 border-white/22 text-white hover:bg-white/18'
+              : 'bg-surface border-sage-border text-ink/80 hover:bg-mist hover:text-forest',
           ]}
         >
-          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
           </svg>
           <span
             id="nav-saved-count"
-            class="hidden absolute -top-1.5 -right-1.5 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-bold bg-terracotta text-white flex items-center justify-center leading-none tabular-nums"
+            class="hidden absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full text-[9px] font-bold bg-terracotta text-white flex items-center justify-center leading-none tabular-nums"
           >0</span>
         </a>
 
@@ -143,10 +143,10 @@ const isActive = (href: string) =>
           href="/stays"
           data-i18n="nav.stays"
           class:list={[
-            'hidden xl:inline-flex px-3 py-2 rounded-xl text-[12px] font-semibold transition-all duration-200 nav-cta whitespace-nowrap',
+            'hidden xl:inline-flex px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all duration-200 nav-cta whitespace-nowrap border',
             heroNav
-              ? 'bg-white text-forest-deep hover:bg-mist shadow-sm'
-              : 'bg-forest text-white hover:bg-canopy shadow-sm',
+              ? 'bg-[#F6F4EE] text-forest-deep border-[#F6F4EE] hover:bg-white shadow-sm'
+              : 'bg-forest text-[#F6F4EE] border-forest hover:bg-canopy shadow-xs',
           ]}
         >
           Stays
@@ -267,16 +267,16 @@ const isActive = (href: string) =>
 
 <style>
   .lang-switcher .lang-toggle-btn.is-active {
-    background: #1E3F2E;
-    color: #FFFFFF;
-    box-shadow: 0 2px 6px rgba(19, 42, 30, 0.25);
+    background: #173326;
+    color: #F6F4EE;
+    box-shadow: 0 2px 6px rgba(15, 35, 26, 0.22);
   }
   .glass-nav-hero .lang-switcher .lang-toggle-btn.is-active {
-    background: #FFFFFF;
-    color: #132A1E;
+    background: #F6F4EE;
+    color: #0F231A;
   }
   .glass-nav .live-nav-dot {
-    background: #16A34A;
+    background: #A85730;
   }
 </style>
 
@@ -331,48 +331,53 @@ const isActive = (href: string) =>
 
       if (dock) {
         if (scrolled) {
-          dock.classList.remove('bg-forest-deep/45', 'border-white/20', 'backdrop-blur-md');
-          dock.classList.add('bg-mist/90', 'border-sage-border', 'shadow-inner');
+          dock.classList.remove('bg-forest-deep/38', 'border-white/18', 'backdrop-blur-md');
+          dock.classList.add('bg-surface/85', 'border-sage-border/90', 'shadow-xs');
         } else {
-          dock.classList.add('bg-forest-deep/45', 'border-white/20', 'backdrop-blur-md');
-          dock.classList.remove('bg-mist/90', 'border-sage-border', 'shadow-inner');
+          dock.classList.add('bg-forest-deep/38', 'border-white/18', 'backdrop-blur-md');
+          dock.classList.remove('bg-surface/85', 'border-sage-border/90', 'shadow-xs');
         }
       }
 
       if (iconBtn) {
         if (scrolled) {
-          iconBtn.classList.remove('bg-white/10', 'border-white/20', 'text-white', 'hover:bg-white/20');
-          iconBtn.classList.add('bg-mist', 'border-sage-border', 'text-ink', 'hover:bg-white', 'hover:text-forest');
+          iconBtn.classList.remove('bg-forest-deep/35', 'border-white/22', 'text-white', 'hover:bg-white/18');
+          iconBtn.classList.add('bg-surface', 'border-sage-border', 'text-ink/80', 'hover:bg-mist', 'hover:text-forest');
         } else {
-          iconBtn.classList.add('bg-white/10', 'border-white/20', 'text-white', 'hover:bg-white/20');
-          iconBtn.classList.remove('bg-mist', 'border-sage-border', 'text-ink', 'hover:bg-white', 'hover:text-forest');
+          iconBtn.classList.add('bg-forest-deep/35', 'border-white/22', 'text-white', 'hover:bg-white/18');
+          iconBtn.classList.remove('bg-surface', 'border-sage-border', 'text-ink/80', 'hover:bg-mist', 'hover:text-forest');
         }
       }
 
       header.querySelectorAll('.lang-switcher').forEach((sw) => {
         if (scrolled) {
-          sw.classList.remove('bg-white/12', 'bg-white/15', 'border-white/25', 'text-white');
-          sw.classList.add('bg-mist', 'border-sage-border', 'text-ink');
+          sw.classList.remove('bg-forest-deep/35', 'bg-white/15', 'border-white/22', 'border-white/25', 'text-white', 'backdrop-blur-md');
+          sw.classList.add('bg-surface', 'border-sage-border', 'text-ink');
         } else {
-          sw.classList.add('bg-white/12', 'border-white/25', 'text-white');
-          sw.classList.remove('bg-mist', 'border-sage-border', 'text-ink');
+          sw.classList.add('bg-forest-deep/35', 'border-white/22', 'text-white', 'backdrop-blur-md');
+          sw.classList.remove('bg-surface', 'border-sage-border', 'text-ink');
         }
       });
 
       header.querySelectorAll('.nav-link').forEach((el) => {
         const active = el.getAttribute('data-active') === 'true';
-        el.classList.remove('bg-white', 'text-forest-deep', 'bg-forest', 'text-white', 'text-white/90', 'hover:text-white', 'hover:bg-white/15', 'text-ink/80', 'hover:text-forest', 'hover:bg-white', 'hover:shadow-xs', 'shadow-sm');
+        el.classList.remove(
+          'bg-[#F6F4EE]', 'text-forest-deep', 'bg-forest', 'text-[#F6F4EE]',
+          'text-white/88', 'hover:text-white', 'hover:bg-white/12',
+          'text-ink/78', 'hover:text-forest', 'hover:bg-mist/80',
+          'font-semibold', 'font-medium', 'shadow-sm', 'shadow-xs'
+        );
         if (scrolled) {
           if (active) {
-            el.classList.add('bg-forest', 'text-white', 'shadow-sm');
+            el.classList.add('bg-forest', 'text-[#F6F4EE]', 'font-semibold', 'shadow-xs');
           } else {
-            el.classList.add('text-ink/80', 'hover:text-forest', 'hover:bg-white', 'hover:shadow-xs');
+            el.classList.add('text-ink/78', 'font-medium', 'hover:text-forest', 'hover:bg-mist/80');
           }
         } else {
           if (active) {
-            el.classList.add('bg-white', 'text-forest-deep', 'shadow-sm');
+            el.classList.add('bg-[#F6F4EE]', 'text-forest-deep', 'font-semibold', 'shadow-sm');
           } else {
-            el.classList.add('text-white/90', 'hover:text-white', 'hover:bg-white/15');
+            el.classList.add('text-white/88', 'font-medium', 'hover:text-white', 'hover:bg-white/12');
           }
         }
       });
@@ -380,11 +385,11 @@ const isActive = (href: string) =>
       const cta = header.querySelector('.nav-cta');
       if (cta) {
         if (scrolled) {
-          cta.classList.remove('bg-white', 'text-forest-deep', 'hover:bg-mist');
-          cta.classList.add('bg-forest', 'text-white', 'hover:bg-canopy');
+          cta.classList.remove('bg-[#F6F4EE]', 'text-forest-deep', 'border-[#F6F4EE]', 'hover:bg-white', 'shadow-sm');
+          cta.classList.add('bg-forest', 'text-[#F6F4EE]', 'border-forest', 'hover:bg-canopy', 'shadow-xs');
         } else {
-          cta.classList.add('bg-white', 'text-forest-deep', 'hover:bg-mist');
-          cta.classList.remove('bg-forest', 'text-white', 'hover:bg-canopy');
+          cta.classList.add('bg-[#F6F4EE]', 'text-forest-deep', 'border-[#F6F4EE]', 'hover:bg-white', 'shadow-sm');
+          cta.classList.remove('bg-forest', 'text-[#F6F4EE]', 'border-forest', 'hover:bg-canopy', 'shadow-xs');
         }
       }
 
