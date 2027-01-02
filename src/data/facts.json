@@ -40,7 +40,13 @@
       "name": "Indian Elephant",
       "nameHi": "भारतीय हाथी",
       "latin": "Elephas maximus indicus",
-      "image": "/images/destinations/dalma-sanctuary.jpg",
+      "image": "/images/symbols/indian-elephant.jpg",
+      "imageAlt": "Wild Indian Elephant (Elephas maximus indicus) walking along a forest trail in India",
+      "credit": {
+        "author": "Tisha Mukherjee",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Indian_elephant_in_Kaziranga_National_Park_March_2025_by_Tisha_Mukherjee_04.jpg"
+      },
       "fact": "Protected across Dalma, Betla & Singhbhum elephant corridors.",
       "factHi": "दलमा, बेतला व सिंहभूम हाथी गलियारों में संरक्षित।",
       "href": "/destinations/dalma-wildlife-sanctuary",
@@ -53,7 +59,13 @@
       "name": "Asian Koel",
       "nameHi": "एशियाई कोयल",
       "latin": "Eudynamys scolopaceus",
-      "image": "/images/destinations/hazaribagh-sanctuary.jpg",
+      "image": "/images/symbols/asian-koel.jpg",
+      "imageAlt": "Male Asian Koel (Eudynamys scolopaceus) with glossy dark plumage and red eye against green foliage",
+      "credit": {
+        "author": "K Hari Krishnan",
+        "license": "CC BY-SA 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asian_Koel_(Eudynamys_scolopaceus)_Male_-_Tirunelveli.jpg"
+      },
       "fact": "Celebrated in folk songs for heralding Jharkhand's spring & monsoon.",
       "factHi": "लोकगीतों में वसंत व सावन के आगमन का प्रतीक।",
       "href": "/destinations/hazaribagh-wildlife-sanctuary",
@@ -66,7 +78,13 @@
       "name": "Palash (Flame of the Forest)",
       "nameHi": "पलाश",
       "latin": "Butea monosperma",
-      "image": "/images/destinations/netarhat-pine.jpg",
+      "image": "/images/symbols/palash-flower.jpg",
+      "imageAlt": "Bright orange Palash (Butea monosperma / Flame of the Forest) blossoms in bloom",
+      "credit": {
+        "author": "Dinesh Valke",
+        "license": "CC BY-SA 2.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Butea_monosperma_(Lam.)_Taub._(3299931977).jpg"
+      },
       "fact": "Its fiery orange blooms light up plateau roads every February–March.",
       "factHi": "फरवरी–मार्च में इसके केसरिया फूल पूरे पठार को रंग देते हैं।",
       "href": "/destinations/netarhat",
@@ -79,7 +97,13 @@
       "name": "Sal (Shorea robusta)",
       "nameHi": "साल (सखुआ)",
       "latin": "Shorea robusta",
-      "image": "/images/destinations/betla-national-park.jpg",
+      "image": "/images/symbols/sal-forest.jpg",
+      "imageAlt": "Dense green Sal (Shorea robusta) forest trail in Purulia bordering Jharkhand's Chotanagpur belt",
+      "credit": {
+        "author": "Xzantiyamoloy",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sal_forests_in_Purulia,_West_Bengal,_India.jpg"
+      },
       "fact": "Sacred backbone of Sarhul festival, wild Rugra mushrooms & rural life.",
       "factHi": "सरहुल पर्व, रुगड़ा मशरूम और ग्रामीण जीवन की पवित्र धुरी।",
       "href": "/destinations/betla-national-park",

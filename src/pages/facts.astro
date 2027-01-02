@@ -73,7 +73,7 @@ const jsonLd = {
       {factsData.stateSymbols.map((sym: any) => (
         <article class="editorial-card rounded-2xl overflow-hidden flex flex-col">
           <div class="relative aspect-[16/10] bg-mist overflow-hidden">
-            <img src={sym.image} alt={sym.name} loading="lazy" class="w-full h-full object-cover" />
+            <img src={sym.image} alt={sym.imageAlt || sym.name} loading="lazy" class="w-full h-full object-cover" />
             <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-white/92 text-forest shadow-sm" data-en={sym.type} data-hi={sym.typeHi}>
               {sym.type}
             </span>

@@ -97,6 +97,13 @@
       "bestWhereHi": "मानसून के दौरान रांची/लातेहार के हाट बाजारों और आजम एम्बा जैसे आदिवासी रेस्तरां में।",
       "description": "Prized wild earth mushrooms (Rugra/Puttu) foraged beneath sal trees after monsoon rains, paired with tangy seasonal forest greens like Phutkal and Koinar saag.",
       "descriptionHi": "मानसून की पहली बारिश के बाद साल के पेड़ों के नीचे मिलने वाला दुर्लभ जंगली मशरूम (रुगड़ा) और खट्टे-स्वादिष्ट फुटकल व कोइनार साग।",
+      "image": "/images/culture/rugra.jpg",
+      "imageAlt": "Illustrative photo of Astraeus hygrometricus (Rugra / Putka false earthstar mushroom) growing in damp earth",
+      "credit": {
+        "author": "Albarubescens",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Astraeus_hygrometricus_fungus.jpg"
+      },
       "facts": [
         "Rugra (also called Puttu) cannot be reliably farmed commercially—it grows wild beneath sal forests after early monsoon lightning & rain.",
         "Phutkal saag has a refreshing natural tang rich in seasonal forest greens and is often sun-dried to use in winter."
@@ -206,6 +213,13 @@
       "bestWhereHi": "आजम एम्बा (रांची) और छोटानागपुर व कोल्हान के साप्ताहिक बाजारों में।",
       "description": "Tender young bamboo shoots (fresh or mildly fermented) simmered with mustard oil, garlic, and earthy spices—a tangy regional delicacy listed by Wikipedia & JTDC.",
       "descriptionHi": "मुलायम बांस की कोपलों को सरसों तेल और पारंपरिक मसालों में पकाकर बनाई जाने वाली खट्टी-चटपटी जनजातीय सब्जी।",
+      "image": "/images/culture/karil-bamboo.jpg",
+      "imageAlt": "Fresh peeled raw bamboo shoots (Karil) displayed at a South Asian market stall",
+      "credit": {
+        "author": "Gaurav Dhwaj Khadka",
+        "license": "CC BY-SA 4.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bamboo_Shoot.jpg"
+      },
       "facts": [
         "Young tender bamboo shoots (karil) are harvested briefly in monsoon and carefully blanched before cooking.",
         "Sometimes naturally fermented/dried into pickles so plateau households enjoy its tangy crunch year-round."
@@ -257,6 +271,13 @@
       "bestWhereHi": "रांची, गुमला, खूंटी और लोहरदगा के साप्ताहिक ग्रामीण हाटों में।",
       "description": "Sunhemp blossoms (Sanai phool bharta) and young orchid-tree leaves (Koinar saag) lightly tossed in mustard oil with crushed garlic and red chillies.",
       "descriptionHi": "सनई के फूलों का भरता और कोइनार की कोमल पत्तियों का साग, सरसों तेल व लहसुन-मिर्च के देसी तड़के के साथ।",
+      "image": "/images/culture/sanai-phool.jpg",
+      "imageAlt": "Close-up of bright yellow Sanai Phool (Crotalaria juncea / sunhemp blossom)",
+      "credit": {
+        "author": "PEAK99",
+        "license": "CC BY 3.0",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E0%B8%9B%E0%B8%AD%E0%B9%80%E0%B8%97%E0%B8%B7%E0%B8%AD%E0%B8%87_Crotalaria_juncea_L_(2).jpg"
+      },
       "facts": [
         "Sanai (sunhemp) yellow blossoms are lightly sauteed with garlic and mustard oil—a dish rarely found in big-city restaurants.",
         "Koinar (Bauhinia/orchid-tree) leaves showcase Jharkhand’s deep seasonal foraging knowledge documented by local communities."
