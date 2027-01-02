@@ -39,7 +39,7 @@ export const TRANSLATIONS = {
     'hero.title': 'Exams, heritage, waterfalls & flavours — all in one home',
     'hero.subtitle':
       'Jharkhand’s ad-free bilingual hub for active government & board exams, state facts & history, all 24 districts, authentic food, tribal culture, and interactive maps.',
-    'hero.searchPlaceholder': 'Search Netarhat, Lohardaga, Hundru Falls, Betla...',
+    'hero.searchPlaceholder': 'Search JTET, JPSC, Netarhat, Hundru, Betla...',
 
     'stats.dest': 'Curated destinations with verified credits',
     'stats.dist': 'Districts — every single one has a full guide',

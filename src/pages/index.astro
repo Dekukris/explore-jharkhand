@@ -235,9 +235,9 @@ const categoryCounts = categories.map((c) => ({
   jsonLd={jsonLd}
 >
   <!-- Full-Width Editorial Hero Section -->
-  <section class="relative z-20 min-h-[86vh] max-h-[920px] flex items-center justify-center bg-forest-deep editorial-grain">
+  <section class="relative min-h-[78vh] sm:min-h-[74vh] max-h-[680px] flex items-center justify-center bg-forest-deep editorial-grain">
     <!-- Rotating Background Slides -->
-    <div id="hero-slides" class="absolute inset-0 overflow-hidden">
+    <div id="hero-slides" class="absolute inset-0 z-0 overflow-hidden">
       {heroSlides.map((slide, idx) => (
         <div
           class:list={[
@@ -261,22 +261,22 @@ const categoryCounts = categories.map((c) => ({
     </div>
 
     <!-- Hero Content -->
-    <div class="relative z-30 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-32 sm:pb-36 text-center">
+    <div class="relative z-30 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-24 sm:pb-28 text-center">
       <p class="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#E6C596] mb-5 drop-shadow">
         <span class="w-6 h-px bg-[#E6C596]/70 hidden sm:inline-block" aria-hidden="true"></span>
         <span data-i18n="hero.eyebrow">Johar Jharkhand! · One Portal for All of Jharkhand</span>
         <span class="w-6 h-px bg-[#E6C596]/70 hidden sm:inline-block" aria-hidden="true"></span>
       </p>
-      <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.35rem] font-medium text-[#F6F4EE] leading-[1.06] tracking-[-0.025em] drop-shadow-sm max-w-4xl mx-auto" data-i18n="hero.title">
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.15rem] font-medium text-[#F6F4EE] leading-[1.06] tracking-[-0.025em] drop-shadow-sm max-w-4xl mx-auto" data-i18n="hero.title">
         Exams, heritage, waterfalls &amp; flavours — all in one home
       </h1>
-      <p class="mt-5 text-[15px] sm:text-[17px] text-[#F6F4EE]/82 max-w-2xl mx-auto leading-relaxed font-normal" data-i18n="hero.subtitle">
+      <p class="mt-4 text-[15px] sm:text-[16.5px] text-[#F6F4EE]/84 max-w-2xl mx-auto leading-relaxed font-normal" data-i18n="hero.subtitle">
         Jharkhand’s ad-free bilingual hub for active government &amp; board exams, state facts &amp; history,
         all 24 districts, authentic food, tribal culture, and interactive maps.
       </p>
 
       <!-- Floating Architectural Search Bar -->
-      <div class="mt-9 max-w-2xl mx-auto relative z-40">
+      <div class="mt-7 max-w-3xl mx-auto relative z-40">
         <form
           id="hero-search-form"
           action="/destinations"
@@ -386,7 +386,7 @@ const categoryCounts = categories.map((c) => ({
   </section>
 
   <!-- Unified Architectural Concierge Strip (All 8 Pillars, Quiet-Luxury Palette) -->
-  <section id="portal-hub" class="relative z-10 -mt-11 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="portal-hub" class="relative z-20 -mt-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="concierge-strip rounded-2xl overflow-hidden grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8">
       {[
         {
@@ -1003,6 +1003,8 @@ const categoryCounts = categories.map((c) => ({
       <a
         href="/destinations"
         class="neu-pill px-5 py-2.5 rounded-full text-sm font-semibold text-forest shrink-0"
+        data-en={`Explore all ${destinations.length} →`}
+        data-hi={`सभी ${destinations.length} स्थल देखें →`}
       >
         Explore all {destinations.length} →
       </a>
