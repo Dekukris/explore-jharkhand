@@ -217,11 +217,31 @@ const nov = calendar.find((m) => m.month === 'Jan') || calendar[0];
           .join('');
       }
       if (elPlaces) {
+        const extraPlaceHi = {
+          'patratu valley': 'पतरातू घाटी',
+          'patratu valley viewpoints': 'पतरातू घाटी व्यूपॉइंट्स',
+          'maluti temples': 'मलुती मंदिर',
+          'hazaribagh sanctuary': 'हजारीबाग अभयारण्य',
+          'dalma sanctuary': 'दलमा अभयारण्य',
+          'dalma (elephants near waterholes)': 'दलमा (हाथी गलियारा)',
+          'ranchi (sarhul processions)': 'रांची (सरहुल शोभायात्रा)',
+          'deoghar (pilgrimage)': 'देवघर (बैद्यनाथ धाम)',
+          'deoghar': 'देवघर',
+          'maluti': 'मलुती',
+          'jonha upper view': 'जोन्हा जलप्रपात',
+          'hundru (upper decks)': 'हुंडरू जलप्रपात',
+          'hundru & dassam falls': 'हुंडरू व दशम झरने',
+          'ranchi food markets (rugra season!)': 'रांची (रुगड़ा मौसम!)',
+          'netarhat evenings': 'नेतरहाट शाम',
+          'hazaribagh (sohrai art)': 'हजारीबाग (सोहराई कला)',
+          'hazaribagh': 'हजारीबाग',
+          'jagannath temple': 'जगन्नाथ मंदिर (रांची)',
+        };
         elPlaces.innerHTML = e.bestPlaces
           .map((p) => {
             const key = p.toLowerCase();
             const href = destLinks[key];
-            const label = hi ? (destNamesHi[key] || p) : p;
+            const label = hi ? (destNamesHi[key] || extraPlaceHi[key] || p) : p;
             return href
               ? `<a href="${href}" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sage/80 text-forest hover:bg-forest hover:text-white transition-colors">${escapeHtml(label)} →</a>`
               : `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-sage/50 text-ink/85">${escapeHtml(label)}</span>`;

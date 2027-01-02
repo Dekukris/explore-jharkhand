@@ -6,6 +6,7 @@ export const TRANSLATIONS = {
     'brand.name': 'Jharohar',
     'brand.tagline': 'Explore Jharkhand',
     'nav.home': 'Home',
+    'nav.tourism': 'Tourism',
     'nav.destinations': 'Destinations',
     'nav.districts': 'Districts',
     'nav.map': 'Map',
