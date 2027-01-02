@@ -11,13 +11,15 @@ const { heroNav = false, currentPath } = Astro.props;
 const links = [
   { href: '/destinations', label: 'Destinations', key: 'nav.destinations' },
   { href: '/districts', label: 'Districts', key: 'nav.districts' },
+  { href: '/exams', label: 'Exams', key: 'nav.exams', liveDot: true },
+  { href: '/facts', label: 'Facts', key: 'nav.facts' },
   { href: '/map', label: 'Map', key: 'nav.map' },
   { href: '/food', label: 'Food', key: 'nav.food' },
-  { href: '/stays', label: 'Stays', key: 'nav.stays' },
   { href: '/culture', label: 'Culture', key: 'nav.culture' },
 ];
 
 const mobileExtraLinks = [
+  { href: '/stays', label: 'Stays', key: 'nav.stays' },
   { href: '/plan', label: 'Plan & Budget', key: 'nav.planBudget' },
   { href: '/guides', label: 'Travel Guides', key: 'nav.guides' },
   { href: '/about', label: 'About & Photo Credits', key: 'nav.about' },
@@ -55,9 +57,8 @@ const isActive = (href: string) =>
             <a
               href={link.href}
               data-active={active ? 'true' : 'false'}
-              data-i18n={link.key}
               class:list={[
-                'px-2.5 py-2 rounded-full text-[13px] font-medium transition-colors duration-200 nav-link whitespace-nowrap',
+                'px-2.5 py-2 rounded-full text-[13px] font-medium transition-colors duration-200 nav-link whitespace-nowrap inline-flex items-center gap-1.5',
                 active
                   ? heroNav
                     ? 'bg-white/22 text-white'
@@ -67,7 +68,10 @@ const isActive = (href: string) =>
                     : 'text-ink/80 hover:text-forest hover:bg-mist',
               ]}
             >
-              {link.label}
+              <span data-i18n={link.key}>{link.label}</span>
+              {link.liveDot && (
+                <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0" aria-hidden="true"></span>
+              )}
             </a>
           );
         })}
@@ -210,15 +214,20 @@ const isActive = (href: string) =>
         {links.map((link) => (
           <a
             href={link.href}
-            data-i18n={link.key}
             class:list={[
-              'px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors text-center',
+              'px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors text-center inline-flex items-center justify-center gap-1.5',
+              link.liveDot ? 'col-span-2' : '',
               isActive(link.href)
                 ? 'bg-forest text-white'
-                : 'bg-mist/80 text-ink hover:bg-sage hover:text-forest',
+                : link.liveDot
+                  ? 'bg-[#FDF6F0] text-terracotta border border-terracotta/30 hover:bg-terracotta hover:text-white'
+                  : 'bg-mist/80 text-ink hover:bg-sage hover:text-forest',
             ]}
           >
-            {link.label}
+            {link.liveDot && (
+              <span class="w-1.5 h-1.5 rounded-full bg-current shrink-0" aria-hidden="true"></span>
+            )}
+            <span data-i18n={link.key}>{link.label}</span>
           </a>
         ))}
       </div>

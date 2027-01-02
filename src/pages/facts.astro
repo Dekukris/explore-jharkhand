@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import factsData from '../data/facts.json';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Jharkhand Kosh — Complete State Facts, Symbols, History & Legends (EN / हिंदी)',
+  description: 'Verified bilingual encyclopedia of Jharkhand: state symbols, 15 Nov 2000 formation, Census 2011 profile, ancient-to-modern history timeline, Birsa Munda & legends, and exam-ready facts.',
+  url: 'https://jharohar.darkred9661.workers.dev/facts/',
+  inLanguage: ['en-IN', 'hi-IN'],
+};
+---
+
+<BaseLayout
+  title="Jharkhand Kosh (झारखंड कोष) — Facts, History, Symbols & Legends"
+  description="Complete bilingual Jharkhand GK encyclopedia for students, JPSC/JSSC aspirants & travelers: official state symbols, Census 2011 data, history timeline, Birsa Munda & legends, and verified amazing facts."
+  ogImage="/images/destinations/betla-national-park.jpg"
+  jsonLd={jsonLd}
+>
+  <section class="pt-28 pb-12 bg-gradient-to-b from-forest-deep to-[#1C3F2E] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="inline-block px-3.5 py-1 rounded-full bg-white/14 border border-white/25 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5D6AA] mb-4" data-en="Jharohar Encyclopedia · Exam & GK Ready" data-hi="झरोहर झारखंड कोष · परीक्षा व GK के लिए उपयोगी">
+        Jharohar Encyclopedia · Exam &amp; GK Ready
+      </p>
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-tight max-w-4xl" data-en="Jharkhand Kosh — Facts, History & Legends" data-hi="झारखंड कोष — तथ्य, इतिहास और महापुरुष">
+        Jharkhand Kosh — Facts, History &amp; Legends
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-white/82 max-w-2xl leading-relaxed" data-en="Verified state symbols, Census 2011 numbers, history timeline from Tilka Manjhi to 15 Nov 2000, inspiring legends, and quick-revision facts in English & Hindi." data-hi="आधिकारिक राजकीय प्रतीक, 2011 जनगणना आंकड़े, प्राचीन से 15 नवंबर 2000 तक का इतिहास, महान व्यक्तित्व और रोचक तथ्य — हिंदी व अंग्रेजी में।">
+        Verified state symbols, Census 2011 numbers, history timeline from Tilka Manjhi to 15 Nov 2000, inspiring legends, and quick-revision facts in English &amp; Hindi.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/exams" class="px-5 py-2.5 rounded-full bg-white text-forest-deep text-sm font-bold hover:bg-mist transition-colors" data-en="Open Active Exams Hub →" data-hi="सक्रिय परीक्षा केंद्र →">
+          Open Active Exams Hub →
+        </a>
+        <a href="/districts" class="px-5 py-2.5 rounded-full glass-dark text-white text-sm font-semibold hover:bg-white/20 transition-colors" data-en="24 Districts Data →" data-hi="24 जिलों के आंकड़े →">
+          24 Districts Data →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick State Profile -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+    <div class="neu-surface rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-sage-border/80">
+      {factsData.quickStats.map((s) => (
+        <div class="p-5 sm:p-6">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en={s.label} data-hi={s.labelHi}>{s.label}</p>
+          <p class="font-display text-2xl font-semibold text-forest-deep mt-1" data-en={s.value} data-hi={s.valueHi}>{s.value}</p>
+          <p class="text-xs text-muted mt-1" data-en={s.note} data-hi={s.noteHi}>{s.note}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Official State Symbols -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="mb-9">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Official Identity · JPSC / JSSC Favourite" data-hi="आधिकारिक पहचान · परीक्षा में सर्वाधिक पूछा जाने वाला">
+        Official Identity · JPSC / JSSC Favourite
+      </p>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep" data-en="State Symbols of Jharkhand" data-hi="झारखंड के राजकीय प्रतीक">
+        State Symbols of Jharkhand
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {factsData.stateSymbols.map((sym) => (
+        <article class="editorial-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="relative aspect-[16/10] bg-mist overflow-hidden">
+            <img src={sym.image} alt={sym.name} loading="lazy" class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10.5px] font-semibold bg-white/92 text-forest shadow-sm" data-en={sym.type} data-hi={sym.typeHi}>
+              {sym.type}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="font-display text-xl font-semibold text-forest-deep" data-en={sym.name} data-hi={sym.nameHi}>{sym.name}</h3>
+            <p class="text-[11px] italic text-terracotta mt-0.5">{sym.latin}</p>
+            <p class="text-xs text-muted leading-relaxed mt-2.5 flex-1" data-en={sym.fact} data-hi={sym.factHi}>{sym.fact}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- History Timeline -->
+  <section class="bg-mist border-y border-sage-border py-16">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Chronological Timeline" data-hi="ऐतिहासिक समय-रेखा">
+          Chronological Timeline
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep" data-en="From ancient rock art to 15 Nov 2000" data-hi="प्राचीन काल से 15 नवंबर 2000 तक">
+          From ancient rock art to 15 Nov 2000
+        </h2>
+      </div>
+      <div class="space-y-4">
+        {factsData.historyTimeline.map((item) => (
+          <article class="bg-white rounded-2xl border border-sage-border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-6 shadow-sm">
+            <span class="px-3 py-1 rounded-full bg-forest text-[#F5D6AA] text-xs font-bold shrink-0 self-start" data-en={item.year} data-hi={item.yearHi}>
+              {item.year}
+            </span>
+            <div>
+              <h3 class="font-display text-xl font-semibold text-forest-deep" data-en={item.title} data-hi={item.titleHi}>{item.title}</h3>
+              <p class="text-sm text-muted leading-relaxed mt-1.5" data-en={item.desc} data-hi={item.descHi}>{item.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Legends & Popular Figures -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="mb-9">
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Heroes & Icons" data-hi="महापुरुष एवं गौरव">
+        Heroes &amp; Icons
+      </p>
+      <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep" data-en="Popular figures who shaped Jharkhand" data-hi="झारखंड के महान व्यक्तित्व">
+        Popular figures who shaped Jharkhand
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {factsData.legends.map((p) => (
+        <article class="neu-card rounded-2xl p-5 flex flex-col">
+          <p class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-terracotta" data-en={p.tag} data-hi={p.tagHi}>{p.tag}</p>
+          <h3 class="font-display text-xl font-semibold text-forest-deep mt-1.5" data-en={p.name} data-hi={p.nameHi}>{p.name}</h3>
+          <p class="text-xs text-muted leading-relaxed mt-2.5 flex-1" data-en={p.bio} data-hi={p.bioHi}>{p.bio}</p>
+          <a href={`/districts/${p.districtSlug}`} class="mt-4 pt-3 border-t border-sage-border/75 text-xs font-semibold text-forest hover:text-terracotta transition-colors" data-en="Explore Home District →" data-hi="गृह जिला देखें →">
+            Explore Home District →
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Amazing Verified Facts -->
+  <section class="bg-forest-deep text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-10">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#F5D6AA] mb-2" data-en="Quick Revision · Did You Know?" data-hi="त्वरित रिवीज़न · क्या आप जानते हैं?">
+          Quick Revision · Did You Know?
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold" data-en="Verified Jharkhand facts to remember" data-hi="याद रखने योग्य सत्यापित तथ्य">
+          Verified Jharkhand facts to remember
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {factsData.amazingFacts.map((f) => (
+          <div class="rounded-2xl bg-white/10 border border-white/18 p-6 backdrop-blur">
+            <p class="font-display text-3xl font-bold text-[#F5D6AA]">{f.num}</p>
+            <h3 class="font-display text-xl font-semibold mt-2" data-en={f.title} data-hi={f.titleHi}>{f.title}</h3>
+            <p class="text-sm text-white/80 leading-relaxed mt-1.5" data-en={f.desc} data-hi={f.descHi}>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a href="/culture" class="px-5 py-2.5 rounded-full bg-white text-forest-deep text-sm font-bold hover:bg-mist" data-en="Festivals, Art & Culture →" data-hi="पर्व, कला व संस्कृति →">Festivals, Art &amp; Culture →</a>
+        <a href="/food" class="px-5 py-2.5 rounded-full glass-dark text-white text-sm font-semibold hover:bg-white/20" data-en="12 Dishes & 16 Eateries →" data-hi="12 व्यंजन व 16 स्टॉल →">12 Dishes &amp; 16 Eateries →</a>
+        <a href="/exams" class="px-5 py-2.5 rounded-full glass-dark text-white text-sm font-semibold hover:bg-white/20" data-en="Active Jharkhand Exams →" data-hi="सक्रिय परीक्षाएं →">Active Jharkhand Exams →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

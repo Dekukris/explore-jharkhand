@@ -1,0 +1,264 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import examsData from '../../data/exams.json';
+
+export function getStaticPaths() {
+  return examsData.exams.map((exam) => ({
+    params: { slug: exam.slug },
+    props: { exam },
+  }));
+}
+
+const { exam } = Astro.props;
+const others = examsData.exams.filter((e) => e.slug !== exam.slug).slice(0, 4);
+
+const faqJsonLd = exam.faqs?.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: exam.faqs.map((f: any) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    }
+  : undefined;
+
+const statusStyle: Record<string, string> = {
+  'active-window': 'bg-[#DCFCE7] text-[#166534]',
+  'upcoming': 'bg-[#FEF3C7] text-[#92400E]',
+  'awaited': 'bg-white/20 text-white border border-white/30',
+  'result-out': 'bg-[#DBEAFE] text-[#1E40AF]',
+};
+---
+
+<BaseLayout
+  title={`${exam.shortName} — Syllabus, Dates & Official Guide`}
+  description={exam.summary}
+  jsonLd={faqJsonLd}
+>
+  <section class="pt-28 pb-12 bg-gradient-to-b from-forest-deep to-[#1D4230] text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-white/75 mb-4">
+        <a href="/" class="hover:text-white" data-i18n="nav.home">Home</a>
+        <span>/</span>
+        <a href="/exams" class="hover:text-white" data-en="Exams" data-hi="परीक्षाएं">Exams</a>
+        <span>/</span>
+        <span class="text-white font-medium" data-en={exam.shortName} data-hi={exam.nameHi}>{exam.shortName}</span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-2.5 mb-3">
+        <span
+          class:list={['px-3 py-1 rounded-full text-xs font-bold', statusStyle[exam.status] || statusStyle.awaited]}
+          data-en={exam.statusLabel}
+          data-hi={exam.statusLabelHi}
+        >
+          {exam.statusLabel}
+        </span>
+        <span class="px-3 py-1 rounded-full bg-white/12 text-xs text-[#F5D6AA] font-medium" data-en={`Verified: ${examsData.lastCheckedLabel}`} data-hi={`सत्यापित: ${examsData.lastCheckedLabelHi}`}>
+          Verified: {examsData.lastCheckedLabel}
+        </span>
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-5xl font-semibold leading-tight" data-en={exam.name} data-hi={exam.nameHi}>
+        {exam.name}
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-white/85 leading-relaxed max-w-3xl" data-en={exam.summary} data-hi={exam.summaryHi}>
+        {exam.summary}
+      </p>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={exam.officialUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-5 py-2.5 rounded-full bg-white text-forest-deep text-sm font-bold hover:bg-mist transition-colors"
+        >
+          <span data-en={`${exam.officialLabel} ↗`} data-hi="आधिकारिक पोर्टल खोलें ↗">{exam.officialLabel} ↗</span>
+        </a>
+        <button
+          type="button"
+          id="detail-track-btn"
+          data-slug={exam.slug}
+          class="px-5 py-2.5 rounded-full glass-dark text-white text-sm font-semibold hover:bg-white/20 transition-colors cursor-pointer"
+        >
+          ☆ <span data-en="Bookmark Exam" data-hi="परीक्षा सेव करें">Bookmark Exam</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Facts Bar -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+    <div class="neu-surface rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-sage-border/80">
+      <div class="p-5">
+        <p class="text-[10.5px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Board / Body" data-hi="बोर्ड / आयोग">Board / Body</p>
+        <p class="font-display text-lg font-semibold text-forest-deep mt-1" data-en={exam.board} data-hi={exam.boardHi}>{exam.board}</p>
+      </div>
+      <div class="p-5">
+        <p class="text-[10.5px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Vacancies" data-hi="पद / प्रकृति">Vacancies</p>
+        <p class="font-display text-base font-semibold text-forest-deep mt-1" data-en={exam.vacancies} data-hi={exam.vacanciesHi}>{exam.vacancies}</p>
+      </div>
+      <div class="p-5">
+        <p class="text-[10.5px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Level" data-hi="स्तर">Level</p>
+        <p class="font-display text-lg font-semibold text-forest-deep mt-1" data-en={exam.level} data-hi={exam.levelHi}>{exam.level}</p>
+      </div>
+      <div class="p-5">
+        <p class="text-[10.5px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Popularity Rank" data-hi="लोकप्रियता क्रम">Popularity Rank</p>
+        <p class="font-display text-lg font-semibold text-forest-deep mt-1">#{exam.rank} in Jharkhand</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <!-- Key Dates -->
+    <div class="neu-surface rounded-3xl p-6 sm:p-8">
+      <h2 class="font-display text-2xl font-semibold text-forest-deep mb-5" data-en="Important Dates" data-hi="महत्वपूर्ण तिथियां">Important Dates</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        {exam.keyDates.map((d: any) => (
+          <div class="rounded-2xl bg-white border border-sage-border p-4 flex items-center justify-between gap-3">
+            <span class="text-sm text-ink/85 font-medium" data-en={d.event} data-hi={d.eventHi}>{d.event}</span>
+            <span class="text-xs sm:text-sm font-bold text-forest text-right" data-en={d.date} data-hi={d.dateHi}>{d.date}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Eligibility, Fee & Selection -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="neu-card rounded-2xl p-6">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Eligibility" data-hi="योग्यता">Eligibility</p>
+        <p class="text-sm text-ink/85 leading-relaxed mt-2" data-en={exam.eligibility} data-hi={exam.eligibilityHi}>{exam.eligibility}</p>
+      </div>
+      <div class="neu-card rounded-2xl p-6">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Fee Guidance" data-hi="आवेदन शुल्क">Fee Guidance</p>
+        <p class="text-sm text-ink/85 leading-relaxed mt-2" data-en={exam.feeSummary} data-hi={exam.feeSummaryHi}>{exam.feeSummary}</p>
+      </div>
+      <div class="neu-card rounded-2xl p-6">
+        <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold" data-en="Selection Stages" data-hi="चयन प्रक्रिया">Selection Stages</p>
+        <p class="text-sm text-ink/85 leading-relaxed mt-2" data-en={exam.selectionProcess} data-hi={exam.selectionProcessHi}>{exam.selectionProcess}</p>
+      </div>
+    </div>
+
+    <!-- Exam Pattern -->
+    <div class="neu-surface rounded-3xl p-6 sm:p-8">
+      <h2 class="font-display text-2xl font-semibold text-forest-deep mb-5" data-en="Exam Pattern & Subjects" data-hi="परीक्षा पैटर्न एवं विषय">Exam Pattern &amp; Subjects</h2>
+      <div class="space-y-3">
+        {exam.pattern.map((row: any) => (
+          <div class="rounded-2xl bg-white border border-sage-border p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <span class="font-display text-base font-semibold text-forest sm:w-52 shrink-0" data-en={row.stage} data-hi={row.stageHi}>{row.stage}</span>
+            <span class="text-sm text-ink/85" data-en={row.subjects} data-hi={row.subjectsHi}>{row.subjects}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Interactive Prep Checklist (localStorage) -->
+    <div class="neu-surface rounded-3xl p-6 sm:p-8" id="prep-checklist" data-slug={exam.slug}>
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="font-display text-2xl font-semibold text-forest-deep" data-en="Interactive Prep Checklist" data-hi="आपकी तैयारी चेकलिस्ट">Interactive Prep Checklist</h2>
+        <span class="text-xs text-muted" data-en="Saved privately in browser" data-hi="ब्राउज़र में निजी रूप से सुरक्षित">Saved privately in browser</span>
+      </div>
+      <div class="space-y-2.5">
+        {exam.checklist.map((step: string, idx: number) => (
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-sage-border cursor-pointer hover:border-forest/40 transition-colors">
+            <input type="checkbox" data-step={idx} class="mt-1 w-4 h-4 accent-forest rounded cursor-pointer" />
+            <span class="text-sm text-ink/85 leading-relaxed" data-en={step} data-hi={exam.checklistHi?.[idx] || step}>{step}</span>
+          </label>
+        ))}
+      </div>
+    </div>
+
+    <!-- Study Cross-Links -->
+    <div class="rounded-3xl bg-forest-deep text-white p-6 sm:p-8">
+      <p class="text-[11px] uppercase tracking-[0.2em] text-[#F5D6AA] font-semibold" data-en="Free Built-In Study Material" data-hi="मुफ्त झारखंड GK अध्ययन सामग्री">
+        Free Built-In Study Material
+      </p>
+      <h2 class="font-display text-2xl font-semibold mt-1" data-en="Prepare Jharkhand GK right inside Jharohar" data-hi="झरोहर के अंदर ही झारखंड GK की तैयारी करें">
+        Prepare Jharkhand GK right inside Jharohar
+      </h2>
+      <div class="mt-5 flex flex-wrap gap-3">
+        {exam.studyLinks.map((lnk: any) => (
+          <a href={lnk.href} class="px-5 py-2.5 rounded-full bg-white text-forest-deep text-sm font-semibold hover:bg-mist transition-colors" data-en={`${lnk.label} →`} data-hi={`${lnk.labelHi} →`}>
+            {lnk.label} →
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- FAQs -->
+    {exam.faqs?.length > 0 && (
+      <div class="space-y-3">
+        <h2 class="font-display text-2xl font-semibold text-forest-deep" data-en="Frequently Asked Questions" data-hi="अक्सर पूछे जाने वाले प्रश्न">Frequently Asked Questions</h2>
+        {exam.faqs.map((f: any) => (
+          <details class="neu-card rounded-2xl p-5 group">
+            <summary class="font-semibold text-sm sm:text-base text-forest-deep cursor-pointer list-none flex items-center justify-between gap-2">
+              <span data-en={f.q} data-hi={f.qHi}>{f.q}</span>
+              <span class="text-terracotta transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <p class="text-sm text-muted leading-relaxed mt-3" data-en={f.a} data-hi={f.aHi}>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    )}
+
+    <p class="text-xs text-muted rounded-2xl bg-mist border border-sage-border p-4 leading-relaxed" data-en={exam.sourceNote} data-hi={exam.sourceNoteHi}>
+      {exam.sourceNote}
+    </p>
+
+    <!-- Other Exams -->
+    <div class="pt-4 border-t border-sage-border">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta mb-3" data-en="More Active Jharkhand Exams" data-hi="अन्य प्रमुख झारखंड परीक्षाएं">More Active Jharkhand Exams</p>
+      <div class="flex flex-wrap gap-2.5">
+        {others.map((o) => (
+          <a href={`/exams/${o.slug}`} class="neu-pill px-4 py-2 rounded-full text-xs font-semibold text-forest-deep" data-en={`${o.shortName} →`} data-hi={`${o.nameHi} →`}>
+            {o.shortName} →
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const TRACK_KEY = 'ej_exam_track_v1';
+    const CHECK_KEY = 'ej_exam_checks_v1';
+
+    const trackBtn = document.getElementById('detail-track-btn') as HTMLButtonElement | null;
+    if (trackBtn) {
+      const slug = trackBtn.dataset.slug || '';
+      const getSaved = () => { try { return JSON.parse(localStorage.getItem(TRACK_KEY) || '{}'); } catch { return {}; } };
+      const sync = () => {
+        const hi = document.documentElement.lang === 'hi';
+        const on = !!getSaved()[slug];
+        trackBtn.textContent = on ? (hi ? '★ बुकमार्क किया गया' : '★ Bookmarked') : (hi ? '☆ परीक्षा सेव करें' : '☆ Bookmark Exam');
+      };
+      trackBtn.addEventListener('click', () => {
+        const s = getSaved();
+        if (s[slug]) delete s[slug]; else s[slug] = true;
+        try { localStorage.setItem(TRACK_KEY, JSON.stringify(s)); } catch {}
+        sync();
+      });
+      window.addEventListener('ej-lang-changed', sync);
+      sync();
+    }
+
+    const cl = document.getElementById('prep-checklist');
+    if (cl) {
+      const slug = cl.dataset.slug || '';
+      const load = () => { try { return JSON.parse(localStorage.getItem(CHECK_KEY) || '{}'); } catch { return {}; } };
+      const boxes = Array.from(cl.querySelectorAll<HTMLInputElement>('input[data-step]'));
+      const savedAll = load();
+      const mine = savedAll[slug] || {};
+      boxes.forEach((b) => {
+        b.checked = !!mine[b.dataset.step || ''];
+        b.addEventListener('change', () => {
+          const all = load();
+          all[slug] = all[slug] || {};
+          all[slug][b.dataset.step || ''] = b.checked;
+          try { localStorage.setItem(CHECK_KEY, JSON.stringify(all)); } catch {}
+        });
+      });
+    }
+  </script>
+</BaseLayout>

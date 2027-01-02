@@ -1,0 +1,357 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import examsData from '../../data/exams.json';
+
+const { lastCheckedLabel, lastCheckedLabelHi, officialPortals, exams } = examsData;
+const sortedExams = [...exams].sort((a, b) => a.rank - b.rank);
+const activeCount = sortedExams.filter((e) => e.status === 'active-window').length;
+
+const statusStyle: Record<string, string> = {
+  'active-window': 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]',
+  'upcoming': 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]',
+  'awaited': 'bg-sage text-forest border-sage-border',
+  'result-out': 'bg-[#DBEAFE] text-[#1E40AF] border-[#93C5FD]',
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Jharohar Exams — Active Jharkhand Government & Board Exams (2027)',
+  description: 'Ad-free, bilingual (English & Hindi) tracker for JTET, JPSC, JSSC CGL, Inter Level, Jharkhand Police, JAC 10th/12th Board 2027, and PECE Polytechnic exams with official .gov.in links.',
+  url: 'https://jharohar.darkred9661.workers.dev/exams/',
+  inLanguage: ['en-IN', 'hi-IN'],
+};
+---
+
+<BaseLayout
+  title="Jharkhand Active Exams 2027 — JTET, JPSC, JSSC, JAC Board"
+  description="Ad-free, bilingual (English & Hindi) guide to active and upcoming Jharkhand exams: JTET 2026 objection window, JPSC Civil Services, JSSC CGL & Inter Level, JAC 10th/12th 2027, Police, and Polytechnic with direct .gov.in links."
+  jsonLd={jsonLd}
+>
+  <!-- Calm Editorial Exam Hero -->
+  <section class="pt-28 pb-12 bg-gradient-to-b from-forest-deep via-[#173527] to-[#1E4331] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="px-3.5 py-1 rounded-full bg-white/14 border border-white/25 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5D6AA]" data-en="Jharohar Exam Desk · Zero Ads" data-hi="झरोहर परीक्षा केंद्र · बिना विज्ञापन">
+          Jharohar Exam Desk · Zero Ads
+        </span>
+        <span class="px-3.5 py-1 rounded-full bg-[#22C55E]/20 border border-[#86EFAC]/45 text-[11px] font-semibold text-[#BBF7D0]" data-en={`Last Verified: ${lastCheckedLabel}`} data-hi={`अंतिम सत्यापन: ${lastCheckedLabelHi}`}>
+          Last Verified: {lastCheckedLabel}
+        </span>
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.08] max-w-4xl" data-en="Active Jharkhand Exams & Official Updates" data-hi="झारखंड की सक्रिय परीक्षाएं और आधिकारिक अपडेट">
+        Active Jharkhand Exams &amp; Official Updates
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-white/82 max-w-2xl leading-relaxed" data-en="Sorted by popularity & live urgency — clean bilingual (EN / हिंदी) guides with syllabus links to Jharkhand Kosh & all 24 Districts, direct .gov.in portals, and zero clickbait." data-hi="लोकप्रियता व ताजा समय-सीमा के क्रम में — हिंदी व अंग्रेजी में साफ गाइड, झारखंड कोष से जुड़े सिलेबस और सीधे आधिकारिक .gov.in लिंक।">
+        Sorted by popularity &amp; live urgency — clean bilingual (EN / हिंदी) guides with syllabus links to Jharkhand Kosh &amp; all 24 Districts, direct .gov.in portals, and zero clickbait.
+      </p>
+
+      <!-- Live Urgent Strip -->
+      <div class="mt-7 rounded-2xl bg-white/10 backdrop-blur border border-white/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#4ADE80] animate-pulse mt-1.5 shrink-0"></span>
+          <div class="text-sm">
+            <strong class="text-[#F5D6AA]" data-en={`Live Now (${activeCount} active notices): `} data-hi={`अभी सक्रिय (${activeCount} प्रमुख नोटिस): `}>Live Now ({activeCount} active notices): </strong>
+            <span class="text-white/90" data-en="JTET 2026 Answer-Key Objection Window (till 11 Jan 2027) · Dhanbad & Garhwa district notices." data-hi="JTET 2026 आंसर-की आपत्ति विंडो (11 जनवरी 2027 तक) · धनबाद व गढ़वा जिला नोटिस।">
+              JTET 2026 Answer-Key Objection Window (till 11 Jan 2027) · Dhanbad &amp; Garhwa district notices.
+            </span>
+          </div>
+        </div>
+        <a href="/exams/jtet" class="px-4 py-2 rounded-full bg-white text-forest-deep text-xs font-bold shrink-0 self-start sm:self-auto hover:bg-mist transition-colors" data-en="Open JTET 2026 →" data-hi="JTET 2026 खोलें →">
+          Open JTET 2026 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search & Filters -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+    <div class="neu-surface rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-6 relative">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="exam-search"
+            type="search"
+            placeholder="Search JTET, JPSC, JSSC CGL, Police, JAC 10th..."
+            data-en-ph="Search JTET, JPSC, JSSC CGL, Police, JAC 10th..."
+            data-hi-ph="JTET, JPSC, JSSC CGL, पुलिस, JAC 10वीं खोजें..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+          />
+        </div>
+        <div class="md:col-span-6 flex flex-wrap gap-2">
+          {[
+            { id: '', en: 'All Status', hi: 'सभी स्थिति' },
+            { id: 'active-window', en: '🟢 Active Now', hi: '🟢 अभी सक्रिय' },
+            { id: 'upcoming', en: '🟡 Upcoming 2027', hi: '🟡 आगामी 2027' },
+            { id: 'awaited', en: '⏳ Date / Process', hi: '⏳ तिथि / प्रक्रिया' },
+            { id: 'result-out', en: '🔵 Result Out', hi: '🔵 परिणाम जारी' },
+          ].map((s, idx) => (
+            <button
+              type="button"
+              data-status={s.id}
+              data-en={s.en}
+              data-hi={s.hi}
+              class:list={[
+                'exam-status-pill neu-pill px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer',
+                idx === 0 ? 'neu-pill-active' : 'text-ink/85',
+              ]}
+            >
+              {s.en}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-sage-border/75 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          {[
+            { id: '', en: 'All Levels', hi: 'सभी स्तर' },
+            { id: 'Graduate', en: 'Graduate', hi: 'स्नातक' },
+            { id: '12th Pass', en: '12th Pass', hi: '12वीं पास' },
+            { id: '10th Pass', en: '10th Pass', hi: '10वीं पास' },
+            { id: 'Teaching', en: 'Teaching', hi: 'शिक्षक' },
+            { id: 'Class 10/12', en: 'Board 10/12', hi: 'बोर्ड 10/12' },
+          ].map((l, idx) => (
+            <button
+              type="button"
+              data-level={l.id}
+              data-en={l.en}
+              data-hi={l.hi}
+              class:list={[
+                'exam-level-pill neu-pill px-3 py-1 rounded-full text-xs font-medium cursor-pointer',
+                idx === 0 ? 'neu-pill-active' : 'text-ink/80',
+              ]}
+            >
+              {l.en}
+            </button>
+          ))}
+        </div>
+        <p id="exam-count" class="text-xs font-medium text-muted"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popularity-Sorted Exam Cards -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div id="exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {sortedExams.map((exam) => (
+        <article
+          class="exam-card neu-card rounded-3xl p-6 flex flex-col justify-between gap-5"
+          data-status={exam.status}
+          data-level={exam.level}
+          data-search={`${exam.shortName} ${exam.name} ${exam.nameHi} ${exam.board} ${exam.level}`.toLowerCase()}
+        >
+          <div class="space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-forest-deep text-[#F5D6AA]">
+                  #{exam.rank}
+                </span>
+                <span
+                  class:list={['px-3 py-0.5 rounded-full text-[11px] font-semibold border', statusStyle[exam.status] || statusStyle.awaited]}
+                  data-en={exam.statusLabel}
+                  data-hi={exam.statusLabelHi}
+                >
+                  {exam.statusLabel}
+                </span>
+              </div>
+              <button
+                type="button"
+                data-track-slug={exam.slug}
+                class="exam-track-btn neu-pill px-3 py-1 rounded-full text-[11px] font-semibold text-ink/75 cursor-pointer"
+              >
+                ☆ <span data-en="Save" data-hi="सेव करें">Save</span>
+              </button>
+            </div>
+
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-terracotta font-semibold">
+                <span data-en={exam.board} data-hi={exam.boardHi}>{exam.board}</span> · <span data-en={exam.level} data-hi={exam.levelHi}>{exam.level}</span>
+              </p>
+              <h2 class="font-display text-2xl font-semibold text-forest-deep mt-1 leading-snug">
+                <a href={`/exams/${exam.slug}`} class="hover:text-canopy transition-colors" data-en={exam.name} data-hi={exam.nameHi}>
+                  {exam.name}
+                </a>
+              </h2>
+            </div>
+
+            <p class="text-sm text-muted leading-relaxed" data-en={exam.summary} data-hi={exam.summaryHi}>
+              {exam.summary}
+            </p>
+
+            {exam.urgentBanner && (
+              <div class="rounded-xl bg-mist border border-sage-border px-3.5 py-2 text-xs font-semibold text-forest" data-en={exam.urgentBanner} data-hi={exam.urgentBannerHi}>
+                {exam.urgentBanner}
+              </div>
+            )}
+          </div>
+
+          <div class="pt-4 border-t border-sage-border/80 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-ink/80">
+              <strong class="text-forest-deep" data-en="Posts: " data-hi="पद: ">Posts: </strong>
+              <span data-en={exam.vacancies} data-hi={exam.vacanciesHi}>{exam.vacancies}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a
+                href={exam.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="neu-pill px-3.5 py-1.5 rounded-full text-xs font-semibold text-forest"
+                data-en="Official ↗"
+                data-hi="आधिकारिक ↗"
+              >
+                Official ↗
+              </a>
+              <a
+                href={`/exams/${exam.slug}`}
+                class="neu-btn-primary px-4 py-1.5 rounded-full text-xs font-semibold"
+                data-en="Full Guide →"
+                data-hi="पूरी गाइड →"
+              >
+                Full Guide →
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Why Jharohar Exams Is Better Than Cluttered Job Sites -->
+  <section class="bg-mist border-y border-sage-border py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-9">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Designed For Students, Not Ads" data-hi="छात्रों के लिए बनाया गया, विज्ञापनों के लिए नहीं">
+          Designed For Students, Not Ads
+        </p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-forest-deep" data-en="What we fixed from typical exam portals" data-hi="अन्य परीक्षा साइटों की कमियां जो हमने ठीक कीं">
+          What we fixed from typical exam portals
+        </h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {[
+          { icon: '🚫', enT: 'Zero Spam / Pop-ups', hiT: 'शून्य विज्ञापन / पॉप-अप', enD: 'No flashing fake "DOWNLOAD" buttons or clickbait redirects.', hiD: 'कोई भ्रमित करने वाला विज्ञापन या फर्जी लिंक नहीं।' },
+          { icon: '✅', enT: 'Verified .gov.in Badges', hiT: 'सत्यापित .gov.in लिंक', enD: 'Every exam shows Last Checked date & links directly to official sites.', hiD: 'हर परीक्षा पर सत्यापन तिथि और सीधा सरकारी लिंक।' },
+          { icon: '🌐', enT: 'True EN / हिंदी Switch', hiT: 'सच्चा हिंदी व अंग्रेजी मोड', enD: 'Instant clean Devanagari switch without broken machine translation.', hiD: 'एक क्लिक में पूरी गाइड साफ हिंदी या अंग्रेजी में।' },
+          { icon: '📚', enT: 'Linked To GK & Districts', hiT: 'झारखंड GK से सीधा जुड़ाव', enD: 'Syllabus links straight into Jharohar Kosh, Census 2011 & 24 Districts.', hiD: 'सिलेबस सीधे झारखंड कोष व 24 जिलों से जुड़ा हुआ।' },
+        ].map((item) => (
+          <div class="bg-white rounded-2xl border border-sage-border p-5 shadow-sm">
+            <div class="text-2xl mb-2">{item.icon}</div>
+            <h3 class="font-display text-lg font-semibold text-forest-deep" data-en={item.enT} data-hi={item.hiT}>{item.enT}</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed" data-en={item.enD} data-hi={item.hiD}>{item.enD}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Portals Directory -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-terracotta mb-2" data-en="Official Sources Only" data-hi="केवल आधिकारिक सरकारी पोर्टल">
+          Official Sources Only
+        </p>
+        <h2 class="font-display text-3xl font-semibold text-forest-deep" data-en="Bookmark these official Jharkhand portals" data-hi="इन आधिकारिक वेबसाइटों को बुकमार्क करें">
+          Bookmark these official Jharkhand portals
+        </h2>
+      </div>
+      <a href="/facts" class="neu-pill px-5 py-2 rounded-full text-xs font-semibold text-forest self-start sm:self-auto" data-en="Open Jharkhand Kosh (GK) →" data-hi="झारखंड कोष (GK) खोलें →">
+        Open Jharkhand Kosh (GK) →
+      </a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {officialPortals.map((p) => (
+        <a href={p.url} target="_blank" rel="noopener noreferrer" class="neu-card rounded-2xl p-5 flex items-start justify-between gap-3 group">
+          <div>
+            <h3 class="font-display text-lg font-semibold text-forest-deep group-hover:text-canopy transition-colors" data-en={p.name} data-hi={p.nameHi}>{p.name}</h3>
+            <p class="text-xs text-muted mt-1" data-en={p.role} data-hi={p.roleHi}>{p.role}</p>
+            <p class="text-[11px] font-mono text-forest mt-2 truncate">{p.url.replace(/^https?:\/\//, '')}</p>
+          </div>
+          <span class="text-terracotta text-sm shrink-0">↗</span>
+        </a>
+      ))}
+    </div>
+    <p class="text-xs text-muted mt-6 leading-relaxed" data-en="Honest Disclaimer: Jharohar is an independent educational & discovery platform, NOT an official government website. Dates, vacancies, and fees can change — always verify final signed PDFs on the respective *.gov.in / *.nic.in portal before applying." data-hi="स्पष्ट अस्वीकरण: झरोहर एक स्वतंत्र शैक्षिक वेबसाइट है, यह कोई सरकारी पोर्टल नहीं है। आवेदन से पहले हमेशा संबंधित *.gov.in / *.nic.in वेबसाइट पर आधिकारिक PDF जांचें।">
+      Honest Disclaimer: Jharohar is an independent educational &amp; discovery platform, NOT an official government website. Dates, vacancies, and fees can change — always verify final signed PDFs on the respective *.gov.in / *.nic.in portal before applying.
+    </p>
+  </section>
+
+  <script>
+    const TRACK_KEY = 'ej_exam_track_v1';
+    const searchEl = document.getElementById('exam-search') as HTMLInputElement | null;
+    const statusPills = Array.from(document.querySelectorAll<HTMLButtonElement>('.exam-status-pill'));
+    const levelPills = Array.from(document.querySelectorAll<HTMLButtonElement>('.exam-level-pill'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.exam-card'));
+    const countEl = document.getElementById('exam-count');
+    let activeStatus = '';
+    let activeLevel = '';
+
+    const getSaved = (): Record<string, boolean> => {
+      try { return JSON.parse(localStorage.getItem(TRACK_KEY) || '{}'); } catch { return {}; }
+    };
+
+    function syncTrackBtns() {
+      const saved = getSaved();
+      const hi = document.documentElement.lang === 'hi';
+      document.querySelectorAll<HTMLButtonElement>('.exam-track-btn').forEach((btn) => {
+        const slug = btn.dataset.trackSlug || '';
+        const on = !!saved[slug];
+        btn.classList.toggle('neu-pill-active', on);
+        btn.textContent = on ? (hi ? '★ सेव है' : '★ Saved') : (hi ? '☆ सेव करें' : '☆ Save');
+      });
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('.exam-track-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const slug = btn.dataset.trackSlug || '';
+        const saved = getSaved();
+        if (saved[slug]) delete saved[slug];
+        else saved[slug] = true;
+        try { localStorage.setItem(TRACK_KEY, JSON.stringify(saved)); } catch {}
+        syncTrackBtns();
+      });
+    });
+
+    function applyFilter() {
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      const hi = document.documentElement.lang === 'hi';
+      if (searchEl) {
+        searchEl.placeholder = hi ? (searchEl.dataset.hiPh || '') : (searchEl.dataset.enPh || '');
+      }
+      statusPills.forEach((p) => {
+        const on = (p.dataset.status || '') === activeStatus;
+        p.classList.toggle('neu-pill-active', on);
+        p.classList.toggle('text-ink/85', !on);
+      });
+      levelPills.forEach((p) => {
+        const on = (p.dataset.level || '') === activeLevel;
+        p.classList.toggle('neu-pill-active', on);
+        p.classList.toggle('text-ink/80', !on);
+      });
+      let shown = 0;
+      cards.forEach((c) => {
+        const ok =
+          (!activeStatus || c.dataset.status === activeStatus) &&
+          (!activeLevel || c.dataset.level === activeLevel) &&
+          (!q || (c.dataset.search || '').includes(q));
+        c.classList.toggle('hidden', !ok);
+        if (ok) shown++;
+      });
+      if (countEl) {
+        countEl.textContent = hi ? `${shown} परीक्षाएं दिख रही हैं` : `Showing ${shown} of ${cards.length} exams`;
+      }
+      syncTrackBtns();
+    }
+
+    statusPills.forEach((p) => p.addEventListener('click', () => { activeStatus = p.dataset.status || ''; applyFilter(); }));
+    levelPills.forEach((p) => p.addEventListener('click', () => { activeLevel = p.dataset.level || ''; applyFilter(); }));
+    searchEl?.addEventListener('input', applyFilter);
+    window.addEventListener('ej-lang-changed', applyFilter);
+    applyFilter();
+  </script>
+</BaseLayout>
