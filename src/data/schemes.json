@@ -1,0 +1,234 @@
+{
+  "lastChecked": "2027-01-02",
+  "lastCheckedLabel": "02 Jan 2027",
+  "lastCheckedLabelHi": "02 जनवरी 2027",
+  "helpline": "181 (Jharkhand Mukhyamantri Jan Samvad)",
+  "helplineHi": "181 (झारखंड मुख्यमंत्री जन संवाद हेल्पलाइन)",
+  "schemes": [
+    {
+      "slug": "maiya-samman-yojana",
+      "rank": 1,
+      "category": "Women",
+      "categoryHi": "महिला सशक्तिकरण",
+      "badge": "Trending · DBT",
+      "badgeHi": "ट्रेंडिंग · DBT",
+      "name": "Jharkhand Mukhyamantri Maiya Samman Yojana (JMMSY)",
+      "nameHi": "झारखंड मुख्यमंत्री मंईयां सम्मान योजना (JMMSY)",
+      "department": "Women, Child Development & Social Security Dept.",
+      "departmentHi": "महिला, बाल विकास एवं सामाजिक सुरक्षा विभाग",
+      "benefit": "Monthly DBT support (base ₹1,000/mo on myScheme; recent Dec 2026 cycles reported at ₹2,500/mo — verify latest circular)",
+      "benefitHi": "मासिक DBT सहायता (मूल ₹1,000/माह; दिसंबर 2026 अपडेट में ₹2,500/माह रिपोर्ट — आधिकारिक परिपत्र जांचें)",
+      "summary": "Flagship direct benefit transfer scheme strengthening financial security for eligible women beneficiaries across all 24 districts of Jharkhand, credited directly to Aadhaar-linked bank accounts.",
+      "summaryHi": "झारखंड के सभी 24 जिलों की पात्र महिलाओं को आर्थिक संबल देने हेतु आधार-लिंक बैंक खाते में सीधी मासिक राशि हस्तांतरित करने वाली प्रमुख राज्य योजना।",
+      "eligibility": "Eligible women residents of Jharkhand per Dept. rules; Aadhaar & bank passbook verification required (rural: BDO / Panchayat camp, urban: Zonal Officer / Anganwadi).",
+      "eligibilityHi": "विभागीय नियम अनुसार झारखंड की पात्र महिला निवासी; आधार व बैंक खाता सत्यापन आवश्यक (ग्रामीण: BDO/पंचायत शिविर, शहरी: अंचल/आंगनबाड़ी)।",
+      "officialUrl": "https://mmmsy.jharkhand.gov.in/",
+      "officialLabel": "MMMSY Official Portal",
+      "docs": [
+        { "label": "Official MMMSY Portal", "labelHi": "आधिकारिक MMMSY पोर्टल", "url": "https://mmmsy.jharkhand.gov.in/", "type": "PORTAL" },
+        { "label": "myScheme Official Profile (JMMSY)", "labelHi": "myScheme आधिकारिक विवरण", "url": "https://www.myscheme.gov.in/schemes/jmmsy", "type": "GUIDE" }
+      ],
+      "relatedLinks": [
+        { "label": "All 24 Districts (Apply Locally)", "labelHi": "सभी 24 जिले (स्थानीय जानकारी)", "href": "/districts" },
+        { "label": "Active Jharkhand Exams", "labelHi": "सक्रिय झारखंड परीक्षाएं", "href": "/exams" }
+      ]
+    },
+    {
+      "slug": "guruji-student-credit-card",
+      "rank": 2,
+      "category": "Students",
+      "categoryHi": "छात्र व शिक्षा",
+      "badge": "Student Loan · 4%",
+      "badgeHi": "शिक्षा ऋण · 4%",
+      "name": "Guruji Student Credit Card (GSCC) Scheme",
+      "nameHi": "गुरुजी स्टूडेंट क्रेडिट कार्ड योजना (GSCC)",
+      "department": "Higher & Technical Education Dept.",
+      "departmentHi": "उच्च एवं तकनीकी शिक्षा विभाग",
+      "benefit": "Education loans up to ₹15 lakh at subsidized 4% simple interest (additional support for female students)",
+      "benefitHi": "₹15 लाख तक का शिक्षा ऋण मात्र 4% साधारण ब्याज दर पर (छात्राओं हेतु अतिरिक्त लाभ)",
+      "summary": "Helps Jharkhand students pursue diploma, undergraduate, postgraduate, and professional courses at recognised institutions without financial barriers.",
+      "summaryHi": "झारखंड के विद्यार्थियों को डिप्लोमा, स्नातक, स्नातकोत्तर एवं व्यावसायिक उच्च शिक्षा हेतु आसान व कम ब्याज पर शिक्षा ऋण उपलब्ध कराने वाली योजना।",
+      "eligibility": "Completed Class 10th & 12th in Jharkhand, age 40 years or younger at application, admitted to a recognised institution (check exact list on myScheme/state portal).",
+      "eligibilityHi": "झारखंड से 10वीं व 12वीं उत्तीर्ण, अधिकतम आयु 40 वर्ष, मान्यता प्राप्त संस्थान में प्रवेश प्राप्त (विस्तृत शर्तें myScheme पर देखें)।",
+      "officialUrl": "https://www.myscheme.gov.in/schemes/gsccs",
+      "officialLabel": "myScheme GSCC Guide",
+      "docs": [
+        { "label": "myScheme Official GSCC Page", "labelHi": "myScheme आधिकारिक विवरण", "url": "https://www.myscheme.gov.in/schemes/gsccs", "type": "GUIDE" },
+        { "label": "Jharkhand State Portal", "labelHi": "झारखंड राज्य पोर्टल", "url": "https://www.jharkhand.gov.in/", "type": "PORTAL" }
+      ],
+      "relatedLinks": [
+        { "label": "PECE Polytechnic 2027", "labelHi": "PECE पॉलिटेक्निक 2027", "href": "/exams/jceceb-polytechnic-2027" },
+        { "label": "JAC Board 2027", "labelHi": "JAC बोर्ड 2027", "href": "/exams/jac-board-2027" }
+      ]
+    },
+    {
+      "slug": "ekalyan-scholarship",
+      "rank": 3,
+      "category": "Scholarships",
+      "categoryHi": "छात्रवृत्ति",
+      "badge": "ST / SC / BC",
+      "badgeHi": "ST / SC / BC",
+      "name": "e-Kalyan Pre-Matric & Post-Matric Scholarships",
+      "nameHi": "ई-कल्याण प्री-मैट्रिक व पोस्ट-मैट्रिक छात्रवृत्ति",
+      "department": "ST, SC, Minority & Backward Class Welfare Dept.",
+      "departmentHi": "अनुसूचित जनजाति, जाति, अल्पसंख्यक व पिछड़ा वर्ग कल्याण विभाग",
+      "benefit": "Tuition fee reimbursement & annual maintenance allowance (credited via DBT to Aadhaar-seeded bank account)",
+      "benefitHi": "शिक्षण शुल्क प्रतिपूर्ति व वार्षिक भत्ता (सीधे आधार-लिंक बैंक खाते में DBT)",
+      "summary": "Jharkhand's flagship online scholarship portal covering Class 1–10 (Pre-Matric) and Class 11–12, ITI, Diploma, UG, PG & professional courses (Post-Matric) inside or outside the state.",
+      "summaryHi": "कक्षा 1–10 (प्री-मैट्रिक) तथा 11वीं–12वीं, ITI, डिप्लोमा, स्नातक, PG व व्यावसायिक पढ़ाई (राज्य के अंदर या बाहर) के लिए प्रमुख सरकारी छात्रवृत्ति पोर्टल।",
+      "eligibility": "Jharkhand domicile belonging to ST, SC, or BC category; annual family income cap up to ₹2.5 lakh for post-matric; valid JharSewa caste/income/residential certificates.",
+      "eligibilityHi": "झारखंड निवासी ST, SC या BC छात्र; पोस्ट-मैट्रिक हेतु पारिवारिक आय सीमा ₹2.5 लाख तक; वैध झारसेवा जाति, आय व आवासीय प्रमाण-पत्र आवश्यक।",
+      "officialUrl": "https://ekalyan.cgg.gov.in/",
+      "officialLabel": "e-Kalyan Official Portal",
+      "docs": [
+        { "label": "e-Kalyan Scholarship Portal", "labelHi": "ई-कल्याण आधिकारिक पोर्टल", "url": "https://ekalyan.cgg.gov.in/", "type": "PORTAL" },
+        { "label": "Jharkhand State Portal", "labelHi": "झारखंड राज्य पोर्टल", "url": "https://www.jharkhand.gov.in/", "type": "PORTAL" }
+      ],
+      "relatedLinks": [
+        { "label": "JAC 10th & 12th Board 2027", "labelHi": "JAC 10वीं व 12वीं बोर्ड 2027", "href": "/exams/jac-board-2027" },
+        { "label": "Jharkhand Kosh (ST Profile)", "labelHi": "झारखंड कोष (जनजातीय परिचय)", "href": "/facts" }
+      ]
+    },
+    {
+      "slug": "marang-gomke-overseas-scholarship",
+      "rank": 4,
+      "category": "Scholarships",
+      "categoryHi": "छात्रवृत्ति",
+      "badge": "Study Abroad",
+      "badgeHi": "विदेश अध्ययन",
+      "name": "Marang Gomke Jaipal Singh Munda Overseas Scholarship",
+      "nameHi": "मरांग गोमके जयपाल सिंह मुंडा पारदेशीय छात्रवृत्ति",
+      "department": "ST, SC, Minority & Backward Class Welfare Dept.",
+      "departmentHi": "ST, SC, अल्पसंख्यक एवं पिछड़ा वर्ग कल्याण विभाग",
+      "benefit": "Fully funded Master's / M.Phil scholarship at eligible top global / UK universities",
+      "benefitHi": "चयनित शीर्ष विदेशी / UK विश्वविद्यालयों में Master's व M.Phil हेतु पूर्णतः वित्तपोषित छात्रवृत्ति",
+      "summary": "Named after Jharkhand icon & 1928 Olympic hockey captain Jaipal Singh Munda, empowering meritorious ST, SC, Minority & BC youth of Jharkhand to pursue higher studies abroad.",
+      "summaryHi": "1928 ओलंपिक स्वर्ण विजेता कप्तान जयपाल सिंह मुंडा की स्मृति में झारखंड के मेधावी ST, SC, अल्पसंख्यक व BC युवाओं हेतु विदेश में उच्च शिक्षा की ऐतिहासिक योजना।",
+      "eligibility": "Jharkhand resident (ST/SC/Minority/BC), max age 35 years, Bachelor's degree with strong academics, and offer letter from an eligible university (check official MGOS rules).",
+      "eligibilityHi": "झारखंड निवासी (ST/SC/अल्पसंख्यक/BC), अधिकतम आयु 35 वर्ष, स्नातक डिग्री व चयनित विदेशी विश्वविद्यालय का प्रवेश प्रस्ताव।",
+      "officialUrl": "https://mgos.jharkhand.gov.in/",
+      "officialLabel": "MGOS Official Portal",
+      "docs": [
+        { "label": "Official MGOS Portal (mgos.jharkhand.gov.in)", "labelHi": "आधिकारिक MGOS पोर्टल", "url": "https://mgos.jharkhand.gov.in/", "type": "PORTAL" },
+        { "label": "myScheme Official Profile (English)", "labelHi": "myScheme विवरण (English)", "url": "https://www.myscheme.gov.in/schemes/mgjsmoss", "type": "GUIDE" },
+        { "label": "myScheme Official Profile (हिंदी)", "labelHi": "myScheme विवरण (हिंदी)", "url": "https://www.myscheme.gov.in/hi/schemes/mgjsmoss", "type": "GUIDE" }
+      ],
+      "relatedLinks": [
+        { "label": "About Jaipal Singh Munda", "labelHi": "जयपाल सिंह मुंडा का परिचय", "href": "/facts#legends" },
+        { "label": "Khunti (Home District)", "labelHi": "खूंटी (गृह जिला)", "href": "/districts/khunti" }
+      ]
+    },
+    {
+      "slug": "abua-awas-yojana",
+      "rank": 5,
+      "category": "Housing",
+      "categoryHi": "आवास योजना",
+      "badge": "3-Room House",
+      "badgeHi": "3-कमरा आवास",
+      "name": "Abua Awas Yojana (AAY)",
+      "nameHi": "अबुआ आवास योजना (AAY)",
+      "department": "Rural Development Dept., Govt. of Jharkhand",
+      "departmentHi": "ग्रामीण विकास विभाग, झारखंड सरकार",
+      "benefit": "Financial aid (₹2 lakh in installments) to build a 3-room pucca house + kitchen (31 sq. m.) for homeless/kutcha-house families",
+      "benefitHi": "बेघर व कच्चे मकान वाले परिवारों हेतु ₹2 लाख की सहायता से 3 कमरों व रसोई वाला पक्का घर (31 वर्ग मीटर)",
+      "summary": "State-funded housing programme launched in 2023 targeting 8 lakh eligible households not covered under PMAY across Jharkhand's 24 districts.",
+      "summaryHi": "2023 में शुरू राज्य-पोषित आवास योजना, जिसका लक्ष्य PMAY से वंचित 8 लाख पात्र परिवारों को सभी 24 जिलों में पक्का आवास उपलब्ध कराना है।",
+      "eligibility": "Homeless families, kutcha house dwellers, PVTG, SC/ST/vulnerable households not already benefiting under PMAY (verified through Gram Sabha / block offices).",
+      "eligibilityHi": "बेघर, कच्चे मकान वाले, PVTG, SC/ST व वंचित परिवार जिन्हें PMAY का लाभ नहीं मिला (ग्राम सभा व प्रखंड स्तर पर सत्यापन)।",
+      "officialUrl": "https://www.myscheme.gov.in/schemes/aay",
+      "officialLabel": "myScheme AAY Official Guide",
+      "docs": [
+        { "label": "myScheme Official AAY Guide", "labelHi": "myScheme आधिकारिक विवरण", "url": "https://www.myscheme.gov.in/schemes/aay", "type": "GUIDE" },
+        { "label": "Jharkhand State Portal", "labelHi": "झारखंड राज्य पोर्टल", "url": "https://www.jharkhand.gov.in/", "type": "PORTAL" }
+      ],
+      "relatedLinks": [
+        { "label": "Browse All 24 Districts", "labelHi": "सभी 24 जिले देखें", "href": "/districts" }
+      ]
+    },
+    {
+      "slug": "birsa-harit-gram-yojana",
+      "rank": 6,
+      "category": "Farmers",
+      "categoryHi": "किसान व आजीविका",
+      "badge": "Rural · Eco",
+      "badgeHi": "ग्रामीण · हरियाली",
+      "name": "Birsa Harit Gram Yojana (BHGY)",
+      "nameHi": "बिरसा हरित ग्राम योजना (BHGY)",
+      "department": "Rural Development Dept., Govt. of Jharkhand",
+      "departmentHi": "ग्रामीण विकास विभाग, झारखंड सरकार",
+      "benefit": "Orchard-based plantation (mango, guava, timber/fodder), wage employment & 3-year maintenance support",
+      "benefitHi": "फलदार बागवानी (आम, अमरूद आदि), ग्रामीण रोजगार एवं 3 वर्ष तक रखरखाव सहायता",
+      "summary": "Flagship afforestation & rural livelihood scheme encouraging orchard-based incomes on common/private land while boosting Jharkhand's green cover.",
+      "summaryHi": "हरियाली बढ़ाने के साथ ग्रामीण परिवारों की स्थायी आय हेतु फलदार पौधारोपण व बागवानी को प्रोत्साहित करने वाली योजना।",
+      "eligibility": "SC/ST, PVTG, BPL, small/marginal farmers, women-headed households with MGNREGA job card; apply via Gram Panchayat & Gram Sabha.",
+      "eligibilityHi": "SC/ST, PVTG, BPL, छोटे/सीमांत किसान, महिला-प्रधान परिवार (MGNREGA जॉब कार्ड धारक); ग्राम पंचायत व ग्राम सभा के माध्यम से आवेदन।",
+      "officialUrl": "https://www.myscheme.gov.in/schemes/bhgy",
+      "officialLabel": "myScheme BHGY Guide",
+      "docs": [
+        { "label": "myScheme Official BHGY Guide", "labelHi": "myScheme आधिकारिक विवरण", "url": "https://www.myscheme.gov.in/schemes/bhgy", "type": "GUIDE" },
+        { "label": "UMANG Official Scheme Page", "labelHi": "UMANG आधिकारिक पेज", "url": "https://web.umang.gov.in/landing/scheme/detail/bhgy.html", "type": "PORTAL" }
+      ],
+      "relatedLinks": [
+        { "label": "About Bhagwan Birsa Munda", "labelHi": "भगवान बिरसा मुंडा के बारे में", "href": "/facts#legends" },
+        { "label": "Forests & Wildlife Guide", "labelHi": "वन एवं वन्यजीव गाइड", "href": "/categories/wildlife" }
+      ]
+    },
+    {
+      "slug": "krishi-rin-mafi-yojana",
+      "rank": 7,
+      "category": "Farmers",
+      "categoryHi": "किसान व आजीविका",
+      "badge": "Agriculture",
+      "badgeHi": "कृषि",
+      "name": "Jharkhand Krishi Rin Mafi Yojana (JKRMY)",
+      "nameHi": "झारखंड कृषि ऋण माफी योजना (JKRMY)",
+      "department": "Agriculture, Animal Husbandry & Co-operative Dept.",
+      "departmentHi": "कृषि, पशुपालन एवं सहकारिता विभाग",
+      "benefit": "Agricultural loan waiver support per official bank guidelines & annual policy circulars",
+      "benefitHi": "आधिकारिक बैंक दिशानिर्देश व विभागीय परिपत्र अनुसार कृषि ऋण माफी सहायता",
+      "summary": "Official relief portal outlining objectives, eligibility criteria, exclusions, and bank verification procedures for eligible Jharkhand farmers.",
+      "summaryHi": "झारखंड के पात्र किसानों के लिए ऋण माफी के उद्देश्य, पात्रता, अपवाद व बैंक सत्यापन प्रक्रिया से संबंधित आधिकारिक पोर्टल।",
+      "eligibility": "Standard short-term crop loan holders from Jharkhand fulfilling dept. criteria — verify latest waiver cap and e-KYC steps on jkrmy.jharkhand.gov.in.",
+      "eligibilityHi": "झारखंड के पात्र अल्पकालिक फसल ऋण धारक — नवीनतम सीमा व e-KYC प्रक्रिया jkrmy.jharkhand.gov.in पर जांचें।",
+      "officialUrl": "https://jkrmy.jharkhand.gov.in/",
+      "officialLabel": "JKRMY Official Portal",
+      "docs": [
+        { "label": "Official JKRMY Portal", "labelHi": "आधिकारिक JKRMY पोर्टल", "url": "https://jkrmy.jharkhand.gov.in/", "type": "PORTAL" },
+        { "label": "Paddy Procurement (Uparjan Portal)", "labelHi": "धान अधिप्राप्ति (उपार्जन पोर्टल)", "url": "https://uparjan.jharkhand.gov.in/", "type": "PORTAL" }
+      ],
+      "relatedLinks": [
+        { "label": "All 24 Districts", "labelHi": "सभी 24 जिले", "href": "/districts" }
+      ]
+    },
+    {
+      "slug": "jharkhand-citizen-services",
+      "rank": 8,
+      "category": "Services",
+      "categoryHi": "नागरिक सेवाएं",
+      "badge": "Essential Portal",
+      "badgeHi": "आवश्यक सेवा",
+      "name": "Jharkhand State Services, Ration (PDS) & Helpline 181",
+      "nameHi": "झारखंड नागरिक सेवाएं, राशन (PDS) व हेल्पलाइन 181",
+      "department": "Govt. of Jharkhand Official Portals",
+      "departmentHi": "झारखंड सरकार आधिकारिक पोर्टल",
+      "benefit": "Access PDS ration records, Forest dept. updates, state notifications & Mukhyamantri Jan Samvad grievance helpline 181",
+      "benefitHi": "राशन (SMART-PDS), वन विभाग अपडेट, सरकारी सूचनाएं और मुख्यमंत्री जन संवाद हेल्पलाइन 181",
+      "summary": "Keep essential Jharkhand citizen portals bookmarked in one clean place — useful for exam certificates, scholarship e-KYC, ration cards, and district services.",
+      "summaryHi": "परीक्षा प्रमाण-पत्र, छात्रवृत्ति e-KYC, राशन कार्ड व जिला सेवाओं के लिए झारखंड के सभी प्रमुख सरकारी पोर्टल एक ही जगह।",
+      "eligibility": "Open to all residents of Jharkhand (visit Pragya Kendra / JharSewa for offline assistance).",
+      "eligibilityHi": "झारखंड के सभी नागरिकों के लिए उपलब्ध (ऑफलाइन सहायता हेतु नज़दीकी प्रज्ञा केंद्र / झारसेवा जाएं)।",
+      "officialUrl": "https://www.jharkhand.gov.in/",
+      "officialLabel": "Jharkhand State Portal",
+      "docs": [
+        { "label": "Jharkhand State Portal (jharkhand.gov.in)", "labelHi": "झारखंड राज्य पोर्टल", "url": "https://www.jharkhand.gov.in/", "type": "PORTAL" },
+        { "label": "SMART-PDS Ration Portal", "labelHi": "SMART-PDS राशन पोर्टल", "url": "https://smartpds.jharkhand.gov.in/", "type": "PORTAL" },
+        { "label": "Forest & Climate Dept. Portal", "labelHi": "वन एवं पर्यावरण विभाग", "url": "https://forest.jharkhand.gov.in/", "type": "PORTAL" },
+        { "label": "Urban Municipal Services (SUDA)", "labelHi": "नगर निकाय सेवाएं (SUDA)", "url": "https://municipalservices.jharkhand.gov.in/", "type": "PORTAL" }
+      ],
+      "relatedLinks": [
+        { "label": "Active Jharkhand Exams", "labelHi": "सक्रिय झारखंड परीक्षाएं", "href": "/exams" },
+        { "label": "JTDC & Govt Stays", "labelHi": "JTDC व सरकारी आवास", "href": "/stays" }
+      ]
+    }
+  ]
+}

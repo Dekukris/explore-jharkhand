@@ -255,6 +255,54 @@ const gmapsUrl = district.hqCoords
     </section>
   )}
 
+  <!-- Interconnected Curated Trip Ideas (Ranchi 1-Day, Couples, Best Right Now) -->
+  {['ranchi', 'ramgarh', 'east-singhbhum', 'latehar', 'giridih', 'dumka'].includes(district.slug) && (() => {
+    const mapLinks: Record<string, Array<{ href: string; en: string; hi: string; tagEn: string; tagHi: string }>> = {
+      ranchi: [
+        { href: '/collections/ranchi-one-day', en: 'Ranchi in 1 Day — Complete Route', hi: '1 दिन में रांची — पूरा रूट प्लान', tagEn: 'Express Itinerary', tagHi: '1-दिवसीय योजना' },
+        { href: '/collections/couples-ranchi', en: 'Best Places for Couples in Ranchi', hi: 'रांची में कपल्स के लिए सर्वश्रेष्ठ स्थान', tagEn: 'Couples Guide', tagHi: 'कपल्स गाइड' },
+      ],
+      ramgarh: [
+        { href: '/collections/couples-ramgarh', en: 'Best Places for Couples in Ramgarh', hi: 'रामगढ़ में कपल्स के लिए सर्वश्रेष्ठ स्थान', tagEn: 'Couples Guide', tagHi: 'कपल्स गाइड' },
+        { href: '/collections/best-now-winter', en: 'Best Places to Visit Right Now (Jan 2027)', hi: 'अभी (जनवरी 2027) घूमने योग्य स्थल', tagEn: 'Seasonal Pick', tagHi: 'मौसमी पसंद' },
+      ],
+      'east-singhbhum': [
+        { href: '/collections/couples-jamshedpur', en: 'Best Places for Couples in Jamshedpur', hi: 'जमशेदपुर में कपल्स के लिए सर्वश्रेष्ठ स्थान', tagEn: 'Couples Guide', tagHi: 'कपल्स गाइड' },
+        { href: '/collections/best-now-winter', en: 'Best Places to Visit Right Now (Jan 2027)', hi: 'अभी (जनवरी 2027) घूमने योग्य स्थल', tagEn: 'Seasonal Pick', tagHi: 'मौसमी पसंद' },
+      ],
+      latehar: [
+        { href: '/collections/best-now-winter', en: 'Best Places Right Now (Netarhat & Betla)', hi: 'अभी घूमने योग्य (नेतरहाट व बेतला)', tagEn: 'Winter Peak', tagHi: 'शीतकाल पसंद' },
+      ],
+      giridih: [
+        { href: '/collections/best-now-winter', en: 'Best Places Right Now (Parasnath Winter Trek)', hi: 'अभी घूमने योग्य (पारसनाथ यात्रा)', tagEn: 'Winter Peak', tagHi: 'शीतकाल पसंद' },
+      ],
+      dumka: [
+        { href: '/collections/best-now-winter', en: 'Best Places Right Now (Maluti Temples)', hi: 'अभी घूमने योग्य (मलुती मंदिर)', tagEn: 'Winter Peak', tagHi: 'शीतकाल पसंद' },
+      ],
+    };
+    const items = mapLinks[district.slug] || [];
+    return (
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <div class="rounded-3xl bg-[#F4F8F2] border border-forest/20 p-6 sm:p-7">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta mb-3" data-en={`Curated Guides Featuring ${district.name}`} data-hi={`${district.nameHi || district.name} से जुड़े विशेष गाइड`}>
+            Curated Guides Featuring {district.name}
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {items.map((it) => (
+              <a href={it.href} class="rounded-2xl bg-white border border-sage-border hover:border-forest hover:shadow-md p-5 flex items-center justify-between gap-4 transition-all group">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sage text-forest uppercase tracking-[0.08em]" data-en={it.tagEn} data-hi={it.tagHi}>{it.tagEn}</span>
+                  <h3 class="font-display text-xl font-semibold text-forest-deep group-hover:text-canopy mt-1.5" data-en={it.en} data-hi={it.hi}>{it.en}</h3>
+                </div>
+                <span class="text-forest font-bold shrink-0 group-hover:translate-x-1 transition-transform">→</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  })()}
+
   <!-- Curated Destination Cards -->
   {places.length > 0 && (
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-4">

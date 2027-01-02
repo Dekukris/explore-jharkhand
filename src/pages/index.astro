@@ -13,8 +13,12 @@ import districtsData from '../data/districts.json';
 import foodData from '../data/food.json';
 import examsData from '../data/exams.json';
 import factsData from '../data/facts.json';
+import schemesData from '../data/schemes.json';
+import collectionsData from '../data/collections.json';
 
 const topExams = examsData.exams.slice(0, 4);
+const topSchemes = schemesData.schemes.slice(0, 4);
+const curatedCols = collectionsData.collections;
 const spotlightFacts = factsData.amazingFacts.slice(0, 3);
 const allDistricts = districtsData.districts;
 const foodDistrictList = [...new Set(foodData.eateries.map((e) => e.district))]
@@ -148,6 +152,29 @@ const searchItems = [
     subHi: l.tagHi,
     href: `/facts#legends`,
     keywords: `${l.name} ${l.nameHi} ${l.tag} legend history gk facts`,
+  })),
+  ...schemesData.schemes.map((s) => ({
+    type: 'SCHEME',
+    typeHi: 'योजना',
+    badgeClass: 'bg-[#F3E8FF] text-[#6B21A8]',
+    title: s.name,
+    titleHi: s.nameHi,
+    sub: `${s.category} · ${s.badge}`,
+    subHi: `${s.categoryHi} · ${s.badgeHi}`,
+    href: '/schemes',
+    keywords: `${s.name} ${s.nameHi} ${s.category} yojana scheme policy`,
+  })),
+  ...collectionsData.collections.map((c) => ({
+    type: 'GUIDE',
+    typeHi: 'ट्रिप गाइड',
+    badgeClass: 'bg-[#FCE7F3] text-[#9D174D]',
+    title: c.title,
+    titleHi: c.titleHi,
+    sub: `${c.tag} · ${c.bestWindow}`,
+    subHi: `${c.tagHi} · ${c.bestWindowHi}`,
+    href: `/collections/${c.slug}`,
+    image: c.heroImage,
+    keywords: `${c.title} ${c.titleHi} ${c.tag} couple ranchi ramgarh jamshedpur 1 day winter best now`,
   })),
 ];
 
@@ -579,6 +606,90 @@ const categoryCounts = categories.map((c) => ({
           <span data-en="Open Full Jharkhand Kosh" data-hi="पूरा झारखंड कोष खोलें">Open Full Jharkhand Kosh</span>
           <span aria-hidden="true">→</span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Phase 2 Bento: Best Places Now & Couples Guides + Trending Govt Schemes -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-2">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch reveal">
+      <!-- Left: Curated Trips (Best Now, Ranchi 1-Day, Couples!) -->
+      <div class="lg:col-span-7 neu-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta" data-en="Hand-Picked · January 2027" data-hi="विशेष चयन · जनवरी 2027">
+              Hand-Picked · January 2027
+            </p>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1" data-en="Best Now, 1-Day & Couples Guides" data-hi="अभी घूमने योग्य, 1-दिन व कपल्स गाइड">
+              Best Now, 1-Day &amp; Couples Guides
+            </h2>
+          </div>
+          <a href="/collections" class="neu-btn-primary px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap self-start shrink-0" data-en="All 5 Guides →" data-hi="सभी 5 गाइड →">
+            All 5 Guides →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          {curatedCols.map((c, idx) => (
+            <a
+              href={`/collections/${c.slug}`}
+              class:list={[
+                'rounded-2xl overflow-hidden border border-sage-border bg-white hover:border-forest hover:shadow-md transition-all flex group',
+                idx === 0 ? 'sm:col-span-2 flex-col sm:flex-row' : 'flex-col',
+              ]}
+            >
+              <div class:list={['relative bg-mist overflow-hidden shrink-0', idx === 0 ? 'sm:w-48 aspect-[16/10] sm:aspect-auto' : 'aspect-[16/9]']}>
+                <img src={c.heroImage} alt={c.title} loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              </div>
+              <div class="p-3.5 flex flex-col justify-between gap-1.5 min-w-0 flex-1">
+                <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-terracotta truncate" data-en={c.tag} data-hi={c.tagHi}>{c.tag}</span>
+                <h3 class="font-display text-base font-semibold text-forest-deep group-hover:text-canopy leading-snug" data-en={c.title} data-hi={c.titleHi}>{c.title}</h3>
+                <span class="text-[11px] font-semibold text-forest" data-en={`${c.spots.length} stops · Open →`} data-hi={`${c.spots.length} स्थल · देखें →`}>{c.spots.length} stops · Open →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right: Trending Govt Schemes & Policies -->
+      <div class="lg:col-span-5 neu-surface rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-terracotta" data-en="Trending · Citizen Portals" data-hi="ट्रेंडिंग · सरकारी योजनाएं">
+              Trending · Citizen Portals
+            </p>
+            <h2 class="font-display text-2xl sm:text-3xl font-semibold text-forest-deep mt-1" data-en="Govt Schemes & Policies" data-hi="योजनाएं व छात्रवृत्ति">
+              Govt Schemes &amp; Policies
+            </h2>
+          </div>
+          <a href="/schemes" class="neu-pill px-4 py-2 rounded-full text-xs font-semibold text-forest whitespace-nowrap self-start shrink-0" data-en="All 8 →" data-hi="सभी 8 →">
+            All 8 →
+          </a>
+        </div>
+
+        <div class="space-y-2.5 flex-1">
+          {topSchemes.map((s) => (
+            <div class="rounded-2xl bg-white border border-sage-border hover:border-forest/45 transition-all p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 mb-0.5">
+                  <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-[#F3E8FF] text-[#6B21A8]" data-en={s.badge} data-hi={s.badgeHi}>{s.badge}</span>
+                </div>
+                <a href="/schemes" class="font-display text-[15px] font-semibold text-forest-deep hover:text-canopy leading-snug block truncate" data-en={s.name} data-hi={s.nameHi}>
+                  {s.name}
+                </a>
+                <p class="text-[11px] text-muted truncate" data-en={s.category} data-hi={s.categoryHi}>{s.category}</p>
+              </div>
+              <a href={s.officialUrl} target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl bg-mist hover:bg-forest hover:text-white text-forest text-[11px] font-bold shrink-0 transition-colors" data-en="Portal ↗" data-hi="पोर्टल ↗">
+                Portal ↗
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <div class="pt-3 border-t border-sage-border/75 flex items-center justify-between text-xs">
+          <span class="text-muted" data-en="Helpline: 181 (Jan Samvad)" data-hi="हेल्पलाइन: 181 (जन संवाद)">Helpline: 181 (Jan Samvad)</span>
+          <a href="/schemes" class="font-bold text-forest hover:text-terracotta transition-colors" data-en="Open Schemes Hub →" data-hi="सभी योजनाएं देखें →">Open Schemes Hub →</a>
+        </div>
       </div>
     </div>
   </section>

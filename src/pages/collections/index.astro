@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import collectionsData from '../../data/collections.json';
+
+const { collections } = collectionsData;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Curated Jharkhand Trip Ideas — Best Places Now, Ranchi 1-Day & Couples Guides',
+  description: 'Hand-picked bilingual itineraries across Jharkhand: best places to visit right now (January 2027), Ranchi in 1 Day, and romantic couples guides for Ranchi, Ramgarh, and Jamshedpur.',
+  url: 'https://jharohar.pages.dev/collections/',
+  inLanguage: ['en-IN', 'hi-IN'],
+};
+---
+
+<BaseLayout
+  title="Best Places Now, Ranchi 1-Day & Couples Guides"
+  description="Explore curated Jharkhand itineraries: Best Places to Visit Right Now (Jan 2027), Ranchi in 1 Day, and Best Places for Couples in Ranchi, Ramgarh & Jamshedpur."
+  ogImage="/images/destinations/patratu-valley.jpg"
+  jsonLd={jsonLd}
+>
+  <section class="pt-28 pb-12 bg-gradient-to-b from-forest-deep to-[#1D4230] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-white/75 mb-4">
+        <a href="/" class="hover:text-white underline-offset-2 hover:underline" data-i18n="nav.home">Home</a>
+        <span>/</span>
+        <span class="text-white font-semibold" data-en="Curated Trip Ideas" data-hi="चुनिंदा यात्रा गाइड">Curated Trip Ideas</span>
+      </nav>
+      <p class="inline-block px-3.5 py-1 rounded-full bg-white/14 border border-white/25 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5D6AA] mb-4" data-en="Hand-Picked · Interconnected Routes" data-hi="विशेष चयन · जुड़े हुए रूट प्लान">
+        Hand-Picked · Interconnected Routes
+      </p>
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-tight max-w-4xl" data-en="Best Places Now, 1-Day & Couples Guides" data-hi="अभी घूमने योग्य, 1-दिन रांची व कपल्स गाइड">
+        Best Places Now, 1-Day &amp; Couples Guides
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-white/82 max-w-2xl leading-relaxed" data-en="Ready-to-follow plans tailored for January 2027, quick one-day Ranchi trips, and peaceful scenic getaways for couples in Ranchi, Ramgarh & Jamshedpur." data-hi="जनवरी 2027 के मौसम, रांची में 1 दिन की यात्रा और रांची, रामगढ़ व जमशेदपुर में कपल्स के लिए सुरक्षित व खूबसूरत स्थानों की पूरी सूची।">
+        Ready-to-follow plans tailored for January 2027, quick one-day Ranchi trips, and peaceful scenic getaways for couples in Ranchi, Ramgarh &amp; Jamshedpur.
+      </p>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {collections.map((c, idx) => (
+        <a
+          href={`/collections/${c.slug}`}
+          class:list={[
+            'editorial-card rounded-3xl overflow-hidden flex flex-col group',
+            idx === 0 ? 'md:col-span-2 lg:col-span-2' : '',
+          ]}
+        >
+          <div class:list={['relative overflow-hidden bg-mist', idx === 0 ? 'aspect-[16/8]' : 'aspect-[16/10]']}>
+            <img src={c.heroImage} alt={c.title} loading={idx === 0 ? 'eager' : 'lazy'} class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-transparent to-transparent" />
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/95 text-forest shadow-sm" data-en={c.tag} data-hi={c.tagHi}>
+              {c.tag}
+            </span>
+            <span class="absolute bottom-3.5 left-4 right-4 text-xs font-medium text-white/90" data-en={`${c.spots.length} Curated Stops · ${c.budget}`} data-hi={`${c.spots.length} चुनिंदा स्थान · ${c.budgetHi}`}>
+              {c.spots.length} Curated Stops · {c.budget}
+            </span>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <h2 class="font-display text-2xl font-semibold text-forest-deep group-hover:text-canopy transition-colors leading-snug" data-en={c.title} data-hi={c.titleHi}>
+              {c.title}
+            </h2>
+            <p class="text-sm text-muted leading-relaxed mt-2 flex-1" data-en={c.subtitle} data-hi={c.subtitleHi}>
+              {c.subtitle}
+            </p>
+            <div class="pt-4 mt-4 border-t border-sage-border/80 flex items-center justify-between text-xs font-semibold">
+              <span class="text-terracotta" data-en={c.bestWindow} data-hi={c.bestWindowHi}>{c.bestWindow}</span>
+              <span class="text-forest group-hover:translate-x-0.5 transition-transform" data-en="Open Guide →" data-hi="गाइड खोलें →">Open Guide →</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,479 @@
+{
+  "collections": [
+    {
+      "slug": "best-now-winter",
+      "tag": "Seasonal Pick · January 2027",
+      "tagHi": "मौसमी पसंद · जनवरी 2027",
+      "title": "Best Places to Visit in Jharkhand Right Now",
+      "titleHi": "अभी (जनवरी 2027) घूमने के लिए झारखंड के सर्वश्रेष्ठ स्थल",
+      "subtitle": "Peak winter brings crisp blue skies, open wildlife safaris, clear safe waterfalls, and glowing morning mist across the Chotanagpur Plateau.",
+      "subtitleHi": "जनवरी की सुहावनी ठंड में साफ नीला आसमान, खुले वन्यजीव सफारी, सुरक्षित जलप्रपात और पठारी सुबह की धुंध देखने का सबसे अच्छा समय है।",
+      "heroImage": "/images/destinations/netarhat-pine.jpg",
+      "bestWindow": "Jan – Mid Feb (Winter Peak)",
+      "bestWindowHi": "जनवरी – मध्य फरवरी (सर्वोत्तम शीतकाल)",
+      "budget": "₹900 – ₹2,800 / day (approx.)",
+      "budgetHi": "₹900 – ₹2,800 / दिन (अनुमानित)",
+      "idealFor": "Friends, Families, Couples & Solo Travelers",
+      "idealForHi": "दोस्त, परिवार, कपल्स व सोलो यात्री",
+      "intro": "January is arguably Jharkhand's cleanest travel window — Betla National Park safaris are open with crisp visibility, Netarhat's dawn sunrises shine through pine silhouettes, and Ranchi's waterfalls stay calm and safe for photography.",
+      "introHi": "जनवरी झारखंड घूमने का सबसे खूबसूरत समय माना जाता है — बेतला में सफारी खुली रहती है, नेतरहाट का सूर्योदय अद्भुत दिखता है और रांची के झरनों पर पिकनिक व फोटोग्राफी के लिए शांत माहौल मिलता है।",
+      "spots": [
+        {
+          "name": "Netarhat (Queen of Chotanagpur)",
+          "nameHi": "नेतरहाट (छोटानागपुर की रानी)",
+          "note": "Carry warm thermals for dawn sunrise at Magnolia Point & Upper Ghaghri pine roads.",
+          "noteHi": "मंगनोलिया पॉइंट सूर्योदय व देवदार सड़कों के लिए गर्म कपड़े जरूर रखें।",
+          "href": "/destinations/netarhat",
+          "districtHref": "/districts/latehar",
+          "districtLabel": "Latehar",
+          "districtLabelHi": "लातेहार",
+          "image": "/images/destinations/netarhat.jpg",
+          "mapsQuery": "Netarhat Jharkhand"
+        },
+        {
+          "name": "Betla National Park",
+          "nameHi": "बेतला राष्ट्रीय उद्यान",
+          "note": "Prime open-jeep morning safari window with crisp winter visibility across sal forests.",
+          "noteHi": "साल वनों में सुबह की ओपन-जीप सफारी व वन्यजीव देखने के लिए सर्वश्रेष्ठ मौसम।",
+          "href": "/destinations/betla-national-park",
+          "districtHref": "/districts/latehar",
+          "districtLabel": "Latehar",
+          "districtLabelHi": "लातेहार",
+          "image": "/images/destinations/betla-national-park.jpg",
+          "mapsQuery": "Betla National Park Jharkhand"
+        },
+        {
+          "name": "Patratu Valley & Dam",
+          "nameHi": "पतरातू घाटी एवं डैम",
+          "note": "Iconic winding ghat drive from Ranchi/Ramgarh with calm reservoir views & misty golden hour.",
+          "noteHi": "रांची व रामगढ़ से शानदार घुमावदार घाट ड्राइव और डैम के किनारे सुनहरी शाम।",
+          "href": "/destinations/patratu-valley",
+          "districtHref": "/districts/ramgarh",
+          "districtLabel": "Ramgarh",
+          "districtLabelHi": "रामगढ़",
+          "image": "/images/destinations/patratu-valley.jpg",
+          "mapsQuery": "Patratu Valley Jharkhand"
+        },
+        {
+          "name": "Parasnath Hill (Sammed Shikharji)",
+          "nameHi": "पारसनाथ पहाड़ी (सम्मेद शिखरजी)",
+          "note": "Cool winter mornings make Jharkhand's highest peak (1,365 m) climb far more comfortable.",
+          "noteHi": "सुबह की ठंडक में झारखंड की सर्वोच्च चोटी (1,365 मी.) की चढ़ाई आरामदायक रहती है।",
+          "href": "/destinations/parasnath-hill",
+          "districtHref": "/districts/giridih",
+          "districtLabel": "Giridih",
+          "districtLabelHi": "गिरिडीह",
+          "image": "/images/destinations/parasnath-hill.jpg",
+          "mapsQuery": "Parasnath Hill Jharkhand"
+        },
+        {
+          "name": "Dimna Lake & Dalma Foothills",
+          "nameHi": "डिमना झील व दलमा तलहटी",
+          "note": "Fog-kissed Dalma hills above calm waters — 13 km from Jamshedpur, peak Jan–Feb beauty.",
+          "noteHi": "जमशेदपुर से 13 किमी दूर शांत झील और कोहरे से ढकी दलमा पहाड़ियों का दृश्य।",
+          "href": "/destinations/dalma-wildlife-sanctuary",
+          "districtHref": "/districts/east-singhbhum",
+          "districtLabel": "East Singhbhum",
+          "districtLabelHi": "पूर्वी सिंहभूम",
+          "image": "/images/destinations/dimna-lake.jpg",
+          "mapsQuery": "Dimna Lake Jamshedpur"
+        },
+        {
+          "name": "Maluti Terracotta Temples",
+          "nameHi": "मलुती टेराकोटा मंदिर",
+          "note": "Sunny winter afternoons are ideal for strolling historic terracotta lanes in Dumka.",
+          "noteHi": "दुमका में ऐतिहासिक टेराकोटा मंदिरों को आराम से घूमने के लिए आदर्श धूप।",
+          "href": "/destinations/maluti-temples",
+          "districtHref": "/districts/dumka",
+          "districtLabel": "Dumka",
+          "districtLabelHi": "दुमका",
+          "image": "/images/destinations/maluti-temples.jpg",
+          "mapsQuery": "Maluti Temples Dumka Jharkhand"
+        }
+      ],
+      "tips": [
+        "Book JTDC lodges at Netarhat & Betla ahead for January weekends.",
+        "Start drives by 6:30–7:00 AM to enjoy clear plateau views and beat afternoon fog.",
+        "Pair January trips with Tusu Parab (mid-Jan) and Mage Parab cultural experiences."
+      ],
+      "tipsHi": [
+        "जनवरी के सप्ताहांत पर नेतरहाट व बेतला के JTDC आवास पहले से बुक करें।",
+        "सुबह 6:30–7:00 बजे निकलें ताकि साफ दृश्य और सुरक्षित वापसी मिल सके।",
+        "जनवरी में टुसू परब व मागे परब की जीवंत झलक भी देखें।"
+      ],
+      "related": [
+        { "label": "12-Month Season Calendar", "labelHi": "12-माह मौसम कैलेंडर", "href": "/culture#season-calendar" },
+        { "label": "JTDC & Student Stays", "labelHi": "JTDC व छात्र आवास", "href": "/stays" },
+        { "label": "Ranchi in 1 Day", "labelHi": "1 दिन में रांची", "href": "/collections/ranchi-one-day" }
+      ]
+    },
+    {
+      "slug": "ranchi-one-day",
+      "tag": "City Itinerary · Express",
+      "tagHi": "1-दिवसीय यात्रा योजना",
+      "title": "Ranchi in 1 Day — Complete One-Day Route",
+      "titleHi": "1 दिन में रांची — सर्वश्रेष्ठ घूमने का रूट",
+      "subtitle": "Waterfalls in the morning, crisp Dhuska breakfast, heritage temples by afternoon, and a memorable golden-hour sunset.",
+      "subtitleHi": "सुबह के झरने, गरमागरम धुस्का नाश्ता, दोपहर में मंदिर व विरासत और शाम को शानदार सूर्यास्त — एक ही दिन में!",
+      "heroImage": "/images/destinations/hundru-falls.jpg",
+      "bestWindow": "All Year (Peak: Oct – Feb)",
+      "bestWindowHi": "पूरे वर्ष (सर्वोत्तम: अक्टूबर – फरवरी)",
+      "budget": "₹600 – ₹1,800 (approx.)",
+      "budgetHi": "₹600 – ₹1,800 (अनुमानित)",
+      "idealFor": "First-Timers, Exam Visitors, Students & Families",
+      "idealForHi": "पहली बार आने वाले, छात्र, परीक्षा यात्री व परिवार",
+      "intro": "Short on time after an exam or business trip in Ranchi? Start early from Main Road / Station area to cover Jharkhand's iconic waterfall & heritage highlights without rushing back after dark.",
+      "introHi": "यदि रांची में किसी परीक्षा या काम से आए हैं और सिर्फ 1 दिन है, तो इस व्यावहारिक रूट से आप प्रमुख झरने, मंदिर और प्रसिद्ध भोजन का पूरा आनंद ले सकते हैं।",
+      "spots": [
+        {
+          "name": "7:30 AM · Breakfast: Local Dhuska & Ghugni",
+          "nameHi": "सुबह 7:30 · नाश्ता: धुस्का व घुघनी",
+          "note": "Start near Upper Bazar / Main Road / Lalpur for fresh hot Dhuska & tea before heading out.",
+          "noteHi": "निकलने से पहले अपर बाजार / मेन रोड / लालपुर में ताजा धुस्का और चाय का आनंद लें।",
+          "href": "/food",
+          "districtHref": "/districts/ranchi",
+          "districtLabel": "Ranchi Food",
+          "districtLabelHi": "रांची खान-पान",
+          "image": "/images/culture/dhuska.jpg",
+          "mapsQuery": "Upper Bazar Ranchi"
+        },
+        {
+          "name": "9:00 AM · Hundru Falls (98 m)",
+          "nameHi": "सुबह 9:00 · हुंडरू जलप्रपात (98 मी.)",
+          "note": "About 45 km from Ranchi — descend safely for dramatic Subarnarekha granite views (allow ~2 hrs).",
+          "noteHi": "रांची से लगभग 45 किमी दूर — सुवर्णरेखा नदी का भव्य 98 मी. झरना (लगभग 2 घंटे)।",
+          "href": "/destinations/hundru-falls",
+          "districtHref": "/districts/ranchi",
+          "districtLabel": "Ranchi",
+          "districtLabelHi": "रांची",
+          "image": "/images/destinations/hundru-falls.jpg",
+          "mapsQuery": "Hundru Falls Ranchi"
+        },
+        {
+          "name": "11:45 AM · Jonha Falls (Gautamdhara)",
+          "nameHi": "सुबह 11:45 · जोन्हा जलप्रपात (गौतमधारा)",
+          "note": "Easy to club on the Purulia Road return loop; serene wooded steps & Buddhist shrine.",
+          "noteHi": "पुरुलिया रोड वापसी रूट पर आसान ठहराव — शांत सीढ़ियां व गौतम बुद्ध मंदिर।",
+          "href": "/destinations/jonha-falls",
+          "districtHref": "/districts/ranchi",
+          "districtLabel": "Ranchi",
+          "districtLabelHi": "रांची",
+          "image": "/images/destinations/jonha-falls.jpg",
+          "mapsQuery": "Jonha Falls Ranchi"
+        },
+        {
+          "name": "2:00 PM · Lunch + Jagannath Temple (Ranchi)",
+          "nameHi": "दोपहर 2:00 · भोजन व जगन्नाथ मंदिर (रांची)",
+          "note": "Return to town for lunch, then visit the hilltop 17th-century Jagannath Temple in Dhurwa.",
+          "noteHi": "शहर लौटकर भोजन करें, फिर धुर्वा स्थित ऐतिहासिक 17वीं सदी के जगन्नाथ मंदिर के दर्शन करें।",
+          "href": "/destinations/jagannath-temple",
+          "districtHref": "/districts/ranchi",
+          "districtLabel": "Ranchi",
+          "districtLabelHi": "रांची",
+          "image": "/images/destinations/jagannath-temple.jpg",
+          "mapsQuery": "Jagannath Temple Ranchi"
+        },
+        {
+          "name": "4:45 PM · Sunset at Tagore Hill (Morabadi)",
+          "nameHi": "शाम 4:45 · टैगोर हिल सूर्यास्त (मोराबादी)",
+          "note": "Easy city-centre climb (~300 ft) with panoramic Ranchi skyline & peaceful breezes.",
+          "noteHi": "शहर के बीचो-बीच आसान चढ़ाई (~300 फीट) और पूरे रांची का मनोरम दृश्य।",
+          "href": "/destinations/tagore-hill",
+          "districtHref": "/districts/ranchi",
+          "districtLabel": "Ranchi",
+          "districtLabelHi": "रांची",
+          "image": "/images/destinations/tagore-hill.jpg",
+          "mapsQuery": "Tagore Hill Ranchi"
+        },
+        {
+          "name": "Optional Swap · Patratu Valley Drive",
+          "nameHi": "वैकल्पिक · पतरातू घाटी ड्राइव",
+          "note": "If you prefer a scenic road drive over waterfalls, head to Patratu Valley for golden hour instead!",
+          "noteHi": "यदि झरनों के बजाय खूबसूरत रोड ड्राइव पसंद हो, तो शाम पतरातू घाटी में बिताएं।",
+          "href": "/destinations/patratu-valley",
+          "districtHref": "/districts/ramgarh",
+          "districtLabel": "Ramgarh",
+          "districtLabelHi": "रामगढ़",
+          "image": "/images/destinations/patratu-valley.jpg",
+          "mapsQuery": "Patratu Valley Jharkhand"
+        }
+      ],
+      "tips": [
+        "Pick either Hundru + Jonha OR Dassam + Surya Mandir if starting after 9 AM — don't overload all 4.",
+        "Return to Ranchi city roads before sunset (around 5:30 PM in winter).",
+        "Students & exam visitors can check Ranchi IRCTC dormitory / JTDC options under Stays."
+      ],
+      "tipsHi": [
+        "यदि सुबह 9 बजे के बाद निकलें तो हुंडरू + जोन्हा या दशम + सूर्य मंदिर में से एक जोड़ी चुनें।",
+        "सर्दियों में शाम 5:30 बजे से पहले मुख्य शहर की ओर लौट आएं।",
+        "छात्र व परीक्षा यात्री ठहरने हेतु IRCTC डॉर्मिटरी व JTDC विकल्प देखें।"
+      ],
+      "related": [
+        { "label": "Ranchi Full District Guide", "labelHi": "रांची पूर्ण जिला गाइड", "href": "/districts/ranchi" },
+        { "label": "Ranchi Waterfalls Circuit", "labelHi": "रांची जलप्रपात सर्किट", "href": "/guides/ranchi-waterfalls-circuit" },
+        { "label": "Couples Places: Ranchi", "labelHi": "कपल्स स्थल: रांची", "href": "/collections/couples-ranchi" }
+      ]
+    },
+    {
+      "slug": "couples-ranchi",
+      "tag": "Couples Guide · Ranchi",
+      "tagHi": "कपल्स गाइड · रांची",
+      "title": "Best Places for Couples in Ranchi",
+      "titleHi": "रांची में कपल्स के लिए सर्वश्रेष्ठ स्थान",
+      "subtitle": "Scenic golden-hour hilltops, lakeside breezes, peaceful forest viewpoints, and cozy local bites around Ranchi.",
+      "subtitleHi": "खूबसूरत सूर्यास्त वाली पहाड़ियां, डैम की ठंडी हवा, शांत प्राकृतिक नज़ारे और रांची के बढ़िया खाने के ठिकाने।",
+      "heroImage": "/images/destinations/tagore-hill.jpg",
+      "bestWindow": "Oct – Mar (Golden Evenings)",
+      "bestWindowHi": "अक्टूबर – मार्च (सुहावनी शाम)",
+      "budget": "₹500 – ₹2,000 (approx.)",
+      "budgetHi": "₹500 – ₹2,000 (अनुमानित)",
+      "idealFor": "Couples & Weekend Scenic Drives",
+      "idealForHi": "कपल्स व वीकेंड ड्राइव",
+      "intro": "Ranchi blends calm hills, lush valley drives, and relaxed dining hubs. Stick to well-frequented daytime & sunset hours, respect local spaces, and enjoy unhurried conversations with great views.",
+      "introHi": "रांची में शांत पहाड़ियां, हरी-भरी घाटियां और अच्छे कैफे मौजूद हैं। दिन व सूर्यास्त के समय सुरक्षित व प्रसिद्ध स्थानों का चुनाव करें और स्थानीय मर्यादा का सम्मान करें।",
+      "spots": [
+        {
+          "name": "Patratu Valley Drive (~38–40 km)",
+          "nameHi": "पतरातू घाटी ड्राइव (~38–40 किमी)",
+          "note": "Ranchi's #1 romantic sunset drive — sweeping hairpin curves overlooking shimmering water.",
+          "noteHi": "रांची का सबसे लोकप्रिय सूर्यास्त ड्राइव — घाटियों और झील का शानदार संगम।",
+          "href": "/destinations/patratu-valley",
+          "districtHref": "/districts/ramgarh",
+          "districtLabel": "Ramgarh Border",
+          "districtLabelHi": "रामगढ़ सीमा",
+          "image": "/images/destinations/patratu-valley.jpg",
+          "mapsQuery": "Patratu Valley Viewpoint"
+        },
+        {
+          "name": "Tagore Hill (Morabadi)",
+          "nameHi": "टैगोर हिल (मोराबादी)",
+          "note": "Calm literary-heritage hilltop right inside Ranchi — ideal for breezy late afternoons.",
+          "noteHi": "शहर के अंदर शांत ऐतिहासिक पहाड़ी — शाम की ठंडी हवा व शहर के नज़ारे हेतु बढ़िया।",
+          "href": "/destinations/tagore-hill",
+          "districtHref": "/districts/ranchi",
+          "districtLabel": "Ranchi",
+          "districtLabelHi": "रांची",
+          "image": "/images/destinations/tagore-hill.jpg",
+          "mapsQuery": "Tagore Hill Ranchi"
+        },
+        {
+          "name": "Jonha Falls (Gautamdhara)",
+          "nameHi": "जोन्हा जलप्रपात",
+          "note": "Quieter & greener than Hundru on weekdays; calm forested steps and tea stalls.",
+          "noteHi": "हुंडरू से अधिक शांत व हराभरा — सप्ताह के दिनों में सुकून भरे समय के लिए उत्तम।",
+          "href": "/destinations/jonha-falls",
+          "districtHref": "/districts/ranchi",
+          "districtLabel": "Ranchi",
+          "districtLabelHi": "रांची",
+          "image": "/images/destinations/jonha-falls.jpg",
+          "mapsQuery": "Jonha Falls Ranchi"
+        },
+        {
+          "name": "Sita Falls (Peaceful Day Excursion)",
+          "nameHi": "सीता जलप्रपात",
+          "note": "Less crowded sister cascade near Jonha — great for nature lovers & quiet photography.",
+          "noteHi": "जोन्हा के पास कम भीड़ वाला सुंदर झरना — फोटोग्राफी व प्रकृति प्रेमियों के लिए बढ़िया।",
+          "href": "/districts/ranchi",
+          "districtHref": "/districts/ranchi",
+          "districtLabel": "Ranchi",
+          "districtLabelHi": "रांची",
+          "image": "/images/destinations/sita-falls.jpg",
+          "mapsQuery": "Sita Falls Ranchi"
+        },
+        {
+          "name": "Lalpur & Main Road Food/Cafe Hop",
+          "nameHi": "लालपुर व मेन रोड कैफे/फूड",
+          "note": "Combine sunset views with evening snacks, Jharkhandi thali, or cafes in Lalpur / Ashok Nagar.",
+          "noteHi": "शाम को लालपुर या अशोक नगर के लोकप्रिय कैफे व पारंपरिक भोजन का आनंद लें।",
+          "href": "/food?district=ranchi#eateries",
+          "districtHref": "/districts/ranchi",
+          "districtLabel": "Ranchi Food",
+          "districtLabelHi": "रांची खान-पान",
+          "image": "/images/culture/chilka-roti.jpg",
+          "mapsQuery": "Lalpur Ranchi cafes"
+        }
+      ],
+      "tips": [
+        "Avoid secluded waterfall trails after dusk; leave ghat viewpoints by ~5:30 PM in winter.",
+        "Weekdays offer far more peace at Patratu Valley and Tagore Hill than Sunday afternoons.",
+        "Use our Google Maps route links directly from each spot page for safe main-highway navigation."
+      ],
+      "tipsHi": [
+        "अंधेरे के बाद सुनसान झरने के रास्तों से बचें; सर्दियों में ~5:30 बजे तक वापस लौट आएं।",
+        "रविवार के बजाय सप्ताह के दिनों में पतरातू और टैगोर हिल पर कहीं अधिक शांति मिलती है।",
+        "सुरक्षित मुख्य मार्ग के लिए हर पेज पर दिए गए Google Maps रूट लिंक का उपयोग करें।"
+      ],
+      "related": [
+        { "label": "Couples Places: Ramgarh", "labelHi": "कपल्स स्थल: रामगढ़", "href": "/collections/couples-ramgarh" },
+        { "label": "Couples Places: Jamshedpur", "labelHi": "कपल्स स्थल: जमशेदपुर", "href": "/collections/couples-jamshedpur" },
+        { "label": "Ranchi in 1 Day", "labelHi": "1 दिन में रांची", "href": "/collections/ranchi-one-day" }
+      ]
+    },
+    {
+      "slug": "couples-ramgarh",
+      "tag": "Couples Guide · Ramgarh",
+      "tagHi": "कपल्स गाइड · रामगढ़",
+      "title": "Best Places for Couples in Ramgarh",
+      "titleHi": "रामगढ़ में कपल्स के लिए सर्वश्रेष्ठ स्थान",
+      "subtitle": "Patratu's famous hairpin bends, breezy dam sunset promenades, and calm river valleys right beside Ranchi.",
+      "subtitleHi": "पतरातू की घुमावदार घाटियां, डैम के किनारे ठंडी शाम और रांची से सटी शांत हरी वादियां।",
+      "heroImage": "/images/destinations/patratu-valley.jpg",
+      "bestWindow": "Sep – Feb (Lush & Crisp)",
+      "bestWindowHi": "सितंबर – फरवरी (हरियाली व सुहावना मौसम)",
+      "budget": "₹600 – ₹2,200 (approx.)",
+      "budgetHi": "₹600 – ₹2,200 (अनुमानित)",
+      "idealFor": "Road Trips, Sunset Walks & Photography",
+      "idealForHi": "रोड ट्रिप, सूर्यास्त व फोटोग्राफी",
+      "intro": "Ramgarh district holds Jharkhand's single most photogenic road drive — Patratu Valley — stretching down to the tranquil Patratu Dam resort belt. Ideal for a half-day getaway from either Ranchi or Hazaribagh.",
+      "introHi": "रामगढ़ जिला झारखंड की सबसे खूबसूरत रोड ड्राइव (पतरातू घाटी) और पतरातू डैम के लिए प्रसिद्ध है — रांची या हजारीबाग से आधे दिन के सुकून भरे ट्रिप के लिए उत्तम।",
+      "spots": [
+        {
+          "name": "Patratu Valley Viewpoints",
+          "nameHi": "पतरातू घाटी व्यूपॉइंट्स",
+          "note": "Famous sweeping curves with misty hills & dramatic wide-angle photo spots.",
+          "noteHi": "धुंध से ढकी पहाड़ियां व घुमावदार सड़क — बेहतरीन फोटोग्राफी स्थल।",
+          "href": "/destinations/patratu-valley",
+          "districtHref": "/districts/ramgarh",
+          "districtLabel": "Ramgarh",
+          "districtLabelHi": "रामगढ़",
+          "image": "/images/destinations/patratu-valley.jpg",
+          "mapsQuery": "Patratu Valley Ramgarh"
+        },
+        {
+          "name": "Patratu Dam & Lake Resort Promenade",
+          "nameHi": "पतरातू डैम एवं लेक रिज़ॉर्ट क्षेत्र",
+          "note": "Lakeside paths, boating options (verify timings locally), and breezy café stops right on the water.",
+          "noteHi": "झील के किनारे पैदल मार्ग, नौका विहार (समय स्थानीय स्तर पर जांचें) और बढ़िया नाश्ते की जगहें।",
+          "href": "/destinations/patratu-valley",
+          "districtHref": "/districts/ramgarh",
+          "districtLabel": "Ramgarh",
+          "districtLabelHi": "रामगढ़",
+          "image": "/images/destinations/chandil-dam.jpg",
+          "mapsQuery": "Patratu Dam Jharkhand"
+        },
+        {
+          "name": "Rajrappa (River Confluence & Temple)",
+          "nameHi": "रजरप्पा (नदी संगम एवं मंदिर)",
+          "note": "Dramatic confluence of Damodar & Bhairavi (Bhera) rivers — great daytime heritage & river walk.",
+          "noteHi": "दामोदर और भैरवी (भेड़ा) नदी का भव्य संगम — दिन में दर्शन व प्राकृतिक नज़ारे हेतु प्रसिद्ध।",
+          "href": "/districts/ramgarh",
+          "districtHref": "/districts/ramgarh",
+          "districtLabel": "Ramgarh",
+          "districtLabelHi": "रामगढ़",
+          "image": "/images/destinations/rajrappa-temple.jpg",
+          "mapsQuery": "Rajrappa Temple Ramgarh"
+        }
+      ],
+      "tips": [
+        "Use lower gears and pull fully off the shoulder before taking photos on Patratu hairpin bends.",
+        "Start your return to Ranchi/Ramgarh town before nightfall for well-lit highways.",
+        "Check JTDC Patratu Lake Resort directly under Stays & Booking Hub if planning an overnight stay."
+      ],
+      "tipsHi": [
+        "पतरातू के मोड़ों पर फोटो लेने से पहले वाहन को सड़क के सुरक्षित किनारे रोकें।",
+        "शाम ढलने से पहले वापसी यात्रा शुरू करें ताकि रोशन हाइवे मिल सके।",
+        "रात्रि ठहराव के लिए JTDC पतरातू लेक रिज़ॉर्ट के आधिकारिक लिंक देखें।"
+      ],
+      "related": [
+        { "label": "Ramgarh District Guide", "labelHi": "रामगढ़ जिला गाइड", "href": "/districts/ramgarh" },
+        { "label": "Couples Places: Ranchi", "labelHi": "कपल्स स्थल: रांची", "href": "/collections/couples-ranchi" },
+        { "label": "JTDC & Booking Hub", "labelHi": "JTDC व बुकिंग हब", "href": "/stays" }
+      ]
+    },
+    {
+      "slug": "couples-jamshedpur",
+      "tag": "Couples Guide · Steel City",
+      "tagHi": "कपल्स गाइड · स्टील सिटी",
+      "title": "Best Places for Couples in Jamshedpur",
+      "titleHi": "जमशेदपुर में कपल्स के लिए सर्वश्रेष्ठ स्थान",
+      "subtitle": "225-acre Jubilee Park gardens, calm Dimna Lake under Dalma hills, sunset reservoirs & Bistupur cafes.",
+      "subtitleHi": "225 एकड़ का जुबली पार्क, दलमा की पहाड़ियों के नीचे शांत डिमना झील और बिष्टुपुर के बेहतरीन कैफे।",
+      "heroImage": "/images/destinations/dimna-lake.jpg",
+      "bestWindow": "Nov – Feb (Cool & Illuminated)",
+      "bestWindowHi": "नवंबर – फरवरी (सुहावना मौसम)",
+      "budget": "₹600 – ₹2,500 (approx.)",
+      "budgetHi": "₹600 – ₹2,500 (अनुमानित)",
+      "idealFor": "Couples, Garden Strolls & Lakeside Picnics",
+      "idealForHi": "कपल्स, उद्यान भ्रमण व झील किनारे पिकनिक",
+      "intro": "Known as Jharkhand's cleanest planned city, Jamshedpur (East Singhbhum) offers wide leafy avenues, manicured Tata parks, calm reservoirs right beneath the Dalma range, and a lively evening food culture.",
+      "introHi": "झारखंड का सबसे स्वच्छ व सुव्यवस्थित शहर जमशेदपुर (पूर्वी सिंहभूम) अपने हरे-भरे उद्यानों, शांत डिमना झील और बिष्टुपुर के लाजवाब खान-पान के लिए कपल्स की पहली पसंद है।",
+      "spots": [
+        {
+          "name": "Dimna Lake (13 km from City)",
+          "nameHi": "डिमना झील (शहर से 13 किमी)",
+          "note": "Created by Tata Steel (1944) right beneath the Dalma hills — peaceful boating & misty winter views.",
+          "noteHi": "1944 में निर्मित शांत जलाशय — दलमा की पहाड़ियों का प्रतिबिंब और नौका विहार हेतु प्रसिद्ध।",
+          "href": "/districts/east-singhbhum",
+          "districtHref": "/districts/east-singhbhum",
+          "districtLabel": "East Singhbhum",
+          "districtLabelHi": "पूर्वी सिंहभूम",
+          "image": "/images/destinations/dimna-lake.jpg",
+          "mapsQuery": "Dimna Lake Jamshedpur"
+        },
+        {
+          "name": "Jubilee Park (Sakchi — 225 Acres)",
+          "nameHi": "जुबली पार्क (साकची — 225 एकड़)",
+          "note": "Inspired by Mysuru's Brindavan Gardens — fountains, shaded lawns & iconic 3 March Founder's Day lights.",
+          "noteHi": "मैसूर के वृंदावन गार्डन से प्रेरित — फव्वारे, छायादार लॉन व 3 मार्च की जगमग रोशनी।",
+          "href": "/districts/east-singhbhum",
+          "districtHref": "/districts/east-singhbhum",
+          "districtLabel": "Jamshedpur",
+          "districtLabelHi": "जमशेदपुर",
+          "image": "/images/destinations/dalma-sanctuary.jpg",
+          "mapsQuery": "Jubilee Park Jamshedpur"
+        },
+        {
+          "name": "Dalma Wildlife Sanctuary",
+          "nameHi": "दलमा वन्यजीव अभयारण्य",
+          "note": "Short uphill escape for forest air, valley panoramas & birdlife overlooking Steel City.",
+          "noteHi": "जमशेदपुर के ऊपर हरी-भरी पहाड़ियों, साफ हवा व विहंगम नज़ारों के लिए शानदार जगह।",
+          "href": "/destinations/dalma-wildlife-sanctuary",
+          "districtHref": "/districts/east-singhbhum",
+          "districtLabel": "East Singhbhum",
+          "districtLabelHi": "पूर्वी सिंहभूम",
+          "image": "/images/destinations/dalma-sanctuary.jpg",
+          "mapsQuery": "Dalma Wildlife Sanctuary Jamshedpur"
+        },
+        {
+          "name": "Chandil Dam (Nearby Day Drive)",
+          "nameHi": "चांडिल डैम (नज़दीकी ड्राइव)",
+          "note": "Wide reservoir nestled beside green hills in neighbouring Seraikela-Kharsawan — serene sunset views.",
+          "noteHi": "पास के सरायकेला-खरसावां में शांत जलाशय व पहाड़ियों का अद्भुत सूर्यास्त दृश्य।",
+          "href": "/districts/saraikela-kharsawan",
+          "districtHref": "/districts/saraikela-kharsawan",
+          "districtLabel": "Seraikela",
+          "districtLabelHi": "सरायकेला",
+          "image": "/images/destinations/chandil-dam.jpg",
+          "mapsQuery": "Chandil Dam Jharkhand"
+        },
+        {
+          "name": "Bistupur & Sakchi Evening Food Walk",
+          "nameHi": "बिष्टुपुर व साकची शाम का खाना",
+          "note": "Wrap up with Jamshedpur's famous cafes, chaat, rolls, and verified local eateries.",
+          "noteHi": "शाम को बिष्टुपुर के लोकप्रिय कैफे, चाट व स्थानीय व्यंजनों का आनंद लें।",
+          "href": "/food?district=east-singhbhum#eateries",
+          "districtHref": "/districts/east-singhbhum",
+          "districtLabel": "JSR Food",
+          "districtLabelHi": "जमशेदपुर फूड",
+          "image": "/images/culture/sattu-paratha.jpg",
+          "mapsQuery": "Bistupur Jamshedpur cafes"
+        }
+      ],
+      "tips": [
+        "Jubilee Park & Dimna Lake are lively on Jan–Feb weekends — visit mornings for quiet strolls.",
+        "If visiting around 3 March (Founder's Day), expect breathtaking week-long illuminations & bigger crowds.",
+        "Pair Dimna Lake with Dalma hill gate early in the day (verify sanctuary closing hours locally)."
+      ],
+      "tipsHi": [
+        "जनवरी–फरवरी के सप्ताहांत पर भीड़ अधिक रहती है — शांति हेतु सुबह का समय चुनें।",
+        "3 मार्च (फाउंडर्स डे) के आसपास जुबली पार्क की विश्व-प्रसिद्ध रोशनी जरूर देखें।",
+        "डिमना झील और दलमा अभयारण्य की यात्रा सुबह एक साथ प्लान करें।"
+      ],
+      "related": [
+        { "label": "East Singhbhum District Guide", "labelHi": "पूर्वी सिंहभूम जिला गाइड", "href": "/districts/east-singhbhum" },
+        { "label": "Seraikela Chhau & Chandil", "labelHi": "सरायकेला छऊ व चांडिल", "href": "/districts/saraikela-kharsawan" },
+        { "label": "Couples Places: Ranchi", "labelHi": "कपल्स स्थल: रांची", "href": "/collections/couples-ranchi" }
+      ]
+    }
+  ]
+}

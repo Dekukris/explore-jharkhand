@@ -13,7 +13,9 @@
 - [Interactive Map](https://jharohar.pages.dev/map/): Free OpenStreetMap + Leaflet explorer with live GPS distance calculation, 24 district HQ pins, and Google Maps turn-by-turn routes.
 - [Food & Where to Eat](https://jharohar.pages.dev/food/): 12 authentic Jharkhandi dishes and 16 verified eateries across 8 districts.
 - [Student & JTDC Govt Stays](https://jharohar.pages.dev/stays/): Official JTDC hotels, Forest Rest Houses, IRCTC dorms, and dharamshalas.
-- [Active Jharkhand Exams Hub](https://jharohar.pages.dev/exams/): Ad-free, bilingual (EN/HI) tracker for JTET, JPSC Civil Services, JSSC CGL/Inter Level, JAC Board 2027, Police Constable, Polytechnic (PECE), Forest Service, and live district notices — linked directly to official .gov.in/.nic.in portals.
+- [Active Jharkhand Exams Hub](https://jharohar.pages.dev/exams/): Ad-free, bilingual (EN/HI) tracker for JTET, JPSC Civil Services, JSSC CGL/Inter Level, JAC Board 2027, Police Constable, Polytechnic (PECE), Forest Service, and live district notices — linked directly to official .gov.in/.nic.in portals and PDFs.
+- [Jharkhand Govt Schemes & Policies](https://jharohar.pages.dev/schemes/): Bilingual citizen guide to Maiya Samman Yojana (JMMSY), Guruji Student Credit Card, e-Kalyan, Marang Gomke Overseas Scholarship, Abua Awas Yojana, Birsa Harit Gram, and JKRMY.
+- [Curated Trip Ideas & Couples Guides](https://jharohar.pages.dev/collections/): Best Places to Visit Right Now (Jan 2027), Ranchi in 1 Day itinerary, and Best Places for Couples in Ranchi, Ramgarh, and Jamshedpur.
 - [Jharkhand Kosh (Facts & GK)](https://jharohar.pages.dev/facts/): State symbols, chronological history timeline (Tilka Manjhi, Kol Uprising, Santhal Hul 1855, Ulgulan/Birsa Munda, 1940 Ramgarh INC, 15 Nov 2000), legends, and verified quick facts.
 - [Culture & 12-Month Festival Calendar](https://jharohar.pages.dev/culture/): Sarhul, Karma, Sohrai, Tusu Parab, Shravani Mela, Chhau dance, Sohrai-Khovar art, and Dokra craft.
 - [About & Photo Credits](https://jharohar.pages.dev/about/): Fact-verification policy and 41 Wikimedia Commons CC/CC0/PD image attributions.

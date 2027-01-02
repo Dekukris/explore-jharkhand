@@ -11,6 +11,7 @@ const { heroNav = false, currentPath } = Astro.props;
 const links = [
   { href: '/', label: 'Home', key: 'nav.home', icon: 'M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1v-9.5z' },
   { href: '/exams', label: 'Exams', key: 'nav.exams', liveDot: true, icon: 'M9 12h6m-6 4h4M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2z' },
+  { href: '/schemes', label: 'Schemes', key: 'nav.schemes', icon: 'M12 8c-2.2 0-4 1.3-4 3s1.8 3 4 3 4 1.3 4 3-1.8 3-4 3m0-15v3m0 12v3' },
   { href: '/facts', label: 'Facts', key: 'nav.facts', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
   { href: '/destinations', label: 'Tourism', key: 'nav.tourism', icon: 'M3 20l5-10 4 6 3-4 6 8H3z' },
   { href: '/districts', label: 'Districts', key: 'nav.districts', icon: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7' },
@@ -20,6 +21,7 @@ const links = [
 ];
 
 const mobileExtraLinks = [
+  { href: '/collections', label: 'Best Now & Couples', key: 'nav.collections' },
   { href: '/stays', label: 'Stays & Booking', key: 'nav.stays' },
   { href: '/plan', label: 'Plan & Budget', key: 'nav.planBudget' },
   { href: '/guides', label: 'Travel Guides', key: 'nav.guides' },

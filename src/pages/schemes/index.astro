@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import schemesData from '../../data/schemes.json';
+
+const { lastCheckedLabel, lastCheckedLabelHi, helpline, helplineHi, schemes } = schemesData;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Jharkhand Government Schemes & Policies — Verified Official Guide (EN / हिंदी)',
+  description: 'Clean, ad-free bilingual guide to active Jharkhand government schemes: Maiya Samman Yojana (JMMSY), Guruji Student Credit Card, e-Kalyan, Marang Gomke Overseas Scholarship, Abua Awas, Birsa Harit Gram, and JKRMY with direct .gov.in links.',
+  url: 'https://jharohar.pages.dev/schemes/',
+  inLanguage: ['en-IN', 'hi-IN'],
+};
+
+const docBadge: Record<string, string> = {
+  PORTAL: 'bg-sage text-forest border-sage-border',
+  GUIDE: 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]',
+};
+---
+
+<BaseLayout
+  title="Jharkhand Schemes & Policies 2027 — Official Portal Guide"
+  description="Ad-free bilingual guide to major Jharkhand government schemes: Maiya Samman Yojana, Guruji Student Credit Card, e-Kalyan, Marang Gomke Scholarship, Abua Awas, Birsa Harit Gram & JKRMY with official .gov.in links."
+  jsonLd={jsonLd}
+>
+  <section class="pt-28 pb-12 bg-gradient-to-b from-forest-deep via-[#173527] to-[#1E4331] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-white/75 mb-4">
+        <a href="/" class="hover:text-white underline-offset-2 hover:underline" data-i18n="nav.home">Home</a>
+        <span>/</span>
+        <span class="text-white font-semibold" data-en="Schemes" data-hi="योजनाएं">Schemes</span>
+      </nav>
+      <div class="flex flex-wrap items-center gap-2.5 mb-4">
+        <span class="px-3.5 py-1 rounded-full bg-white/14 border border-white/25 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F5D6AA]" data-en="Citizen Guide · Zero Ads" data-hi="नागरिक मार्गदर्शिका · बिना विज्ञापन">
+          Citizen Guide · Zero Ads
+        </span>
+        <span class="px-3.5 py-1 rounded-full bg-[#22C55E]/20 border border-[#86EFAC]/45 text-[11px] font-semibold text-[#BBF7D0]" data-en={`Verified: ${lastCheckedLabel}`} data-hi={`सत्यापित: ${lastCheckedLabelHi}`}>
+          Verified: {lastCheckedLabel}
+        </span>
+      </div>
+      <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold leading-[1.08] max-w-4xl" data-en="Jharkhand Govt Schemes & Citizen Portals" data-hi="झारखंड सरकारी योजनाएं एवं नागरिक पोर्टल">
+        Jharkhand Govt Schemes &amp; Citizen Portals
+      </h1>
+      <p class="mt-4 text-base sm:text-lg text-white/82 max-w-2xl leading-relaxed" data-en="Clear bilingual summaries of major Jharkhand welfare, scholarship, housing, student loan & farmer schemes — with direct official .gov.in and myScheme links." data-hi="महिला, छात्र, छात्रवृत्ति, आवास व किसान योजनाओं की सरल हिंदी/अंग्रेज़ी जानकारी — सीधे आधिकारिक .gov.in एवं myScheme लिंक के साथ।">
+        Clear bilingual summaries of major Jharkhand welfare, scholarship, housing, student loan &amp; farmer schemes — with direct official .gov.in and myScheme links.
+      </p>
+
+      <div class="mt-7 rounded-2xl bg-white/10 backdrop-blur border border-white/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+        <div>
+          <strong class="text-[#F5D6AA]" data-en="Official State Helpline: " data-hi="आधिकारिक राज्य हेल्पलाइन: ">Official State Helpline: </strong>
+          <span class="text-white/95" data-en={helpline} data-hi={helplineHi}>{helpline}</span>
+        </div>
+        <a href="https://www.jharkhand.gov.in/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-full bg-white text-forest-deep text-xs font-bold hover:bg-mist transition-colors shrink-0 self-start sm:self-auto" data-en="jharkhand.gov.in ↗" data-hi="jharkhand.gov.in ↗">
+          jharkhand.gov.in ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search & Category Filter -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-10">
+    <div class="neu-surface rounded-3xl p-5 sm:p-6 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-5 relative">
+          <svg class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="scheme-search"
+            type="search"
+            placeholder="Search Maiya, e-Kalyan, GSCC, Abua Awas..."
+            data-en-ph="Search Maiya, e-Kalyan, GSCC, Abua Awas..."
+            data-hi-ph="मंईयां, ई-कल्याण, गुरुजी, अबुआ आवास खोजें..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-sage-border text-sm text-ink focus:outline-none focus:ring-2 focus:ring-forest/25"
+          />
+        </div>
+        <div class="md:col-span-7 flex flex-wrap gap-2">
+          {[
+            { id: '', en: 'All', hi: 'सभी' },
+            { id: 'Women', en: 'Women', hi: 'महिला' },
+            { id: 'Students', en: 'Students', hi: 'छात्र' },
+            { id: 'Scholarships', en: 'Scholarships', hi: 'छात्रवृत्ति' },
+            { id: 'Housing', en: 'Housing', hi: 'आवास' },
+            { id: 'Farmers', en: 'Farmers', hi: 'किसान' },
+            { id: 'Services', en: 'Citizen Services', hi: 'नागरिक सेवा' },
+          ].map((cat, idx) => (
+            <button
+              type="button"
+              data-cat={cat.id}
+              data-en={cat.en}
+              data-hi={cat.hi}
+              class:list={[
+                'scheme-cat-btn neu-pill px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer',
+                idx === 0 ? 'neu-pill-active' : 'text-ink/85',
+              ]}
+            >
+              {cat.en}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schemes Grid -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div id="schemes-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {schemes.map((s) => (
+        <article
+          class="scheme-card neu-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-5"
+          data-category={s.category}
+          data-search={`${s.name} ${s.nameHi} ${s.category} ${s.department} ${s.benefit}`.toLowerCase()}
+        >
+          <div class="space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-forest-deep text-[#F5D6AA]">#{s.rank}</span>
+                <span class="px-3 py-0.5 rounded-full text-[11px] font-semibold bg-sage text-forest border border-sage-border" data-en={s.badge} data-hi={s.badgeHi}>
+                  {s.badge}
+                </span>
+              </div>
+              <span class="text-[11px] font-semibold uppercase tracking-[0.12em] text-terracotta" data-en={s.category} data-hi={s.categoryHi}>
+                {s.category}
+              </span>
+            </div>
+
+            <div>
+              <h2 class="font-display text-2xl font-semibold text-forest-deep leading-snug" data-en={s.name} data-hi={s.nameHi}>
+                {s.name}
+              </h2>
+              <p class="text-xs text-muted mt-1" data-en={s.department} data-hi={s.departmentHi}>{s.department}</p>
+            </div>
+
+            <div class="rounded-2xl bg-[#F4F8F2] border border-forest/15 p-3.5">
+              <p class="text-[10.5px] font-bold uppercase tracking-[0.14em] text-forest" data-en="Key Benefit" data-hi="प्रमुख लाभ">Key Benefit</p>
+              <p class="text-sm font-medium text-forest-deep mt-1 leading-snug" data-en={s.benefit} data-hi={s.benefitHi}>{s.benefit}</p>
+            </div>
+
+            <p class="text-sm text-muted leading-relaxed" data-en={s.summary} data-hi={s.summaryHi}>{s.summary}</p>
+
+            <p class="text-xs text-ink/80 leading-relaxed">
+              <strong class="text-forest-deep" data-en="Eligibility: " data-hi="पात्रता: ">Eligibility: </strong>
+              <span data-en={s.eligibility} data-hi={s.eligibilityHi}>{s.eligibility}</span>
+            </p>
+          </div>
+
+          <div class="space-y-3 pt-4 border-t border-sage-border/80">
+            <div class="flex flex-wrap gap-2">
+              {s.docs.map((doc) => (
+                <a
+                  href={doc.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="px-3 py-1.5 rounded-xl bg-white border border-sage-border hover:border-forest hover:shadow-sm transition-all inline-flex items-center gap-1.5 text-xs font-semibold text-forest-deep"
+                >
+                  <span class:list={['px-1.5 py-0.5 rounded text-[9px] font-bold border', docBadge[doc.type] || docBadge.PORTAL]}>{doc.type}</span>
+                  <span data-en={doc.label} data-hi={doc.labelHi}>{doc.label}</span>
+                  <span class="text-forest">↗</span>
+                </a>
+              ))}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="text-muted font-medium" data-en="Related on Jharohar:" data-hi="झरोहर पर संबंधित:">Related on Jharohar:</span>
+              {s.relatedLinks.map((lnk) => (
+                <a href={lnk.href} class="font-semibold text-forest hover:text-terracotta underline decoration-forest/35 underline-offset-2" data-en={lnk.label} data-hi={lnk.labelHi}>
+                  {lnk.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-10 rounded-2xl bg-mist border border-sage-border p-4 text-xs text-muted leading-relaxed" data-en="Safety Note: Jharohar is an independent informational portal. Never pay middlemen or share OTPs/bank PINs — always apply only through official *.gov.in portals, Pragya Kendra (JharSewa), or Panchayat/BDO camps." data-hi="सावधानी: झरोहर एक स्वतंत्र सूचना पोर्टल है। किसी बिचौलिए को पैसे न दें और न ही OTP/बैंक PIN साझा करें — आवेदन केवल आधिकारिक *.gov.in पोर्टल, प्रज्ञा केंद्र (झारसेवा) या पंचायत/BDO शिविर से करें।">
+      Safety Note: Jharohar is an independent informational portal. Never pay middlemen or share OTPs/bank PINs — always apply only through official *.gov.in portals, Pragya Kendra (JharSewa), or Panchayat/BDO camps.
+    </div>
+  </section>
+
+  <!-- Cross-link Band -->
+  <section class="bg-forest-deep text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.2em] text-[#F5D6AA] font-semibold" data-en="Keep Exploring Jharohar" data-hi="झरोहर पर आगे देखें">Keep Exploring Jharohar</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-semibold mt-1" data-en="Preparing for exams or planning a Jharkhand trip?" data-hi="परीक्षा की तैयारी कर रहे हैं या घूमने की योजना है?">
+          Preparing for exams or planning a Jharkhand trip?
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="/exams" class="px-5 py-2.5 rounded-full bg-white text-forest-deep text-sm font-bold hover:bg-mist transition-colors" data-en="Active Exams →" data-hi="सक्रिय परीक्षाएं →">Active Exams →</a>
+        <a href="/collections" class="px-5 py-2.5 rounded-full glass-dark text-white text-sm font-semibold hover:bg-white/20 transition-colors" data-en="Best Places Now →" data-hi="अभी के सर्वश्रेष्ठ स्थल →">Best Places Now →</a>
+        <a href="/facts" class="px-5 py-2.5 rounded-full glass-dark text-white text-sm font-semibold hover:bg-white/20 transition-colors" data-en="Jharkhand Kosh →" data-hi="झारखंड कोष →">Jharkhand Kosh →</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const search = document.getElementById('scheme-search') as HTMLInputElement | null;
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('.scheme-card'));
+    const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('.scheme-cat-btn'));
+    let activeCat = '';
+
+    function applyFilter() {
+      const q = (search?.value || '').trim().toLowerCase();
+      cards.forEach((c) => {
+        const okCat = !activeCat || c.dataset.category === activeCat;
+        const okQ = !q || (c.dataset.search || '').includes(q);
+        c.classList.toggle('hidden', !(okCat && okQ));
+      });
+    }
+
+    function syncPh() {
+      if (!search) return;
+      const hi = document.documentElement.lang === 'hi';
+      search.placeholder = hi ? (search.dataset.hiPh || '') : (search.dataset.enPh || '');
+    }
+
+    search?.addEventListener('input', applyFilter);
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        activeCat = b.dataset.cat || '';
+        btns.forEach((x) => {
+          const on = x === b;
+          x.classList.toggle('neu-pill-active', on);
+          x.classList.toggle('text-ink/85', !on);
+        });
+        applyFilter();
+      });
+    });
+    window.addEventListener('ej-lang-changed', syncPh);
+    syncPh();
+  </script>
+</BaseLayout>

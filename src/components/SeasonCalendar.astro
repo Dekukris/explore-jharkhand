@@ -34,7 +34,7 @@ const destLinks = Object.fromEntries(
 const destNamesHi = Object.fromEntries(
   destinations.map((d) => [d.name.toLowerCase(), (destinationsHi as Record<string, any>)[d.slug]?.name || d.name])
 );
-const nov = calendar.find((m) => m.month === 'Nov') || calendar[0];
+const nov = calendar.find((m) => m.month === 'Jan') || calendar[0];
 ---
 
 <div class="jh-season-cal" data-cal-prefix={idPrefix}>
@@ -45,7 +45,7 @@ const nov = calendar.find((m) => m.month === 'Nov') || calendar[0];
     aria-label="Select month of the year"
   >
     {calendar.map((m) => {
-      const isInit = m.month === 'Nov';
+      const isInit = m.month === 'Jan';
       const dot = seasonColor[m.season] || '#1E3F2E';
       return (
         <button
@@ -202,16 +202,17 @@ const nov = calendar.find((m) => m.month === 'Nov') || calendar[0];
         }
       });
 
-      if (elSeason) elSeason.textContent = hi ? (seasonHi[e.season] || e.season) : e.season;
-      if (elCrowd) elCrowd.textContent = hi ? `भीड़: ${crowdHi[e.crowd] || e.crowd}` : `Crowd: ${e.crowd}`;
+      if (elSeason) elSeason.textContent = hi ? (e.seasonHi || seasonHi[e.season] || e.season) : e.season;
+      if (elCrowd) elCrowd.textContent = hi ? `भीड़: ${e.crowdHi || crowdHi[e.crowd] || e.crowd}` : `Crowd: ${e.crowd}`;
       if (elTitle) elTitle.textContent = hi ? (fullHiMap[e.fullName] || e.fullName) : e.fullName;
-      if (elWeather) elWeather.textContent = e.weatherMood;
-      if (elTip) elTip.textContent = e.tip;
-      if (elWf) elWf.textContent = e.waterfalls;
-      if (elWl) elWl.textContent = e.wildlife;
+      if (elWeather) elWeather.textContent = hi ? (e.weatherMoodHi || e.weatherMood) : e.weatherMood;
+      if (elTip) elTip.textContent = hi ? (e.tipHi || e.tip) : e.tip;
+      if (elWf) elWf.textContent = hi ? (e.waterfallsHi || e.waterfalls) : e.waterfalls;
+      if (elWl) elWl.textContent = hi ? (e.wildlifeHi || e.wildlife) : e.wildlife;
 
       if (elFest) {
-        elFest.innerHTML = e.festivals
+        const list = hi && e.festivalsHi ? e.festivalsHi : e.festivals;
+        elFest.innerHTML = list
           .map((f) => `<span class="px-2.5 py-1 rounded-full text-xs font-medium bg-mist text-forest-deep border border-sage-border">${escapeHtml(f)}</span>`)
           .join('');
       }
@@ -231,6 +232,6 @@ const nov = calendar.find((m) => m.month === 'Nov') || calendar[0];
 
     btns.forEach((b) => b.addEventListener('click', () => render(b.dataset.month)));
     window.addEventListener('ej-lang-changed', () => render(activeCode));
-    render('Nov');
+    render('Jan');
   });
 </script>

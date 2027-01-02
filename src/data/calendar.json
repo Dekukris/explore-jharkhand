@@ -7,9 +7,27 @@
     "weatherMood": "Crisp sunny days & cold plateau dawns",
     "waterfalls": "Clear & calm — ideal safe viewpoints",
     "wildlife": "Open — clear winter visibility",
-    "festivals": ["Tusu Parab (mid-Jan)", "Mage Parab (Ho New Year)"],
-    "bestPlaces": ["Netarhat", "Betla National Park", "Patratu Valley", "Maluti Temples"],
-    "tip": "Carry a warm jacket for dawn sunrises at Netarhat and morning open-jeep safaris in Betla."
+    "festivals": [
+      "Tusu Parab (mid-Jan)",
+      "Mage Parab (Ho New Year)"
+    ],
+    "bestPlaces": [
+      "Netarhat",
+      "Betla National Park",
+      "Patratu Valley",
+      "Maluti Temples"
+    ],
+    "tip": "Carry a warm jacket for dawn sunrises at Netarhat and morning open-jeep safaris in Betla.",
+    "seasonHi": "शीतकाल (सर्वोत्तम)",
+    "crowdHi": "मध्यम",
+    "weatherMoodHi": "सुहावनी धूप वाले दिन और ठंडी पठारी सुबह",
+    "waterfallsHi": "साफ और शांत — सुरक्षित दर्शन हेतु उत्तम",
+    "wildlifeHi": "खुला — सर्दियों में शानदार दृश्यता",
+    "festivalsHi": [
+      "टुसू परब (मध्य जनवरी)",
+      "मागे परब (हो नववर्ष)"
+    ],
+    "tipHi": "नेतरहाट सूर्योदय और बेतला की सुबह वाली ओपन-जीप सफारी के लिए गर्म जैकेट अवश्य रखें।"
   },
   {
     "month": "Feb",
@@ -19,9 +37,25 @@
     "weatherMood": "Mild sunshine, ideal trekking weather",
     "waterfalls": "Gentle flow, clear pools",
     "wildlife": "Open — great birding & safaris",
-    "festivals": ["Mahashivratri (Deoghar & shrines, lunar date)"],
-    "bestPlaces": ["Parasnath Hill", "Hundru Falls", "Dassam Falls", "Hazaribagh Sanctuary"],
-    "tip": "One of the most comfortable months for Parasnath Hill climbs and walking Maluti village lanes."
+    "festivals": [
+      "Mahashivratri (Deoghar & shrines, lunar date)"
+    ],
+    "bestPlaces": [
+      "Parasnath Hill",
+      "Hundru Falls",
+      "Dassam Falls",
+      "Hazaribagh Sanctuary"
+    ],
+    "tip": "One of the most comfortable months for Parasnath Hill climbs and walking Maluti village lanes.",
+    "seasonHi": "सुहावना अंतिम शीतकाल",
+    "crowdHi": "कम–मध्यम",
+    "weatherMoodHi": "हल्की धूप, ट्रैकिंग हेतु आदर्श मौसम",
+    "waterfallsHi": "शांत बहाव व साफ कुंड",
+    "wildlifeHi": "खुला — पक्षी दर्शन व सफारी हेतु बढ़िया",
+    "festivalsHi": [
+      "महाशिवरात्रि (देवघर व प्रमुख मंदिर)"
+    ],
+    "tipHi": "पारसनाथ पहाड़ी चढ़ाई और मलुती गांव घूमने के लिए यह सबसे आरामदायक महीना है।"
   },
   {
     "month": "Mar",
@@ -31,9 +65,27 @@
     "weatherMood": "Warming afternoons, breezy evenings",
     "waterfalls": "Lower flow, dramatic rock cliffs",
     "wildlife": "Open — rising visibility near waterholes",
-    "festivals": ["Sarhul (Sal blossom New Year, Chaitra)", "Baha Parab"],
-    "bestPlaces": ["Ranchi (Sarhul processions)", "Dalma Sanctuary", "Netarhat", "Tagore Hill"],
-    "tip": "Check exact Sarhul lunar dates—Ranchi streets fill with rhythmic drum processions and white-and-red attire."
+    "festivals": [
+      "Sarhul (Sal blossom New Year, Chaitra)",
+      "Baha Parab"
+    ],
+    "bestPlaces": [
+      "Ranchi (Sarhul processions)",
+      "Dalma Sanctuary",
+      "Netarhat",
+      "Tagore Hill"
+    ],
+    "tip": "Check exact Sarhul lunar dates—Ranchi streets fill with rhythmic drum processions and white-and-red attire.",
+    "seasonHi": "वसंत ऋतु व फूल",
+    "crowdHi": "सरहुल पर मध्यम",
+    "weatherMoodHi": "गर्म होती दोपहर, हवादार शामें",
+    "waterfallsHi": "कम बहाव, भव्य चट्टानी दृश्य",
+    "wildlifeHi": "खुला — जलाशयों के पास वन्यजीव दर्शन",
+    "festivalsHi": [
+      "सरहुल (साल फूल नववर्ष)",
+      "बाहा परब"
+    ],
+    "tipHi": "सरहुल की तिथि जांचें — रांची की सड़कें ढोल-मांदर की थाप और पारंपरिक वेशभूषा से भर जाती हैं।"
   },
   {
     "month": "Apr",
@@ -43,9 +95,26 @@
     "weatherMood": "Hot in lowlands; Netarhat stays noticeably cooler",
     "waterfalls": "Light trickle",
     "wildlife": "Open — strong sighting chances at waterholes",
-    "festivals": ["Sarhul (in some years)", "Ram Navami processions"],
-    "bestPlaces": ["Dalma Wildlife Sanctuary", "Betla National Park", "Netarhat"],
-    "tip": "Schedule outdoor walks strictly before 10 AM and after 4:30 PM; carry plenty of electrolytes."
+    "festivals": [
+      "Sarhul (in some years)",
+      "Ram Navami processions"
+    ],
+    "bestPlaces": [
+      "Dalma Wildlife Sanctuary",
+      "Betla National Park",
+      "Netarhat"
+    ],
+    "tip": "Schedule outdoor walks strictly before 10 AM and after 4:30 PM; carry plenty of electrolytes.",
+    "seasonHi": "प्रारंभिक ग्रीष्म",
+    "crowdHi": "कम",
+    "weatherMoodHi": "मैदानों में गर्मी; नेतरहाट अपेक्षाकृत ठंडा",
+    "waterfallsHi": "हल्का बहाव",
+    "wildlifeHi": "खुला — पानी के पास वन्यजीव दिखने की अच्छी संभावना",
+    "festivalsHi": [
+      "सरहुल (कुछ वर्षों में)",
+      "रामनवमी शोभायात्रा"
+    ],
+    "tipHi": "सुबह 10 बजे से पहले और शाम 4:30 के बाद घूमें; पर्याप्त पानी साथ रखें।"
   },
   {
     "month": "May",
@@ -55,9 +124,24 @@
     "weatherMood": "Very warm afternoons across plains",
     "waterfalls": "Dry to minimal flow",
     "wildlife": "Peak waterhole activity (early AM)",
-    "festivals": ["Rohini (sowing festival, late May)"],
-    "bestPlaces": ["Dalma (elephants near waterholes)", "Netarhat evenings", "Jagannath Temple"],
-    "tip": "Jharkhand Biodiversity Board notes Dalma attracts larger elephant herds in May–June around perennial water."
+    "festivals": [
+      "Rohini (sowing festival, late May)"
+    ],
+    "bestPlaces": [
+      "Dalma (elephants near waterholes)",
+      "Netarhat evenings",
+      "Jagannath Temple"
+    ],
+    "tip": "Jharkhand Biodiversity Board notes Dalma attracts larger elephant herds in May–June around perennial water.",
+    "seasonHi": "प्रमुख ग्रीष्म ऋतु",
+    "crowdHi": "कम",
+    "weatherMoodHi": "दोपहर में तेज गर्मी",
+    "waterfallsHi": "न्यूनतम / सूखा बहाव",
+    "wildlifeHi": "सुबह जल्दी जलाशयों पर सर्वाधिक गतिविधि",
+    "festivalsHi": [
+      "रोहिणी (बुवाई पर्व, मई अंत)"
+    ],
+    "tipHi": "जैव विविधता बोर्ड के अनुसार मई–जून में दलमा में हाथियों के बड़े झुंड पानी के पास आते हैं।"
   },
   {
     "month": "Jun",
@@ -67,9 +151,23 @@
     "weatherMood": "First showers refresh sal forests & hills",
     "waterfalls": "Beginning to swell",
     "wildlife": "Check pre-monsoon closing dates",
-    "festivals": ["Rath Yatra (Jagannath Temple, Ranchi — lunar date)"],
-    "bestPlaces": ["Jagannath Temple, Ranchi", "Patratu Valley"],
-    "tip": "Confirm Betla safari open status before traveling as monsoon closure notices begin near July."
+    "festivals": [
+      "Rath Yatra (Jagannath Temple, Ranchi — lunar date)"
+    ],
+    "bestPlaces": [
+      "Jagannath Temple, Ranchi",
+      "Patratu Valley"
+    ],
+    "tip": "Confirm Betla safari open status before traveling as monsoon closure notices begin near July.",
+    "seasonHi": "मानसून पूर्व / आगमन",
+    "crowdHi": "रथ यात्रा के दौरान रांची में अधिक",
+    "weatherMoodHi": "पहली बौछारों से साल वन फिर से हरे-भरे",
+    "waterfallsHi": "बहाव बढ़ने की शुरुआत",
+    "wildlifeHi": "मानसून बंद होने की तिथियां जांचें",
+    "festivalsHi": [
+      "रथ यात्रा (जगन्नाथ मंदिर, रांची)"
+    ],
+    "tipHi": "जुलाई से मानसून बंदी शुरू होने से पहले बेतला सफारी की स्थिति अवश्य जांच लें।"
   },
   {
     "month": "Jul",
@@ -79,9 +177,24 @@
     "weatherMood": "Lush emerald greenery, frequent rain",
     "waterfalls": "Roaring & dramatic (stay on upper decks!)",
     "wildlife": "Betla typically closed for monsoon",
-    "festivals": ["Shravani Mela (Baba Baidyanath Dham, Deoghar)"],
-    "bestPlaces": ["Deoghar (pilgrimage)", "Patratu Valley viewpoints", "Hundru (upper decks)"],
-    "tip": "Book Deoghar stay well ahead during Shravani Mela. Avoid slick boulders & riverbeds at all waterfalls."
+    "festivals": [
+      "Shravani Mela (Baba Baidyanath Dham, Deoghar)"
+    ],
+    "bestPlaces": [
+      "Deoghar (pilgrimage)",
+      "Patratu Valley viewpoints",
+      "Hundru (upper decks)"
+    ],
+    "tip": "Book Deoghar stay well ahead during Shravani Mela. Avoid slick boulders & riverbeds at all waterfalls.",
+    "seasonHi": "मानसून ऋतु",
+    "crowdHi": "देवघर में अत्यधिक भीड़",
+    "weatherMoodHi": "गहरी हरियाली और लगातार बारिश",
+    "waterfallsHi": "गरजता विशाल बहाव (केवल सुरक्षित ऊपरी डेक से देखें!)",
+    "wildlifeHi": "मानसून हेतु बेतला सामान्यतः बंद",
+    "festivalsHi": [
+      "श्रावणी मेला (बाबा बैद्यनाथ धाम, देवघर)"
+    ],
+    "tipHi": "श्रावणी मेले में देवघर आवास पहले बुक करें। झरनों की फिसलन भरी चट्टानों से दूर रहें।"
   },
   {
     "month": "Aug",
@@ -91,9 +204,26 @@
     "weatherMood": "Mist-wrapped hills, overflowing rivers",
     "waterfalls": "Peak volume — view strictly from safe decks",
     "wildlife": "Closed in Betla (verify locally)",
-    "festivals": ["Shravani Mela", "Karma / Karam Parab (Bhado lunar date)"],
-    "bestPlaces": ["Patratu Valley", "Jonha upper view", "Ranchi food markets (Rugra season!)"],
-    "tip": "Monsoon is the prized season to taste freshly foraged Rugra wild mushrooms across local markets."
+    "festivals": [
+      "Shravani Mela",
+      "Karma / Karam Parab (Bhado lunar date)"
+    ],
+    "bestPlaces": [
+      "Patratu Valley",
+      "Jonha upper view",
+      "Ranchi food markets (Rugra season!)"
+    ],
+    "tip": "Monsoon is the prized season to taste freshly foraged Rugra wild mushrooms across local markets.",
+    "seasonHi": "चरम मानसून",
+    "crowdHi": "श्रावणी व करमा में अधिक",
+    "weatherMoodHi": "धुंध से ढकी पहाड़ियां व उफनती नदियां",
+    "waterfallsHi": "अधिकतम जलस्तर — सुरक्षित दूरी से ही देखें",
+    "wildlifeHi": "बेतला बंद (स्थानीय पुष्टि करें)",
+    "festivalsHi": [
+      "श्रावणी मेला",
+      "करमा / करम परब"
+    ],
+    "tipHi": "मानसून में स्थानीय बाजारों में ताजा रुगड़ा (जंगली मशरूम) चखने का सबसे खास मौसम है।"
   },
   {
     "month": "Sep",
@@ -103,9 +233,27 @@
     "weatherMood": "Vibrant green plateau, retreating rain",
     "waterfalls": "Prime photography season begins!",
     "wildlife": "Verify post-monsoon reopening dates",
-    "festivals": ["Karma Parab (some years)", "Jitiya"],
-    "bestPlaces": ["Hundru Falls", "Dassam Falls", "Jonha Falls", "Lodh Falls"],
-    "tip": "One of the finest months for roaring waterfalls against sunlit emerald forests with smaller crowds."
+    "festivals": [
+      "Karma Parab (some years)",
+      "Jitiya"
+    ],
+    "bestPlaces": [
+      "Hundru Falls",
+      "Dassam Falls",
+      "Jonha Falls",
+      "Lodh Falls"
+    ],
+    "tip": "One of the finest months for roaring waterfalls against sunlit emerald forests with smaller crowds.",
+    "seasonHi": "वर्षा-उपरांत हरियाली",
+    "crowdHi": "कम–मध्यम",
+    "weatherMoodHi": "चमकता हरा पठार व घटती बारिश",
+    "waterfallsHi": "फोटोग्राफी हेतु सर्वोत्तम समय की शुरुआत!",
+    "wildlifeHi": "पुनः खुलने की तिथि सत्यापित करें",
+    "festivalsHi": [
+      "करमा परब (कुछ वर्षों में)",
+      "जितिया"
+    ],
+    "tipHi": "कम भीड़ में धूप और हरे जंगलों के बीच गरजते झरनों की फोटो हेतु शानदार महीना।"
   },
   {
     "month": "Oct",
@@ -115,9 +263,27 @@
     "weatherMood": "Clear skies, fresh breezes, peak comfort",
     "waterfalls": "Strong, photogenic & safer",
     "wildlife": "Reopening window (confirm dates)",
-    "festivals": ["Durga Puja", "Diwali & Sohrai (lunar date)"],
-    "bestPlaces": ["Netarhat", "Lodh Falls", "Hazaribagh (Sohrai art)", "Maluti Temples"],
-    "tip": "Reserve JTDC lodges at Netarhat and Betla early for festive holiday weekends."
+    "festivals": [
+      "Durga Puja",
+      "Diwali & Sohrai (lunar date)"
+    ],
+    "bestPlaces": [
+      "Netarhat",
+      "Lodh Falls",
+      "Hazaribagh (Sohrai art)",
+      "Maluti Temples"
+    ],
+    "tip": "Reserve JTDC lodges at Netarhat and Betla early for festive holiday weekends.",
+    "seasonHi": "स्वर्णिम शरद ऋतु",
+    "crowdHi": "मध्यम (त्योहारी छुट्टियां)",
+    "weatherMoodHi": "साफ आसमान, ताजा हवा व आरामदायक मौसम",
+    "waterfallsHi": "तेज, फोटोजेनिक व अपेक्षाकृत सुरक्षित",
+    "wildlifeHi": "सफारी खुलने का समय (तिथि जांचें)",
+    "festivalsHi": [
+      "दुर्गा पूजा",
+      "दीपावली व सोहराई"
+    ],
+    "tipHi": "त्योहारों के सप्ताहांत पर नेतरहाट और बेतला के JTDC लॉज पहले से आरक्षित करें।"
   },
   {
     "month": "Nov",
@@ -127,9 +293,30 @@
     "weatherMood": "Cool, sunny & crystal clear horizons",
     "waterfalls": "Ideal flow & crisp light",
     "wildlife": "Fully open (prime safari month)",
-    "festivals": ["Sohrai murals & cattle harvest", "Chhath Puja", "Jharkhand Foundation Day (15 Nov)"],
-    "bestPlaces": ["Betla National Park", "Palamu Forts", "Parasnath Hill", "Netarhat", "Hazaribagh"],
-    "tip": "Arguably the single best all-round month in Jharkhand for waterfalls, wildlife, hills, and Sohrai art together."
+    "festivals": [
+      "Sohrai murals & cattle harvest",
+      "Chhath Puja",
+      "Jharkhand Foundation Day (15 Nov)"
+    ],
+    "bestPlaces": [
+      "Betla National Park",
+      "Palamu Forts",
+      "Parasnath Hill",
+      "Netarhat",
+      "Hazaribagh"
+    ],
+    "tip": "Arguably the single best all-round month in Jharkhand for waterfalls, wildlife, hills, and Sohrai art together.",
+    "seasonHi": "सर्वोत्तम यात्रा मौसम",
+    "crowdHi": "मध्यम–अधिक",
+    "weatherMoodHi": "ठंडी, सुनहरी धूप और साफ क्षितिज",
+    "waterfallsHi": "आदर्श बहाव और बेहतरीन रोशनी",
+    "wildlifeHi": "पूरी तरह खुला (प्रमुख सफारी महीना)",
+    "festivalsHi": [
+      "सोहराई भित्ति कला",
+      "छठ पूजा",
+      "झारखंड स्थापना दिवस (15 नवं)"
+    ],
+    "tipHi": "झरनों, वन्यजीव, पहाड़ियों और सोहराई कला — सब एक साथ देखने हेतु साल का सर्वोत्तम महीना।"
   },
   {
     "month": "Dec",
@@ -139,8 +326,25 @@
     "weatherMood": "Chilly nights, crisp golden afternoons",
     "waterfalls": "Clear & ideal for family picnics",
     "wildlife": "Prime open safari season",
-    "festivals": ["Winter haats, Christmas (Ranchi) & local melas"],
-    "bestPlaces": ["Netarhat", "Betla National Park", "Hundru & Dassam Falls", "Deoghar", "Maluti"],
-    "tip": "Pack thermals/windcheaters for Netarhat and book stays in advance around Christmas & New Year week."
+    "festivals": [
+      "Winter haats, Christmas (Ranchi) & local melas"
+    ],
+    "bestPlaces": [
+      "Netarhat",
+      "Betla National Park",
+      "Hundru & Dassam Falls",
+      "Deoghar",
+      "Maluti"
+    ],
+    "tip": "Pack thermals/windcheaters for Netarhat and book stays in advance around Christmas & New Year week.",
+    "seasonHi": "उत्सव व शीतकाल",
+    "crowdHi": "अधिक (साल के अंत की छुट्टियां)",
+    "weatherMoodHi": "सर्द रातें व खिली धूप वाली दोपहर",
+    "waterfallsHi": "साफ और पारिवारिक पिकनिक हेतु उत्तम",
+    "wildlifeHi": "प्रमुख खुला सफारी मौसम",
+    "festivalsHi": [
+      "शीतकालीन मेले, क्रिसमस (रांची) व स्थानीय हाट"
+    ],
+    "tipHi": "नेतरहाट के लिए गर्म कपड़े साथ रखें और क्रिसमस/नववर्ष सप्ताह पर ठहराव पहले बुक करें।"
   }
 ]
