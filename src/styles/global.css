@@ -117,6 +117,67 @@
   z-index: 0;
 }
 
+/* Exposed 4-Column Architectural Hairline Grid (Musée d'Orsay inspired) */
+.editorial-grid-lines {
+  position: relative;
+}
+.editorial-grid-lines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  background-image: linear-gradient(
+    to right,
+    rgba(217, 213, 201, 0.55) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+  border-right: 1px solid rgba(217, 213, 201, 0.55);
+}
+@media (max-width: 767px) {
+  .editorial-grid-lines::before {
+    background-size: 50% 100%;
+  }
+}
+
+/* Iconic Circular Stamp CTA (Musée d'Orsay inspired) */
+.stamp-circle-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 7.75rem;
+  height: 7.75rem;
+  border-radius: 9999px;
+  background: #A85730;
+  color: #F6F4EE;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.3;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease, box-shadow 320ms ease;
+  box-shadow: 0 14px 32px -12px rgba(168, 87, 48, 0.45);
+}
+.stamp-circle-btn:hover {
+  transform: scale(1.06) rotate(-4deg);
+  background: #173326;
+  box-shadow: 0 18px 36px -12px rgba(23, 51, 38, 0.48);
+}
+
+/* Sharp Gallery Plate Hover */
+.museum-plate img {
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1), filter 500ms ease;
+}
+.museum-plate:hover img {
+  transform: scale(1.045);
+}
+
 html[lang="hi"] .lang-en-only { display: none !important; }
 html:not([lang="hi"]) .lang-hi-only { display: none !important; }
 

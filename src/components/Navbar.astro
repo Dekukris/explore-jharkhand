@@ -89,8 +89,25 @@ const isActive = (href: string) =>
         })}
       </nav>
 
-      <!-- Desktop Actions: Language Switcher + Saved Icon + Plan CTA -->
+      <!-- Desktop Actions: Global Search + Language Switcher + Saved Icon + Plan CTA -->
       <div class="hidden lg:flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          data-open-search
+          aria-label="Search Jharohar (Ctrl+K)"
+          title="Search (Ctrl+K)"
+          class:list={[
+            'p-2 rounded-full border transition-colors nav-icon-btn cursor-pointer inline-flex items-center justify-center',
+            heroNav
+              ? 'bg-forest-deep/35 border-white/22 text-white hover:bg-white/18'
+              : 'bg-surface border-sage-border text-ink/80 hover:bg-mist hover:text-forest',
+          ]}
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </button>
+
         <div
           class:list={[
             'lang-switcher inline-flex items-center rounded-full p-0.5 border text-[11px] font-semibold transition-colors',
@@ -153,11 +170,25 @@ const isActive = (href: string) =>
         </a>
       </div>
 
-      <!-- Mobile Actions: Compact Language Switch + Saved + Menu -->
+      <!-- Mobile Actions: Search + Compact Language Switch + Saved + Menu -->
       <div class="flex lg:hidden items-center gap-1">
+        <button
+          type="button"
+          data-open-search
+          aria-label="Search Jharohar"
+          class:list={[
+            'p-2 rounded-full transition-colors nav-mobile-btn cursor-pointer',
+            heroNav ? 'text-white hover:bg-white/15' : 'text-ink hover:bg-mist',
+          ]}
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </button>
+
         <div
           class:list={[
-            'lang-switcher inline-flex items-center rounded-xl p-0.5 border text-[10.5px] font-semibold',
+            'lang-switcher inline-flex items-center rounded-full p-0.5 border text-[10.5px] font-semibold',
             heroNav
               ? 'bg-white/15 border-white/25 text-white'
               : 'bg-mist border-sage-border text-ink',
@@ -165,10 +196,10 @@ const isActive = (href: string) =>
           role="group"
           aria-label="Language selector"
         >
-          <button type="button" data-lang="en" aria-pressed="true" class="lang-toggle-btn is-active px-2 py-1 rounded-lg cursor-pointer">
+          <button type="button" data-lang="en" aria-pressed="true" class="lang-toggle-btn is-active px-2 py-1 rounded-full cursor-pointer">
             EN
           </button>
-          <button type="button" data-lang="hi" aria-pressed="false" class="lang-toggle-btn px-2 py-1 rounded-lg cursor-pointer">
+          <button type="button" data-lang="hi" aria-pressed="false" class="lang-toggle-btn px-2 py-1 rounded-full cursor-pointer">
             हिं
           </button>
         </div>
@@ -320,7 +351,7 @@ const isActive = (href: string) =>
 
   if (header && header.dataset.heroNav === 'true') {
     const dock = header.querySelector('.nav-dock');
-    const iconBtn = header.querySelector('.nav-icon-btn');
+    const iconBtns = header.querySelectorAll('.nav-icon-btn');
 
     const updateNav = () => {
       const scrolled = window.scrollY > 56;
@@ -339,7 +370,7 @@ const isActive = (href: string) =>
         }
       }
 
-      if (iconBtn) {
+      iconBtns.forEach((iconBtn) => {
         if (scrolled) {
           iconBtn.classList.remove('bg-forest-deep/35', 'border-white/22', 'text-white', 'hover:bg-white/18');
           iconBtn.classList.add('bg-surface', 'border-sage-border', 'text-ink/80', 'hover:bg-mist', 'hover:text-forest');
@@ -347,7 +378,7 @@ const isActive = (href: string) =>
           iconBtn.classList.add('bg-forest-deep/35', 'border-white/22', 'text-white', 'hover:bg-white/18');
           iconBtn.classList.remove('bg-surface', 'border-sage-border', 'text-ink/80', 'hover:bg-mist', 'hover:text-forest');
         }
-      }
+      });
 
       header.querySelectorAll('.lang-switcher').forEach((sw) => {
         if (scrolled) {

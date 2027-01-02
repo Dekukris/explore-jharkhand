@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import JharoharModal from '../components/JharoharModal.astro';
+import GlobalSearchModal from '../components/GlobalSearchModal.astro';
 
 interface Props {
   title: string;
@@ -146,6 +147,7 @@ const siteTitle = title.includes('Jharohar') ? title : `${title} | Jharohar — 
 
     <Footer />
     <JharoharModal />
+    <GlobalSearchModal />
 
     <script>
       import { TRANSLATIONS } from '../utils/i18n.js';

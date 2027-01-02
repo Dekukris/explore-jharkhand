@@ -35,11 +35,11 @@ export const TRANSLATIONS = {
     'gmaps.routeFromMe': 'Directions on Google Maps ↗',
     'gmaps.routeShort': 'Route ↗',
 
-    'hero.eyebrow': 'Johar Jharkhand! · One Portal for All of Jharkhand',
-    'hero.title': 'Exams, heritage, waterfalls & flavours — all in one home',
+    'hero.eyebrow': 'Johar Jharkhand · 23.34° N, 85.31° E',
+    'hero.title': 'Raw. Rooted. Jharkhand.',
     'hero.subtitle':
-      'Jharkhand’s ad-free bilingual hub for active government & board exams, state facts & history, all 24 districts, authentic food, tribal culture, and interactive maps.',
-    'hero.searchPlaceholder': 'Search JTET, JPSC, Netarhat, Hundru, Betla...',
+      'Ancient hills, living stories, live exams & everyday flavours — curated without the noise.',
+    'hero.searchPlaceholder': 'Search Netarhat, JTET, JPSC, Dhuska, Lohardaga...',
 
     'stats.dest': 'Curated destinations with verified credits',
     'stats.dist': 'Districts — every single one has a full guide',
@@ -225,11 +225,11 @@ export const TRANSLATIONS = {
     'gmaps.routeFromMe': 'Google Maps से रास्ता देखें ↗',
     'gmaps.routeShort': 'रास्ता ↗',
 
-    'hero.eyebrow': 'जोहार झारखंड! · पूरे झारखंड का एक आधुनिक पोर्टल',
-    'hero.title': 'परीक्षा, विरासत, जलप्रपात और स्वाद — सब एक ही झरोखे में',
+    'hero.eyebrow': 'जोहार झारखंड · 23.34° उ., 85.31° पू.',
+    'hero.title': 'मिट्टी, जंगल, झारखंड।',
     'hero.subtitle':
-      'सक्रिय सरकारी व बोर्ड परीक्षाएं, झारखंड कोष (इतिहास व प्रतीक), सभी 24 जिले, असली स्थानीय खान-पान, जनजातीय संस्कृति और इंटरैक्टिव मानचित्र — बिना किसी विज्ञापन के।',
-    'hero.searchPlaceholder': 'JTET, JPSC, नेतरहाट, लोहरदगा, धुस्का, बिरसा मुंडा खोजें...',
+      'प्राचीन पहाड़ियाँ, जीवंत कहानियाँ, लाइव परीक्षाएँ और देसी स्वाद — बिना किसी शोर के।',
+    'hero.searchPlaceholder': 'नेतरहाट, JTET, JPSC, धुस्का, लोहरदगा खोजें...',
 
     'stats.dest': 'सत्यापित फोटो क्रेडिट वाले प्रमुख स्थल',
     'stats.dist': 'जिले — सभी 24 जिलों का पूर्ण गाइड',

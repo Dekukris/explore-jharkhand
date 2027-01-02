@@ -1,0 +1,308 @@
+---
+// Global Search Command Modal (Ctrl+K / Cmd+K / Navbar Search Icon on ALL 79 pages)
+// Zero-API: lazily fetches /search-index.json only when opened.
+---
+
+<div
+  id="jh-search-modal"
+  class="hidden fixed inset-0 z-[100] flex items-start justify-center pt-16 sm:pt-24 px-4"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search Jharohar"
+>
+  <div id="jh-search-backdrop" class="fixed inset-0 bg-[#0F231A]/65 backdrop-blur-sm"></div>
+
+  <div class="relative z-10 w-full max-w-2xl bg-[#FFFEFA] border border-[#D9D5C9] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[78vh]">
+    <!-- Search Input Header -->
+    <div class="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-[#E1DDD1]">
+      <svg class="w-5 h-5 text-[#173326]/70 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+      </svg>
+      <input
+        id="jh-global-search-input"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="Search exams, schemes, 24 districts, places, food, GK..."
+        data-en-placeholder="Search exams, schemes, 24 districts, places, food, GK..."
+        data-hi-placeholder="परीक्षा, योजना, 24 जिले, पर्यटन, खाना, GK खोजें..."
+        class="flex-1 bg-transparent text-sm sm:text-base text-[#18211B] placeholder:text-[#565F58]/75 focus:outline-none"
+      />
+      <kbd class="hidden sm:inline-block px-2 py-0.5 rounded bg-[#ECE9DF] border border-[#D9D5C9] text-[10px] font-semibold text-[#565F58]">ESC</kbd>
+      <button
+        id="jh-search-close"
+        type="button"
+        aria-label="Close search"
+        class="p-1.5 rounded-full hover:bg-[#ECE9DF] text-[#565F58] hover:text-[#173326] transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Category Filter Strip -->
+    <div id="jh-search-cats" class="flex items-center gap-1.5 px-4 py-2.5 border-b border-[#E1DDD1] bg-[#F6F4EE]/70 overflow-x-auto no-scrollbar text-[11px] font-semibold">
+      {[
+        { id: 'all', en: 'All', hi: 'सभी' },
+        { id: 'exam', en: 'Exams', hi: 'परीक्षा' },
+        { id: 'scheme', en: 'Schemes', hi: 'योजना' },
+        { id: 'place', en: 'Places', hi: 'पर्यटन' },
+        { id: 'district', en: 'Districts', hi: 'जिले' },
+        { id: 'food', en: 'Food', hi: 'खान-पान' },
+        { id: 'culture', en: 'Culture', hi: 'संस्कृति' },
+        { id: 'facts', en: 'Facts / GK', hi: 'GK तथ्य' },
+        { id: 'guide', en: 'Guides', hi: 'गाइड' },
+      ].map((c, idx) => (
+        <button
+          type="button"
+          data-cat={c.id}
+          data-en={c.en}
+          data-hi={c.hi}
+          class:list={[
+            'jh-scat-btn px-2.5 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer border',
+            idx === 0
+              ? 'bg-[#173326] text-[#F6F4EE] border-[#173326]'
+              : 'bg-[#FFFEFA] text-[#565F58] border-[#D9D5C9] hover:border-[#173326]/40 hover:text-[#173326]',
+          ]}
+        >
+          {c.en}
+        </button>
+      ))}
+    </div>
+
+    <!-- Results List -->
+    <div id="jh-global-search-results" class="overflow-y-auto flex-1 divide-y divide-[#E1DDD1]/70">
+      <div class="p-6 text-center text-xs text-[#565F58]" id="jh-search-hint">
+        Type to search across exams, districts, destinations, food, schemes &amp; facts.
+      </div>
+    </div>
+
+    <!-- Footer Key Hints -->
+    <div class="px-4 py-2 bg-[#F6F4EE] border-t border-[#E1DDD1] flex items-center justify-between text-[10.5px] text-[#565F58]">
+      <span class="flex items-center gap-3">
+        <span><kbd class="px-1.5 py-0.5 rounded bg-white border border-[#D9D5C9] font-semibold">↑↓</kbd> Navigate</span>
+        <span><kbd class="px-1.5 py-0.5 rounded bg-white border border-[#D9D5C9] font-semibold">↵</kbd> Open</span>
+      </span>
+      <span id="jh-search-count" class="tabular-nums font-medium">Jharohar Index</span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('jh-search-modal');
+    const backdrop = document.getElementById('jh-search-backdrop');
+    const closeBtn = document.getElementById('jh-search-close');
+    const input = document.getElementById('jh-global-search-input');
+    const resultsEl = document.getElementById('jh-global-search-results');
+    const countEl = document.getElementById('jh-search-count');
+    const catBtns = document.querySelectorAll('.jh-scat-btn');
+
+    if (!modal || !input || !resultsEl) return;
+
+    let indexData = null;
+    let loading = false;
+    let activeCat = 'all';
+    let activeIdx = -1;
+    let lastFocus = null;
+
+    const badgeMap = {
+      exam: 'bg-[#173326] text-[#F6F4EE]',
+      scheme: 'bg-[#ECE9DF] text-[#173326]',
+      place: 'bg-[#E3E7DE] text-[#173326]',
+      district: 'bg-[#ECE9DF] text-[#0F231A]',
+      food: 'bg-[#F5EAE1] text-[#A85730]',
+      culture: 'bg-[#F4ECDF] text-[#7D5224]',
+      facts: 'bg-[#F4ECDF] text-[#7D5224]',
+      guide: 'bg-[#FBF3EC] text-[#A85730]',
+    };
+
+    function getLang() {
+      return document.documentElement.lang === 'hi' ? 'hi' : 'en';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function syncPlaceholder() {
+      const hi = getLang() === 'hi';
+      input.placeholder = hi
+        ? input.getAttribute('data-hi-placeholder')
+        : input.getAttribute('data-en-placeholder');
+      catBtns.forEach((b) => {
+        b.textContent = hi ? b.getAttribute('data-hi') : b.getAttribute('data-en');
+      });
+    }
+
+    async function ensureIndex() {
+      if (indexData) return indexData;
+      if (loading) return [];
+      loading = true;
+      resultsEl.innerHTML = '<div class="p-6 text-center text-xs text-[#565F58]">Loading Jharohar index…</div>';
+      try {
+        const res = await fetch('/search-index.json');
+        indexData = await res.json();
+      } catch (e) {
+        indexData = [];
+      } finally {
+        loading = false;
+      }
+      return indexData;
+    }
+
+    function render() {
+      if (!indexData) return;
+      const hi = getLang() === 'hi';
+      const q = (input.value || '').trim().toLowerCase();
+
+      let pool = activeCat === 'all' ? indexData : indexData.filter((it) => it.cat === activeCat);
+      if (q) {
+        const terms = q.split(/\s+/).filter(Boolean);
+        pool = pool.filter((it) => {
+          const hay = `${it.title} ${it.titleHi} ${it.sub} ${it.subHi} ${it.keywords || ''}`.toLowerCase();
+          return terms.every((t) => hay.includes(t));
+        });
+      }
+
+      const shown = pool.slice(0, q ? 20 : 12);
+      if (countEl) {
+        countEl.textContent = hi
+          ? `${pool.length} परिणाम`
+          : `${pool.length} result${pool.length === 1 ? '' : 's'}`;
+      }
+
+      if (shown.length === 0) {
+        resultsEl.innerHTML = `<div class="p-8 text-center text-sm text-[#565F58]">${
+          hi
+            ? 'कोई परिणाम नहीं मिला। नेतरहाट, JTET, लोहरदगा, धुस्का या योजना खोजें।'
+            : 'No matches found. Try Netarhat, JTET, Lohardaga, Dhuska, or Maiya.'
+        }</div>`;
+        activeIdx = -1;
+        return;
+      }
+
+      resultsEl.innerHTML = shown
+        .map((it, idx) => {
+          const title = hi ? it.titleHi || it.title : it.title;
+          const sub = hi ? it.subHi || it.sub : it.sub;
+          const badge = hi ? it.typeHi || it.type : it.type;
+          const cls = badgeMap[it.cat] || 'bg-[#ECE9DF] text-[#173326]';
+          const thumb = it.image
+            ? `<img src="${escapeHtml(it.image)}" alt="" loading="lazy" class="w-10 h-10 object-cover rounded shrink-0 bg-[#ECE9DF]" />`
+            : `<span class="w-10 h-10 rounded shrink-0 bg-[#ECE9DF] flex items-center justify-center text-[10px] font-bold text-[#173326]">${escapeHtml(badge.slice(0, 2))}</span>`;
+          return `
+            <a href="${escapeHtml(it.href)}" data-ridx="${idx}" class="jh-srow flex items-center gap-3 px-4 py-3 hover:bg-[#F6F4EE] transition-colors ${idx === activeIdx ? 'bg-[#F6F4EE]' : ''}">
+              ${thumb}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-[0.08em] shrink-0 ${cls}">${escapeHtml(badge)}</span>
+                  <span class="font-semibold text-sm text-[#0F231A] truncate">${escapeHtml(title)}</span>
+                </div>
+                <p class="text-[11.5px] text-[#565F58] truncate mt-0.5">${escapeHtml(sub)}</p>
+              </div>
+              <span class="text-[#565F58] text-xs shrink-0">→</span>
+            </a>`;
+        })
+        .join('');
+    }
+
+    async function openModal(prefill) {
+      lastFocus = document.activeElement;
+      syncPlaceholder();
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (typeof prefill === 'string') input.value = prefill;
+      input.focus();
+      await ensureIndex();
+      activeIdx = -1;
+      render();
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }
+
+    // Public triggers (Navbar [Q] button or any [data-open-search])
+    document.addEventListener('click', (e) => {
+      const trg = e.target.closest('[data-open-search]');
+      if (trg) {
+        e.preventDefault();
+        openModal();
+      }
+    });
+
+    closeBtn && closeBtn.addEventListener('click', closeModal);
+    backdrop && backdrop.addEventListener('click', closeModal);
+    input.addEventListener('input', () => {
+      activeIdx = -1;
+      render();
+    });
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-cat') || 'all';
+        catBtns.forEach((b) => {
+          const on = b === btn;
+          b.className = on
+            ? 'jh-scat-btn px-2.5 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer border bg-[#173326] text-[#F6F4EE] border-[#173326]'
+            : 'jh-scat-btn px-2.5 py-1 rounded-full whitespace-nowrap transition-colors cursor-pointer border bg-[#FFFEFA] text-[#565F58] border-[#D9D5C9] hover:border-[#173326]/40 hover:text-[#173326]';
+        });
+        activeIdx = -1;
+        render();
+        input.focus();
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        modal.classList.contains('hidden') ? openModal() : closeModal();
+        return;
+      }
+      if (e.key === '/' && modal.classList.contains('hidden')) {
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (tag !== 'input' && tag !== 'textarea' && tag !== 'select' && !e.target.isContentEditable) {
+          e.preventDefault();
+          openModal();
+          return;
+        }
+      }
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') {
+        closeModal();
+        return;
+      }
+      const rows = resultsEl.querySelectorAll('.jh-srow');
+      if (!rows.length) return;
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % rows.length;
+        rows.forEach((r, i) => r.classList.toggle('bg-[#F6F4EE]', i === activeIdx));
+        rows[activeIdx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + rows.length) % rows.length;
+        rows.forEach((r, i) => r.classList.toggle('bg-[#F6F4EE]', i === activeIdx));
+        rows[activeIdx].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter' && activeIdx >= 0 && rows[activeIdx]) {
+        e.preventDefault();
+        rows[activeIdx].click();
+      }
+    });
+
+    window.addEventListener('ej-lang-changed', () => {
+      if (!modal.classList.contains('hidden')) {
+        syncPlaceholder();
+        render();
+      }
+    });
+  })();
+</script>

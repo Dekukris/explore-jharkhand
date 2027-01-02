@@ -234,8 +234,8 @@ const categoryCounts = categories.map((c) => ({
   heroNav={true}
   jsonLd={jsonLd}
 >
-  <!-- Full-Width Editorial Hero Section -->
-  <section class="relative min-h-[78vh] sm:min-h-[74vh] sm:max-h-[680px] flex items-center justify-center bg-forest-deep editorial-grain">
+  <!-- Full-Width Minimalist Viewfinder Hero (Inspired by Uploaded Refs #1, #2 & #5) -->
+  <section class="relative min-h-[82vh] sm:min-h-[78vh] sm:max-h-[700px] flex items-center justify-center bg-forest-deep editorial-grain">
     <!-- Rotating Background Slides -->
     <div id="hero-slides" class="absolute inset-0 z-0 overflow-hidden">
       {heroSlides.map((slide, idx) => (
@@ -256,102 +256,105 @@ const categoryCounts = categories.map((c) => ({
           />
         </div>
       ))}
-      <div class="absolute inset-0 bg-gradient-to-b from-[#0F231A]/70 via-[#0F231A]/38 to-[#0F231A]/82" />
-      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(15,35,26,0.52)_100%)]" />
+      <div class="absolute inset-0 bg-gradient-to-b from-[#0F231A]/72 via-[#0F231A]/34 to-[#0F231A]/82" />
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_22%,rgba(15,35,26,0.56)_100%)]" />
     </div>
 
+    <!-- Hairline Viewfinder Side Rails (Ref #2 inspired) -->
+    <div class="hidden lg:block pointer-events-none absolute inset-y-24 left-8 w-px bg-white/25 z-10" aria-hidden="true"></div>
+    <div class="hidden lg:block pointer-events-none absolute inset-y-24 right-8 w-px bg-white/25 z-10" aria-hidden="true"></div>
+
     <!-- Hero Content -->
-    <div class="relative z-30 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-24 sm:pb-28 text-center">
-      <p class="inline-flex items-center gap-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.3em] text-[#E6C596] mb-5 drop-shadow">
-        <span class="w-6 h-px bg-[#E6C596]/70 hidden sm:inline-block" aria-hidden="true"></span>
-        <span data-i18n="hero.eyebrow">Johar Jharkhand! · One Portal for All of Jharkhand</span>
-        <span class="w-6 h-px bg-[#E6C596]/70 hidden sm:inline-block" aria-hidden="true"></span>
-      </p>
-      <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.15rem] font-medium text-[#F6F4EE] leading-[1.06] tracking-[-0.025em] drop-shadow-sm max-w-4xl mx-auto" data-i18n="hero.title">
-        Exams, heritage, waterfalls &amp; flavours — all in one home
-      </h1>
-      <p class="mt-4 text-[15px] sm:text-[16.5px] text-[#F6F4EE]/84 max-w-2xl mx-auto leading-relaxed font-normal" data-i18n="hero.subtitle">
-        Jharkhand’s ad-free bilingual hub for active government &amp; board exams, state facts &amp; history,
-        all 24 districts, authentic food, tribal culture, and interactive maps.
+    <div class="relative z-30 w-full max-w-4xl mx-auto px-5 sm:px-8 pt-24 pb-28 sm:pb-32 text-center">
+      <p class="inline-flex items-center gap-3 text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.34em] text-[#E6C596] mb-5 drop-shadow">
+        <span class="w-5 h-px bg-[#E6C596]/70 hidden sm:inline-block" aria-hidden="true"></span>
+        <span data-i18n="hero.eyebrow">Johar Jharkhand · 23.34° N, 85.31° E</span>
+        <span class="w-5 h-px bg-[#E6C596]/70 hidden sm:inline-block" aria-hidden="true"></span>
       </p>
 
-      <!-- Floating Architectural Search Bar -->
-      <div class="mt-7 max-w-3xl mx-auto relative z-40">
+      <!-- Dramatic Light + Bold Italic Contrast Headline (EN & HI preserved!) -->
+      <h1 class="text-[clamp(2.85rem,7vw,5.4rem)] leading-[0.98] tracking-[-0.03em] text-[#F6F4EE] drop-shadow-sm">
+        <span
+          class="font-sans font-light block sm:inline"
+          data-en="Raw. Rooted."
+          data-hi="मिट्टी, जंगल,"
+        >Raw. Rooted.</span>{' '}
+        <span
+          class="font-display italic font-semibold text-[#F6D8AB]"
+          data-en="Jharkhand."
+          data-hi="झारखंड।"
+        >Jharkhand.</span>
+      </h1>
+
+      <p
+        class="mt-5 text-[14.5px] sm:text-[16px] text-[#F6F4EE]/86 max-w-xl mx-auto leading-relaxed font-normal"
+        data-i18n="hero.subtitle"
+      >
+        Ancient hills, living stories, live exams &amp; everyday flavours — curated without the noise.
+      </p>
+
+      <!-- Ultra-Clean Compact Pill Search Bar (Ref #2 inspired) -->
+      <div class="mt-8 max-w-xl mx-auto relative z-40">
         <form
           id="hero-search-form"
           action="/destinations"
           method="get"
-          class="glass-card rounded-2xl p-1.5 sm:p-2 flex flex-col sm:flex-row gap-1.5 items-stretch"
+          class="bg-[#FFFEFA]/95 backdrop-blur-xl rounded-full p-1.5 pl-5 flex items-center gap-2 shadow-[0_20px_50px_-18px_rgba(15,35,26,0.55)] border border-white/75"
           role="search"
-          aria-label="Search Jharkhand destinations"
+          aria-label="Search Jharkhand content"
         >
-          <div class="relative flex-1 flex items-center">
-            <svg
-              class="w-4 h-4 text-forest/60 ml-3.5 shrink-0"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
-            </svg>
-            <input
-              id="hero-search-input"
-              name="q"
-              type="search"
-              autocomplete="off"
-              placeholder="Search Netarhat, Lohardaga, Hundru Falls, Betla..."
-              data-i18n-placeholder="hero.searchPlaceholder"
-              class="w-full bg-transparent px-3 py-2.5 text-ink placeholder:text-muted/80 text-sm sm:text-[15px] focus:outline-none"
-            />
-          </div>
-
-          <select
-            name="category"
-            aria-label="Filter by category"
-            class="bg-canvas/85 border border-sage-border rounded-xl px-3 py-2.5 text-[13px] font-medium text-ink focus:outline-none focus:ring-2 focus:ring-ochre/40 sm:w-40"
-          >
-            <option value="" data-i18n="common.allCategories">All Categories</option>
-            {categories.map((cat) => (
-              <option value={cat.slug}>{cat.shortLabel}</option>
-            ))}
-          </select>
-
+          <input
+            id="hero-search-input"
+            name="q"
+            type="search"
+            autocomplete="off"
+            placeholder="Search Netarhat, JTET, JPSC, Dhuska, Lohardaga..."
+            data-i18n-placeholder="hero.searchPlaceholder"
+            class="w-full bg-transparent py-2 text-ink placeholder:text-muted/80 text-sm focus:outline-none min-w-0"
+          />
           <button
             type="submit"
-            data-i18n="common.discover"
-            class="px-6 py-2.5 rounded-xl bg-forest text-[#F6F4EE] font-semibold text-sm hover:bg-canopy transition-colors cursor-pointer shrink-0"
+            aria-label="Search"
+            class="w-10 h-10 rounded-full bg-forest text-[#F6F4EE] hover:bg-terracotta transition-colors flex items-center justify-center shrink-0 cursor-pointer"
           >
-            Discover
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
           </button>
         </form>
 
         <!-- Instant Autocomplete Dropdown -->
         <div
           id="hero-search-results"
-          class="hidden absolute left-0 right-0 mt-2 bg-surface/98 backdrop-blur-xl rounded-2xl border border-sage-border shadow-2xl overflow-hidden text-left z-30"
+          class="hidden absolute left-0 right-0 mt-2 bg-surface/98 backdrop-blur-xl rounded-2xl border border-sage-border shadow-2xl overflow-hidden text-left z-50"
           role="listbox"
-          aria-label="Matching destinations"
+          aria-label="Matching Jharohar content"
         ></div>
       </div>
 
-      <!-- Quiet Editorial Quick Links -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[12px]">
-        <span class="text-[#E6C596]/80 uppercase tracking-[0.18em] text-[10px] font-semibold" data-i18n="common.popular">Trending</span>
+      <!-- Quiet All-Content Trigger Hint -->
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11.5px]">
+        <button
+          type="button"
+          data-open-search
+          class="text-[#E6C596] hover:text-white underline decoration-[#E6C596]/45 underline-offset-4 transition-colors cursor-pointer font-medium"
+          data-en="Search everything (Ctrl+K)"
+          data-hi="सब कुछ खोजें (Ctrl+K)"
+        >
+          Search everything (Ctrl+K)
+        </button>
+        <span class="text-white/30">·</span>
         {[
           { label: 'JTET 2026', hi: 'JTET 2026', href: '/exams/jtet' },
-          { label: 'JPSC Civil', hi: 'JPSC सिविल सेवा', href: '/exams/jpsc-civil-services' },
-          { label: 'Jharkhand Kosh', hi: 'झारखंड कोष', href: '/facts' },
-          { label: 'Netarhat', hi: 'नेतरहाट', href: '/destinations/netarhat' },
+          { label: 'JPSC', hi: 'JPSC', href: '/exams/jpsc-civil-services' },
           { label: 'Lohardaga', hi: 'लोहरदगा', href: '/districts/lohardaga' },
-          { label: 'Food & Stalls', hi: 'खान-पान व स्टॉल', href: '/food' },
+          { label: 'Food', hi: 'खान-पान', href: '/food' },
         ].map((chip) => (
           <a
             href={chip.href}
             data-en={chip.label}
             data-hi={chip.hi}
-            class="text-[#F6F4EE]/86 hover:text-[#E6C596] underline decoration-white/30 hover:decoration-[#E6C596] underline-offset-4 transition-colors font-medium"
+            class="text-[#F6F4EE]/82 hover:text-[#E6C596] transition-colors font-medium"
           >
             {chip.label}
           </a>
@@ -359,28 +362,47 @@ const categoryCounts = categories.map((c) => ({
       </div>
     </div>
 
-    <!-- Bottom Hero Controls + Dynamic Photo Credit -->
-    <div class="absolute bottom-16 sm:bottom-20 inset-x-0 z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2" aria-label="Hero photograph selector">
-        {heroSlides.map((slide, idx) => (
-          <button
-            type="button"
-            class:list={[
-              'hero-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer',
-              idx === 0 ? 'w-8 bg-[#E6C596]' : 'w-2 bg-white/45 hover:bg-white/75',
-            ]}
-            data-target={idx}
-            aria-label={`Show ${slide.caption}`}
-          />
-        ))}
-      </div>
+    <!-- Bottom-Left Poetic Signature Quote + Bottom-Right Slide Control (Ref #2 inspired!) -->
+    <div class="absolute bottom-14 sm:bottom-16 inset-x-0 z-10 max-w-7xl mx-auto px-5 sm:px-8 flex items-end justify-between gap-4">
+      <p
+        class="hidden sm:block max-w-xs text-left text-[12px] leading-relaxed italic font-display text-[#F6F4EE]/85 drop-shadow"
+        data-en="“Where sal forests remember every raindrop, and plateaus wake before dawn.”"
+        data-hi="“जहाँ साल के जंगल हर बारिश को याद रखते हैं, और पठार भोर से पहले जाग उठते हैं।”"
+      >
+        “Where sal forests remember every raindrop, and plateaus wake before dawn.”
+      </p>
 
-      <div id="hero-credit-wrap">
-        <PhotoCreditBadge
-          author={heroSlides[0].author}
-          license={heroSlides[0].license}
-          sourceUrl={heroSlides[0].sourceUrl}
-        />
+      <div class="flex items-center gap-3 ml-auto">
+        <div class="flex items-center gap-1.5" aria-label="Hero photograph selector">
+          {heroSlides.map((slide, idx) => (
+            <button
+              type="button"
+              class:list={[
+                'hero-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer',
+                idx === 0 ? 'w-7 bg-[#E6C596]' : 'w-1.5 bg-white/45 hover:bg-white/75',
+              ]}
+              data-target={idx}
+              aria-label={`Show ${slide.caption}`}
+            />
+          ))}
+        </div>
+        <div id="hero-credit-wrap" class="hidden md:block">
+          <PhotoCreditBadge
+            author={heroSlides[0].author}
+            license={heroSlides[0].license}
+            sourceUrl={heroSlides[0].sourceUrl}
+          />
+        </div>
+        <button
+          id="hero-next-slide"
+          type="button"
+          aria-label="Next photograph"
+          class="w-9 h-9 rounded-full bg-[#F6F4EE]/92 hover:bg-[#E6C596] text-forest-deep flex items-center justify-center shadow-lg transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </div>
   </section>
@@ -528,6 +550,199 @@ const categoryCounts = categories.map((c) => ({
         ))}
       </div>
       <a href="/exams" class="text-forest font-semibold hover:text-terracotta transition-colors shrink-0 uppercase tracking-[0.12em] text-[10.5px]" data-en="Exam Desk →" data-hi="परीक्षा केंद्र →">Exam Desk →</a>
+    </div>
+  </section>
+
+  <!-- Exposed 4-Column Architectural Grid: Monumental Stats + Manifesto + Museum Gallery Spread (Refs #1 & #5) -->
+  <section class="editorial-grid-lines border-b border-sage-border/75 mt-8">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 space-y-16 sm:space-y-20">
+      <!-- Top Row: Huge Oversized KPI Numbers (Ref #5 inspired) -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 reveal">
+        {[
+          { num: '24', label: 'Districts Mapped', labelHi: 'संपूर्ण जिले', sub: 'Full Census & guides', subHi: 'इतिहास व जनगणना' },
+          { num: '10', label: 'Exams Tracked', labelHi: 'प्रमुख परीक्षाएँ', sub: 'Direct .gov.in PDFs', subHi: 'आधिकारिक PDF लिंक' },
+          { num: '15', label: 'Iconic Places', labelHi: 'प्रमुख स्थल', sub: 'Verified coordinates', subHi: 'सत्यापित मानचित्र' },
+          { num: '100%', label: 'Free & Ad-Free', labelHi: 'पूर्णतः निःशुल्क', sub: 'Zero pop-ups ever', subHi: 'शून्य विज्ञापन' },
+        ].map((st) => (
+          <div class="space-y-1">
+            <div class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-semibold text-forest-deep leading-none tracking-[-0.03em] tabular-nums">
+              {st.num}
+            </div>
+            <div class="text-[11px] font-bold uppercase tracking-[0.18em] text-terracotta pt-1" data-en={st.label} data-hi={st.labelHi}>
+              {st.label}
+            </div>
+            <div class="text-[12px] text-muted" data-en={st.sub} data-hi={st.subHi}>
+              {st.sub}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Manifesto Dialogue Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end reveal">
+        <div class="lg:col-span-7">
+          <p class="editorial-kicker mb-4" data-en="The Jharohar Manifesto" data-hi="झरोहर का दृष्टिकोण">The Jharohar Manifesto</p>
+          <h2 class="text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.04] tracking-[-0.03em] text-forest-deep uppercase">
+            <span class="font-sans font-bold block" data-en="Not just a portal." data-hi="सिर्फ़ पोर्टल नहीं,">Not just a portal.</span>
+            <span class="font-display italic font-normal text-terracotta normal-case" data-en="A living archive." data-hi="एक जीवंत धरोहर।">A living archive.</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-5 space-y-5">
+          <p
+            class="text-[14.5px] sm:text-[15.5px] text-muted leading-relaxed"
+            data-en="From Lohardaga’s quiet hills to JTET’s latest official notice — Jharohar brings Jharkhand’s beauty, heritage, flavours, and student portals under one calm, honest roof."
+            data-hi="लोहरदगा की शांत पहाड़ियों से लेकर JTET के ताज़ा आधिकारिक नोटिस तक — झरोहर झारखंड की सुंदरता, संस्कृति, स्वाद और छात्र जानकारी को एक शांत, विश्वसनीय घर में समेटता है।"
+          >
+            From Lohardaga’s quiet hills to JTET’s latest official notice — Jharohar brings Jharkhand’s beauty, heritage, flavours, and student portals under one calm, honest roof.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="/facts" class="px-5 py-2.5 rounded-full border border-forest-deep text-forest-deep hover:bg-forest-deep hover:text-[#F6F4EE] text-xs font-semibold uppercase tracking-[0.12em] transition-all" data-en="Read Jharkhand Kosh →" data-hi="झारखंड कोष पढ़ें →">
+              Read Jharkhand Kosh →
+            </a>
+            <button type="button" data-open-search class="px-5 py-2.5 rounded-full bg-mist hover:bg-sage text-forest text-xs font-semibold transition-colors cursor-pointer" data-en="Search Archive (Ctrl+K)" data-hi="सब कुछ खोजें (Ctrl+K)">
+              Search Archive (Ctrl+K)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Musée d'Orsay Asymmetric Museum Gallery Spread ("Current Chapters") -->
+      <div class="reveal">
+        <div class="flex items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="editorial-kicker mb-2.5" data-en="Curated Exhibition" data-hi="विशेष प्रदर्शनी">Curated Exhibition</p>
+            <h2 class="font-display text-3xl sm:text-4xl lg:text-[2.8rem] font-medium text-forest-deep leading-tight">
+              <span data-en="Current " data-hi="झारखंड के ">Current </span>
+              <span class="italic text-terracotta" data-en="chapters" data-hi="अध्याय">chapters</span>
+            </h2>
+          </div>
+          <span class="hidden sm:inline-block text-[11px] uppercase tracking-[0.18em] text-muted" data-en="Vol. 01 · Jharkhand 2027" data-hi="अंक 01 · झारखंड 2027">Vol. 01 · Jharkhand 2027</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <!-- Plate 1: Chhau Dance (tall portrait) -->
+          <a href="/culture" class="md:col-span-3 museum-plate group block">
+            <div class="aspect-[3/4] overflow-hidden bg-mist">
+              <img src="/images/culture/chhau-dance.jpg" alt="Traditional masked Chhau Dance of Seraikela" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="mt-3 pt-2 border-t border-sage-border">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-terracotta" data-en="Heritage · UNESCO" data-hi="विरासत · यूनेस्को">Heritage · UNESCO</p>
+              <h3 class="font-display text-[17px] font-semibold text-forest-deep group-hover:text-terracotta transition-colors mt-0.5" data-en="Seraikela Chhau" data-hi="सरायकेला छऊ">Seraikela Chhau</h3>
+              <p class="text-[11.5px] text-muted mt-0.5" data-en="Masked dance theatre of Kolhan" data-hi="कोल्हान की मुखौटा नृत्य कला">Masked dance theatre of Kolhan</p>
+            </div>
+          </a>
+
+          <!-- Plate 2: Netarhat Pine (offset down landscape) -->
+          <a href="/destinations/netarhat" class="md:col-span-4 md:mt-16 museum-plate group block">
+            <div class="aspect-[4/3] overflow-hidden bg-mist">
+              <img src="/images/destinations/netarhat-pine.jpg" alt="Misty pine plateau of Netarhat at dawn" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="mt-3 pt-2 border-t border-sage-border">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-terracotta" data-en="Plateau · Latehar" data-hi="पठार · लातेहार">Plateau · Latehar</p>
+              <h3 class="font-display text-[18px] font-semibold text-forest-deep group-hover:text-terracotta transition-colors mt-0.5" data-en="Netarhat Dawn" data-hi="नेतरहाट सूर्योदय">Netarhat Dawn</h3>
+              <p class="text-[11.5px] text-muted mt-0.5" data-en="Queen of Chotanagpur · Winter Peak" data-hi="छोटानागपुर की रानी · शीतकालीन सौंदर्य">Queen of Chotanagpur · Winter Peak</p>
+            </div>
+          </a>
+
+          <!-- Plate 3 + Terracotta Stamp CTA -->
+          <div class="md:col-span-5 space-y-6">
+            <a href="/facts#symbols" class="museum-plate group block">
+              <div class="aspect-[16/10] overflow-hidden bg-mist">
+                <img src="/images/symbols/palash-flower.jpg" alt="Fiery orange Palash blossoms — Jharkhand state flower" loading="lazy" class="w-full h-full object-cover" />
+              </div>
+              <div class="mt-3 pt-2 border-t border-sage-border flex items-start justify-between gap-4">
+                <div>
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-terracotta" data-en="State Flower · Spring" data-hi="राजकीय पुष्प · वसंत">State Flower · Spring</p>
+                  <h3 class="font-display text-[19px] font-semibold text-forest-deep group-hover:text-terracotta transition-colors mt-0.5" data-en="Palash — Flame of the Forest" data-hi="पलाश — जंगल की ज्वाला">Palash — Flame of the Forest</h3>
+                </div>
+                <span class="text-xs text-muted tabular-nums shrink-0">03</span>
+              </div>
+            </a>
+
+            <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-6 pt-2">
+              <a href="/food" class="flex-1 museum-plate group flex items-center gap-4">
+                <div class="w-24 h-24 overflow-hidden bg-mist shrink-0">
+                  <img src="/images/culture/dhuska.jpg" alt="Golden crispy Jharkhandi Dhuska with ghugni" loading="lazy" class="w-full h-full object-cover" />
+                </div>
+                <div>
+                  <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-terracotta" data-en="Flavours" data-hi="स्वाद">Flavours</p>
+                  <h3 class="font-display text-[16.5px] font-semibold text-forest-deep group-hover:text-terracotta transition-colors" data-en="Dhuska & Stalls" data-hi="धुस्का व स्टॉल">Dhuska &amp; Stalls</h3>
+                  <p class="text-[11px] text-muted mt-0.5" data-en="12 iconic dishes →" data-hi="12 पारंपरिक व्यंजन →">12 iconic dishes →</p>
+                </div>
+              </a>
+
+              <a href="/destinations" class="stamp-circle-btn shrink-0">
+                <span data-en="Explore" data-hi="सभी">Explore</span>
+                <span class="font-display italic text-[14px] normal-case tracking-normal mt-0.5" data-en="All 15 →" data-hi="15 स्थल →">All 15 →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal 3-Column WHY JHAROHAR Band (Ref #5 exact rhythm!) -->
+      <div class="reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <h2 class="text-2xl sm:text-3xl lg:text-[2.25rem] leading-[1.08] tracking-[-0.025em] text-forest-deep uppercase">
+            <span class="font-sans font-bold" data-en="Why " data-hi="क्यों चुनें ">Why </span>
+            <span class="font-display italic font-medium text-terracotta normal-case" data-en="Jharohar?" data-hi="झरोहर?">Jharohar?</span>
+          </h2>
+          <p class="text-xs uppercase tracking-[0.16em] text-muted max-w-xs sm:text-right" data-en="Built for students, travelers & proud Jharkhandis" data-hi="छात्रों, यात्रियों और हर झारखंडवासी के लिए">
+            Built for students, travelers &amp; proud Jharkhandis
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          {[
+            {
+              bg: 'bg-[#E5EAE0]',
+              num: '01',
+              title: 'EXAMS WITHOUT NOISE',
+              titleHi: 'बिना शोर की परीक्षा सूचना',
+              desc: 'Direct official .gov.in PDFs, age calculator & live countdowns — zero clickbait pop-ups.',
+              descHi: 'सीधे आधिकारिक .gov.in PDF लिंक, आयु कैलकुलेटर और लाइव काउंटडाउन — बिना किसी विज्ञापन के।',
+              icon: 'M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z',
+            },
+            {
+              bg: 'bg-[#FFFEFA] border border-sage-border/80',
+              num: '02',
+              title: 'ALL 24 DISTRICTS',
+              titleHi: 'सभी 24 जिलों की जानकारी',
+              desc: 'Every single district mapped with Census 2011 data, history, languages, food & local routes.',
+              descHi: 'लोहरदगा से साहिबगंज तक — हर जिले की जनगणना, इतिहास, भाषा, खान-पान और रास्ते।',
+              icon: 'M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7',
+            },
+            {
+              bg: 'bg-[#F2EAE0]',
+              num: '03',
+              title: 'OPEN, BILINGUAL & FREE',
+              titleHi: 'खुला, द्विभाषी और मुफ्त',
+              desc: 'Switch English ↔ हिंदी instantly on every page. Zero sign-ups, zero trackers, forever free.',
+              descHi: 'हर पेज पर तुरंत English ↔ हिंदी स्विच करें। बिना लॉगिन, बिना ट्रैकर, हमेशा निःशुल्क।',
+              icon: 'M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129',
+            },
+          ].map((card) => (
+            <div class:list={['rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-8 min-h-[200px]', card.bg]}>
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-full border border-forest-deep/25 flex items-center justify-center text-forest-deep">
+                  <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d={card.icon} />
+                  </svg>
+                </span>
+                <span class="font-display italic text-lg text-forest-deep/50 tabular-nums">{card.num}</span>
+              </div>
+              <div>
+                <h3 class="font-sans font-bold text-[15px] tracking-[0.02em] text-forest-deep uppercase" data-en={card.title} data-hi={card.titleHi}>
+                  {card.title}
+                </h3>
+                <p class="text-[13px] text-muted leading-relaxed mt-2" data-en={card.desc} data-hi={card.descHi}>
+                  {card.desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1448,9 +1663,9 @@ const categoryCounts = categories.map((c) => ({
         s.classList.toggle('opacity-0', i !== idx);
       });
       dots.forEach((d, i) => {
-        d.classList.toggle('w-8', i === idx);
-        d.classList.toggle('bg-white', i === idx);
-        d.classList.toggle('w-2', i !== idx);
+        d.classList.toggle('w-7', i === idx);
+        d.classList.toggle('bg-[#E6C596]', i === idx);
+        d.classList.toggle('w-1.5', i !== idx);
         d.classList.toggle('bg-white/45', i !== idx);
       });
       const slide = heroSlides[idx];
@@ -1464,6 +1679,11 @@ const categoryCounts = categories.map((c) => ({
     dots.forEach((dot) => {
       dot.addEventListener('click', () => showSlide(Number(dot.dataset.target)));
     });
+
+    const nextSlideBtn = document.getElementById('hero-next-slide');
+    if (nextSlideBtn) {
+      nextSlideBtn.addEventListener('click', () => showSlide((current + 1) % slides.length));
+    }
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion && slides.length > 1) {
